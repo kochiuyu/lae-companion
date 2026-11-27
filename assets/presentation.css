@@ -34,6 +34,8 @@
 .lae-slide-body figure, .lae-slide-body svg, .lae-slide-body img { max-width: 100%; height: auto; }
 .lae-slide-body .wdiag { width: 100%; max-width: none; margin-inline: auto; }
 .lae-slide-body .wdiag svg { display: block !important; width: 100% !important; max-width: none !important; height: auto !important; margin-inline: auto !important; }
+/* Fit diagrams to the projector height (16:9) instead of forcing a scroll; the SVG letterboxes inside its box. */
+.lae-slide-body .wdiag svg { max-height: calc(100dvh - 11.5rem - 4.5vw) !important; }
 .lae-slide-altitude { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
 .lae-altitude-card { min-width: 0; padding: 1.4rem; border: 2px solid #ddd3e8; border-top-width: .6rem; border-radius: .6rem; background: #faf9fc; }
 .lae-altitude-policy { border-top-color: #b28a48; }
@@ -49,7 +51,7 @@
 .lae-corridor-grid b { margin-bottom: .4rem; color: #003366; font-size: 1.15em; }
 .lae-corridor-decision { margin: 1rem 0 0; padding: .8rem 1rem; border-radius: .5rem; background: #003366; color: white; }
 .lae-presentation .fig-enlarge-hint { display: none !important; }
-.lae-slide-body table { font-size: 1em; overflow-wrap: anywhere; }
+.lae-slide-body table { font-size: 1em; overflow-wrap: break-word; }
 .lae-slide-body table colgroup col, .lae-print-slide table colgroup col { width: auto !important; }
 .lae-slide-body pre, .lae-slide-body .table-responsive, .lae-slide-body table { max-width: 100%; overflow-x: auto; }
 .lae-slide-body .callout { font-size: 1em; }

@@ -41,11 +41,12 @@
   };
   const plainTitle = section => {
     const title = section.querySelector(':scope > h2, :scope > h3')?.textContent.trim() || 'Lesson';
-    return title.replace(/^\d+(?:\.\d+)*\.\s*/, '');
+    return title.replace(/^\d+\.(?:\d+\.?)*\s*/, '');
   };
   const contentChildren = section => direct(section, ':not(h2):not(h3):not(section):not(script):not(style)');
   const visual = node => node.matches('figure,table,.table-responsive,.cell,.quarto-figure,.wdiag,.wtable');
-  const linkOnly = node => node.matches('p') && node.children.length === 1 && node.firstElementChild.matches('a');
+  const linkOnly = node => node.matches('p') && node.children.length === 1 && node.firstElementChild.matches('a') &&
+    node.textContent.trim() === node.firstElementChild.textContent.trim();
   const readable = node => node?.matches('p') && !node.querySelector('.math.display') && !linkOnly(node) && node.textContent.trim().length > 12;
   const brief = (node, className) => {
     const copy = clean(node);
@@ -210,7 +211,7 @@
   launch.className = 'lae-present-launch';
   launch.textContent = isOrient ? 'Present Orient' : 'Present lesson';
   const pdf = [...page.querySelectorAll('a[href$=".pdf"]')].find(a => a.getAttribute('href').startsWith('slides/'));
-  (pdf?.closest('p') || page.querySelector('h1') || page).insertAdjacentElement('afterend', launch);
+  (page.querySelector('.lae-present-here') || pdf?.closest('p') || page.querySelector('h1') || page).insertAdjacentElement('afterend', launch);
 
   const dialog = document.createElement('dialog');
   dialog.className = 'lae-presentation';
@@ -249,6 +250,15 @@
     else { url.searchParams.set('present', '1'); url.searchParams.set('slide', frames[index].id); }
     return url;
   };
+  // Shrink text a little (never below 80%) when a slide would otherwise need scrolling.
+  const fit = () => {
+    const slide = get('.lae-slide');
+    const body = get('.lae-slide-body');
+    body.style.fontSize = '';
+    for (let scale = 0.95; scale >= 0.8 && slide.scrollHeight > slide.clientHeight + 5; scale -= 0.05) {
+      body.style.fontSize = `${scale.toFixed(2)}em`;
+    }
+  };
   const show = index => {
     current = Math.max(0, Math.min(frames.length - 1, index));
     const frame = frames[current];
@@ -258,6 +268,7 @@
     get('.lae-notes-body').replaceChildren(...frame.notes.map(clean));
     typesetMath(get('.lae-slide-body'));
     typesetMath(get('.lae-notes-body'));
+    fit();
     get('.lae-slide-counter').textContent = `${current + 1} / ${frames.length}`;
     chooser.value = String(current);
     get('[data-prev]').disabled = current === 0;
@@ -269,7 +280,7 @@
     requestAnimationFrame(() => { get('.lae-slide-hint').hidden = get('.lae-slide').scrollHeight <= get('.lae-slide').clientHeight + 5; });
   };
   window.addEventListener('resize', () => {
-    if (dialog.open) get('.lae-slide-hint').hidden = get('.lae-slide').scrollHeight <= get('.lae-slide').clientHeight + 5;
+    if (dialog.open) { fit(); get('.lae-slide-hint').hidden = get('.lae-slide').scrollHeight <= get('.lae-slide').clientHeight + 5; }
   });
   const open = index => { if (!dialog.open) dialog.showModal(); show(index); };
   const close = (read = false) => {
@@ -292,6 +303,8 @@
     get('.lae-present-notes').hidden = !notesOpen;
     get('[data-notes]').setAttribute('aria-pressed', String(notesOpen));
     dialog.classList.toggle('show-notes', notesOpen);
+    fit();
+    get('.lae-slide-hint').hidden = get('.lae-slide').scrollHeight <= get('.lae-slide').clientHeight + 5;
   });
   get('[data-fullscreen]').addEventListener('click', async () => {
     if (document.fullscreenElement === dialog) { await document.exitFullscreen(); ownsFullscreen = false; }

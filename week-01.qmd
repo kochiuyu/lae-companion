@@ -15,7 +15,9 @@ format:
 
 [Week 2 →](week-02.qmd)
 
-**Class outline (PDF):** [week01-introduction.pdf](slides/week01-introduction.pdf)
+::: {.lae-present-here}
+**Class slides:** this page is also the class slide deck — use **Present lesson** below to teach or review it as slides.
+:::
 
 **This week:** define LAE, see where a service creates value, follow the money through its value chain, and use simple calculations to judge viability. Hong Kong's sandbox shows how a service can be tested. Start with [§1](#what-is-the-low-altitude-economy); use the [summary](#summary) and [self-check](#self-check) after reading.
 
@@ -52,7 +54,7 @@ By the end of Week 1 you should be able to:
 
 ## 1. What is the low-altitude economy?
 
-[**Low-altitude economy (LAE)**](glossary.qmd#lae) means economic activity that uses low-altitude airspace — together with the aircraft, physical sites, digital systems, operators, customers, and supporting services needed to deliver a mission.
+[**Low-altitude economy (LAE)**](glossary.qmd#lae) means economic activity that uses **low-altitude airspace** — together with the aircraft, physical sites, digital systems, operators, customers, and supporting services needed to deliver a mission.
 
 ### One completed mission
 
@@ -117,9 +119,7 @@ That definition is deliberately wide.
 
 ### Policy band vs flying limits
 
-In Hong Kong policy language, the working band is often described as airspace **generally below about 1,000 metres**. Issuers on this site include the 2024 Policy Address and LegCo paper CB(3)933/2024 ([Key numbers](key-figures.qmd); [Readings](#readings)).
-
-That **~1,000 m** figure is a **policy working description** of the *economic* field. It is **not** a Cap. 448G flying-height limit for small unmanned aircraft.
+In Hong Kong policy language, the working band is often described as airspace **generally below about 1,000 metres**. Issuers on this site include the 2024 Policy Address and LegCo paper CB(3)933/2024 ([Key numbers](key-figures.qmd); [Readings](#readings)). That **~1,000 m** figure is a **policy working description** of the *economic* field. It is **not** a Cap. 448G flying-height limit for small unmanned aircraft.
 
 Cap. 448G sets operational height bands for ordinary categories:
 
@@ -196,7 +196,7 @@ Keep the layers separate:
     <rect x="230" y="74" width="450" height="68" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
     <text x="246" y="96" font-size="13" font-weight="700" fill="#003366">1 · ~1,000 m — HK policy working description</text>
     <text x="246" y="116" font-size="12" fill="#1a1a1a">Economic framing of the LAE field (“generally below about 1,000 metres”).</text>
-    <text x="246" y="134" font-size="12" fill="#C5A572" font-weight="600">≠ a Cap. 448G flying ceiling</text>
+    <text x="246" y="134" font-size="12" fill="#7a5c1e" font-weight="600">≠ a Cap. 448G flying ceiling</text>
   </g>
 
   <!-- Card 2: Cap 448G -->
@@ -536,7 +536,7 @@ Why might LAE matter for Hong Kong? Low-altitude airspace adds a **third dimensi
 </figure>
 ```
 
-You will also see a private projection: that Hong Kong’s LAE-related industries could generate about **HK$350 billion** in annual **industry value added by 2050**, with a large share in supporting services.
+You will also see a private **think-tank projection** from **Our Hong Kong Foundation (OHKF)** — not an HKSAR government number: that Hong Kong’s LAE-related industries could generate about **HK$350 billion** in annual **industry value added by 2050**, with a large share in supporting services.
 
 That figure comes from **Our Hong Kong Foundation (OHKF)** (*Taking Flight: Forging a Future for Hong Kong’s Low-Altitude Economy*, September 2025). It is a **think-tank projection**, **not** an HKSAR government number.
 
@@ -621,7 +621,7 @@ $$
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Time savings ≠ automatic profit</text>
 
   <rect x="36" y="72" width="200" height="140" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="136" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#C5A572">1</text>
+  <text x="136" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#7a5c1e">1</text>
   <text x="136" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Create value</text>
   <text x="136" y="150" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">VOT × ΔT</text>
   <text x="136" y="174" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Customer time</text>
@@ -630,7 +630,7 @@ $$
   <text x="250" y="145" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" fill="#9a9488">→</text>
 
   <rect x="260" y="72" width="200" height="140" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="360" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#C5A572">2</text>
+  <text x="360" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#7a5c1e">2</text>
   <text x="360" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Capture</text>
   <text x="360" y="150" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Revenue − cost</text>
   <text x="360" y="174" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Fare · demand</text>
@@ -639,7 +639,7 @@ $$
   <text x="474" y="145" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" fill="#9a9488">→</text>
 
   <rect x="484" y="72" width="200" height="140" rx="8" fill="#003366"/>
-  <text x="584" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#C5A572">3</text>
+  <text x="584" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#7a5c1e">3</text>
   <text x="584" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Justify invest</text>
   <text x="584" y="150" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#ffffff">NPV screen</text>
   <text x="584" y="174" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">Cash · timing</text>
@@ -722,7 +722,7 @@ $$
 P_{\max} = GC_A - \text{VOT}\times T_{\text{air}}
 $$
 
-That is exactly the Airport Express screen in [§8.2](#finding-a-maximum-ticket-price-against-airport-express). Notice what is missing: waiting at the vertiport, access time to the pad, cancellation risk, and perceived safety. Adding friction raises $T_{\text{air}}$ or lowers effective VOT for the air option — which is why [§8.1](#door-to-door-friction-destroys-value) destroys value even when cruise time is unchanged.
+That is exactly the Airport Express screen in [§8.2](#finding-a-maximum-ticket-price-against-airport-express). Notice what is missing: waiting at the vertiport, access time to the pad, cancellation risk, and perceived safety. Adding friction raises door-to-door $T_{\text{air}}$, which lowers $P_{\max}$ — which is why friction in [§8.1](#door-to-door-friction-destroys-value) destroys value even when cruise time is unchanged.
 
 ---
 
@@ -730,7 +730,7 @@ The formulas are short; mistakes usually come from **wrong door-to-door times** 
 
 ## 8. Worked illustrations (classroom assumptions)
 
-The next two examples apply VOT and generalized cost. Figures are **illustrative** — see the callout under [Summary](#summary). They are **not** claims about current Airport Express demand or any operating air-taxi fare.
+The next two examples apply VOT and generalized cost. Figures are **illustrative** — see the **Classroom numbers** note just before [§6](#value-of-time-and-net-present-value). They are **not** claims about current Airport Express demand or any operating air-taxi fare.
 
 ### 8.1 Door-to-door friction destroys value
 
@@ -824,7 +824,7 @@ The next two examples apply VOT and generalized cost. Figures are **illustrative
 **Airport Express (assumed for the exercise):** ticket HK$115; journey 24 minutes. (The HK$115 figure is used as a classroom anchor for the formula — treat it as part of the illustrative setup, not as a claim about every fare class or access journey.)
 
 $$
-GC_{\text{MTR}} = 115 + 10\times 24 = \mathbf{HK\$355}
+GC_{\text{AE}} = 115 + 10\times 24 = \mathbf{HK\$355}
 $$
 
 **Air taxi (assumed):** journey 8 minutes. Match the same generalized cost:
@@ -893,7 +893,7 @@ Concepts and tools are in place. This section asks **who makes what** along the 
 |------|----------------|
 | [**OEM**](glossary.qmd#oem) | **Original equipment manufacturer** — produces the aircraft or key components. |
 | **Vertiport / sites** | Take-off, landing, passenger or cargo handling, charging, related ground operations (industry language; no dedicated Hong Kong vertiport statute yet). |
-| **UTM / U-space** | Digital services and procedures that support safe, efficient management of unmanned operations. **UTM** = unmanned aircraft system traffic management. **U-space** is an EU / industry frame, **not** Hong Kong law; Hong Kong’s Smart Low-altitude Traffic Management System is a **planned** programme (Policy Address language: progressive implementation from **2028**), not a statute yet ([Key numbers](key-figures.qmd); [Glossary · airspace](glossary.qmd#airspace-and-traffic)). |
+| **UTM / U-space** | Digital services and procedures that support safe, efficient management of unmanned operations. **UTM** = unmanned aircraft system traffic management. **U-space** is an EU / industry frame, **not** Hong Kong law; Hong Kong’s Smart Low-altitude Traffic Management System is **planned** (from **2028**), not a statute ([Key numbers](key-figures.qmd)). |
 | **Operator** | Provides the transport, logistics, inspection, or public service to the customer. |
 | **Customers / public agencies** | Pay for missions or sponsor public-service outcomes. |
 | **Supporting services** | Finance, leasing, insurance, certification, legal and professional services. |
@@ -1018,9 +1018,8 @@ Even a clean ticket split fails if the product cannot enter. Aviation’s safety
 
 Aviation is heavily safety-regulated. Certifying a new type for everyday public use can take many years and cost a great deal under traditional manned-aviation pathways (class often names strict airworthiness regimes such as US “Part 25”-style certification as a *comparator*, not as Hong Kong SUA law).
 
-For startups and new mission designs, waiting years before the first paying customer can use up capital. That is why **controlled trial** programmes exist: test selected applications on approved routes and conditions, collect evidence, and cut uncertainty *before* full-scale deployment — without pretending that safety rules go away.
-
-**Hong Kong pathway reminder.** Light unmanned operations sit under Cap. **448G** with a risk-based approach (full effect **1 December 2022**; Category C expansion **July 2025** — [Week 7 Readings](week-07.qmd) / [Key numbers](key-figures.qmd)). That is a different legal track from traditional large-aircraft certification — but advanced operations still need prior CAD permission, and sandboxes still do not waive safety.
+- **Startups.** For startups and new mission designs, waiting years before the first paying customer can use up capital. That is why **controlled trial** programmes exist: test selected applications on approved routes and conditions, collect evidence, and cut uncertainty *before* full-scale deployment — without pretending that safety rules go away.
+- **Hong Kong pathway reminder.** Light unmanned operations sit under Cap. **448G** with a risk-based approach (full effect **1 December 2022**; Category C expansion **July 2025** — [Week 7 Readings](week-07.qmd) / [Key numbers](key-figures.qmd)). That is a different legal track from traditional large-aircraft certification — but advanced operations still need prior CAD permission, and sandboxes still do not waive safety.
 
 ---
 
@@ -1043,8 +1042,8 @@ Hong Kong has run more than one trial track. On this site you must **not** merge
 
 | Programme | How to treat it (issuer-backed counts) |
 |-----------|----------------------------------------|
-| Early **Regulatory Sandbox** | First-batch selection **38 of 72** projects (GIA, 20 Mar 2025). Later Policy Address language may refer to larger counts of regularised projects — those are **different** snapshots, not a substitute for the first-batch figure. |
-| Later **Sandbox X** | Distinct programme. As at 8 Nov 2026, **38** selected projects across the listed modules: UTM **15** + unconventional aircraft **4** + shared platform **6** + others **13** ([TLB](https://www.tlb.gov.hk/eng/highlights/transport/low-altitude.html)). A Policy Address snapshot of “~10” projects that had begun testing is **not** the same as this 38-project selection count ([Key numbers](key-figures.qmd) · [Official status](tracker.qmd)). |
+| Early **Regulatory Sandbox** | First batch: **38** pilot projects selected from **72** applicants’ proposals (GIA, 20 Mar 2025). Later Policy Address language may refer to larger counts of regularised projects — those are **different** snapshots, not a substitute for the first-batch figure. |
+| Later **Regulatory Sandbox X** (“Sandbox X”) | Distinct programme. Unchanged as of 19 Nov 2026 ([Official status](tracker.qmd)): **38** selected projects across the listed modules: UTM **15** + unconventional aircraft **4** + shared platform **6** + others **13** ([TLB](https://www.tlb.gov.hk/eng/highlights/transport/low-altitude.html)). A Policy Address snapshot of “~10” projects that had begun testing is **not** the same as this 38-project selection count ([Key numbers](key-figures.qmd) · [Official status](tracker.qmd)). |
 
 Citeable counts and issuers: [Key numbers](key-figures.qmd) · [Official status](tracker.qmd) · [Who decides what?](regulators.qmd#standing-caveats) · [FAQ](faq.qmd). Later weeks carry AC-013 (BVLOS in the first Regulatory Sandbox) and AC-017 (Sandbox X cross-boundary) — do not mix those circulars ([Week 7](week-07.qmd); [Week 8](week-08.qmd)).
 
@@ -1196,7 +1195,7 @@ Pull the thread. Define the system. Trace value. State Hong Kong scale with corr
 
 ### In-class exercise: Map the Money
 
-In groups of four or five, choose a **hypothetical Hong Kong airport shuttle** or **hospital medical-delivery** service. Spend 10 minutes drawing its value and money flows, then allow 5 minutes to share one important conflict or assumption. The old class slide asks:
+In groups of four or five, choose a **hypothetical Hong Kong airport shuttle** or **hospital medical-delivery** service. Spend 10 minutes drawing its value and money flows, then allow 5 minutes to share one important conflict or assumption. The class slide asks:
 
 1. Who are the key players in this service's value chain?
 2. How does money move from the customer or sponsor to each player?
@@ -1233,10 +1232,19 @@ Use this when reviewing — each item should be answerable in your own words wit
 6. Split a ticket and show how a fare cut can erase operator margin.  
 7. Show how an operating-window cut raises fixed cost per flight.  
 8. Write the entry-barrier sum and say what a sandbox can and cannot reduce.  
-9. Keep **38 of 72** (first Sandbox batch) separate from Sandbox X’s **38 selected projects** (15+4+6+13) and the “~10 begun testing” snapshot.  
+9. Keep **38 from 72 applicants** (first Sandbox batch) separate from Sandbox X’s **38 selected projects** (15+4+6+13) and the “~10 begun testing” snapshot.  
 10. Apply the empty-seat unit-cost equation and interpret utilization × load factor.  
 11. Quote OHKF **HK$350bn** with correct metric, geography, horizon, and non-government attribution.  
 12. State the GBA corridor caveat: policy discussion ≠ day-to-day operating service.
+
+### Looking ahead to Week 2
+
+Week 2 turns to **market structure and competition**. Scarce infrastructure — for example limited landing capacity in dense districts — plus sunk costs and route density shape who can enter and who can compete.
+
+- **Preview question:** if a landing site can handle only a few movements at once, who gets access — and who is pushed out?
+- **Light prep:** skim the [Week 2](week-02.qmd) page, and watch one or two short [LAE 101 videos](videos.qmd) — Lesson 4 (*Smart Skyports*) and Lesson 3 (*Flying Taxi*).
+
+Continue: [Week 2](week-02.qmd) · [Course overview](overview.qmd).
 
 ---
 
@@ -1252,7 +1260,7 @@ Private practice after the Study checklist. Choose one option, tap **Check answe
 
 - **Orient:** [What is LAE?](primer.qmd) · [How does LAE work?](business-overview.qmd) · [Who decides what?](regulators.qmd) · [Key numbers](key-figures.qmd) · [Common questions](faq.qmd).  
 - **Evidence pages:** [Official status](tracker.qmd) · [Use cases](usecases.qmd) · [Timeline](dates.qmd) · [Glossary](glossary.qmd).  
-- **Class outline:** [week01-introduction.pdf](slides/week01-introduction.pdf). This week page is the main notes; the PDF is the shorter class outline. Assessment logistics and submission stay on the teaching platform; the PDF also carries the Week 1 memo brief used in class.
+- **Class notes and slides:** this week page is the main notes, and **Present lesson** (top of the page) shows it as slides. Course logistics stay on the teaching platform.
 
 ### Main references
 
@@ -1286,14 +1294,6 @@ Private practice after the Study checklist. Choose one option, tap **Check answe
 **Think-tank**
 
 - [[中国信息通信研究院知识产权与创新发展中心 & 中国互联网协会 (2024年12月). 《低空经济政策与产业生态研究报告（2024年）》. CAICT.]{lang="zh-Hans"}](https://www.caict.ac.cn/english/research/whitepapers/202504/P020250401513801693140.pdf) — Mainland definition of LAE (1,000 m, extendable to 3,000 m) and four-part industry ecosystem; contrasts with the HK framing. English gloss: Research Report on Low-Altitude Economy Policy and Industrial Ecosystem (2024).
-
-### Looking ahead to Week 2
-
-Week 2 turns to **market structure and competition**. Scarce infrastructure — for example limited landing capacity in dense districts — plus sunk costs and route density shape who can enter and who can compete.
-
-**Preview question:** if a landing site can handle only a few movements at once, who gets access — and who is pushed out?
-
-Continue: [Week 2](week-02.qmd) · [Course overview](overview.qmd).
 
 ---
 
