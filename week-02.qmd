@@ -1,7 +1,7 @@
 ---
 title: "Week 2: LAE Market Structure and Competition"
 subtitle: "How competition, density, and scarce sites shape LAE markets"
-as_of: "2026-11-08"
+as_of: "2026-11-24"
 page-layout: article
 toc: true
 toc-location: right
@@ -15,7 +15,9 @@ format:
 
 [← Week 1](week-01.qmd) · [Week 3 →](week-03.qmd)
 
-**Class outline (PDF):** [week02-market-structure.pdf](slides/week02-market-structure.pdf)
+::: {.lae-present-here}
+**Class slides:** this page is also the class slide deck — use **Present lesson** below to teach or review it as slides.
+:::
 
 **This week:** define who competes in a specific LAE market, then use concentration, cost, entry, and pricing tools to explain the result. Start with [§1](#why-market-structure-matters-in-lae); use the [summary](#summary) and [self-check](#self-check) after reading.
 
@@ -57,13 +59,14 @@ By the end of Week 2 you should be able to:
 
 Week 1 asked whether a service might create value and cover cost. Week 2 asks a different classroom question: **in this corridor or segment, who has bargaining power — and why?**
 
-Imagine two operators in Hong Kong airspace. One pushes low prices on drone cargo to the New Territories; another locks scarce air-taxi access toward the airport. They are not only fighting for customers. In a dense city they also fight for **physical landing and handling space** — rooftops, pads, charging, and related access that cannot be duplicated cheaply.
-
-That fight does not look the same in every LAE application. Competition may differ by **service type**, **corridor**, and **infrastructure layer** (aircraft vs sites vs digital coordination vs supporting services). Roles and firm lists for Hong Kong / GBA sit on [How does LAE work?](business-overview.qmd) and [Companies & sectors](landscape.qmd). This week gives the economic language to read those lists.
+- **Two operators, one city.** Imagine two operators in Hong Kong airspace. One pushes low prices on drone cargo to the New Territories; another locks scarce air-taxi access toward the airport. They are not only fighting for customers. In a dense city they also fight for **physical landing and handling space** — rooftops, pads, charging, and related access that cannot be duplicated cheaply.
+- **Not one fight.** That fight does not look the same in every LAE application. Competition may differ by **service type**, **corridor**, and **infrastructure layer** (aircraft vs sites vs digital coordination vs supporting services). Roles and firm lists for Hong Kong / GBA sit on [How does LAE work?](business-overview.qmd) and [Companies & sectors](landscape.qmd). This week gives the economic language to read those lists.
 
 ### Link back to Week 1
 
 Week 1’s empty-seat / utilization arithmetic already hinted that **fixed site cost ÷ flights** can dominate unit cost. Week 2 explains why that arithmetic becomes a **competitive** weapon: whoever controls scarce pads and dense routes may keep a lower average cost — and may try to stop rivals from matching that density.
+
+- **Week 1’s preview question:** if a landing site can handle only a few movements at once, who gets access — and who is pushed out? §§7–10 (entry barriers, scarce pads, co-opetition) build the answer.
 
 ::: {.callout-note appearance="simple"}
 **Classroom numbers.** Worked prices, shares, costs, and capacity are illustrations, not Hong Kong market data. Sandbox selection is not market share. See [§8](#hong-kong-experimentation-and-gba-scale) for the separate programme counts.
@@ -74,6 +77,18 @@ Week 1’s empty-seat / utilization arithmetic already hinted that **fixed site 
 Section 1 asked why structure matters for LAE. Economists start with **market structure**: how many rivals there are, how different the products are, and how hard it is for new firms to enter. Only then does talk of “dominance” make sense.
 
 ## 2. What economists mean by “market structure”
+
+Before you analyse flying taxis or drone corridors, name how competition is organised in a **defined market** (product + geography + customer type — for example “premium passenger trips on a named corridor,” not “all of LAE”).
+
+Three classic structures (simplified):
+
+| Structure | Plain meaning | Everyday analogy (not an LAE claim) |
+|-----------|---------------|-------------------------------------|
+| **Monopoly** | One provider serves the defined market. Pricing power is still limited by demand, regulation, and substitutes. | A single toll tunnel on a route |
+| **Oligopoly** | A small number of large players watch each other; one price cut can trigger responses. | A handful of mobile networks |
+| **Perfect competition** | Many small sellers of a homogeneous product; no one can raise price alone. | Many stalls selling the same simple item |
+
+**Core lesson for LAE:** there is no single market structure for the whole low-altitude economy. Last-mile logistics, passenger air taxis, industrial inspection, and emergency medical missions can look like different competitive games — even in the same city. Treat each as its own market until the evidence says otherwise.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w02-compete-svg" aria-labelledby="w02-compete-svg-title">
@@ -102,24 +117,12 @@ Section 1 asked why structure matters for LAE. Economists start with **market st
 
   <rect x="36" y="210" width="650" height="100" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
   <text x="360" y="244" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Discipline: name the market before concentration</text>
-  <text x="360" y="268" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">OEM ≠ vertiport landlord ≠ logistics operator — unless you fuzz the layer.</text>
+  <text x="360" y="268" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">OEM ≠ vertiport landlord ≠ logistics operator — unless you blur the layer.</text>
   <text x="360" y="290" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Classroom HHI shares are illustrative — not Hong Kong firm data. Sandbox ≠ market share.</text>
 
 </svg>
 </figure>
 ```
-
-Before you analyse flying taxis or drone corridors, name how competition is organised in a **defined market** (product + geography + customer type — for example “premium passenger trips on a named corridor,” not “all of LAE”).
-
-Three classic structures (simplified):
-
-| Structure | Plain meaning | Everyday analogy (not an LAE claim) |
-|-----------|---------------|-------------------------------------|
-| **Monopoly** | One provider serves the defined market. Pricing power is still limited by demand, regulation, and substitutes. | A single toll tunnel on a route |
-| **Oligopoly** | A small number of large players watch each other; one price cut can trigger responses. | A handful of mobile networks |
-| **Perfect competition** | Many small sellers of a homogeneous product; no one can raise price alone. | Many stalls selling the same simple item |
-
-**Core lesson for LAE:** there is no single market structure for the whole low-altitude economy. Last-mile logistics, passenger air taxis, industrial inspection, and emergency medical missions can look like different competitive games — even in the same city. Treat each as its own market until the evidence says otherwise.
 
 ### Who might compete?
 
@@ -221,11 +224,11 @@ $$
 HHI = \sum_{i=1}^{N} s_i^2
 $$
 
-where $s_i$ is firm $i$’s market share **in percent** in the defined market (so a pure monopoly scores $100^2 = 10{,}000$). Squaring **amplifies** large shares: a firm with 90% contributes $8{,}100$; four equal 25% firms contribute $4 \times 625 = 2{,}500$.
+- $s_i$ is firm $i$’s market share **in percent** in the defined market (so a pure monopoly scores $100^2 = 10{,}000$).
+- Squaring **amplifies** large shares: a firm with 90% contributes $8{,}100$; four equal 25% firms contribute $4 \times 625 = 2{,}500$.
+- **Policy use in this course:** HHI is a **screen**. A high score may justify a closer look at entry conditions and conduct. It does **not** by itself prove illegal market power or dictate a regulatory response.
 
-Course glossary entry: [HHI](glossary.qmd) (course term).
-
-**Policy use in this course:** HHI is a **screen**. A high score may justify closer look at entry conditions and conduct. It does **not** by itself prove illegal market power or dictate a regulatory response.
+Course glossary entry: [HHI](glossary.qmd#hhi) (course term).
 
 ### Worked illustration (classroom shares)
 
@@ -236,7 +239,7 @@ Course glossary entry: [HHI](glossary.qmd) (course term).
 | Shares | 25%, 25%, 25%, 25% | 80%, 20% |
 | HHI | $4 \times 25^2 = \mathbf{2{,}500}$ | $80^2 + 20^2 = 6{,}400 + 400 = \mathbf{6{,}800}$ |
 
-Case B is far more concentrated and may warrant closer examination of **entry** and **access to sites** — still without claiming that any real Hong Kong corridor has these shares. (Slide titles that say “Sandbox Dominance” are teaching labels for Case B’s *story* — they do **not** mean Sandbox selection equals market share.)
+Case B is far more concentrated and may warrant closer examination of **entry** and **access to sites** — still without claiming that any real Hong Kong corridor has these shares. (Case B is a classroom story — Sandbox selection does **not** equal market share.)
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w02-hhi-screen" aria-labelledby="w02-hhi-screen-title">
@@ -397,7 +400,7 @@ Fixed vs marginal cost sets the shape of ATC. **Economies of density** ask a rel
   <rect x="140" y="222" width="440" height="48" rx="6" fill="#003366"/>
   <text x="360" y="252" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Stronger position at that site</text>
 
-  <text x="360" y="288" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#C5A572">⚠</text>
+  <text x="360" y="288" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#7a5c1e">⚠</text>
 
   <rect x="100" y="300" width="520" height="56" rx="6" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
   <text x="360" y="324" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Not automatic monopoly</text>
@@ -409,7 +412,7 @@ Fixed vs marginal cost sets the shape of ATC. **Economies of density** ask a rel
 
 Traditional airlines often chase **economies of scale** with larger aircraft. Many LAE concepts cannot “go bigger” the same way: passenger eVTOL ideas may have only a handful of seats; delivery drones carry limited payload. Hong Kong has **no dedicated eVTOL statute yet**; treat eVTOL as an industry concept pending rules ([Week 1](week-01.qmd); [Glossary · vehicles](glossary.qmd#vehicles-and-operations)).
 
-Instead, LAE economics leans on **economies of density**: running **more volume through the same corridor and sites** so fixed route and pad costs are spread thinly. Achievable density is limited by demand, pad capacity, congestion, weather, and rules — density is not a free lunch ([Glossary · economies of density](glossary.qmd)).
+Instead, LAE economics leans on **economies of density**: running **more volume through the same corridor and sites** so fixed route and pad costs are spread thinly. Achievable density is limited by demand, pad capacity, congestion, weather, and rules — density is not a free lunch ([Glossary · economies of density](glossary.qmd#economies-of-density)).
 
 A teaching form that highlights density in the denominator:
 
@@ -437,7 +440,7 @@ Under these assumptions B has a much lower average cost. Whether 500 flights/day
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w02-density-trap-svg" aria-labelledby="w02-density-trap-svg-title">
-<p class="wdiag-cap" id="w02-density-trap-svg-title"><strong>Density trap · pad HK$50k/day → ATC HK$2,600 vs HK$200</strong> — Classroom: fixed pad <strong>HK$50,000/day</strong>; MC <strong>HK$100/flight</strong>. Operator A <strong>20</strong> flights/day → fixed/flight HK$2,500 + 100 = <strong>HK$2,600</strong>/flight. Operator B <strong>500</strong> flights/day → fixed/flight HK$100 + 100 = <strong>HK$200</strong>/flight. Density can crush ATC <em>if</em> volume is allowed — <strong>500 flights/day ≠ HK forecast</strong>. Illustrative only. ≠ <code>#w02-density-svg</code> (conceptual loop)</p>
+<p class="wdiag-cap" id="w02-density-trap-svg-title"><strong>Density trap · pad HK$50k/day → ATC HK$2,600 vs HK$200</strong> — Classroom: fixed pad <strong>HK$50,000/day</strong>; MC <strong>HK$100/flight</strong>. Operator A <strong>20</strong> flights/day → fixed/flight HK$2,500 + 100 = <strong>HK$2,600</strong>/flight. Operator B <strong>500</strong> flights/day → fixed/flight HK$100 + 100 = <strong>HK$200</strong>/flight. Density can crush ATC <em>if</em> volume is allowed — <strong>500 flights/day ≠ HK forecast</strong>. Illustrative only.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="z1-title z1-desc">
   <title id="z1-title">Density trap: twenty flights cost two thousand six hundred per flight; five hundred flights cost two hundred per flight</title>
   <desc id="z1-desc">Classroom density trap. Fixed pad cost fifty thousand Hong Kong dollars per day; marginal cost one hundred per flight. Operator A twenty flights per day: fixed per flight two thousand five hundred plus one hundred equals two thousand six hundred per flight. Operator B five hundred flights per day: fixed per flight one hundred plus one hundred equals two hundred per flight. Five hundred flights per day is not a Hong Kong forecast. Sandbox is not Sandbox X. No invented corridor capacity.</desc>
@@ -459,7 +462,7 @@ Under these assumptions B has a much lower average cost. Whether 500 flights/day
   <rect x="60" y="258" width="600" height="44" rx="8" fill="#003366"/>
   <text x="360" y="286" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Density can crush ATC if volume is allowed — 500/day ≠ HK forecast</text>
   <rect x="60" y="320" width="600" height="40" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="346" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">≠ #w02-density-svg · Sandbox ≠ X · no invented corridor K</text>
+  <text x="360" y="346" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Illustrative only · not a Hong Kong corridor capacity</text>
 </svg>
 
 </figure>
@@ -471,7 +474,7 @@ Density can lower ATC *if* volume is allowed. **Entry barriers** ask why rivals 
 
 ## 7. Entry barriers: a NASA-style checklist
 
-NASA’s UAM market work (2018) is used in this course as a **practical checklist** of why new entrants struggle — not as Hong Kong law. Three barriers emphasised in class:
+NASA’s UAM market work (2018; see [Readings](readings.qmd)) is used in this course as a **practical checklist** of why new entrants struggle — not as Hong Kong law. Three barriers emphasised in class:
 
 1. **Regulatory / certification** — years of testing, documentation, and approvals before routine paying operations (the “valley of death” for capital).  
 2. **Infrastructure availability** — scarce sites, power, and related ground systems in a land-constrained city.  
@@ -545,7 +548,7 @@ When policy or contracts force **sharing** of scarce pads, the incumbent’s “
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w02-limit-price-svg" aria-labelledby="w02-limit-price-svg-title">
-<p class="wdiag-cap" id="w02-limit-price-svg-title"><strong>Limit price · high sunk HK$1,200 vs shared HK$300</strong> — Classroom: entrant <em>Q</em>=<strong>10,000</strong> flights; MC <strong>HK$200</strong>. Own-pad sunk <strong>HK$10M</strong> → <em>AC</em><sub>Entrant</sub> <strong>HK$1,200</strong> / limit-style ~<strong>HK$1,190</strong>. Shared-pad sunk <strong>HK$1M</strong> → <em>AC</em> <strong>HK$300</strong> / ~<strong>HK$290</strong>. Sharing shrinks the sunk moat — arithmetic is a screen, not proof of deterrence. ≠ <code>#w02-entry-svg</code> (NASA checklist)</p>
+<p class="wdiag-cap" id="w02-limit-price-svg-title"><strong>Limit price · high sunk HK$1,200 vs shared HK$300</strong> — Classroom: entrant <em>Q</em>=<strong>10,000</strong> flights; MC <strong>HK$200</strong>. Own-pad sunk <strong>HK$10M</strong> → <em>AC</em><sub>Entrant</sub> <strong>HK$1,200</strong> / limit-style ~<strong>HK$1,190</strong>. Shared-pad sunk <strong>HK$1M</strong> → <em>AC</em> <strong>HK$300</strong> / ~<strong>HK$290</strong>. Sharing shrinks the sunk moat — arithmetic is a screen, not proof of deterrence.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="a2-title a2-desc">
   <title id="a2-title">Limit price: high sunk entrant average cost twelve hundred, limit about eleven ninety; shared pad three hundred, limit about two ninety</title>
   <desc id="a2-desc">Classroom limit price and shared pads. Entrant expects ten thousand flights; marginal cost two hundred Hong Kong dollars. High sunk own-pad build-out ten million yields entrant average cost one thousand two hundred and example limit-style price about one thousand one hundred ninety. Shared pad access sunk one million yields average cost three hundred and limit about two hundred ninety. Shared pads shrink the sunk-cost moat; arithmetic is a screen, not proof of deterrence. Sandbox is not Sandbox X. Trial is not dominance. Distinct from NASA entry checklist SVG.</desc>
@@ -569,7 +572,7 @@ When policy or contracts force **sharing** of scarce pads, the incumbent’s “
   <rect x="60" y="278" width="600" height="40" rx="8" fill="#003366"/>
   <text x="360" y="304" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Shared pads shrink the moat — screen ≠ proof of deterrence</text>
   <rect x="60" y="334" width="600" height="28" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">≠ #w02-entry-svg · Sandbox ≠ X · trial ≠ dominance</text>
+  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Sandbox ≠ Sandbox X · trial ≠ dominance</text>
 </svg>
 
 </figure>
@@ -593,8 +596,8 @@ Competitive strategy in this course is HK-first but GBA-aware:
 | Fact | Issuer-backed reading on this site |
 |------|-------------------------------------|
 | First Regulatory Sandbox batch **38 of 72** | [Key numbers](key-figures.qmd) · GIA 20 Mar 2025 |
-| Sandbox X **38 selected pilot projects** across the reported modules (UTM 15 + unconventional 4 + shared platform 6 + others 13) | [TLB's Sandbox X list](https://www.tlb.gov.hk/eng/highlights/transport/low-altitude.html) · as at 8 Nov 2026 |
-| “~10” Sandbox X projects that had begun testing | Policy Address snapshot — **not** the same as the 38 selected projects |
+| Sandbox X **38 selected pilot projects** across the reported modules (UTM 15 + unconventional 4 + shared platform 6 + others 13) | [TLB's Sandbox X list](https://www.tlb.gov.hk/eng/highlights/transport/low-altitude.html) · unchanged as of 19 Nov 2026 ([Official status](tracker.qmd)) |
+| “~10” Sandbox X projects that had begun testing | Policy Address snapshot ([Key numbers](key-figures.qmd)) — **not** the same as the 38 selected projects |
 | Trial ≠ dominance | [Who decides what?](regulators.qmd#standing-caveats) |
 
 ::: {.callout-note appearance="simple"}
@@ -634,7 +637,7 @@ Hong Kong’s service-layer role is a **strategy to build**, not an automatic ou
   <rect x="60" y="260" width="600" height="32" rx="8" fill="#003366"/>
   <text x="360" y="282" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Corridor in policy talk ≠ day-to-day operating service</text>
   <rect x="60" y="306" width="600" height="28" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="326" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Sandbox ≠ X · no invented K · OHKF services = hypothesis</text>
+  <text x="360" y="326" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Sandbox ≠ Sandbox X · HK services layer = hypothesis to test</text>
 </svg>
 
 </figure>
@@ -642,7 +645,7 @@ Hong Kong’s service-layer role is a **strategy to build**, not an automatic ou
 
 ---
 
-Place and programmes set the institutional stage. When **capacity is scarce**, price competition need not look like textbook Bertrand — pad limits and ATC reshape who can undercut whom.
+Place and programmes set the institutional stage. When **capacity is scarce**, price competition need not look like textbook Bertrand — pad limits and average total cost (ATC, §5) reshape who can undercut whom.
 
 ## 9. Price competition when capacity is scarce
 
@@ -662,7 +665,7 @@ Capacity limits do **not** guarantee high prices or profits: allocation rules, r
 
 ### Worked illustration (capacity vs price war)
 
-**Assumptions (illustrative):** $MC =$ HK$100; willingness to pay up to HK$500; demand = 100 passengers.
+**Assumptions (illustrative):** $MC =$ HK$100; willingness to pay up to HK$500; demand = 100 passengers per day (one passenger per flight, for simplicity).
 
 | | Unconstrained fleets | Each limited to 30 flights/day (total 60 < 100) |
 |--|----------------------|--------------------------------------------------|
@@ -690,13 +693,13 @@ Capacity limits do **not** guarantee high prices or profits: allocation rules, r
   <text x="534" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Price pressure may soften</text>
   <rect x="60" y="212" width="600" height="58" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
   <text x="360" y="236" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Scarcity ≠ guaranteed high P or profit</text>
-  <text x="360" y="256" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Allocation · regulation · shocks still bind · no invented corridor K</text>
+  <text x="360" y="256" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Allocation · regulation · shocks still bind · classroom capacity only</text>
 </svg>
 
 </figure>
 ```
 
-### Connecting idea: connecting Bertrand to ATC and HHI
+### Connecting idea: Bertrand, ATC and HHI
 
 - If ATC is HK$1,717 at low utilization ([§5](#worked-illustration-rooftop-rent)), a Bertrand outcome at $P=MC=\text{HK\$50}$ is **financially ruinous** — firms will exit or seek pad scarcity / differentiation.  
 - If pads are shared and capacity expands, Bertrand pressure can return — which is why co-opetition needs **access rules**, not only a lower rent bill ([§10](#co-opetition-compete-on-service-share-the-roof)).  
@@ -766,7 +769,7 @@ Sharing is one of the fastest ways to survive extreme land costs — if the acce
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w02-shared-roof-svg" aria-labelledby="w02-shared-roof-svg-title">
-<p class="wdiag-cap" id="w02-shared-roof-svg-title"><strong>Shared rooftop · HK$1,000 vs HK$250/flight</strong> — Classroom Kowloon rooftop <strong>HK$100,000/day</strong>. Alone: <strong>HK$1,000</strong> rent/flight (100 flights). Four-way share: <strong>HK$25,000</strong> each → <strong>HK$250</strong> rent/flight. Sharing survives extreme land cost only if access rules work — trades lower cost floor for harder price competition. ≠ <code>#w02-coop-svg</code> (concept). ≠ density-trap / ATC-util tables</p>
+<p class="wdiag-cap" id="w02-shared-roof-svg-title"><strong>Shared rooftop · HK$1,000 vs HK$250/flight</strong> — Classroom Kowloon rooftop <strong>HK$100,000/day</strong>. Alone: <strong>HK$1,000</strong> rent/flight (100 flights). Four-way share: <strong>HK$25,000</strong> each → <strong>HK$250</strong> rent/flight. Sharing survives extreme land cost only if access rules work — trades lower cost floor for harder price competition.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="a5-title a5-desc">
   <title id="a5-title">Shared rooftop: alone one thousand dollars rent per flight versus four-way share two hundred fifty</title>
   <desc id="a5-desc">Classroom shared Kowloon rooftop. Site cost one hundred thousand Hong Kong dollars per day. Alone: fixed cost one hundred thousand; at one hundred flights, rent one thousand per flight. Four operators share equally: twenty-five thousand each; at one hundred flights each, rent two hundred fifty per flight. Sharing survives extreme land cost only if access rules work — trades lower cost floor for harder price competition. Sandbox is not Sandbox X. Distinct from co-opetition concept SVG and density-trap ATC.</desc>
@@ -788,7 +791,7 @@ Sharing is one of the fastest ways to survive extreme land costs — if the acce
   <rect x="60" y="278" width="600" height="40" rx="8" fill="#003366"/>
   <text x="360" y="304" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Lower cost floor ↔ harder price competition — if access rules work</text>
   <rect x="60" y="334" width="600" height="28" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">≠ #w02-coop-svg · ≠ density-trap · Sandbox ≠ X</text>
+  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Classroom numbers only · Sandbox ≠ Sandbox X</text>
 </svg>
 
 </figure>
@@ -805,8 +808,9 @@ Firms adapt entry strategy to how each jurisdiction sequences trials, certificat
 - **Hong Kong** — sandboxes (including **Sandbox X** for more complex trials) generate controlled evidence. Keep **Sandbox ≠ Sandbox X**.  
 - **Europe (U-space framing)** — digital traffic rules and services as a structured comparator. **U-space is not Hong Kong law** ([Glossary · airspace](glossary.qmd#airspace-and-traffic)).  
 - **USA (e.g. FAA Innovate28-style planning)** — implementation plans coordinating certification, operations, airspace, infrastructure, environment, and community engagement.
+- **Mainland / GBA** — Shenzhen’s LAE industry-promotion ordinance and NDRC diffusion notices on this week’s [Readings](#readings) illustrate **institutional** competition settings in the GBA — still not a claim about any operator’s market share.
 
-Use these as **comparators** on [Who decides what?](regulators.qmd) and [Readings](#readings) — not as plug-in Hong Kong compliance checklists. Shenzhen’s LAE industry-promotion ordinance and NDRC diffusion notices on this week’s Readings illustrate **institutional** competition settings in the GBA — still not a claim about any operator’s market share.
+Use these as **comparators** on [Who decides what?](regulators.qmd) and the course [Readings](readings.qmd) — not as plug-in Hong Kong compliance checklists.
 
 ---
 
@@ -814,11 +818,18 @@ Pull the thread. Define the market. Use segment logic. Apply HHI with eyes open.
 
 ## 12. Putting Week 2 together
 
+**Decision chain** — use the separate sandbox counts as programme context, never as market shares or proof of commercial service:
+
+1. Define the market.
+2. Screen concentration with HHI.
+3. Trace site costs and density.
+4. Test entry barriers.
+5. Examine price and capacity.
+6. Decide whether sharing reduces cost.
+
 ### In-class market simulation
 
-The slides include a **high-price / low-price** game for groups of four or five. Two teams act as operators on a hypothetical Northern Metropolis delivery corridor. Using the handout's payoff matrix, choose a price, ask what happens if the other team undercuts you, then discuss how a single scarce landing pad changes the result. The slide allocates 15 minutes for group work and five minutes for discussion; it does not supply numerical payoffs, so do not invent them. The [class outline](slides/week02-market-structure.pdf) also carries the Week 2 memo brief; confirm submission details on the teaching platform.
-
-The old slide's **qualitative** payoff prompt can be used without the handout:
+Run a **high-price / low-price** game in groups of four or five. Two teams act as operators on a hypothetical Northern Metropolis delivery corridor. Each team chooses a price, asks what happens if the other team undercuts, then discusses how a single scarce landing pad changes the result. Suggested timing: about 15 minutes of group work and five minutes of discussion. There are no numerical payoffs — use the **qualitative** prompt below and do not invent numbers.
 
 | Team A / Team B | B chooses high price | B chooses low price |
 |-----------------|----------------------|---------------------|
@@ -826,8 +837,6 @@ The old slide's **qualitative** payoff prompt can be used without the handout:
 | A chooses low price | A may take more demand; ask whether A's margin survives the cut. | Both face thinner margins; capacity and costs still bind. |
 
 This is a discussion matrix, not a numerical profit forecast. If only one landing pad is available, ask who can actually serve the extra demand before predicting a price-war winner.
-
-**Decision chain:** Define the market → screen concentration with HHI → trace site costs and density → test entry barriers → examine price and capacity → decide whether sharing reduces cost. Use the separate sandbox counts as programme context, never as market shares or proof of commercial service.
 
 ## Summary {#summary}
 
@@ -853,6 +862,14 @@ This is a discussion matrix, not a numerical profit forecast. If only one landin
 11. State the **corridor caveat**: policy / trial ≠ day-to-day operating service.  
 12. Connect the chain: scarce pads → density → ATC → entry / limit price → Bertrand or co-opetition.
 
+### Looking ahead to Week 3
+
+Week 3 turns to **cost structures and revenue management**. We separate CAPEX, fixed OPEX, and variable cost; use unit measures such as CASK; find breakeven; and see how weather and downtime change risk.
+
+- **Preview question:** how do you keep a business from failing when a multi-day storm grounds the fleet?
+
+Continue: [Week 3](week-03.qmd) · [Course overview](overview.qmd).
+
 ---
 
 ## Self-check {#self-check}
@@ -866,7 +883,7 @@ Private practice after the Study checklist. Choose one option, tap **Check answe
 ## Readings {#readings}
 
 - **Evidence pages:** [Companies & sectors](landscape.qmd) · [Official status](tracker.qmd) · [Use cases](usecases.qmd) · [Glossary](glossary.qmd) · [Key numbers](key-figures.qmd).  
-- **Class outline:** [week02-market-structure.pdf](slides/week02-market-structure.pdf). This week page is the main notes; the PDF is the shorter class outline. Assessment logistics stay on the teaching platform; the PDF also carries the Week 2 memo brief used in class.
+- **Class notes and slides:** this week page is the main notes, and **Present lesson** (top of the page) shows it as slides. Course logistics stay on the teaching platform.
 
 ### Main references
 
@@ -892,14 +909,6 @@ Private practice after the Study checklist. Choose one option, tap **Check answe
 **Think-tank**
 
 - [World Economic Forum, in collaboration with Kearney (July 2024). *Advanced Air Mobility: Shaping the Future of Aviation* (White Paper).](https://www3.weforum.org/docs/WEF_Advanced_Air_Mobility_2024.pdf) — Systematises AAM use cases and the actor landscape (in collaboration with Kearney).
-
-### Looking ahead to Week 3
-
-Week 3 turns to **cost structures and revenue management**. We separate CAPEX, fixed OPEX, and variable cost; use unit measures such as CASK; find breakeven; and see how weather and downtime change risk.
-
-**Preview question:** how do you keep a business from failing when a multi-day storm grounds the fleet?
-
-Continue: [Week 3](week-03.qmd) · [Course overview](overview.qmd).
 
 ---
 
