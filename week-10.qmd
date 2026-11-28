@@ -1,7 +1,7 @@
 ---
 title: "Week 10: Sustainability Challenges in Urban Air Operations"
 subtitle: "Externalities, life-cycle emissions, privacy, and measurable KPIs"
-as_of: "2026-11-08"
+as_of: "2026-11-24"
 page-layout: article
 toc: true
 toc-location: right
@@ -15,7 +15,9 @@ format:
 
 [← Week 9](week-09.qmd) · [Week 11 →](week-11.qmd)
 
-**Class outline (PDF):** [week10-sustainability.pdf](slides/week10-sustainability.pdf)
+::: {.lae-present-here}
+**Class slides:** this page is also the class slide deck — use **Present lesson** below to teach or review it as slides.
+:::
 
 **This week:** measure and manage noise, privacy, greenhouse-gas emissions, and equity impacts with clear boundaries and measurable KPIs. Start with [§1](#can-an-lae-service-be-sustainable-and-viable); use the [summary](#summary) and [self-check](#self-check) after reading. Worked numbers are classroom examples, not current Hong Kong market data.
 
@@ -57,11 +59,9 @@ By the end of Week 10 you should be able to:
 
 Imagine a proposed electric-aircraft corridor near a dense urban community. The service may reduce travel time or improve delivery and public-service performance. Electricity use, vehicle manufacturing, noise, visual effects, data collection, and infrastructure still create impacts.
 
-“Electric” does **not** automatically mean zero-emission, quiet, private, equitable, or publicly accepted. The binding constraint for a project may be noise, privacy, greenhouse-gas emissions, energy demand, or unequal distribution of benefits — often more than one at once. Week 9 asked who gains and who bears costs; this week builds the measurement tools.
-
-**Link back to Weeks 6–9.** Week 6 availability payments and Week 8 public-service priority already encode who pays for non-commercial missions. Week 9 hedonic and distribution tables ask who bears noise and who gains access. Week 10 turns those questions into operational metrics: marginal external cost screens, privacy-control cost, Scope 2 / LCA boundaries, and KPIs with owners and corrective action.
-
-**Connecting idea.** A business case that shows positive contribution (Week 9 funnel) can still fail social licence if noise, privacy, or equity leftovers are left unmanaged. Sustainability is a set of constraints and a measurement discipline — not a marketing label for electric propulsion.
+- “Electric” does **not** automatically mean zero-emission, quiet, private, equitable, or publicly accepted. The binding constraint for a project may be noise, privacy, greenhouse-gas emissions, energy demand, or unequal distribution of benefits — often more than one at once. Week 9 asked who gains and who bears costs; this week builds the measurement tools.
+- **Link back to Weeks 6–9.** Week 6 availability payments and Week 8 public-service priority already encode who pays for non-commercial missions. Week 9 hedonic and distribution tables ask who bears noise and who gains access. Week 10 turns those questions into operational metrics: marginal external cost screens, privacy-control cost, Scope 2 / LCA boundaries, and KPIs with owners and corrective action.
+- **Connecting idea.** A business case that shows positive contribution (Week 9 funnel) can still fail social licence if noise, privacy, or equity leftovers are left unmanaged. Sustainability is a set of constraints and a measurement discipline — not a marketing label for electric propulsion.
 
 ---
 
@@ -70,6 +70,8 @@ Section 1 asked whether electric propulsion equals sustainability. **Externaliti
 ## 2. Externalities
 
 An [**externality**](glossary.qmd#externality) is a cost or benefit that falls on other people and is not fully priced into the operator’s private costs or revenues. Noise is a common example in LAE.
+
+- **Classroom lesson:** first identify and measure the impact; then compare prevention, mitigation, pricing, compensation, and operating restrictions.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w10-ext-svg" aria-labelledby="w10-ext-svg-title">
@@ -88,7 +90,7 @@ An [**externality**](glossary.qmd#externality) is a cost or benefit that falls o
   <rect x="482" y="74" width="190" height="56" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="577" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Climate / energy</text>
 
-  <text x="360" y="156" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#9a9488">↓ measure, then choose instruments</text>
+  <text x="360" y="156" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓ measure, then choose instruments</text>
 
   <rect x="40" y="172" width="150" height="70" rx="6" fill="#003366"/>
   <text x="115" y="202" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Technology</text>
@@ -124,8 +126,6 @@ An **externality** arises when an activity affects third parties and those effec
 | **Climate and energy** | Operational electricity emissions, supply-chain emissions, peak-load requirements |
 | **Positive effects** | Time savings, safer inspection, emergency response, knowledge, network benefits |
 
-**Classroom lesson:** first identify and measure the impact; then compare prevention, mitigation, pricing, compensation, and operating restrictions.
-
 ### Pricing a noise externality (economic benchmark)
 
 Name the intermediates:
@@ -140,11 +140,17 @@ C^{*}_{\mathrm{noise}}
 \end{aligned}
 $$
 
-Marginal external cost depends on exposure, time, location, number of affected people, baseline noise, event frequency, and health or amenity effects. Decibels are **logarithmic** — “decibels above a limit” should **not** automatically be multiplied by flights and a fixed monetary rate. Practical instruments may use certified noise categories, time-of-day charges, quotas, curfews, route restrictions, or performance standards. Charges should encourage quieter operations without implying that every impact can simply be paid for (Week 9 hedonic thinking informs estimation; it does not replace regulation). Vascik & Hansman and the NASA UAM noise technical paper (see [Readings](#readings)) treat noise as a **scaling constraint**, not a side note.
+### Pricing noise in practice
+
+- Marginal external cost depends on exposure, time, location, number of affected people, baseline noise, event frequency, and health or amenity effects.
+- Decibels are **logarithmic** — “decibels above a limit” should **not** automatically be multiplied by flights and a fixed monetary rate.
+- Practical instruments may use certified noise categories, time-of-day charges, quotas, curfews, route restrictions, or performance standards.
+- Charges should encourage quieter operations without implying that every impact can simply be paid for (Week 9 hedonic thinking informs estimation; it does not replace regulation).
+- Vascik & Hansman and the NASA UAM noise technical paper (see [Readings](#readings)) treat noise as a **scaling constraint**, not a side note.
 
 ### Worked illustration (quieter technology)
 
-**Illustrative assumptions:** quieter-technology upgrade costs HK\$3M; reduces expected annual noise charges, monitoring cost, and disruption by HK\$1.2M (from HK\$1.5M to HK\$0.3M).
+**Illustrative assumptions:** quieter-technology upgrade costs HK\$3M; reduces expected annual noise charges, monitoring cost, and disruption by HK\$1.2M (from HK\$1.5M to HK\$0.3M). A complete appraisal should discount cash flows (Week 8 $\mathrm{NPV}$ logic with $\mathrm{CF}_{t}$) and test performance, maintenance, and demand effects. Not Hong Kong noise limits, charges, or technology quotations.
 
 | | Without upgrade | With upgrade |
 |--|-----------------|--------------|
@@ -153,16 +159,14 @@ Marginal external cost depends on exposure, time, location, number of affected p
 | Five-year undiscounted total | HK\$7.5M | HK\$4.5M |
 | **Illustrative five-year saving** | | **HK\$3M** |
 
-A complete appraisal should discount cash flows (Week 8 $\mathrm{NPV}$ logic with $\mathrm{CF}_{t}$) and test performance, maintenance, and demand effects. Not Hong Kong noise limits, charges, or technology quotations.
-
 **Connecting idea.** If community acceptance binds before contribution does, a quieter-tech $\mathrm{NPV}$ that ignores mitigation cost is incomplete. Put noise cost in the cash-flow path — or in an operating restriction that cuts $K$ (Week 9 capacity) — rather than as a footnote.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w10-quieter-svg" aria-labelledby="w10-quieter-svg-title">
-<p class="wdiag-cap" id="w10-quieter-svg-title"><strong>Quieter upgrade HK$3M → 5-yr save HK$3M</strong> — Classroom: quieter-tech upgrade <strong>HK$3M</strong>. Annual noise-related cost falls <strong>HK$1.5M → HK$0.3M</strong> (save HK$1.2M/yr). Five-year undiscounted: without HK$7.5M vs with HK$4.5M → illustrative saving <strong>HK$3M</strong>. Discount cash flows properly (Week 8 NPV). Not HK noise limits, CAD charges, or tech quotations. Carbon dial ≠ CAD tax. ≠ <code>#w10-carbon-dial-svg</code></p>
+<p class="wdiag-cap" id="w10-quieter-svg-title"><strong>Quieter upgrade HK$3M → 5-yr save HK$3M</strong> — Classroom: quieter-tech upgrade <strong>HK$3M</strong>. Annual noise-related cost falls <strong>HK$1.5M → HK$0.3M</strong> (save HK$1.2M/yr). Five-year undiscounted: without HK$7.5M vs with HK$4.5M → illustrative saving <strong>HK$3M</strong>. Discount cash flows properly (Week 8 NPV). Not HK noise limits, CAD charges, or tech quotations.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 420" role="img" aria-labelledby="z4-title z4-desc">
   <title id="z4-title">Quieter upgrade three million: five-year undiscounted saving three million</title>
-  <desc id="z4-desc">Classroom quieter-technology appraisal. Upgrade costs three million Hong Kong dollars. Annual noise-related cost falls from one point five million to zero point three million. Five-year undiscounted totals seven point five million without upgrade versus four point five million with upgrade. Illustrative five-year saving three million. Discount cash flows properly. Not Hong Kong noise limits, CAD charges, or technology quotations. Carbon dial is not a CAD tax. Sandbox is not Sandbox X.</desc>
+  <desc id="z4-desc">Classroom quieter-technology appraisal. Upgrade costs three million Hong Kong dollars. Annual noise-related cost falls from one point five million to zero point three million. Five-year undiscounted totals seven point five million without upgrade versus four point five million with upgrade. Illustrative five-year saving three million. Discount cash flows properly. Not Hong Kong noise limits, CAD charges, or technology quotations.</desc>
   <rect x="12" y="12" width="696" height="396" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Quieter upgrade HK$3M → 5-yr save HK$3M</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Annual noise-related 1.5M → 0.3M · undiscounted 5-yr (classroom)</text>
@@ -181,9 +185,9 @@ A complete appraisal should discount cash flows (Week 8 $\mathrm{NPV}$ logic wit
   <text x="529" y="196" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Illustrative 5-yr saving</text>
   <text x="529" y="226" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#003366">HK$3M</text>
   <rect x="60" y="278" width="600" height="44" rx="8" fill="#003366"/>
-  <text x="360" y="306" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Put quieter-tech in the CF path (or as K cut) — then discount</text>
+  <text x="360" y="306" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Put quieter-tech in the CF path (or as a capacity cut) — then discount</text>
   <rect x="60" y="340" width="600" height="40" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="366" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">≠ CAD noise charge · carbon dial ≠ CAD tax · Sandbox ≠ X</text>
+  <text x="360" y="366" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Not HK noise limits, CAD charges, or technology quotations</text>
 </svg>
 
 </figure>
@@ -202,12 +206,11 @@ Cameras may support navigation, inspection, security, or evidence collection —
 - **Minimize** field of view, resolution, recording duration, identifiers, audio, and retention where not needed.  
 - Use access controls, encryption, logs, retention limits, deletion procedures, notices, and incident response.  
 - Onboard masking may be one control — it is not universally required or sufficient by itself.  
-
-Hong Kong privacy guidance for drone cameras emphasizes avoiding excessive collection, notification, security, and responsible data handling. Course notes do not invent a specific ordinance text; verify current PCPD / regulator materials when designing a real plan.
+- Hong Kong privacy guidance for drone cameras emphasizes avoiding excessive collection, notification, security, and responsible data handling. Course notes do not invent a specific ordinance text; verify current Office of the Privacy Commissioner for Personal Data (PCPD) / regulator materials when designing a real plan.
 
 ### Privacy-control cost
 
-- $F_{\mathrm{gov}}$ — fixed governance and system cost (PIA, design, notices, access controls, training, vendor assurance)  
+- $F_{\mathrm{gov}}$ — fixed governance and system cost (privacy impact assessment (PIA), design, notices, access controls, training, vendor assurance)  
 - $q$ — operations (or other activity units) in the period  
 - $v$ — variable processing cost per unit (secure processing, storage, communications, review, deletion)  
 - $A$ — audit and incident cost  
@@ -222,6 +225,8 @@ $$
 
 Cost cannot be inferred from an unsupported percentage of flight operating cost. Compare controls using privacy effectiveness, safety compatibility, reliability, and total cost.
 
+### Two privacy designs
+
 **Illustrative assumptions:** 50,000 operations/year; fixed privacy-system and governance cost HK\$600k/year (base design); set $A = 0$ in the teaching screen.
 
 | | Lower variable cost | Higher-assurance design |
@@ -234,21 +239,21 @@ The more expensive design is justified only if additional controls materially im
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w10-privacy-svg" aria-labelledby="w10-privacy-svg-title">
-<p class="wdiag-cap" id="w10-privacy-svg-title"><strong>Purpose → minimize → privacy-control cost</strong> — define a lawful specific purpose, minimize collection (FOV, retention, identifiers), then compute $C_{\mathrm{priv}} = F_{\mathrm{gov}} + q\cdot v + A$. Classroom: lower-variable design ≈ <strong>HK$800k/year</strong>; higher-assurance ≈ <strong>HK$1.4M</strong> (50,000 ops; A=0). Not a compliance quotation — verify current PCPD / regulator materials.</p>
+<p class="wdiag-cap" id="w10-privacy-svg-title"><strong>Purpose → minimize → privacy-control cost</strong> — define a lawful specific purpose, minimize collection (field of view, retention, identifiers), then compute $C_{\mathrm{priv}} = F_{\mathrm{gov}} + q\cdot v + A$. Classroom: lower-variable design ≈ <strong>HK$800k/year</strong>; higher-assurance ≈ <strong>HK$1.4M</strong> (50,000 ops; A=0). Not a compliance quotation — verify current PCPD / regulator materials.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 340" role="img" aria-labelledby="n3-title n3-desc">
   <title id="n3-title">Purpose → minimize → privacy-control cost</title>
-  <desc id="n3-desc">Privacy governance for onboard cameras: define lawful purpose, minimize collection, then compute annual privacy-control cost as fixed governance plus operations times variable cost plus audit. Classroom: lower-variable design about HK dollar 800 thousand per year versus higher-assurance about HK dollar 1.4 million. Not a compliance quotation. Verify current PCPD materials. Sandbox is not Sandbox X.</desc>
+  <desc id="n3-desc">Privacy governance for onboard cameras: define lawful purpose, minimize collection, then compute annual privacy-control cost as fixed governance plus operations times variable cost plus audit. Classroom: lower-variable design about HK dollar 800 thousand per year versus higher-assurance about HK dollar 1.4 million. Not a compliance quotation. Verify current PCPD materials.</desc>
   <rect x="12" y="12" width="696" height="316" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Purpose → minimize → privacy-control cost</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Onboard cameras · classroom C_priv only</text>
   <rect x="36" y="68" width="200" height="72" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="136" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">1. Purpose</text>
   <text x="136" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Lawful · specific · necessary</text>
-  <text x="248" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" fill="#9a9488">→</text>
+  <text x="248" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" fill="#6b6558">→</text>
   <rect x="268" y="68" width="200" height="72" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="368" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">2. Minimize</text>
   <text x="368" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">FOV · retention · identifiers</text>
-  <text x="480" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" fill="#9a9488">→</text>
+  <text x="480" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" fill="#6b6558">→</text>
   <rect x="500" y="68" width="184" height="72" rx="8" fill="#003366"/>
   <text x="592" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">3. C_priv</text>
   <text x="592" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#F7F6F3">F_gov + q·v + A</text>
@@ -261,7 +266,7 @@ The more expensive design is justified only if additional controls materially im
   <text x="534" y="212" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#1a1a1a">≈ HK$1.4M / year</text>
   <text x="534" y="232" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">HK$8/op · fixed HK$1M · A=0</text>
   <rect x="60" y="266" width="600" height="44" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="294" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Not a compliance quote · verify PCPD · Sandbox ≠ Sandbox X</text>
+  <text x="360" y="294" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Not a compliance quote · verify current PCPD materials</text>
 </svg>
 
 </figure>
@@ -286,10 +291,10 @@ This is **not** a claim that CAD imposes such a tax. Emissions factors and bound
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w10-carbon-cost-svg" aria-labelledby="w10-carbon-cost-svg-title">
-<p class="wdiag-cap" id="w10-carbon-cost-svg-title"><strong>Carbon cost · 40 kg → HK$2M / 10 kg → HK$0.5M</strong> — Classroom: <strong>50,000</strong> ops/year × HK$1/kg CO₂e. Higher intensity <strong>40 kg</strong>/op → 2,000,000 kg → annual cost <strong>HK$2M</strong>. Lower intensity <strong>10 kg</strong>/op → 500,000 kg → <strong>HK$0.5M</strong>. Appraisal dial only. <strong>Not</strong> a claimed CAD tax. Source factors and boundaries. ≠ <code>#w10-carbon-dial-svg</code> (formula + placeholders)</p>
+<p class="wdiag-cap" id="w10-carbon-cost-svg-title"><strong>Carbon cost · 40 kg → HK$2M / 10 kg → HK$0.5M</strong> — Classroom: <strong>50,000</strong> ops/year × HK$1/kg CO₂e. Higher intensity <strong>40 kg</strong>/op → 2,000,000 kg → annual cost <strong>HK$2M</strong>. Lower intensity <strong>10 kg</strong>/op → 500,000 kg → <strong>HK$0.5M</strong>. Appraisal dial only. <strong>Not</strong> a claimed CAD tax. Source factors and boundaries.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="b1-title b1-desc">
   <title id="b1-title">Carbon cost scenarios: forty kilograms yields two million dollars; ten kilograms yields half a million</title>
-  <desc id="b1-desc">Classroom carbon appraisal at fifty thousand operations per year and one Hong Kong dollar per kilogram of CO2e. Higher intensity forty kilograms per operation yields two million kilograms and annual carbon cost Hong Kong dollars two million. Lower intensity ten kilograms per operation yields five hundred thousand kilograms and annual carbon cost Hong Kong dollars zero point five million. This is an appraisal dial, not a claimed CAD carbon tax. Source emissions factors and boundaries. Distinct from the carbon dial formula SVG. Sandbox is not Sandbox X.</desc>
+  <desc id="b1-desc">Classroom carbon appraisal at fifty thousand operations per year and one Hong Kong dollar per kilogram of CO2e. Higher intensity forty kilograms per operation yields two million kilograms and annual carbon cost Hong Kong dollars two million. Lower intensity ten kilograms per operation yields five hundred thousand kilograms and annual carbon cost Hong Kong dollars zero point five million. This is an appraisal dial, not a claimed CAD carbon tax. Source emissions factors and boundaries.</desc>
   <rect x="12" y="12" width="696" height="376" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Carbon cost · 40 kg → HK$2M / 10 kg → HK$0.5M</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">50,000 ops/yr × HK$1/kg CO₂e (classroom appraisal dial)</text>
@@ -308,7 +313,7 @@ This is **not** a claim that CAD imposes such a tax. Emissions factors and bound
   <rect x="60" y="278" width="600" height="40" rx="8" fill="#003366"/>
   <text x="360" y="304" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Appraisal dial only — NOT a claimed CAD carbon tax</text>
   <rect x="60" y="334" width="600" height="28" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">≠ #w10-carbon-dial-svg (formula) · source factors · Sandbox ≠ X</text>
+  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Source emissions factors and boundaries</text>
 </svg>
 
 </figure>
@@ -386,7 +391,11 @@ A carbon value needs an inventory. **GHG scopes and LCA** answer different bound
 </figure>
 ```
 
-Corporate GHG **scopes** and product **life-cycle assessment (LCA)** answer related but different questions:
+Corporate greenhouse-gas (GHG) **scopes** and product **life-cycle assessment (LCA)** answer related but different questions:
+
+- An electric aircraft may have zero in-flight exhaust emissions while still having Scope 2 and Scope 3 emissions.
+- Corporate scopes should not simply be added without checking boundaries and double counting.
+- Stolaroff et al. and Kasliwal et al. ([Readings](#readings)) illustrate why delivery-drone and VTOL sustainability claims depend on grid intensity, utilization, and the comparison mode — not on “electric” alone.
 
 | Concept | Focus |
 |---------|--------|
@@ -394,8 +403,6 @@ Corporate GHG **scopes** and product **life-cycle assessment (LCA)** answer rela
 | **Scope 2** | Indirect emissions associated with purchased electricity, steam, heat, or cooling |
 | **Scope 3** | Other indirect value-chain emissions (e.g. aircraft, batteries, infrastructure, maintenance, end-of-life) |
 | [**LCA**](glossary.qmd#lca) | Environmental impacts of a defined product or service across a specified life cycle and functional unit |
-
-An electric aircraft may have zero in-flight exhaust emissions while still having Scope 2 and Scope 3 emissions. Corporate scopes should not simply be added without checking boundaries and double counting. Stolaroff et al. and Kasliwal et al. ([Readings](#readings)) illustrate why delivery-drone and VTOL sustainability claims depend on grid intensity, utilization, and the comparison mode — not on “electric” alone.
 
 ### Electricity-related (operational) emissions
 
@@ -412,6 +419,8 @@ $$
 
 Match units carefully. Include charging losses and relevant facility energy if they fall within the boundary. Distinguish location-based grid factors from market-based contractual claims where applicable. Compare modes using a consistent functional unit (passenger-km, tonne-km, or completed mission).
 
+### Two grid factors
+
 **Assumption (illustrative):** $E_{\mathrm{kWh}} = 50$.
 
 | Factor $f_{\mathrm{grid}}$ | Result $e_{\mathrm{op}}$ |
@@ -423,10 +432,10 @@ Electricity source matters — these figures alone do not establish whether the 
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w10-grid-eop-svg" aria-labelledby="w10-grid-eop-svg-title">
-<p class="wdiag-cap" id="w10-grid-eop-svg-title"><strong>Grid → e_op · 50 kWh × 0.8/0.2 → 40 / 10 kg</strong> — Classroom: <em>E</em><sub>kWh</sub>=<strong>50</strong>; <em>e</em><sub>op</sub>=<em>E</em>×<em>f</em><sub>grid</sub>. <em>f</em>=0.8 kg/kWh → <strong>40 kg</strong> CO₂e/op; <em>f</em>=0.2 → <strong>10 kg</strong>/op. Electricity source matters — not a mode comparison claim alone. Classroom kWh factors illustrative; source factors for real inventories. ≠ <code>#w10-ghg-svg</code> (scopes vs LCA)</p>
+<p class="wdiag-cap" id="w10-grid-eop-svg-title"><strong>Grid → e_op · 50 kWh × 0.8/0.2 → 40 / 10 kg</strong> — Classroom: <em>E</em><sub>kWh</sub>=<strong>50</strong>; <em>e</em><sub>op</sub>=<em>E</em>×<em>f</em><sub>grid</sub>. <em>f</em>=0.8 kg/kWh → <strong>40 kg</strong> CO₂e/op; <em>f</em>=0.2 → <strong>10 kg</strong>/op. Electricity source matters — not a mode comparison claim alone. Classroom kWh factors illustrative; source factors for real inventories.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="b2-title b2-desc">
   <title id="b2-title">Grid factor to operational emissions: fifty kilowatt-hours times zero point eight yields forty kilograms; times zero point two yields ten</title>
-  <desc id="b2-desc">Classroom electricity-related operational emissions. Energy per operation equals fifty kilowatt-hours. With grid factor zero point eight kilograms per kilowatt-hour, e_op equals forty kilograms CO2e per operation. With grid factor zero point two, e_op equals ten kilograms per operation. Electricity source matters; these figures alone do not establish whether the service outperforms another mode. Classroom kilowatt-hour factors are illustrative. Distinct from scopes versus LCA SVG. Sandbox is not Sandbox X.</desc>
+  <desc id="b2-desc">Classroom electricity-related operational emissions. Energy per operation equals fifty kilowatt-hours. With grid factor zero point eight kilograms per kilowatt-hour, e_op equals forty kilograms CO2e per operation. With grid factor zero point two, e_op equals ten kilograms per operation. Electricity source matters; these figures alone do not establish whether the service outperforms another mode. Classroom kilowatt-hour factors are illustrative.</desc>
   <rect x="12" y="12" width="696" height="376" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Grid → e_op · 50 kWh × 0.8/0.2 → 40 / 10 kg</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">e_op = E_kWh × f_grid · classroom E = 50 kWh/op</text>
@@ -445,7 +454,7 @@ Electricity source matters — these figures alone do not establish whether the 
   <rect x="60" y="298" width="600" height="40" rx="8" fill="#003366"/>
   <text x="360" y="324" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Electricity source matters — not a mode-win claim alone</text>
   <rect x="60" y="352" width="600" height="28" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="372" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">≠ #w10-ghg-svg (scopes vs LCA) · classroom kWh only · Sandbox ≠ X</text>
+  <text x="360" y="372" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Classroom kWh factors only · use sourced factors for a real inventory</text>
 </svg>
 
 </figure>
@@ -466,6 +475,8 @@ $$
 
 State lifetime, utilization, replacement cycles, occupancy or payload, system boundary, and allocation method. Scope 3 is **not** a universal fixed percentage of total emissions. Compare alternatives using the **same** boundary and functional unit.
 
+### Two electricity mixes
+
 **Illustrative assumptions:** embodied aircraft, battery, and infrastructure emissions allocated at 12 kg $\mathrm{CO}_{2}\mathrm{e}$ per operation (a teaching allocation of embodied mass into a per-operation screen — not a published factor).
 
 | | Higher-carbon electricity | Lower-carbon electricity |
@@ -478,10 +489,10 @@ Decarbonizing electricity reduces operational emissions; embodied emissions rema
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w10-lca-total-svg" aria-labelledby="w10-lca-total-svg-title">
-<p class="wdiag-cap" id="w10-lca-total-svg-title"><strong>LCA total · 40+12=52 vs 10+12=22 kg/op</strong> — Classroom: electricity + allocated embodied <strong>12 kg</strong> (teaching allocation — not a published factor). Higher-carbon grid → <strong>52 kg</strong> CO₂e/operation. Lower-carbon → <strong>22 kg</strong>/op. Grid decarbonizes ops. Embodied stays sensitive to lifetime use. Not a jets/SAF comparison claim. Do <strong>not</strong> add Scope totals to an LCA total without a boundary map. ≠ <code>#w10-ghg-svg</code> (scopes vs LCA)</p>
+<p class="wdiag-cap" id="w10-lca-total-svg-title"><strong>LCA total · 40+12=52 vs 10+12=22 kg/op</strong> — Classroom: electricity + allocated embodied <strong>12 kg</strong> (teaching allocation — not a published factor). Higher-carbon grid → <strong>52 kg</strong> CO₂e/operation. Lower-carbon → <strong>22 kg</strong>/op. Grid decarbonizes ops. Embodied stays sensitive to lifetime use. Not a jets/SAF comparison claim. Do <strong>not</strong> add Scope totals to an LCA total without a boundary map.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="b5-title b5-desc">
   <title id="b5-title">Life-cycle totals: forty plus twelve equals fifty-two kilograms versus ten plus twelve equals twenty-two kilograms per operation</title>
-  <desc id="b5-desc">Classroom life-cycle emissions per functional unit. Higher-carbon electricity: operational forty kilograms plus allocated embodied twelve kilograms equals fifty-two kilograms CO2e per operation. Lower-carbon electricity: ten plus twelve equals twenty-two kilograms per operation. Embodied allocation is a teaching screen, not a published factor. Decarbonizing electricity reduces operational emissions; embodied emissions remain sensitive to lifetime use and replacement. Not a comparative claim about jets or sustainable aviation fuel. Do not add Scope totals to an LCA total without a boundary map. Distinct from scopes versus LCA SVG. Sandbox is not Sandbox X.</desc>
+  <desc id="b5-desc">Classroom life-cycle emissions per functional unit. Higher-carbon electricity: operational forty kilograms plus allocated embodied twelve kilograms equals fifty-two kilograms CO2e per operation. Lower-carbon electricity: ten plus twelve equals twenty-two kilograms per operation. Embodied allocation is a teaching screen, not a published factor. Decarbonizing electricity reduces operational emissions; embodied emissions remain sensitive to lifetime use and replacement. Not a comparative claim about jets or sustainable aviation fuel. Do not add Scope totals to an LCA total without a boundary map.</desc>
   <rect x="12" y="12" width="696" height="376" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">LCA total · 40+12=52 vs 10+12=22 kg/op</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Electricity + allocated embodied 12 kg (classroom allocation)</text>
@@ -502,7 +513,7 @@ Decarbonizing electricity reduces operational emissions; embodied emissions rema
   <rect x="60" y="288" width="600" height="40" rx="8" fill="#003366"/>
   <text x="360" y="314" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Grid decarbonizes ops; embodied stays sensitive to lifetime use</text>
   <rect x="60" y="344" width="600" height="28" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="364" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">≠ #w10-ghg-svg · no Scope+LCA add · not jets/SAF claim · Sandbox ≠ X</text>
+  <text x="360" y="364" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Do not add Scope totals to LCA · not a jets / SAF claim</text>
 </svg>
 
 </figure>
@@ -516,9 +527,13 @@ Inventories measure burdens. **Public acceptance by use case** asks whose consen
 
 ## 6. Public acceptance by use case
 
-**AiRMOUR** was a closed EU research action on sustainable urban air mobility (UAM). It looked mainly through the lens of emergency medical services, while also considering other applications ([Glossary · AiRMOUR](glossary.qmd) — **not** a company or OEM brand). Acceptance may vary with perceived public benefit, urgency, safety, noise, privacy, fairness, trust, location, and available alternatives. Urgent medical applications may receive stronger support than some non-urgent applications — acceptance is **not** automatic or perfectly divided into two groups. Infrastructure maintenance, surveying, and environmental monitoring may also be viewed favourably in some contexts.
+**AiRMOUR** was a closed EU research action on sustainable urban air mobility (UAM). It looked mainly through the lens of emergency medical services, while also considering other applications ([Glossary · AiRMOUR](glossary.qmd) — **not** a company or original equipment manufacturer (OEM) brand).
 
-Local engagement and evidence are necessary before transferring European findings to Hong Kong. **Classroom lesson:** segment by use case and affected stakeholder; test assumptions rather than assigning universal acceptance scores (Week 9 distribution theme; EASA societal-acceptance study listed with Week 4 / Week 9 readings).
+- Acceptance may vary with perceived public benefit, urgency, safety, noise, privacy, fairness, trust, location, and available alternatives.
+- Urgent medical applications may receive stronger support than some non-urgent applications — acceptance is **not** automatic or perfectly divided into two groups.
+- Infrastructure maintenance, surveying, and environmental monitoring may also be viewed favourably in some contexts.
+- Local engagement and evidence are necessary before transferring European findings to Hong Kong.
+- **Classroom lesson:** segment by use case and affected stakeholder; test assumptions rather than assigning universal acceptance scores (Week 9 distribution theme; EASA societal-acceptance study listed with Week 4 / Week 9 readings).
 
 **Connecting idea.** Choice share $s$ in the Week 9 funnel is not the same as community acceptance of overflights. A high $s$ among travellers can coexist with low **[social licence](glossary.qmd#social-license)** (continuing acceptance and trust among people affected by the route) among residents under the route — model both.
 
@@ -527,7 +542,7 @@ Local engagement and evidence are necessary before transferring European finding
 <p class="wdiag-cap" id="w10-accept-usecase-svg-title"><strong>Use-case acceptance ≠ traveller share $s$</strong> — acceptance may vary with perceived public benefit, urgency, safety, noise, privacy, and fairness. AiRMOUR = closed EU research action, <strong>not</strong> an OEM. Urgent medical applications may receive stronger support than some leisure uses — <strong>not</strong> automatic or binary. High choice share $s$ among travellers (Week 9 funnel) can coexist with low <strong>social licence</strong> among residents under the route. Do <strong>not</strong> transfer EU scores to Hong Kong as fact.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="p5-title p5-desc">
   <title id="p5-title">Use-case acceptance is not traveller share s</title>
-  <desc id="p5-desc">Public acceptance may vary by use case from emergency medical services to leisure. High traveller choice share can coexist with low resident social licence under the route. AiRMOUR is a closed EU research action, not an OEM. Do not transfer EU scores to Hong Kong as fact. Sandbox is not Sandbox X.</desc>
+  <desc id="p5-desc">Public acceptance may vary by use case from emergency medical services to leisure. High traveller choice share can coexist with low resident social licence under the route. AiRMOUR is a closed EU research action, not an OEM. Do not transfer EU scores to Hong Kong as fact.</desc>
   <rect x="12" y="12" width="696" height="336" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Acceptance by use case ≠ traveller share s</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Segment stakeholders · do not copy EU scores to HK</text>
@@ -567,9 +582,12 @@ Acceptance and equity meet funding. **Social licence and public-service commitme
 
 ## 7. Equity, social licence, and funding commitments
 
-[**Social licence**](glossary.qmd#social-license) refers to continuing acceptance and trust among affected communities and stakeholders. It complements, but does **not** replace, legal approval. Ask who receives time savings, service improvements, employment, and business opportunities — and who bears noise, privacy, safety, land-use, and fiscal costs. Consider affordability, accessibility, geographic coverage, consultation, complaints, and remedies. Acceptance may change over time and cannot be purchased by one symbolic public-service commitment.
+[**Social licence**](glossary.qmd#social-license) refers to continuing acceptance and trust among affected communities and stakeholders. It complements, but does **not** replace, legal approval.
 
-**Classroom lesson:** build legitimacy through performance, transparency, participation, mitigation, and fair distribution of benefits and costs.
+- Ask who receives time savings, service improvements, employment, and business opportunities — and who bears noise, privacy, safety, land-use, and fiscal costs.
+- Consider affordability, accessibility, geographic coverage, consultation, complaints, and remedies.
+- Acceptance may change over time and cannot be purchased by one symbolic public-service commitment.
+- **Classroom lesson:** build legitimacy through performance, transparency, participation, mitigation, and fair distribution of benefits and costs.
 
 ### Funding a public-service commitment
 
@@ -588,6 +606,8 @@ $$
 
 Funding may come from commercial cross-subsidy, public procurement, availability payment (Week 6), philanthropy, or another transparent source. Specify eligibility, service level, opportunity cost, accountability, and long-term affordability.
 
+### Twenty priority slots
+
 **Assumptions (illustrative):** 100 daily slots; commercial contribution HK\$400/flight; public-service incremental cost HK\$100/flight; $P_{\mathrm{PS}} = 0$ and $F$ omitted in the teaching screen below.
 
 | | All commercial | Twenty priority slots |
@@ -597,23 +617,26 @@ Funding may come from commercial cross-subsidy, public procurement, availability
 | **Net before fixed cost** | **HK\$40,000/day** | **HK\$30,000/day** |
 | Opportunity cost vs all-commercial | — | HK\$10,000/day |
 
-The commitment has a measurable cost. Whether it is justified — and who should fund it — requires public-value and distributional assessment. No claim that the commitment secures approval or acceptance.
+### What the commitment does not show
 
-Keep **Sandbox ≠ Sandbox X** when citing trial programmes; Action Plan language and Sandbox X commitments stay with the 2025 Policy Address / Official status issuers ([Readings](#readings)). Do not claim cross-boundary corridors as day-to-day operating service.
+- The commitment has a measurable cost.
+- Whether it is justified — and who should fund it — requires public-value and distributional assessment.
+- No claim that the commitment secures approval or acceptance.
+- Keep **Sandbox ≠ Sandbox X** when citing trial programmes; Action Plan language and Sandbox X commitments stay with the 2025 Policy Address / Official status issuers ([Readings](#readings)). Do not claim cross-boundary corridors as day-to-day operating service.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w10-fund-ps-svg" aria-labelledby="w10-fund-ps-svg-title">
 <p class="wdiag-cap" id="w10-fund-ps-svg-title"><strong>Social licence ≠ legal approval</strong> — continuing acceptance complements permission. It does <strong>not</strong> replace it. Π<sub>net</sub> = Q<sub>C</sub> m<sub>C</sub> + P<sub>PS</sub> − Q<sub>P</sub> c<sub>P</sub> − F. Classroom: <strong>100</strong> daily slots; commercial <strong>HK$400</strong>/flight; public-service incremental <strong>HK$100</strong>/flight. <strong>20</strong> priority slots cost ~<strong>HK$10k/day</strong> opportunity vs all-commercial. P<sub>PS</sub> = transparent source only — not a claimed CAD noise tax. Commitment ≠ purchased acceptance</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="q4-title q4-desc">
   <title id="q4-title">Social licence ≠ legal approval; public-service commitment has a measurable cost</title>
-  <desc id="q4-desc">Social licence is continuing acceptance and trust; it complements but does not replace legal approval. Net contribution equals commercial quantity times margin plus public-service payment minus public-service quantity times incremental cost minus fixed cost. Classroom: 100 daily slots at Hong Kong dollar 400 commercial contribution; twenty priority slots cost about 10 thousand per day opportunity versus all-commercial. Public-service payment must be a transparent source. Sandbox is not Sandbox X.</desc>
+  <desc id="q4-desc">Social licence is continuing acceptance and trust; it complements but does not replace legal approval. Net contribution equals commercial quantity times margin plus public-service payment minus public-service quantity times incremental cost minus fixed cost. Classroom: 100 daily slots at Hong Kong dollar 400 commercial contribution; twenty priority slots cost about 10 thousand per day opportunity versus all-commercial. Public-service payment must be a transparent source.</desc>
   <rect x="12" y="12" width="696" height="336" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Social licence ≠ legal approval</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Π_net = Q_C m_C + P_PS − Q_P c_P − F</text>
   <rect x="28" y="68" width="320" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="188" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Social licence</text>
   <text x="188" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Acceptance · trust · legitimacy</text>
-  <text x="360" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#C5A572">≠</text>
+  <text x="360" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#7a5c1e">≠</text>
   <rect x="372" y="68" width="320" height="70" rx="8" fill="#003366"/>
   <text x="532" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Legal approval</text>
   <text x="532" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#F7F6F3">Permission · Cap. 448G still binds</text>
@@ -628,7 +651,7 @@ Keep **Sandbox ≠ Sandbox X** when citing trial programmes; Action Plan languag
   <rect x="60" y="276" width="600" height="30" rx="8" fill="#003366"/>
   <text x="360" y="296" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">P_PS = transparent source only · commitment ≠ bought acceptance</text>
   <rect x="60" y="316" width="600" height="22" rx="6" fill="#ffffff" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="360" y="331" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Not a claimed CAD noise tax · Sandbox ≠ Sandbox X</text>
+  <text x="360" y="331" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Commitment does not secure approval or acceptance</text>
 </svg>
 
 </figure>
@@ -650,9 +673,7 @@ Commitments need metrics. [**Sustainability KPI**](glossary.qmd#kpi) design ties
 | Equity | Service availability by area | Population, need, and affordability |
 | Governance | Complaints resolved on time | Defined process and deadline |
 
-Define baseline, target, measurement method, frequency, owner, assurance, and corrective action. There is **no** universal CAD or investor requirement that mandates a fixed trio of ratios invented in class. A KPI tracks performance — it does not by itself prove profitability or social acceptance.
-
-**Mitigation scorecard (classroom):** for each material impact (noise, privacy, climate, equity), record measure, KPI, and payer. Do **not** assume a 60 dB limit or a fixed number of free public-service flights. Define thresholds from evidence, regulation, operating context, and stakeholder agreement.
+For each key performance indicator (KPI), define baseline, target, measurement method, frequency, owner, assurance, and corrective action. There is **no** universal CAD or investor requirement that mandates a fixed trio of ratios invented in class. A KPI tracks performance — it does not by itself prove profitability or social acceptance.
 
 ### In-class exercise: sustainability agreement
 
@@ -664,7 +685,9 @@ The slide scenario is a **high-volume corridor near a residential area**. In a g
 4. Define five measurable KPIs and review triggers.
 5. Agree how complaints, incidents, pauses, and corrective actions will work.
 
-Use the slide's scorecard as a starting point; choose thresholds from evidence rather than assuming a universal limit.
+### Mitigation scorecard
+
+**Mitigation scorecard (classroom):** for each material impact (noise, privacy, climate, equity), record measure, KPI, and payer. Do **not** assume a 60 dB limit or a fixed number of free public-service flights. Define thresholds from evidence, regulation, operating context, and stakeholder agreement. Use this scorecard as the starting point for the exercise.
 
 | Impact | Possible measure | KPI to define | Payer to agree |
 |--------|------------------|---------------|----------------|
@@ -790,9 +813,9 @@ Use the slide's scorecard as a starting point; choose thresholds from evidence r
 
 ---
 
-Pull the thread. Measure externalities. Design for privacy. Treat carbon as an appraisal dial. Keep GHG and LCA boundaries distinct. Separate acceptance from licence. Fund equity commitments. Set KPIs with owners. Electric alone is not sufficient.
-
 ## 9. Putting Week 10 together
+
+Pull the thread. Measure externalities. Design for privacy. Treat carbon as an appraisal dial. Keep GHG and LCA boundaries distinct. Separate acceptance from licence. Fund equity commitments. Set KPIs with owners. Electric alone is not sufficient.
 
 - Address externalities with a mix of technology, standards, operating rules, pricing, compensation, and engagement — not a single “noise × flights” shortcut. Privacy needs lawful purpose, necessity, proportionality, minimization, security, and accountability.
 - Corporate GHG scopes and LCA need clear boundaries; **electric operation does not imply zero life-cycle emissions**. Acceptance varies by use case; equity commitments and KPIs need measurable outcomes, funding, review, and corrective action.
@@ -823,6 +846,14 @@ Pull the thread. Measure externalities. Design for privacy. Treat carbon as an a
 11. Fill one mitigation-scorecard row (measure, KPI, payer) without inventing a 60 dB rule.  
 12. Keep **Sandbox ≠ Sandbox X**; cite 2025 Policy Address Action Plan / Sandbox X language only to the issuer.
 
+### Looking ahead to Week 11
+
+Week 11 is **synthesis and capstone group presentations**. You combine demand, unit economics, infrastructure, regulation, airspace allocation, market sizing, and sustainability into one coherent commercial and institutional case.
+
+- **Preview question:** how will you integrate those building blocks into one master presentation?
+
+Continue: [Week 11](week-11.qmd) · [Course overview](overview.qmd).
+
 ---
 
 ## Self-check {#self-check}
@@ -836,7 +867,7 @@ Private practice after the Study checklist. Choose one option, tap **Check answe
 ## Readings {#readings}
 
 - **Course links:** [Week 9](week-09.qmd) · [Week 6](week-06.qmd) · [Who decides what?](regulators.qmd) · [Key numbers](key-figures.qmd) · [Official status](tracker.qmd).  
-- **Class outline:** [week10-sustainability.pdf](slides/week10-sustainability.pdf). This week page is the main notes; the PDF is the shorter class outline. Assessment logistics stay on the teaching platform; the PDF also carries the Week 10 assignment brief used in class.
+- **Class notes and slides:** this week page is the main notes, and **Present lesson** (top of the page) shows it as slides. Course logistics stay on the teaching platform.
 
 ### Main references
 
@@ -863,14 +894,6 @@ Private practice after the Study checklist. Choose one option, tap **Check answe
 **Official**
 
 - [Rizzi, S. A., Huff, D. L., Boyd, D. D., Bent, P., Henderson, B. S., et al. (October 2020). *Urban Air Mobility Noise: Current Practice, Gaps, and Recommendations*. NASA/TP-20205007433.](https://ntrs.nasa.gov/citations/20205007433) — NASA review of UAM noise practice, gaps and recommendations.
-
-### Looking ahead to Week 11
-
-Week 11 is **synthesis and capstone group presentations**. You combine demand, unit economics, infrastructure, regulation, airspace allocation, market sizing, and sustainability into one coherent commercial and institutional case.
-
-**Preview question:** how will you integrate those building blocks into one master presentation?
-
-Continue: [Week 11](week-11.qmd) · [Course overview](overview.qmd).
 
 ---
 
