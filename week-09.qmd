@@ -1,7 +1,7 @@
 ---
 title: "Week 9: Market Sizing, Barriers, Uncertainty and Social Impact"
 subtitle: "Sizing demand, stress-testing risk, and who gains or bears costs"
-as_of: "2026-11-08"
+as_of: "2026-11-24"
 page-layout: article
 toc: true
 toc-location: right
@@ -15,7 +15,9 @@ format:
 
 [← Week 8](week-08.qmd) · [Week 10 →](week-10.qmd)
 
-**Class outline (PDF):** [week09-impact.pdf](slides/week09-impact.pdf)
+::: {.lae-present-here}
+**Class slides:** this page is also the class slide deck — use **Present lesson** below to teach or review it as slides.
+:::
 
 **This week:** size a defined LAE market through reliable capacity, test uncertainty, then ask who gains and who bears the social costs. Start with [§1](#from-commercial-value-to-social-value); use the [summary](#summary) and [self-check](#self-check) after reading. Worked numbers are classroom examples, not current Hong Kong market data.
 
@@ -58,16 +60,17 @@ By the end of Week 9 you should be able to:
 
 Imagine several LAE services operating across Hong Kong. Users may benefit from faster delivery, inspection, emergency response, or passenger travel. Nearby communities may experience noise, privacy concerns, visual effects, or unequal access to benefits.
 
-A profitable service can still create social costs; an unprofitable service may create important public benefits. For public policy, the question is often whether **operator profit**, **total social benefit**, or the **distribution** of benefits and costs matters most — and how to measure each without mixing them.
+- A profitable service can still create social costs; an unprofitable service may create important public benefits.
+- For public policy, the question is often whether **operator profit**, **total social benefit**, or the **distribution** of benefits and costs matters most — and how to measure each without mixing them.
+- **Link back to Weeks 4–8.** Week 4 gave choice behaviour and willingness to pay. Weeks 5–6 gave site and facility costs. Week 7 gave the permission envelope (Cap. 448G; Sandbox ≠ Sandbox X). Week 8 gave scarce airspace allocation. Week 9 asks whether the commercial case that survived those screens also improves outcomes for users, neighbours, workers, and taxpayers — and how to size that case without inventing corridor data.
 
-**Link back to Weeks 4–8.** Week 4 gave choice behaviour and willingness to pay. Weeks 5–6 gave site and facility costs. Week 7 gave the permission envelope (Cap. 448G; Sandbox ≠ Sandbox X). Week 8 gave scarce airspace allocation. Week 9 asks whether the commercial case that survived those screens also improves outcomes for users, neighbours, workers, and taxpayers — and how to size that case without inventing corridor data.
+### Three lenses (keep them separate)
 
-**Connecting idea — three lenses (keep them separate).**  
 1. **Contribution margin** answers: can the operator cover variable cost (then fixed cost)?  
 2. **Social benefit–cost** answers: do total gains exceed total costs, including costs outside the firm (externalities)?  
 3. **Distribution** answers: who wins and who loses?  
 
-Keep the three questions separate even when one spreadsheet tries to hold all three.
+Keep the three questions separate even when one model tries to hold all three.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-two-lenses" aria-labelledby="w09-two-lenses-title">
@@ -117,30 +120,28 @@ Market sizing connects Week 4 demand analysis with capacity and cost from later 
 | **Serviceable market** | Portion compatible with route, service level, willingness to pay, regulation, and infrastructure |
 | **Obtainable demand** | Portion the operator may realistically serve after competition and capacity constraints |
 
-**TAM / SAM / SOM** are managerial labels, not a unique NASA methodology. NASA-sponsored UAM studies use detailed market models and examine multiple constraints ([Glossary](glossary.qmd)).
+**TAM / SAM / SOM** (total addressable / serviceable available / serviceable obtainable market) are managerial labels, not a unique NASA methodology. NASA-sponsored UAM studies use detailed market models and examine multiple constraints ([Glossary](glossary.qmd)).
 
 ### Defining the potential market
 
-Before any big number, name the **service**, the **route or area**, the **customer type**, and the **time period**. A vague “all trips to the airport” is not a market definition.
-
-Start with the **decision**, not the largest available number:
+Before any big number, name the **service**, the **route or area**, the **customer type**, and the **time period**. A vague “all trips to the airport” is not a market definition. Start with the **decision**, not the largest available number:
 
 1. Define the service, origin–destination market, customer, direction, and time period.  
-2. Estimate relevant existing trips or missions using transport, airport, logistics, public-service, or survey data.  
+2. Estimate relevant existing trips or missions using transport, airport, logistics, public-service, or survey data.
+    - Do **not** sum all trips to the airport unless they are genuinely relevant to the defined corridor and service.
 3. Decide whether the project may divert existing activity, generate new activity, or change trip frequency.  
 4. Remove trips that cannot use the service because of geography, schedule, payload, accessibility, regulation, or other constraints.  
-5. Document data gaps and use ranges where evidence is weak.  
-
-Do **not** sum all trips to the airport unless they are genuinely relevant to the defined corridor and service. Do **not** invent a published Hong Kong corridor volume when CAD has not published one — use ranges and label classroom figures as illustrative.
+5. Document data gaps and use ranges where evidence is weak.
+    - Do **not** invent a published Hong Kong corridor volume when CAD has not published one — use ranges and label classroom figures as illustrative.
 
 ### Market funnel with capacity
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-funnel-svg" aria-labelledby="w09-funnel-svg-title">
-<p class="wdiag-cap" id="w09-funnel-svg-title"><strong>Sizing funnel — TAM to served demand</strong> — TAM × eligibility e → SAM; × choice share s → D_pot; D_served = min{{D_pot, K}}. OHKF <strong>HK$350bn</strong> is a think-tank Hong Kong <strong>industry value-added</strong> projection by 2050 — <strong>not</strong> SOM, not operator revenue, not a government target. Classroom funnel numbers are illustrative</p>
+<p class="wdiag-cap" id="w09-funnel-svg-title"><strong>Sizing funnel — TAM to served demand</strong> — TAM × eligibility e → SAM; × choice share s → D_pot; D_served = min{D_pot, K}. OHKF <strong>HK$350bn</strong> is a think-tank Hong Kong <strong>industry value-added</strong> projection by 2050 — <strong>not</strong> SOM, not operator revenue, not a government target. Classroom funnel numbers are illustrative</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="g1-title g1-desc">
   <title id="g1-title">Sizing funnel — TAM to served demand</title>
-  <desc id="g1-desc">Week 9 sizing funnel. Total addressable market times eligibility share gives serviceable available market. Times choice share gives potential demand. Served demand equals the minimum of potential demand and reliable capacity K. OHKF HK$350 billion is a think-tank Hong Kong industry value-added projection by 2050 — not serviceable obtainable market. Classroom funnel numbers are illustrative. Sandbox selection is not market share.</desc>
+  <desc id="g1-desc">Week 9 sizing funnel. Total addressable market times eligibility share gives serviceable available market. Times choice share gives potential demand. Served demand equals the minimum of potential demand and reliable capacity K. OHKF HK$350 billion is a think-tank Hong Kong industry value-added projection by 2050 — not serviceable obtainable market. Classroom funnel numbers are illustrative.</desc>
   <rect x="12" y="12" width="696" height="346" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Sizing funnel — TAM to served demand</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Name the intermediates · classroom numbers are illustrative</text>
@@ -148,12 +149,12 @@ Do **not** sum all trips to the airport unless they are genuinely relevant to th
   <rect x="120" y="68" width="480" height="40" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">TAM  →  × eligibility e  →  SAM</text>
 
-  <text x="360" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#9a9488">↓ × choice share s</text>
+  <text x="360" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓ × choice share s</text>
 
   <rect x="160" y="134" width="400" height="40" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="160" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">D_pot = SAM × s</text>
 
-  <text x="360" y="190" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#9a9488">↓ capacity screen</text>
+  <text x="360" y="190" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓ capacity screen</text>
 
   <rect x="120" y="200" width="480" height="48" rx="6" fill="#003366"/>
   <text x="360" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">D_served = min{D_pot, K}</text>
@@ -171,7 +172,7 @@ Name the intermediates before the formulas:
 - $TAM$ — total addressable market (relevant trips or missions in the defined geography and period)  
 - $e$ — eligibility share (route, payload, schedule, regulation, accessibility)  
 - $SAM$ — serviceable available market  
-- $s$ — expected choice share (price, generalized cost, quality, competition from Week 4)  
+- $s$ — expected choice share (price, generalized cost, quality, competition from Week 4); do not call an unsupported capture percentage “realistic” without evidence  
 - $D_{\mathrm{pot}}$ — potential operator demand before capacity binding  
 - $K$ — reliable capacity (aircraft, seats or payload, infrastructure, hours, weather, approvals from Weeks 5 and 8)  
 - $D_{\mathrm{served}}$ — served demand after the capacity screen  
@@ -187,7 +188,7 @@ D_{\mathrm{served}}
 \end{aligned}
 $$
 
-Choice share should reflect price, generalized cost, service quality, and competition (Week 4). Reliable capacity includes aircraft, seats or payload, infrastructure, operating hours, weather, and approvals (Weeks 5 and 8). Avoid calling an unsupported capture percentage “realistic” without evidence.
+Choice share should reflect price, generalized cost, service quality, and competition (Week 4). Reliable capacity includes aircraft, seats or payload, infrastructure, operating hours, weather, and approvals (Weeks 5 and 8).
 
 ### Revenue and contribution
 
@@ -221,6 +222,8 @@ Use passenger-trips, parcels, inspections, or missions **consistently**. Revenue
 | Reliable capacity | 80 flights/day × 4 seats × 80% load = **256** |
 | **Served demand** | $\min\{300,256\}=$ **256** passenger-trips/day |
 
+### Daily and annual contribution
+
 With fare HK\$400, variable cost HK\$120 per passenger-trip, 330 operating days/year:
 
 []{#t09-funnel-daily}
@@ -240,7 +243,7 @@ Fixed cost and investment remain to be covered. Excludes financing, tax, and dem
 <p class="wdiag-cap" id="w09-funnel-contrib-svg-title"><strong>Funnel → served 256/day → contrib ≈ HK$23.7M/yr</strong> — Classroom (not current corridor data): relevant trips 20,000/day → 10% eligible → <em>SAM</em>=2,000 → 15% share → <em>D</em>_pot=<strong>300</strong>; reliable capacity 80×4×80%=<strong>256</strong> → served min{300,256}=<strong>256</strong>. Fare HK$400; <em>v</em>=HK$120; 330 days → daily contribution <strong>HK$71,680</strong> ≈ annual <strong>HK$23.7M</strong>. If <em>K</em> binds, marketing to lift <em>s</em> does not raise <em>D</em>_served. OHKF <strong>HK$350bn</strong> = think-tank value-added projection only — not SOM / operator revenue</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 420" role="img" aria-labelledby="y5-title y5-desc">
   <title id="y5-title">Funnel to contribution: served two hundred fifty-six passenger-trips per day yields about twenty-three point seven million contribution per year</title>
-  <desc id="y5-desc">Classroom funnel to contribution. Relevant trips twenty thousand per day; eligible ten percent gives SAM two thousand; choice share fifteen percent gives potential demand three hundred; reliable capacity two hundred fifty-six; served min of three hundred and two hundred fifty-six equals two hundred fifty-six. Fare four hundred, variable cost one hundred twenty, three hundred thirty operating days. Daily contribution seventy-one thousand six hundred eighty; annual about twenty-three point seven million Hong Kong dollars. If K binds, marketing to lift share does not raise served demand. OHKF three hundred fifty billion is value-added projection only, not SOM. Classroom only. Sandbox is not Sandbox X. No invented corridor capacity.</desc>
+  <desc id="y5-desc">Classroom funnel to contribution. Relevant trips twenty thousand per day; eligible ten percent gives SAM two thousand; choice share fifteen percent gives potential demand three hundred; reliable capacity two hundred fifty-six; served min of three hundred and two hundred fifty-six equals two hundred fifty-six. Fare four hundred, variable cost one hundred twenty, three hundred thirty operating days. Daily contribution seventy-one thousand six hundred eighty; annual about twenty-three point seven million Hong Kong dollars. If K binds, marketing to lift share does not raise served demand. OHKF three hundred fifty billion is value-added projection only, not SOM. Classroom only.</desc>
   <rect x="12" y="12" width="696" height="396" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Funnel → served 256/day → contrib ≈ HK$23.7M/yr</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">fare 400 · v 120 · 330 days (classroom · not current corridor data)</text>
@@ -248,17 +251,17 @@ Fixed cost and investment remain to be covered. Excludes financing, tax, and dem
   <text x="93" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Trips</text>
   <text x="93" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">20,000</text>
   <text x="93" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#5f5f5f">/day</text>
-  <text x="168" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#9a9488">→</text>
+  <text x="168" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#6b6558">→</text>
   <rect x="182" y="68" width="130" height="88" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="247" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">SAM</text>
   <text x="247" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">2,000</text>
   <text x="247" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#5f5f5f">10% eligible</text>
-  <text x="322" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#9a9488">→</text>
+  <text x="322" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#6b6558">→</text>
   <rect x="336" y="68" width="130" height="88" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="401" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">D_pot</text>
   <text x="401" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">300</text>
   <text x="401" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#5f5f5f">×15% share</text>
-  <text x="476" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#9a9488">→</text>
+  <text x="476" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#6b6558">→</text>
   <rect x="490" y="68" width="202" height="88" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="591" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">D_served</text>
   <text x="591" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">256</text>
@@ -274,7 +277,7 @@ Fixed cost and investment remain to be covered. Excludes financing, tax, and dem
   <rect x="60" y="292" width="600" height="40" rx="8" fill="#003366"/>
   <text x="360" y="318" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">If K binds, marketing to lift s does not raise D_served — diagnose the lever</text>
   <rect x="60" y="348" width="600" height="40" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="374" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">OHKF HK$350bn = VA only ≠ SOM · no invented corridor K · Sandbox ≠ X</text>
+  <text x="360" y="374" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">OHKF HK$350bn = value added only ≠ SOM · classroom capacity, not CAD-published</text>
 </svg>
 
 </figure>
@@ -314,7 +317,7 @@ Funnels invite laundry-list barriers. **UAM market-study constraints** must map 
   <rect x="572" y="74" width="120" height="70" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="632" y="112" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Probability</text>
 
-  <text x="360" y="170" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#9a9488">examples (primary channel)</text>
+  <text x="360" y="170" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">examples (primary channel)</text>
 
   <rect x="28" y="184" width="210" height="44" rx="5" fill="#ffffff" stroke="#d9d4c7"/>
   <text x="133" y="211" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Weather → serviceable K</text>
@@ -341,7 +344,12 @@ NASA-sponsored UAM market work examined **interacting** constraints rather than 
 - public perception and community acceptance; and  
 - high near-term service cost and other economic constraints.  
 
-**Classroom lesson:** each constraint may affect demand, capacity, price, cost, timing, or probability of launch through a **different channel**.
+### One channel per constraint
+
+- **Classroom lesson:** each constraint may affect demand, capacity, price, cost, timing, or probability of launch through a **different channel**.
+- Avoid multiplying arbitrary independent “haircuts” when the same effect is already reflected elsewhere.
+- For example, weather should not reduce both operating days **and** revenue again unless the channels are distinct.
+- Cap. 448G permission timing belongs in launch date or probability (Week 7); it is not a second haircut on top of an already permission-conditioned $SAM$.
 
 []{#t09-uam-constraints}
 
@@ -354,9 +362,9 @@ NASA-sponsored UAM market work examined **interacting** constraints rather than 
 | Technology maturity | Cost, payload, range, and downtime |
 | Competition | Price and operator choice share |
 
-Avoid multiplying arbitrary independent “haircuts” when the same effect is already reflected elsewhere. For example, weather should not reduce both operating days **and** revenue again unless the channels are distinct. Cap. 448G permission timing belongs in launch date or probability (Week 7); it is not a second haircut on top of an already permission-conditioned $SAM$.
+### Acceptance scenario with a capacity cap
 
-**Base assumptions (illustrative):** $D_{\mathrm{pot}} = 300$ passenger-trips/day; fare HK\$400; 365 calendar days.
+**Base assumptions (illustrative):** $D_{\mathrm{pot}} = 300$ passenger-trips/day; fare HK\$400; 365 calendar days. Technology and compliance costs enter the **cost** model rather than another revenue haircut.
 
 []{#t09-constraint-treatment}
 
@@ -368,14 +376,12 @@ Avoid multiplying arbitrary independent “haircuts” when the same effect is a
 | Serviceable days | 330/year |
 | Annual revenue | $256 \times 400 \times 330$ = **HK\$33.8M** |
 
-Technology and compliance costs enter the **cost** model rather than another revenue haircut.
-
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-accept-k-svg" aria-labelledby="w09-accept-k-svg-title">
-<p class="wdiag-cap" id="w09-accept-k-svg-title"><strong>Accept 90% → 270 but K=256 binds → HK$33.8M</strong> — Classroom: <em>D</em><sub>pot</sub>=300; acceptance 90% → adjusted demand <strong>270</strong>; reliable <em>K</em>=<strong>256</strong> (week notes) → served min{270,256}=<strong>256</strong>. Fare HK$400; 330 days → annual revenue <strong>HK$33.8M</strong>. Acceptance haircut does <strong>not</strong> raise served trips when <em>K</em> binds. ≠ <code>#w09-channels-svg</code> (channel map) / <code>#w09-funnel-contrib-svg</code> (base funnel)</p>
+<p class="wdiag-cap" id="w09-accept-k-svg-title"><strong>Accept 90% → 270 but K=256 binds → HK$33.8M</strong> — Classroom: <em>D</em><sub>pot</sub>=300; acceptance 90% → adjusted demand <strong>270</strong>; reliable <em>K</em>=<strong>256</strong> (§2 worked table) → served min{270,256}=<strong>256</strong>. Fare HK$400; 330 days → annual revenue <strong>HK$33.8M</strong>. Acceptance haircut does <strong>not</strong> raise served trips when <em>K</em> binds.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="b3-title b3-desc">
   <title id="b3-title">Acceptance ninety percent yields two hundred seventy demand but capacity two hundred fifty-six binds; annual revenue thirty-three point eight million</title>
-  <desc id="b3-desc">Classroom constraint treatment. Potential demand three hundred passenger-trips per day. Acceptance scenario ninety percent of potential yields adjusted demand two hundred seventy. Reliable capacity K equals two hundred fifty-six trips per day from the week notes. Served trips equal min of two hundred seventy and two hundred fifty-six equals two hundred fifty-six. Annual revenue two hundred fifty-six times four hundred Hong Kong dollars times three hundred thirty days equals thirty-three point eight million. Acceptance haircut does not raise served trips when capacity binds. Do not invent corridor capacity. Distinct from channels concept and funnel contribution SVGs. Sandbox is not Sandbox X.</desc>
+  <desc id="b3-desc">Classroom constraint treatment. Potential demand three hundred passenger-trips per day. Acceptance scenario ninety percent of potential yields adjusted demand two hundred seventy. Reliable capacity K equals two hundred fifty-six trips per day from the section 2 worked table. Served trips equal min of two hundred seventy and two hundred fifty-six equals two hundred fifty-six. Annual revenue two hundred fifty-six times four hundred Hong Kong dollars times three hundred thirty days equals thirty-three point eight million. Acceptance haircut does not raise served trips when capacity binds.</desc>
   <rect x="12" y="12" width="696" height="376" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Accept 90% → 270 but K=256 binds → HK$33.8M</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Classroom · D_pot=300 · fare HK$400 · 330 serviceable days</text>
@@ -384,19 +390,19 @@ Technology and compliance costs enter the **cost** model rather than another rev
   <text x="105" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">90% of potential</text>
   <text x="105" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#003366">270</text>
   <text x="105" y="170" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#5f5f5f">adjusted demand</text>
-  <text x="198" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#C5A572">→</text>
+  <text x="198" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#7a5c1e">→</text>
   <rect x="216" y="68" width="155" height="120" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="293" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Reliable K</text>
-  <text x="293" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">from week notes</text>
+  <text x="293" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">from §2 table</text>
   <text x="293" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#003366">256</text>
   <text x="293" y="170" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#5f5f5f">trips/day</text>
-  <text x="386" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#C5A572">→</text>
+  <text x="386" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#7a5c1e">→</text>
   <rect x="404" y="68" width="155" height="120" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="481" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Served</text>
   <text x="481" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">min{270, 256}</text>
   <text x="481" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#003366">256</text>
   <text x="481" y="170" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#5f5f5f">K still binds</text>
-  <text x="574" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#C5A572">→</text>
+  <text x="574" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#7a5c1e">→</text>
   <rect x="592" y="68" width="100" height="120" rx="8" fill="#003366"/>
   <text x="642" y="110" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#C5A572">Annual</text>
   <text x="642" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">HK$33.8M</text>
@@ -407,13 +413,13 @@ Technology and compliance costs enter the **cost** model rather than another rev
   <rect x="60" y="278" width="600" height="40" rx="8" fill="#003366"/>
   <text x="360" y="304" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Map acceptance → choice; capacity → K — one channel each</text>
   <rect x="60" y="334" width="600" height="28" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">≠ #w09-channels-svg / #w09-funnel-contrib-svg · no invented K · Sandbox ≠ X</text>
+  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Tech and compliance costs → cost model, not another revenue haircut</text>
 </svg>
 
 </figure>
 ```
 
-**Connecting idea.** A one-line “apply five NASA barriers × 0.8 each” spreadsheet is not analysis — it is double counting dressed as diligence. Map each barrier once, name the channel, and show the arithmetic.
+**Connecting idea.** A one-line “apply five NASA barriers × 0.8 each” calculation is not analysis — it is double counting dressed as diligence. Map each barrier once, name the channel, and show the arithmetic.
 
 ---
 
@@ -423,13 +429,18 @@ Even a clean funnel is uncertain. **Scenarios and expected value** (and [**Monte
 
 **Uncertainty** means you cannot know key inputs and outcomes exactly when you decide: demand and [**willingness to pay (WTP)**](glossary.qmd#wtp); approval timing and operating conditions; weather and reliable capacity; technology and maintenance; public acceptance and competition; prices, costs, and financing.
 
-Use a base case, a downside and an upside, sensitivity checks, and probability ranges where the data support them. Not every uncertainty can be measured or hedged.
+- Use a base case, a downside and an upside, sensitivity checks, and probability ranges where the data support them.
+- Not every uncertainty can be measured or hedged.
 
 ### Monte Carlo (concept)
 
-A [**Monte Carlo**](glossary.qmd#monte-carlo) run draws uncertain inputs many times from chosen distributions and recalculates the model. You get a **distribution** (range) of outcomes, not one forecast. Results depend on the distributions, correlations, model structure, and data quality. Correlated inputs matter — weather may hit capacity, demand, price, and cost together. Useful outputs include median [**NPV**](glossary.qmd#npv), downside percentiles, the chance of a cash shortfall, and the main risk drivers.
+A [**Monte Carlo**](glossary.qmd#monte-carlo) run draws uncertain inputs many times from chosen distributions and recalculates the model.
 
-**Simulation does not make weak assumptions accurate; it makes their implications visible.**
+- You get a **distribution** (range) of outcomes, not one forecast.
+- Results depend on the distributions, correlations, model structure, and data quality.
+- Correlated inputs matter — weather may hit capacity, demand, price, and cost together.
+- Useful outputs include median [**NPV**](glossary.qmd#npv), downside percentiles, the chance of a cash shortfall, and the main risk drivers.
+- **Simulation does not make weak assumptions accurate; it makes their implications visible.**
 
 ### Expected value and downside risk
 
@@ -441,6 +452,11 @@ E[\Pi]
 &= \sum_{s} \Pr(s)\, \Pi_{s}
 \end{aligned}
 $$
+
+- Expected value is the probability-weighted average across scenarios.
+- It does **not** show how bad the downside can be, or whether the firm has enough cash to survive it.
+- Also check the chance of loss, the worst credible cash shortfall, and a downside percentile (for example the 10th).
+- Cash reserves depend on timing, financing access, risk tolerance, and recovery plans — not expected value alone.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-uncertainty-svg" aria-labelledby="w09-uncertainty-svg-title">
@@ -475,7 +491,7 @@ $$
 </figure>
 ```
 
-Expected value is the probability-weighted average across scenarios. It does **not** show how bad the downside can be, or whether the firm has enough cash to survive it. Also check the chance of loss, the worst credible cash shortfall, and a downside percentile (for example the 10th). Cash reserves depend on timing, financing access, risk tolerance, and recovery plans — not expected value alone.
+### Three-scenario example
 
 **Assumption (illustrative):** annual cost = HK\$5M.
 
@@ -491,10 +507,10 @@ Expected revenue = $0.2(10)+0.5(8)+0.3(4)$ = **HK\$7.2M**. Expected profit = **H
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-scenario-ev-svg" aria-labelledby="w09-scenario-ev-svg-title">
-<p class="wdiag-cap" id="w09-scenario-ev-svg-title"><strong>Scenario EV · E[Π] HK$2.2M · Pr(loss) 30%</strong> — Classroom: annual cost <strong>HK$5M</strong>. Strong 20% (rev 10M / Π 5M); Base 50% (8M / 3M); Weak 30% (4M / −1M). E[rev] <strong>HK$7.2M</strong>; E[Π] <strong>HK$2.2M</strong>; Pr(loss) <strong>30%</strong>. Positive expected profit can coexist with material loss probability — check downside cash. ≠ <code>#w09-uncertainty-svg</code> (concept)</p>
+<p class="wdiag-cap" id="w09-scenario-ev-svg-title"><strong>Scenario EV · E[Π] HK$2.2M · Pr(loss) 30%</strong> — Classroom: annual cost <strong>HK$5M</strong>. Strong 20% (rev 10M / Π 5M); Base 50% (8M / 3M); Weak 30% (4M / −1M). E[rev] <strong>HK$7.2M</strong>; E[Π] <strong>HK$2.2M</strong>; Pr(loss) <strong>30%</strong>. Positive expected profit can coexist with material loss probability — check downside cash.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 420" role="img" aria-labelledby="a4-title a4-desc">
   <title id="a4-title">Scenario expected profit two point two million with thirty percent probability of loss</title>
-  <desc id="a4-desc">Classroom scenario expected value. Annual cost five million Hong Kong dollars. Strong twenty percent: revenue ten million, profit five million. Base fifty percent: revenue eight million, profit three million. Weak thirty percent: revenue four million, profit minus one million. Expected revenue seven point two million; expected profit two point two million; probability of loss thirty percent. Positive expected profit can coexist with material loss probability. OHKF three hundred fifty billion is value-added projection only. Sandbox is not Sandbox X. Distinct from the uncertainty concept SVG.</desc>
+  <desc id="a4-desc">Classroom scenario expected value. Annual cost five million Hong Kong dollars. Strong twenty percent: revenue ten million, profit five million. Base fifty percent: revenue eight million, profit three million. Weak thirty percent: revenue four million, profit minus one million. Expected revenue seven point two million; expected profit two point two million; probability of loss thirty percent. Positive expected profit can coexist with material loss probability. OHKF three hundred fifty billion is value-added projection only.</desc>
   <rect x="12" y="12" width="696" height="396" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="32" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Scenario EV · E[Π] HK$2.2M · Pr(loss) 30%</text>
   <text x="360" y="50" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Annual cost HK$5M (classroom)</text>
@@ -524,7 +540,7 @@ Expected revenue = $0.2(10)+0.5(8)+0.3(4)$ = **HK\$7.2M**. Expected profit = **H
   <text x="520" y="288" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Pr(loss) = 30%</text>
   <rect x="60" y="318" width="600" height="64" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="342" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Positive E[Π] can coexist with material Pr(loss) — check downside cash</text>
-  <text x="360" y="364" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">≠ #w09-uncertainty-svg · OHKF 350bn = VA only · Sandbox ≠ X</text>
+  <text x="360" y="364" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Expected value does not show how bad the downside can be</text>
 </svg>
 
 </figure>
@@ -544,8 +560,7 @@ Keep the attribution strict:
 - **Value added** measures the contribution of labour and capital after subtracting intermediate inputs — it should **not** be added directly to market revenue estimates.  
 - Geography is **Hong Kong only** in the quoted figure; do not merge it with Mainland **规模** (scale) totals ([Glossary](glossary.qmd)).  
 - Possible benefit themes include productivity, logistics, public-service performance, employment, research, finance, insurance, legal, and professional services — still subject to evidence and distribution.  
-
-**Distribution matters:** who gains access; who receives employment and business opportunities; who bears noise, privacy, safety, land-use, or fiscal costs?
+- **Distribution matters:** who gains access; who receives employment and business opportunities; who bears noise, privacy, safety, land-use, or fiscal costs?
 
 **Connecting idea.** Treating HK\$350bn as “the market” for a single operator’s SOM is a category error: value added ≠ revenue ≠ obtainable demand. Cite OHKF for the projection; size your use case with the funnel in §2.
 
@@ -563,7 +578,7 @@ Keep the attribution strict:
   <text x="360" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#ffffff">OHKF ≈ HK$350bn</text>
   <text x="360" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#ffffff">value added · 2050 projection</text>
 
-  <text x="360" y="172" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#C5A572">≠</text>
+  <text x="360" y="172" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#7a5c1e">≠</text>
 
   <rect x="36" y="188" width="150" height="56" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="111" y="214" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Government</text>
@@ -596,7 +611,12 @@ Attribution discipline clears the projection. [**Hedonic valuation**](glossary.q
 
 ## 6. Hedonic valuation (illustrative tool)
 
-Hedonic analysis estimates how observable attributes are linked to market prices while controlling for other factors. For housing, attributes may include size, age, location, transport access, schools, amenities, and environmental conditions such as noise. A credible study needs many comparable transactions and a way to separate noise effects from other site characteristics. A simple difference between two homes does **not** establish the causal value of noise. Property-price effects show how noise and access get **capitalized** into house prices (built into what buyers pay) — not every health, annoyance, productivity, or distributional effect.
+Hedonic analysis estimates how observable attributes are linked to market prices while controlling for other factors.
+
+- For housing, attributes may include size, age, location, transport access, schools, amenities, and environmental conditions such as noise.
+- A credible study needs many comparable transactions and a way to separate noise effects from other site characteristics.
+- A simple difference between two homes does **not** establish the causal value of noise.
+- Property-price effects show how noise and access get **capitalized** into house prices (built into what buyers pay) — not every health, annoyance, productivity, or distributional effect.
 
 ### Illustrative specification
 
@@ -615,6 +635,8 @@ $$
 
 **Classroom use:** inform benefit-cost analysis and mitigation — do not decide community acceptance by property value alone.
 
+### Classroom scenarios
+
 **Assumption (illustrative):** baseline apartment value = HK\$8M. Percentages below are **hypothetical**, not estimates for drone noise in Hong Kong.
 
 | Scenario | Assumed effects | Implied value |
@@ -631,7 +653,7 @@ The arithmetic illustrates competing effects. Actual coefficients require local 
 <p class="wdiag-cap" id="w09-hedonic-svg-title"><strong>Hedonic dial — noise vs access on HK$8M</strong> — classroom scenarios only: higher noise / limited access (−4% / 0%) → <strong>HK$7.68M</strong>; lower noise / useful access (−1% / +3%) → <strong>HK$8.16M</strong>. Percentages are <strong>hypothetical dials</strong>, not Hong Kong drone-noise coefficients. Property capitalization ≠ full social cost. Do <strong>not</strong> transfer aviation-noise β mechanically to drone / eVTOL</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="r5-title r5-desc">
   <title id="r5-title">Hedonic dial: noise versus access on an HK dollar 8 million baseline</title>
-  <desc id="r5-desc">Illustrative hedonic scenarios on a Hong Kong dollar 8 million baseline apartment. Higher noise and limited access: noise minus 4 percent, access 0 percent, implies 7.68 million. Lower noise and useful access: noise minus 1 percent, access plus 3 percent, implies 8.16 million. Percentages are hypothetical classroom dials, not Hong Kong drone-noise coefficients. Do not transfer aviation-noise beta mechanically to drone or eVTOL operations. Sandbox is not Sandbox X.</desc>
+  <desc id="r5-desc">Illustrative hedonic scenarios on a Hong Kong dollar 8 million baseline apartment. Higher noise and limited access: noise minus 4 percent, access 0 percent, implies 7.68 million. Lower noise and useful access: noise minus 1 percent, access plus 3 percent, implies 8.16 million. Percentages are hypothetical classroom dials, not Hong Kong drone-noise coefficients. Do not transfer aviation-noise beta mechanically to drone or eVTOL operations.</desc>
   <rect x="12" y="12" width="696" height="336" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Hedonic dial · noise vs access on HK$8M</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">ln(P) = α + βN + γA + δX + ε · classroom % only</text>
@@ -649,7 +671,7 @@ The arithmetic illustrates competing effects. Actual coefficients require local 
   <text x="360" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Competing effects · capitalization ≠ full social cost</text>
   <text x="360" y="268" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#C5A572">Hypothetical % · not HK drone / eVTOL β</text>
   <rect x="60" y="294" width="600" height="36" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="318" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Do not transfer aviation-noise β · Sandbox ≠ Sandbox X</text>
+  <text x="360" y="318" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Do not transfer aviation-noise β mechanically to drone / eVTOL</text>
 </svg>
 
 </figure>
@@ -671,13 +693,19 @@ A social-impact assessment should ask who receives each benefit and who bears ea
 | **Public finance** | Subsidies, infrastructure spending, availability payments, alternative uses of public funds |
 | **Public services** | Emergency response and medical logistics may create broad benefits — evaluate against alternative delivery methods |
 
-ESG reporting can support transparency, but a project should define **measurable outcomes** rather than assume that an EMS label guarantees equity. Hong Kong’s dense urban setting makes access, noise exposure, land use, existing public transport, and distribution especially important. Different GBA cities may differ in trip patterns, industry structure, land availability, public-service needs, and regulation. A common evaluation framework can compare safety, time savings, emissions, noise, accessibility, employment, fiscal cost, and distribution across stakeholder groups — without ranking places through broad unsupported claims. Keep **Sandbox ≠ Sandbox X** when citing trial evidence; do not claim cross-boundary corridors as day-to-day service.
+### Measurable outcomes, not labels
+
+- ESG (environmental, social and governance) reporting can support transparency, but a project should define **measurable outcomes** rather than assume that an emergency medical services (EMS) label guarantees equity.
+- Hong Kong’s dense urban setting makes access, noise exposure, land use, existing public transport, and distribution especially important.
+- Different Greater Bay Area (GBA) cities may differ in trip patterns, industry structure, land availability, public-service needs, and regulation.
+- A common evaluation framework can compare safety, time savings, emissions, noise, accessibility, employment, fiscal cost, and distribution across stakeholder groups — without ranking places through broad unsupported claims.
+- Keep **Sandbox ≠ Sandbox X** when citing trial evidence; do not claim cross-boundary corridors as day-to-day service.
 
 **Connecting idea.** Week 8’s public-service priority rules and Week 6’s availability payments already encode distributional choices. Equity analysis makes those choices explicit: who is protected, who pays, and what mitigation buys.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-equity-svg" aria-labelledby="w09-equity-svg-title">
-<p class="wdiag-cap" id="w09-equity-svg-title"><strong>Who gains and who bears costs?</strong> — screen access, exposure, opportunity, public finance, and public services. Ask who receives each benefit and who bears each cost. An <strong>EMS label does not guarantee equity</strong> — define measurable outcomes. Week 6 availability payments and Week 8 public-service priority already encode distributional choices.</p>
+<p class="wdiag-cap" id="w09-equity-svg-title"><strong>Who gains and who bears costs?</strong> — screen access, exposure, opportunity, public finance, and public services. Ask who receives each benefit and who bears each cost. An <strong>emergency medical services (EMS) label does not guarantee equity</strong> — define measurable outcomes. Week 6 availability payments and Week 8 public-service priority already encode distributional choices.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="i4-title i4-desc">
   <title id="i4-title">Who gains and who bears costs?</title>
   <desc id="i4-desc">Five equity dimensions for social-impact assessment: access; exposure; opportunity; public finance; public services. Ask who receives each benefit and who bears each cost. An EMS label does not guarantee equitable outcomes — define measurable outcomes. Week 8 public-service priority and Week 6 availability payments already encode distributional choices.</desc>
@@ -724,7 +752,7 @@ Pieces need one screen. The **integrated dashboard** and tool map walk definitio
 
 ## 8. Integrated dashboard (classroom)
 
-**Slide exercise — market, risk, and social impact:** in a group using the spreadsheet template, define relevant trips, eligibility, choice share, and reliable capacity. Calculate served demand, revenue, variable cost, and contribution. Vary at least three uncertain inputs; report expected profit and the probability of loss. Name one benefit and one cost for each major stakeholder group, then test a mitigation and say who pays. The class format is 15 minutes plus 5 minutes of discussion.
+**Slide exercise — market, risk, and social impact:** in a group, work from the tables on this page — no spreadsheet is needed. Start from the §2 worked funnel and contribution tables (20,000 trips/day, 10% eligible, 15% choice share, reliable capacity 256, fare HK\$400, variable cost HK\$120, 330 days). Change at least three inputs — for example eligibility, choice share, and reliable capacity — and recalculate served demand, revenue, variable cost, and contribution. Use the §4 three-scenario table (annual cost HK\$5M) to report expected profit and the probability of loss. Using the §7 table, name one benefit and one cost for each major stakeholder group, then test a mitigation and say who pays. Record your answers under the five headings below. The class format is 15 minutes plus 5 minutes of discussion.
 
 | Section | Inputs and outputs |
 |---------|-------------------|
@@ -741,7 +769,7 @@ Do not use unexplained barrier toggles. Each scenario assumption should change a
 <p class="wdiag-cap" id="w09-dashboard-svg-title"><strong>Five-panel dashboard</strong> — Market (trips · <em>e</em> · <em>s</em>) · Capacity (flights · seats · days → reliable <em>K</em>) · Economics (<em>p</em> · <em>v</em> · fixed · Π<sub>var</sub>) · Uncertainty (ranges · correlations · E[Π] and Pr(Π &lt; 0)) · Social (benefits · costs · groups · who pays). Each scenario must change a <strong>named</strong> input — no unexplained barrier toggles. OHKF <strong>HK$350bn</strong> = think-tank industry <strong>value-added</strong> only (not SOM / revenue / GDP / gov target)</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="s5-title s5-desc">
   <title id="s5-title">Five-panel integrated dashboard: market, capacity, economics, uncertainty, social</title>
-  <desc id="s5-desc">Classroom integrated dashboard with five linked panels. Market: relevant trips, eligibility e, choice share s. Capacity: flights, capacity per flight, serviceable days to reliable K. Economics: price p, variable cost v, fixed cost, contribution. Uncertainty: ranges, distributions, correlations, expected profit and probability of loss. Social impact: benefits, costs, affected groups, mitigation and who pays. Each scenario must change a named model input. OHKF Hong Kong dollar 350 billion is think-tank industry value-added only. Do not invent corridor capacity. Sandbox is not Sandbox X.</desc>
+  <desc id="s5-desc">Classroom integrated dashboard with five linked panels. Market: relevant trips, eligibility e, choice share s. Capacity: flights, capacity per flight, serviceable days to reliable K. Economics: price p, variable cost v, fixed cost, contribution. Uncertainty: ranges, distributions, correlations, expected profit and probability of loss. Social impact: benefits, costs, affected groups, mitigation and who pays. Each scenario must change a named model input. OHKF Hong Kong dollar 350 billion is think-tank industry value-added only.</desc>
   <rect x="12" y="12" width="696" height="336" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Five-panel dashboard</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Each scenario changes a named input</text>
@@ -773,9 +801,9 @@ Do not use unexplained barrier toggles. Each scenario assumption should change a
   <rect x="60" y="206" width="600" height="40" rx="8" fill="#003366"/>
   <text x="360" y="232" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">No unexplained barrier toggles · name the input you change</text>
   <rect x="60" y="262" width="600" height="32" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="360" y="284" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">OHKF HK$350bn = value-added only · not SOM / revenue / GDP</text>
+  <text x="360" y="284" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">OHKF HK$350bn = value added only · not SOM / revenue / GDP</text>
   <rect x="60" y="308" width="600" height="26" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="326" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">No invented corridor K · Sandbox ≠ Sandbox X</text>
+  <text x="360" y="326" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Classroom figures are illustrative — not CAD-published capacity</text>
 </svg>
 
 </figure>
@@ -785,7 +813,7 @@ Do not use unexplained barrier toggles. Each scenario assumption should change a
 
 | Step | Ask | Output |
 |------|-----|--------|
-| 1 | Service, OD, customer, period defined? | Decision scope (not “all airport trips”) |
+| 1 | Service, origin–destination, customer, period defined? | Decision scope (not “all airport trips”) |
 | 2 | What is $TAM$, $e$, $SAM$, $s$, $K$? | Funnel with capacity screen |
 | 3 | $D_{\mathrm{served}}$, $R_{\mathrm{day}}$, $\Pi_{\mathrm{var}}$? | Contribution screen (not NPV alone) |
 | 4 | Each UAM constraint → which channel? | No double-counted haircuts |
@@ -794,13 +822,13 @@ Do not use unexplained barrier toggles. Each scenario assumption should change a
 | 7 | Hedonic $\beta$ local and identified — or scenario only? | Property-value tool limits |
 | 8 | Access / exposure / opportunity / fiscal / public service? | Distribution table |
 | 9 | Mitigation cost and who pays? | Equity-aware design change |
-| 10 | Sandbox ≠ Sandbox X; no invented corridor capacity; classroom figures labeled illustrative | Fact discipline |
+| 10 | Sandbox ≠ Sandbox X; no invented capacity; illustrative figures labelled | Fact discipline |
 
 ---
 
-Pull the thread. Separate commercial from social value. Size the funnel with capacity. Map one channel per barrier. Use expected value. Attribute OHKF correctly. Apply hedonics and equity with care. Then refuse HK$350bn as your SAM.
-
 ## 9. Putting Week 9 together
+
+Pull the thread. Separate commercial from social value. Size the funnel with capacity. Map one channel per barrier. Use expected value. Attribute OHKF correctly. Apply hedonics and equity with care. Then refuse HK$350bn as your SAM.
 
 - Market size must be defined by service, corridor, customer, period, choice behaviour, and reliable capacity. **Revenue, contribution, profit, value added, and social benefit are different concepts.**
 - Put constraints into explicit demand, capacity, price, cost, timing, or probability channels without double counting. Expected value helps, but decision-makers also need downside cash needs and key risk drivers.
@@ -824,7 +852,7 @@ For sourced programme figures and status, use [Key numbers](key-figures.qmd) and
 
 ### Study checklist {#study-checklist}
 
-1. Define a use case with service, OD, customer, and period — refuse “all trips to the airport” without relevance.  
+1. Define a use case with service, origin–destination (OD) pair, customer, and period — refuse “all trips to the airport” without relevance.  
 2. Compute $SAM$, $D_{\mathrm{pot}}$, and $D_{\mathrm{served}}$ with an explicit $K$.  
 3. Separate revenue, contribution, profit, value added, and social benefit.  
 4. Map six UAM constraint themes to model channels; show one double-counting trap.  
@@ -836,6 +864,14 @@ For sourced programme figures and status, use [Key numbers](key-figures.qmd) and
 10. Keep **Sandbox ≠ Sandbox X**; no invented corridor capacity; no mechanical transfer of aviation-noise coefficients to HK drones.  
 11. Connect Week 4 choice share and Week 8 capacity / $CF_{t}$ to this week’s funnel and downside view.  
 12. Name one mitigation and who pays for it.
+
+### Looking ahead to Week 10
+
+Week 10 turns to **sustainability challenges in urban air operations**. We connect carbon, noise, and cleaner-technology cost to the social costs named this week — with measurable environmental metrics and abatement costs.
+
+- **Preview question:** which environmental cost should the operator own first — and how do you measure it?
+
+Continue: [Week 10](week-10.qmd) · [Course overview](overview.qmd).
 
 ---
 
@@ -852,7 +888,7 @@ Private practice after the Study checklist. Choose one option, tap **Check answe
 ## Readings {#readings}
 
 - **Course links:** [Week 8](week-08.qmd) · [Week 4](week-04.qmd) · [Key numbers](key-figures.qmd) · [Official status](tracker.qmd) · [Glossary](glossary.qmd).  
-- **Class outline:** [week09-impact.pdf](slides/week09-impact.pdf). This week page is the main notes; the PDF is the shorter class outline. Assessment logistics stay on the teaching platform; the PDF also carries the Week 9 assignment brief used in class.
+- **Class notes and slides:** this week page is the main notes, and **Present lesson** (top of the page) shows it as slides. Course logistics stay on the teaching platform.
 
 ### Main references
 
@@ -875,14 +911,6 @@ Private practice after the Study checklist. Choose one option, tap **Check answe
 **Official**
 
 - [EASA. *Full Report – Study on the societal acceptance of Urban Air Mobility in Europe*. European Union Aviation Safety Agency (publication date not shown on landing page).](https://www.easa.europa.eu/en/full-report-study-societal-acceptance-urban-air-mobility-europe) — n.d. — Public acceptance, noise and safety concerns from the EU survey. *Also listed in [Week 4](week-04.qmd).*
-
-### Looking ahead to Week 10
-
-Week 10 turns to **sustainability challenges in urban air operations**. We connect carbon, noise, and cleaner-technology cost to the social costs named this week — with measurable environmental metrics and abatement costs.
-
-**Preview question:** which environmental cost should the operator own first — and how do you measure it?
-
-Continue: [Week 10](week-10.qmd) · [Course overview](overview.qmd).
 
 ---
 

@@ -3891,10 +3891,10 @@ Open in [Week 9 notes](week-09.qmd#w09-funnel-svg).
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-funnel-svg" aria-labelledby="w09-funnel-svg-title">
-<p class="wdiag-cap" id="w09-funnel-svg-title"><strong>Sizing funnel — TAM to served demand</strong> — TAM × eligibility e → SAM; × choice share s → D_pot; D_served = min{{D_pot, K}}. OHKF <strong>HK$350bn</strong> is a think-tank Hong Kong <strong>industry value-added</strong> projection by 2050 — <strong>not</strong> SOM, not operator revenue, not a government target. Classroom funnel numbers are illustrative</p>
+<p class="wdiag-cap" id="w09-funnel-svg-title"><strong>Sizing funnel — TAM to served demand</strong> — TAM × eligibility e → SAM; × choice share s → D_pot; D_served = min{D_pot, K}. OHKF <strong>HK$350bn</strong> is a think-tank Hong Kong <strong>industry value-added</strong> projection by 2050 — <strong>not</strong> SOM, not operator revenue, not a government target. Classroom funnel numbers are illustrative</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="g1-title g1-desc">
   <title id="g1-title">Sizing funnel — TAM to served demand</title>
-  <desc id="g1-desc">Week 9 sizing funnel. Total addressable market times eligibility share gives serviceable available market. Times choice share gives potential demand. Served demand equals the minimum of potential demand and reliable capacity K. OHKF HK$350 billion is a think-tank Hong Kong industry value-added projection by 2050 — not serviceable obtainable market. Classroom funnel numbers are illustrative. Sandbox selection is not market share.</desc>
+  <desc id="g1-desc">Week 9 sizing funnel. Total addressable market times eligibility share gives serviceable available market. Times choice share gives potential demand. Served demand equals the minimum of potential demand and reliable capacity K. OHKF HK$350 billion is a think-tank Hong Kong industry value-added projection by 2050 — not serviceable obtainable market. Classroom funnel numbers are illustrative.</desc>
   <rect x="12" y="12" width="696" height="346" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Sizing funnel — TAM to served demand</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Name the intermediates · classroom numbers are illustrative</text>
@@ -3902,12 +3902,12 @@ Open in [Week 9 notes](week-09.qmd#w09-funnel-svg).
   <rect x="120" y="68" width="480" height="40" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">TAM  →  × eligibility e  →  SAM</text>
 
-  <text x="360" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#9a9488">↓ × choice share s</text>
+  <text x="360" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓ × choice share s</text>
 
   <rect x="160" y="134" width="400" height="40" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="160" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">D_pot = SAM × s</text>
 
-  <text x="360" y="190" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#9a9488">↓ capacity screen</text>
+  <text x="360" y="190" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓ capacity screen</text>
 
   <rect x="120" y="200" width="480" height="48" rx="6" fill="#003366"/>
   <text x="360" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">D_served = min{D_pot, K}</text>
@@ -3928,7 +3928,7 @@ Open in [Week 9 notes](week-09.qmd#w09-funnel-contrib-svg).
 <p class="wdiag-cap" id="w09-funnel-contrib-svg-title"><strong>Funnel → served 256/day → contrib ≈ HK$23.7M/yr</strong> — Classroom (not current corridor data): relevant trips 20,000/day → 10% eligible → <em>SAM</em>=2,000 → 15% share → <em>D</em>_pot=<strong>300</strong>; reliable capacity 80×4×80%=<strong>256</strong> → served min{300,256}=<strong>256</strong>. Fare HK$400; <em>v</em>=HK$120; 330 days → daily contribution <strong>HK$71,680</strong> ≈ annual <strong>HK$23.7M</strong>. If <em>K</em> binds, marketing to lift <em>s</em> does not raise <em>D</em>_served. OHKF <strong>HK$350bn</strong> = think-tank value-added projection only — not SOM / operator revenue</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 420" role="img" aria-labelledby="y5-title y5-desc">
   <title id="y5-title">Funnel to contribution: served two hundred fifty-six passenger-trips per day yields about twenty-three point seven million contribution per year</title>
-  <desc id="y5-desc">Classroom funnel to contribution. Relevant trips twenty thousand per day; eligible ten percent gives SAM two thousand; choice share fifteen percent gives potential demand three hundred; reliable capacity two hundred fifty-six; served min of three hundred and two hundred fifty-six equals two hundred fifty-six. Fare four hundred, variable cost one hundred twenty, three hundred thirty operating days. Daily contribution seventy-one thousand six hundred eighty; annual about twenty-three point seven million Hong Kong dollars. If K binds, marketing to lift share does not raise served demand. OHKF three hundred fifty billion is value-added projection only, not SOM. Classroom only. Sandbox is not Sandbox X. No invented corridor capacity.</desc>
+  <desc id="y5-desc">Classroom funnel to contribution. Relevant trips twenty thousand per day; eligible ten percent gives SAM two thousand; choice share fifteen percent gives potential demand three hundred; reliable capacity two hundred fifty-six; served min of three hundred and two hundred fifty-six equals two hundred fifty-six. Fare four hundred, variable cost one hundred twenty, three hundred thirty operating days. Daily contribution seventy-one thousand six hundred eighty; annual about twenty-three point seven million Hong Kong dollars. If K binds, marketing to lift share does not raise served demand. OHKF three hundred fifty billion is value-added projection only, not SOM. Classroom only.</desc>
   <rect x="12" y="12" width="696" height="396" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Funnel → served 256/day → contrib ≈ HK$23.7M/yr</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">fare 400 · v 120 · 330 days (classroom · not current corridor data)</text>
@@ -3936,17 +3936,17 @@ Open in [Week 9 notes](week-09.qmd#w09-funnel-contrib-svg).
   <text x="93" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Trips</text>
   <text x="93" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">20,000</text>
   <text x="93" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#5f5f5f">/day</text>
-  <text x="168" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#9a9488">→</text>
+  <text x="168" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#6b6558">→</text>
   <rect x="182" y="68" width="130" height="88" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="247" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">SAM</text>
   <text x="247" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">2,000</text>
   <text x="247" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#5f5f5f">10% eligible</text>
-  <text x="322" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#9a9488">→</text>
+  <text x="322" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#6b6558">→</text>
   <rect x="336" y="68" width="130" height="88" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="401" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">D_pot</text>
   <text x="401" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">300</text>
   <text x="401" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#5f5f5f">×15% share</text>
-  <text x="476" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#9a9488">→</text>
+  <text x="476" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#6b6558">→</text>
   <rect x="490" y="68" width="202" height="88" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="591" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">D_served</text>
   <text x="591" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">256</text>
@@ -3962,7 +3962,7 @@ Open in [Week 9 notes](week-09.qmd#w09-funnel-contrib-svg).
   <rect x="60" y="292" width="600" height="40" rx="8" fill="#003366"/>
   <text x="360" y="318" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">If K binds, marketing to lift s does not raise D_served — diagnose the lever</text>
   <rect x="60" y="348" width="600" height="40" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="374" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">OHKF HK$350bn = VA only ≠ SOM · no invented corridor K · Sandbox ≠ X</text>
+  <text x="360" y="374" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">OHKF HK$350bn = value added only ≠ SOM · classroom capacity, not CAD-published</text>
 </svg>
 
 </figure>
@@ -3999,7 +3999,7 @@ Open in [Week 9 notes](week-09.qmd#w09-channels-svg).
   <rect x="572" y="74" width="120" height="70" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="632" y="112" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Probability</text>
 
-  <text x="360" y="170" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#9a9488">examples (primary channel)</text>
+  <text x="360" y="170" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">examples (primary channel)</text>
 
   <rect x="28" y="184" width="210" height="44" rx="5" fill="#ffffff" stroke="#d9d4c7"/>
   <text x="133" y="211" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Weather → serviceable K</text>
@@ -4022,10 +4022,10 @@ Open in [Week 9 notes](week-09.qmd#w09-accept-k-svg).
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-accept-k-svg" aria-labelledby="w09-accept-k-svg-title">
-<p class="wdiag-cap" id="w09-accept-k-svg-title"><strong>Accept 90% → 270 but K=256 binds → HK$33.8M</strong> — Classroom: <em>D</em><sub>pot</sub>=300; acceptance 90% → adjusted demand <strong>270</strong>; reliable <em>K</em>=<strong>256</strong> (week notes) → served min{270,256}=<strong>256</strong>. Fare HK$400; 330 days → annual revenue <strong>HK$33.8M</strong>. Acceptance haircut does <strong>not</strong> raise served trips when <em>K</em> binds. ≠ <code>#w09-channels-svg</code> (channel map) / <code>#w09-funnel-contrib-svg</code> (base funnel)</p>
+<p class="wdiag-cap" id="w09-accept-k-svg-title"><strong>Accept 90% → 270 but K=256 binds → HK$33.8M</strong> — Classroom: <em>D</em><sub>pot</sub>=300; acceptance 90% → adjusted demand <strong>270</strong>; reliable <em>K</em>=<strong>256</strong> (§2 worked table) → served min{270,256}=<strong>256</strong>. Fare HK$400; 330 days → annual revenue <strong>HK$33.8M</strong>. Acceptance haircut does <strong>not</strong> raise served trips when <em>K</em> binds.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="b3-title b3-desc">
   <title id="b3-title">Acceptance ninety percent yields two hundred seventy demand but capacity two hundred fifty-six binds; annual revenue thirty-three point eight million</title>
-  <desc id="b3-desc">Classroom constraint treatment. Potential demand three hundred passenger-trips per day. Acceptance scenario ninety percent of potential yields adjusted demand two hundred seventy. Reliable capacity K equals two hundred fifty-six trips per day from the week notes. Served trips equal min of two hundred seventy and two hundred fifty-six equals two hundred fifty-six. Annual revenue two hundred fifty-six times four hundred Hong Kong dollars times three hundred thirty days equals thirty-three point eight million. Acceptance haircut does not raise served trips when capacity binds. Do not invent corridor capacity. Distinct from channels concept and funnel contribution SVGs. Sandbox is not Sandbox X.</desc>
+  <desc id="b3-desc">Classroom constraint treatment. Potential demand three hundred passenger-trips per day. Acceptance scenario ninety percent of potential yields adjusted demand two hundred seventy. Reliable capacity K equals two hundred fifty-six trips per day from the section 2 worked table. Served trips equal min of two hundred seventy and two hundred fifty-six equals two hundred fifty-six. Annual revenue two hundred fifty-six times four hundred Hong Kong dollars times three hundred thirty days equals thirty-three point eight million. Acceptance haircut does not raise served trips when capacity binds.</desc>
   <rect x="12" y="12" width="696" height="376" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Accept 90% → 270 but K=256 binds → HK$33.8M</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Classroom · D_pot=300 · fare HK$400 · 330 serviceable days</text>
@@ -4034,19 +4034,19 @@ Open in [Week 9 notes](week-09.qmd#w09-accept-k-svg).
   <text x="105" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">90% of potential</text>
   <text x="105" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#003366">270</text>
   <text x="105" y="170" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#5f5f5f">adjusted demand</text>
-  <text x="198" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#C5A572">→</text>
+  <text x="198" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#7a5c1e">→</text>
   <rect x="216" y="68" width="155" height="120" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="293" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Reliable K</text>
-  <text x="293" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">from week notes</text>
+  <text x="293" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">from §2 table</text>
   <text x="293" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#003366">256</text>
   <text x="293" y="170" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#5f5f5f">trips/day</text>
-  <text x="386" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#C5A572">→</text>
+  <text x="386" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#7a5c1e">→</text>
   <rect x="404" y="68" width="155" height="120" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="481" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Served</text>
   <text x="481" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">min{270, 256}</text>
   <text x="481" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#003366">256</text>
   <text x="481" y="170" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#5f5f5f">K still binds</text>
-  <text x="574" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#C5A572">→</text>
+  <text x="574" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#7a5c1e">→</text>
   <rect x="592" y="68" width="100" height="120" rx="8" fill="#003366"/>
   <text x="642" y="110" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#C5A572">Annual</text>
   <text x="642" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">HK$33.8M</text>
@@ -4057,7 +4057,7 @@ Open in [Week 9 notes](week-09.qmd#w09-accept-k-svg).
   <rect x="60" y="278" width="600" height="40" rx="8" fill="#003366"/>
   <text x="360" y="304" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Map acceptance → choice; capacity → K — one channel each</text>
   <rect x="60" y="334" width="600" height="28" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">≠ #w09-channels-svg / #w09-funnel-contrib-svg · no invented K · Sandbox ≠ X</text>
+  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Tech and compliance costs → cost model, not another revenue haircut</text>
 </svg>
 
 </figure>
@@ -4104,10 +4104,10 @@ Open in [Week 9 notes](week-09.qmd#w09-scenario-ev-svg).
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-scenario-ev-svg" aria-labelledby="w09-scenario-ev-svg-title">
-<p class="wdiag-cap" id="w09-scenario-ev-svg-title"><strong>Scenario EV · E[Π] HK$2.2M · Pr(loss) 30%</strong> — Classroom: annual cost <strong>HK$5M</strong>. Strong 20% (rev 10M / Π 5M); Base 50% (8M / 3M); Weak 30% (4M / −1M). E[rev] <strong>HK$7.2M</strong>; E[Π] <strong>HK$2.2M</strong>; Pr(loss) <strong>30%</strong>. Positive expected profit can coexist with material loss probability — check downside cash. ≠ <code>#w09-uncertainty-svg</code> (concept)</p>
+<p class="wdiag-cap" id="w09-scenario-ev-svg-title"><strong>Scenario EV · E[Π] HK$2.2M · Pr(loss) 30%</strong> — Classroom: annual cost <strong>HK$5M</strong>. Strong 20% (rev 10M / Π 5M); Base 50% (8M / 3M); Weak 30% (4M / −1M). E[rev] <strong>HK$7.2M</strong>; E[Π] <strong>HK$2.2M</strong>; Pr(loss) <strong>30%</strong>. Positive expected profit can coexist with material loss probability — check downside cash.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 420" role="img" aria-labelledby="a4-title a4-desc">
   <title id="a4-title">Scenario expected profit two point two million with thirty percent probability of loss</title>
-  <desc id="a4-desc">Classroom scenario expected value. Annual cost five million Hong Kong dollars. Strong twenty percent: revenue ten million, profit five million. Base fifty percent: revenue eight million, profit three million. Weak thirty percent: revenue four million, profit minus one million. Expected revenue seven point two million; expected profit two point two million; probability of loss thirty percent. Positive expected profit can coexist with material loss probability. OHKF three hundred fifty billion is value-added projection only. Sandbox is not Sandbox X. Distinct from the uncertainty concept SVG.</desc>
+  <desc id="a4-desc">Classroom scenario expected value. Annual cost five million Hong Kong dollars. Strong twenty percent: revenue ten million, profit five million. Base fifty percent: revenue eight million, profit three million. Weak thirty percent: revenue four million, profit minus one million. Expected revenue seven point two million; expected profit two point two million; probability of loss thirty percent. Positive expected profit can coexist with material loss probability. OHKF three hundred fifty billion is value-added projection only.</desc>
   <rect x="12" y="12" width="696" height="396" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="32" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Scenario EV · E[Π] HK$2.2M · Pr(loss) 30%</text>
   <text x="360" y="50" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Annual cost HK$5M (classroom)</text>
@@ -4137,7 +4137,7 @@ Open in [Week 9 notes](week-09.qmd#w09-scenario-ev-svg).
   <text x="520" y="288" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Pr(loss) = 30%</text>
   <rect x="60" y="318" width="600" height="64" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="342" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Positive E[Π] can coexist with material Pr(loss) — check downside cash</text>
-  <text x="360" y="364" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">≠ #w09-uncertainty-svg · OHKF 350bn = VA only · Sandbox ≠ X</text>
+  <text x="360" y="364" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Expected value does not show how bad the downside can be</text>
 </svg>
 
 </figure>
@@ -4160,7 +4160,7 @@ Open in [Week 9 notes](week-09.qmd#w09-ohkf-350).
   <text x="360" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#ffffff">OHKF ≈ HK$350bn</text>
   <text x="360" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#ffffff">value added · 2050 projection</text>
 
-  <text x="360" y="172" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#C5A572">≠</text>
+  <text x="360" y="172" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#7a5c1e">≠</text>
 
   <rect x="36" y="188" width="150" height="56" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="111" y="214" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Government</text>
@@ -4195,7 +4195,7 @@ Open in [Week 9 notes](week-09.qmd#w09-hedonic-svg).
 <p class="wdiag-cap" id="w09-hedonic-svg-title"><strong>Hedonic dial — noise vs access on HK$8M</strong> — classroom scenarios only: higher noise / limited access (−4% / 0%) → <strong>HK$7.68M</strong>; lower noise / useful access (−1% / +3%) → <strong>HK$8.16M</strong>. Percentages are <strong>hypothetical dials</strong>, not Hong Kong drone-noise coefficients. Property capitalization ≠ full social cost. Do <strong>not</strong> transfer aviation-noise β mechanically to drone / eVTOL</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="r5-title r5-desc">
   <title id="r5-title">Hedonic dial: noise versus access on an HK dollar 8 million baseline</title>
-  <desc id="r5-desc">Illustrative hedonic scenarios on a Hong Kong dollar 8 million baseline apartment. Higher noise and limited access: noise minus 4 percent, access 0 percent, implies 7.68 million. Lower noise and useful access: noise minus 1 percent, access plus 3 percent, implies 8.16 million. Percentages are hypothetical classroom dials, not Hong Kong drone-noise coefficients. Do not transfer aviation-noise beta mechanically to drone or eVTOL operations. Sandbox is not Sandbox X.</desc>
+  <desc id="r5-desc">Illustrative hedonic scenarios on a Hong Kong dollar 8 million baseline apartment. Higher noise and limited access: noise minus 4 percent, access 0 percent, implies 7.68 million. Lower noise and useful access: noise minus 1 percent, access plus 3 percent, implies 8.16 million. Percentages are hypothetical classroom dials, not Hong Kong drone-noise coefficients. Do not transfer aviation-noise beta mechanically to drone or eVTOL operations.</desc>
   <rect x="12" y="12" width="696" height="336" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Hedonic dial · noise vs access on HK$8M</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">ln(P) = α + βN + γA + δX + ε · classroom % only</text>
@@ -4213,7 +4213,7 @@ Open in [Week 9 notes](week-09.qmd#w09-hedonic-svg).
   <text x="360" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Competing effects · capitalization ≠ full social cost</text>
   <text x="360" y="268" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#C5A572">Hypothetical % · not HK drone / eVTOL β</text>
   <rect x="60" y="294" width="600" height="36" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="318" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Do not transfer aviation-noise β · Sandbox ≠ Sandbox X</text>
+  <text x="360" y="318" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Do not transfer aviation-noise β mechanically to drone / eVTOL</text>
 </svg>
 
 </figure>
@@ -4224,7 +4224,7 @@ Open in [Week 9 notes](week-09.qmd#w09-equity-svg).
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-equity-svg" aria-labelledby="w09-equity-svg-title">
-<p class="wdiag-cap" id="w09-equity-svg-title"><strong>Who gains and who bears costs?</strong> — screen access, exposure, opportunity, public finance, and public services. Ask who receives each benefit and who bears each cost. An <strong>EMS label does not guarantee equity</strong> — define measurable outcomes. Week 6 availability payments and Week 8 public-service priority already encode distributional choices.</p>
+<p class="wdiag-cap" id="w09-equity-svg-title"><strong>Who gains and who bears costs?</strong> — screen access, exposure, opportunity, public finance, and public services. Ask who receives each benefit and who bears each cost. An <strong>emergency medical services (EMS) label does not guarantee equity</strong> — define measurable outcomes. Week 6 availability payments and Week 8 public-service priority already encode distributional choices.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="i4-title i4-desc">
   <title id="i4-title">Who gains and who bears costs?</title>
   <desc id="i4-desc">Five equity dimensions for social-impact assessment: access; exposure; opportunity; public finance; public services. Ask who receives each benefit and who bears each cost. An EMS label does not guarantee equitable outcomes — define measurable outcomes. Week 8 public-service priority and Week 6 availability payments already encode distributional choices.</desc>
@@ -4273,7 +4273,7 @@ Open in [Week 9 notes](week-09.qmd#w09-dashboard-svg).
 <p class="wdiag-cap" id="w09-dashboard-svg-title"><strong>Five-panel dashboard</strong> — Market (trips · <em>e</em> · <em>s</em>) · Capacity (flights · seats · days → reliable <em>K</em>) · Economics (<em>p</em> · <em>v</em> · fixed · Π<sub>var</sub>) · Uncertainty (ranges · correlations · E[Π] and Pr(Π &lt; 0)) · Social (benefits · costs · groups · who pays). Each scenario must change a <strong>named</strong> input — no unexplained barrier toggles. OHKF <strong>HK$350bn</strong> = think-tank industry <strong>value-added</strong> only (not SOM / revenue / GDP / gov target)</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="s5-title s5-desc">
   <title id="s5-title">Five-panel integrated dashboard: market, capacity, economics, uncertainty, social</title>
-  <desc id="s5-desc">Classroom integrated dashboard with five linked panels. Market: relevant trips, eligibility e, choice share s. Capacity: flights, capacity per flight, serviceable days to reliable K. Economics: price p, variable cost v, fixed cost, contribution. Uncertainty: ranges, distributions, correlations, expected profit and probability of loss. Social impact: benefits, costs, affected groups, mitigation and who pays. Each scenario must change a named model input. OHKF Hong Kong dollar 350 billion is think-tank industry value-added only. Do not invent corridor capacity. Sandbox is not Sandbox X.</desc>
+  <desc id="s5-desc">Classroom integrated dashboard with five linked panels. Market: relevant trips, eligibility e, choice share s. Capacity: flights, capacity per flight, serviceable days to reliable K. Economics: price p, variable cost v, fixed cost, contribution. Uncertainty: ranges, distributions, correlations, expected profit and probability of loss. Social impact: benefits, costs, affected groups, mitigation and who pays. Each scenario must change a named model input. OHKF Hong Kong dollar 350 billion is think-tank industry value-added only.</desc>
   <rect x="12" y="12" width="696" height="336" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Five-panel dashboard</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Each scenario changes a named input</text>
@@ -4305,9 +4305,9 @@ Open in [Week 9 notes](week-09.qmd#w09-dashboard-svg).
   <rect x="60" y="206" width="600" height="40" rx="8" fill="#003366"/>
   <text x="360" y="232" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">No unexplained barrier toggles · name the input you change</text>
   <rect x="60" y="262" width="600" height="32" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="360" y="284" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">OHKF HK$350bn = value-added only · not SOM / revenue / GDP</text>
+  <text x="360" y="284" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">OHKF HK$350bn = value added only · not SOM / revenue / GDP</text>
   <rect x="60" y="308" width="600" height="26" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="326" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">No invented corridor K · Sandbox ≠ Sandbox X</text>
+  <text x="360" y="326" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Classroom figures are illustrative — not CAD-published capacity</text>
 </svg>
 
 </figure>
