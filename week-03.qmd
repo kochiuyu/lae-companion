@@ -66,7 +66,7 @@ By the end of Week 3 you should be able to:
 
 ### Link back to Week 2
 
-Week 2 showed that scarce pads and density drive **average total cost (ATC)**. Week 3 makes that precise for a spreadsheet: what is **investment**, what is **recurring spend**, what is the right **unit**, and how does the **revenue model** change who bears volume risk? The same pad that raised ATC when under-used now appears as CAPEX or site OPEX. The same density logic reappears as utilization in CASK and as missions in breakeven.
+Week 2 showed that scarce pads and density drive **average total cost (ATC)**. Week 3 makes that precise: what is **investment**, what is **recurring spend**, what is the right **unit**, and how does the **revenue model** change who bears volume risk? The same pad that raised ATC when under-used now appears as CAPEX or site OPEX. The same density logic reappears as utilization in CASK and as missions in breakeven.
 
 ::: {.callout-note appearance="simple"}
 **Trial programmes.** Keep the first Regulatory Sandbox and Sandbox X separate — see [Who decides what?](regulators.qmd#standing-caveats).
@@ -216,7 +216,7 @@ Why might an LAE service cost more to operate in Hong Kong? Class lists **hypoth
 - Dense buildings, terrain, communications, weather, and interactions with other airspace users.  
 - Skilled labour and professional services (engineering, insurance, legal, compliance).  
 - Reliability requirements (redundancy, maintenance capability, contingency planning).
-- **Size varies.** The size of any premium depends on application, site, and operating model. Compare specific cases — do not paste a single “HK multiplier” into every spreadsheet.
+- **Size varies.** The size of any premium depends on application, site, and operating model. Compare specific cases — do not paste a single “HK multiplier” into every model.
 
 ---
 
@@ -648,20 +648,20 @@ Fractional passengers are averages across many flights. Higher load factor can c
 
 ### Sensitivity habit (classroom method)
 
-Class exercises often shock one input at a time — for example higher site rent, or several grounded days — then ask how much price or utilization must rise to restore breakeven. That habit matters more than any single template:
+Class exercises often shock one input at a time — for example higher site rent, or several grounded days — then ask how much price or utilization must rise to restore breakeven. That habit matters more than any single table:
 
 1. Freeze a transparent base case (fixed, variable, price, capacity).  
 2. Shock **one** driver (rent, energy, downtime, fare).  
 3. Recompute contribution and required activity.  
 4. Ask whether the new target is physically and commercially feasible.
 
-Do not treat an in-class “airport shuttle” spreadsheet as a real Hong Kong operator model; it is a teaching dashboard for shocks.
+Do not treat the in-class “airport shuttle” table as a real Hong Kong operator model; it is a teaching example for shocks.
 
-**Slide exercise:** in groups, model a hypothetical airport shuttle, then raise vertiport rent by **20%** and test **three typhoon downtime days**. Recalculate daily profit, breakeven flights, and CASK; ask what ticket price would restore viability. Build it from the base case above in a simple spreadsheet of your own.
+**Slide exercise:** in groups, using the base-case table above, raise vertiport rent by **20%** and test **three typhoon downtime days**. Recalculate daily profit, breakeven flights, and CASK; ask what ticket price would restore viability.
 
 ---
 
-Breakeven on a clear-weather day is incomplete. **Weather downtime** hits revenue, fixed OPEX, and sometimes contracts at once — so risk responses belong in the same workbook as CASK.
+Breakeven on a clear-weather day is incomplete. **Weather downtime** hits revenue, fixed OPEX, and sometimes contracts at once — so risk responses belong in the same model as CASK.
 
 ## 8. Weather downtime and risk responses
 
@@ -848,7 +848,7 @@ These are **strategic hypotheses**, not universal facts. Compare specific sites,
 
 ---
 
-Hypotheses need a sequence. The **one-page tool map** walks investment → unit cost → revenue → breakeven → capacity consistency so the spreadsheet cannot silently contradict itself.
+Hypotheses need a sequence. The **one-page tool map** walks investment → unit cost → revenue → breakeven → capacity consistency so the model cannot silently contradict itself.
 
 ## 10. One-page tool map (from investment to cash)
 
