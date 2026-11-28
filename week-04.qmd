@@ -1,7 +1,7 @@
 ---
 title: "Week 4: Demand Modeling in Urban Air Mobility"
 subtitle: "Whether customers choose LAE — funnels, generalized cost, and scenarios"
-as_of: "2026-11-08"
+as_of: "2026-11-24"
 page-layout: article
 toc: true
 toc-location: right
@@ -15,7 +15,9 @@ format:
 
 [← Week 3](week-03.qmd) · [Week 5 →](week-05.qmd)
 
-**Class outline (PDF):** [week04-demand.pdf](slides/week04-demand.pdf)
+::: {.lae-present-here}
+**Class slides:** this page is also the class slide deck — use **Present lesson** below to teach or review it as slides.
+:::
 
 **This week:** test whether enough customers would choose an LAE service at a viable price. Start with [§1](#would-customers-actually-choose-it); use the [summary](#summary) and [self-check](#self-check) after reading.
 
@@ -55,15 +57,13 @@ By the end of Week 4 you should be able to:
 
 ## 1. Would customers actually choose it?
 
-Imagine a proposed airport air-mobility service in Hong Kong. The aircraft may be technically able to complete the trip quickly. Customers still compare the **complete journey** with rail, taxi, bus, and private car.
-
-The commercial question is not only whether the service can fly. It is whether **enough customers will choose it at a viable price** — linking back to Week 3 breakeven volume and contribution.
+- Imagine a proposed airport air-mobility service in Hong Kong. The aircraft may be technically able to complete the trip quickly. Customers still compare the **complete journey** with rail, taxi, bus, and private car.
+- The commercial question is not only whether the service can fly. It is whether **enough customers will choose it at a viable price** — linking back to Week 3 breakeven volume and contribution.
+- Factors that often matter: price, door-to-door time, reliability, convenience, and public confidence. Rankings differ by customer and trip purpose.
 
 ::: {.callout-note appearance="simple"}
 **Classroom numbers.** Worked examples use round figures for learning, not current Hong Kong market data. Sourced programme figures stay on [Key numbers](key-figures.qmd) · [Who decides what?](regulators.qmd#standing-caveats).
 :::
-
-Factors that often matter: price, door-to-door time, reliability, convenience, and public confidence. Rankings differ by customer and trip purpose.
 
 ### Link back to Week 3 (and Week 1)
 
@@ -79,9 +79,8 @@ Section 1 asked whether customers would choose the service at all. [**Willingnes
 
 ## 2. Willingness to pay and a simple demand curve
 
-**Willingness to pay (WTP)** is the most a particular customer would pay for a service rather than go without it or switch to an alternative. Customers differ because they value time, reliability, comfort, and urgency differently. When price exceeds WTP for one option, the customer may leave *that* option — not necessarily leave travel altogether.
-
-A **demand curve** shows expected quantity at different prices, holding other important conditions fixed. It helps compare volume, revenue, capacity need, and contribution across prices.
+- **Willingness to pay (WTP)** is the most a particular customer would pay for a service rather than go without it or switch to an alternative. Customers differ because they value time, reliability, comfort, and urgency differently. When price exceeds WTP for one option, the customer may leave *that* option — not necessarily leave travel altogether.
+- A **demand curve** shows expected quantity at different prices, holding other important conditions fixed. It helps compare volume, revenue, capacity need, and contribution across prices.
 
 ### Linear demand (classroom form)
 
@@ -97,9 +96,10 @@ $$
 - $b$ — quantity change associated with a HK$1 price rise  
 - Choke price $P = a/b$ — where modelled demand hits zero  
 
-**Caution:** a survey does not automatically yield a reliable demand curve. Use multiple observations, realistic alternatives, and validation against behaviour where possible.
+### Caution: from WTP to a forecast
 
-**Connecting idea.** Individual WTP is not the same object as Week 1’s **GC-based fare ceiling** ($P_{\max}$ against an alternative). GC indifference is a *comparative* upper bound under stated time and fare assumptions. A market demand curve aggregates many customers’ choices under competition, information, and capacity. Do not paste one traveller’s $P_{\max}$ into $Q=a-bP$ and call it a Hong Kong forecast.
+- **Caution:** a survey does not automatically yield a reliable demand curve. Use multiple observations, realistic alternatives, and validation against behaviour where possible.
+- **Connecting idea.** Individual WTP is not the same object as Week 1’s **GC-based fare ceiling** ($P_{\max}$ against an alternative). GC indifference is a *comparative* upper bound under stated time and fare assumptions. A market demand curve aggregates many customers’ choices under competition, information, and capacity. Do not paste one traveller’s $P_{\max}$ into $Q=a-bP$ and call it a Hong Kong forecast.
 
 ### Worked illustration (airport service prices)
 
@@ -117,7 +117,7 @@ Under this particular linear model, HK$500 yields higher revenue. A **profit**-m
 <p class="wdiag-cap" id="w04-wtp-svg-title"><strong>WTP / demand — Q = 8,000 − 8P</strong> — Classroom linear model: HK$300 → Q <strong>5,600</strong> · revenue <strong>HK$1.68M</strong>; HK$500 → Q <strong>4,000</strong> · revenue <strong>HK$2.00M</strong>. Higher revenue is not higher profit — cost and capacity (Week 3/5) still bind. Not a Hong Kong forecast</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="t3-title t3-desc">
   <title id="t3-title">Classroom demand Q equals 8000 minus 8P: price 300 yields revenue 1.68 million; price 500 yields 2.00 million</title>
-  <desc id="t3-desc">Linear classroom demand Q equals eight thousand minus eight times price. At Hong Kong dollar 300, quantity five thousand six hundred and revenue one point six eight million. At five hundred, quantity four thousand and revenue two point zero zero million. Higher revenue is not the same as higher profit; cost and capacity still bind. Not a Hong Kong forecast. Sandbox is not Sandbox X.</desc>
+  <desc id="t3-desc">Linear classroom demand Q equals eight thousand minus eight times price. At Hong Kong dollar 300, quantity five thousand six hundred and revenue one point six eight million. At five hundred, quantity four thousand and revenue two point zero zero million. Higher revenue is not the same as higher profit; cost and capacity still bind. Not a Hong Kong forecast.</desc>
   <rect x="12" y="12" width="696" height="336" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">WTP / demand · Q = 8,000 − 8P</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Classroom linear model · not a HK forecast</text>
@@ -136,7 +136,7 @@ Under this particular linear model, HK$500 yields higher revenue. A **profit**-m
   <rect x="60" y="238" width="600" height="40" rx="8" fill="#003366"/>
   <text x="360" y="264" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Revenue max ≠ profit max · cost &amp; capacity still bind</text>
   <rect x="60" y="296" width="600" height="36" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Not a HK forecast · Sandbox ≠ Sandbox X</text>
+  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Classroom model · not a Hong Kong forecast</text>
 </svg>
 
 </figure>
@@ -148,11 +148,9 @@ A demand curve is one sketch. **Demand modelling** more broadly is evidence plus
 
 ## 3. What demand modelling is (and is not)
 
-Demand modelling uses evidence and **explicit assumptions** to estimate how many customers may choose a service under different conditions. It is **not** a precise prediction of exact headcounts. It combines market size, trip patterns, competing modes, price, time, reliability, access, and preferences. Present forecasts as **ranges or scenarios**, not a single certain number.
-
-**Link to Week 3:** does forecast demand fit the price, capacity, and activity required to break even?
-
-**Connecting idea.** NASA-sponsored UAM market work separates unconstrained and constrained markets: legal rules, weather, infrastructure, and acceptance shrink what raw “trip potential” might suggest ([Glossary](glossary.qmd); [Readings](#readings)). Use that *logic* in class. Do **not** copy NASA dollar / TAM figures into a Hong Kong business case as local demand. Do not treat NASA as Hong Kong law or as an HKSAR government number.
+- Demand modelling uses evidence and **explicit assumptions** to estimate how many customers may choose a service under different conditions. It is **not** a precise prediction of exact headcounts. It combines market size, trip patterns, competing modes, price, time, reliability, access, and preferences. Present forecasts as **ranges or scenarios**, not a single certain number.
+- **Link to Week 3:** does forecast demand fit the price, capacity, and activity required to break even?
+- **Connecting idea.** NASA-sponsored UAM market work separates unconstrained and constrained markets: legal rules, weather, infrastructure, and acceptance shrink what raw “trip potential” might suggest ([Glossary](glossary.qmd); [Readings](#readings)). Use that *logic* in class. Do **not** copy NASA dollar / TAM figures into a Hong Kong business case as local demand. Do not treat NASA as Hong Kong law or as an HKSAR government number.
 
 ---
 
@@ -160,14 +158,14 @@ Once modelling limits are clear, organise the work. A **four-step travel-demand 
 
 ## 4. A four-step travel-demand frame and a simple funnel
 
-A traditional transport-planning structure organises the work:
+A traditional transport-planning structure organises the work. It is a **general transport-planning frame**, not a unique “NASA formula”:
 
 1. **Trip generation** — how many relevant trips may occur?  
 2. **Trip distribution** — which origins and destinations?  
 3. **Mode choice** — what share may choose LAE vs rail, taxi, bus, or car?  
 4. **Network assignment** — how trips use routes and facilities  
 
-NASA-sponsored UAM market studies use detailed demand models. The four-step structure itself is a **general transport-planning frame**, not a unique “NASA formula.” Primary document on this site: [Readings](#readings) (NASA *Urban Air Mobility Market Study* — NTRS 20190001472; UAM/AAM language for cross-checks, **not** an HKSAR demand forecast).
+NASA-sponsored UAM market studies use detailed demand models. Primary document on this site: [Readings](#readings) (NASA *Urban Air Mobility Market Study* — NTRS 20190001472; UAM/AAM language for cross-checks, **not** an HKSAR demand forecast).
 
 ### Classroom demand funnel {#managerial-demand-funnel}
 
@@ -185,9 +183,10 @@ $$
 \min\{\text{Potential demand},\ \text{Available capacity}\}
 $$
 
-The product is a **screening funnel**, not the full four-step model. Assignment allocates trips on a network — do not treat it as an arbitrary demand haircut. Keep **passenger-trips**, **flights**, and **seats** distinct.
-
-**Connecting idea.** Mode share is an *outcome* of GC, preferences, and constraints — not a free parameter you dial to hit a spreadsheet target. If you raise mode share from 10% to 35% without changing fare, time, reliability, or acceptance assumptions, you have rewritten the story, not estimated demand.
+- The product is a **screening funnel**, not the full four-step model.
+- Assignment allocates trips on a network — do not treat it as an arbitrary demand haircut.
+- Keep **passenger-trips**, **flights**, and **seats** distinct.
+- **Connecting idea.** Mode share is an *outcome* of GC, preferences, and constraints — not a free parameter you dial to hit a target. If you raise mode share from 10% to 35% without changing fare, time, reliability, or acceptance assumptions, you have rewritten the story, not estimated demand.
 
 ### Worked illustration (demand vs capacity)
 
@@ -198,33 +197,33 @@ The product is a **screening funnel**, not the full four-step model. Assignment 
 | Calculation | $20{,}000 \times 0.60 \times 0.35$ | 300 flights/day × 4 seats × 80% load |
 | Result | **4,200** passenger-trips/day | **960** passenger-trips/day |
 
-Potential demand may exceed capacity. The business model must separate customers who **want** to travel from customers the system can **serve**. Week 3’s required flights/day only works if the **served** column can cover contribution — not the unconstrained funnel headline.
+Potential demand may exceed capacity. Separate customers who **want** to travel from customers the system can **serve**: Week 3’s required flights/day only works if the **served** column can cover contribution.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w04-funnel-svg" aria-labelledby="w04-funnel-svg-title">
-<p class="wdiag-cap" id="w04-funnel-svg-title"><strong>Wanted trips can exceed what you can serve</strong> — relevant trips → serviceable demand → potential operator demand → served activity as min(potential, reliable capacity K). Classroom check: 20,000 × 60% × 35% → 4,200 potential; capacity screen → 960 served. Not a published Hong Kong corridor volume.</p>
+<p class="wdiag-cap" id="w04-funnel-svg-title"><strong>Wanted trips can exceed what you can serve</strong> — relevant trips → serviceable demand → potential operator demand → served activity as min(potential, reliable capacity). Classroom check: 20,000 × 60% × 35% → 4,200 potential; capacity screen → 960 served. Not a published Hong Kong corridor volume.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="c5-title c5-desc">
   <title id="c5-title">Wanted trips can exceed what you can serve</title>
   <desc id="c5-desc">A narrowing demand funnel. Relevant trips become serviceable demand after eligibility, then potential operator demand after mode choice, then served activity as the minimum of potential demand and reliable capacity. A classroom check shows 20,000 times 60 percent times 35 percent equals 4,200 potential trips, while a capacity screen yields 960 served. Not a published Hong Kong corridor volume.</desc>
   <rect x="12" y="12" width="696" height="406" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="38" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Wanted trips can exceed what you can serve</text>
-  <text x="360" y="56" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Illustrative funnel · served = min(potential, reliable capacity K)</text>
+  <text x="360" y="56" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Illustrative funnel · served = min(potential, reliable capacity)</text>
 
   <!-- Funnel stages as narrowing boxes -->
   <rect x="80" y="78" width="560" height="44" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="106" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="600" fill="#003366">Relevant trips / missions</text>
 
-  <text x="360" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#9a9488">↓ eligibility · corridor share</text>
+  <text x="360" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">↓ eligibility · corridor share</text>
 
   <rect x="130" y="152" width="460" height="40" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="178" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="600" fill="#003366">Serviceable demand</text>
 
-  <text x="360" y="210" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#9a9488">↓ choice share (price, GC, quality)</text>
+  <text x="360" y="210" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">↓ choice share (price, GC, quality)</text>
 
   <rect x="180" y="222" width="360" height="40" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="248" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="600" fill="#003366">Potential operator demand</text>
 
-  <text x="360" y="280" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#9a9488">↓ min with reliable capacity K</text>
+  <text x="360" y="280" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">↓ min with reliable capacity</text>
 
   <rect x="220" y="292" width="280" height="48" rx="6" fill="#003366"/>
   <text x="360" y="314" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Served activity</text>
@@ -247,13 +246,15 @@ Funnels count potential choosers. **Generalized cost** asks whether the air opti
 
 [**Generalized cost (GC)**](glossary.qmd#generalised-cost) combines the main burdens of a complete journey into a common money measure: fare and related charges; access, waiting, boarding, in-vehicle, and transfer time; and (where credible) reliability or inconvenience.
 
-Week 1 introduced a short form. Week 4 expands it — in words: fare plus value of time times full door-to-door time, plus other monetized burdens you can justify.
+Week 1 introduced a short form. Week 4 expands it — in words: fare plus value of time (VOT) times full door-to-door time, plus other monetized burdens you can justify.
 
 $$
 GC = \text{Fare} + VOT \times \text{Door-to-door time} + \text{Other monetized burdens}
 $$
 
-$VOT$ converts time to money. Avoid **double counting** (for example putting the same weather delay in both expected time and a separate penalty unless the terms capture different effects). Lower GC raises attractiveness but does **not** imply every customer switches — preferences differ; forecasts stay probabilistic.
+- $VOT$ converts time to money.
+- Avoid **double counting** (for example putting the same weather delay in both expected time and a separate penalty unless the terms capture different effects).
+- Lower GC raises attractiveness but does **not** imply every customer switches — preferences differ; forecasts stay probabilistic.
 
 ### Worked illustration (taxi vs air-mobility)
 
@@ -272,10 +273,10 @@ The air option is slightly preferred under these assumptions. A small change in 
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w04-gc-svg" aria-labelledby="w04-gc-svg-title">
-<p class="wdiag-cap" id="w04-gc-svg-title"><strong>Taxi GC vs air — VOT HK$15/min</strong> — Classroom: ground taxi fare <strong>HK$350</strong> · 45 min · other HK$50 → GC <strong>HK$1,075</strong>; air-mobility fare <strong>HK$800</strong> · 12 min · other HK$80 → GC <strong>HK$1,060</strong>. Air slightly preferred under these assumptions; a small wait / reliability / risk shift can reverse the ranking. GC ranks options for a traveller type — <strong>≠ mode share</strong>, elasticity, or revenue</p>
+<p class="wdiag-cap" id="w04-gc-svg-title"><strong>Taxi GC vs air — VOT HK$15/min</strong> — Classroom: ground taxi fare <strong>HK$350</strong> · 45 min · other HK$50 → GC <strong>HK$1,075</strong>; air-mobility fare <strong>HK$800</strong> · 12 min · other HK$80 → GC <strong>HK$1,060</strong>. Air slightly preferred under these assumptions; a small wait / reliability / risk shift can reverse the ranking. GC ranks options for a traveller type; it is <strong>not mode share</strong>, elasticity, or revenue</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="t2-title t2-desc">
   <title id="t2-title">Taxi generalized cost Hong Kong dollar 1,075 versus air mobility 1,060 at value of time 15 per minute</title>
-  <desc id="t2-desc">Classroom generalized cost comparison at value of time fifteen Hong Kong dollars per minute. Ground taxi: fare three hundred fifty, door-to-door forty-five minutes, other burden fifty, GC one thousand seventy-five. Air-mobility service: fare eight hundred, door-to-door twelve minutes, other burden eighty, GC one thousand sixty. A small change in waiting, reliability, or perceived risk can reverse the ranking. Generalized cost ranks options for a traveller type; it does not by itself give mode share. Sandbox is not Sandbox X.</desc>
+  <desc id="t2-desc">Classroom generalized cost comparison at value of time fifteen Hong Kong dollars per minute. Ground taxi: fare three hundred fifty, door-to-door forty-five minutes, other burden fifty, GC one thousand seventy-five. Air-mobility service: fare eight hundred, door-to-door twelve minutes, other burden eighty, GC one thousand sixty. A small change in waiting, reliability, or perceived risk can reverse the ranking. Generalized cost ranks options for a traveller type; it does not by itself give mode share.</desc>
   <rect x="12" y="12" width="696" height="336" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Taxi GC vs air · VOT HK$15/min</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">GC = Fare + VOT × door-to-door time + other burdens</text>
@@ -294,7 +295,7 @@ The air option is slightly preferred under these assumptions. A small change in 
   <rect x="60" y="238" width="600" height="40" rx="8" fill="#003366"/>
   <text x="360" y="264" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Small wait / reliability shift can reverse ranking</text>
   <rect x="60" y="296" width="600" height="36" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">GC ≠ mode share · Sandbox ≠ Sandbox X</text>
+  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">GC ranks options · it is not mode share, elasticity, or revenue</text>
 </svg>
 
 </figure>
@@ -312,9 +313,10 @@ $$
 E_d = \frac{\%\ \text{change in quantity demanded}}{\%\ \text{change in price}}
 $$
 
-Own-price elasticity is usually negative. Managers often quote the absolute value: $|E_d| < 1$ inelastic; $|E_d| > 1$ elastic. Elasticity can vary by price, segment, period, and alternatives. Small-change approximations are weaker for large price moves.
-
-**Caution:** emergency or public-service demand does **not** mean unlimited ability to charge — budgets, procurement, contracts, and policy still bind.
+- Own-price elasticity is usually negative. Managers often quote the absolute value: $|E_d| < 1$ inelastic; $|E_d| > 1$ elastic.
+- Elasticity can vary by price, segment, period, and alternatives. Small-change approximations are weaker for large price moves.
+- **Caution:** emergency or public-service demand does **not** mean unlimited ability to charge — budgets, procurement, contracts, and policy still bind.
+- **Connecting idea.** Cross-elasticity to rail or taxi is often the real pricing story in Hong Kong corridors with strong public transport. Own-price elasticity measured in isolation (no alternatives in the survey) can understate switching when MTR or taxi quality changes.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w04-elasticity-svg" aria-labelledby="w04-elasticity-svg-title">
@@ -333,7 +335,7 @@ Own-price elasticity is usually negative. Managers often quote the absolute valu
   <text x="191" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Inelastic example</text>
   <text x="191" y="192" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">|E| ≈ 0.5 · 20% cut</text>
   <text x="191" y="214" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Volume up modestly</text>
-  <text x="191" y="236" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#C5A572">Revenue can fall</text>
+  <text x="191" y="236" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#7a5c1e">Revenue can fall</text>
 
   <rect x="374" y="136" width="310" height="110" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="529" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Elastic example</text>
@@ -360,14 +362,12 @@ Own-price elasticity is usually negative. Managers often quote the absolute valu
 
 A discount can raise or lower revenue depending on response. Profit also needs capacity and incremental cost (Week 3). If pads already bind at 100 trips, the elastic case’s “+40% volume” never materialises — you only cut price on capacity you already fill.
 
-**Connecting idea.** Cross-elasticity to rail or taxi is often the real pricing story in Hong Kong corridors with strong public transport. Own-price elasticity measured in isolation (no alternatives in the survey) can understate switching when MTR or taxi quality changes.
-
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w04-discount-rev-svg" aria-labelledby="w04-discount-rev-svg-title">
-<p class="wdiag-cap" id="w04-discount-rev-svg-title"><strong>Discount → rev · |E|=0.5 → HK$44k / |E|=2.0 → HK$56k</strong> — Classroom: start <em>p</em>=<strong>HK$500</strong>; vol <strong>100</strong>; rev <strong>HK$50,000</strong>. 20% cut to <strong>HK$400</strong>. |E|=0.5 → vol 110 → rev <strong>HK$44,000</strong>. |E|=2.0 → vol 140 → <strong>HK$56,000</strong>. A discount can raise or lower revenue; if pads already bind at 100, elastic “+40% volume” never materialises. ≠ <code>#w04-elasticity-svg</code> (concept)</p>
+<p class="wdiag-cap" id="w04-discount-rev-svg-title"><strong>Discount → rev · |E|=0.5 → HK$44k / |E|=2.0 → HK$56k</strong> — Classroom: start <em>p</em>=<strong>HK$500</strong>; vol <strong>100</strong>; rev <strong>HK$50,000</strong>. 20% cut to <strong>HK$400</strong>. |E|=0.5 → vol 110 → rev <strong>HK$44,000</strong>. |E|=2.0 → vol 140 → <strong>HK$56,000</strong>. A discount can raise or lower revenue; if pads already bind at 100, elastic “+40% volume” never materialises.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="a10-title a10-desc">
   <title id="a10-title">Discount and revenue: twenty percent cut can yield forty-four thousand or fifty-six thousand depending on elasticity</title>
-  <desc id="a10-desc">Classroom discount and revenue. Starting price five hundred Hong Kong dollars; volume one hundred; revenue fifty thousand. Twenty percent cut to four hundred. If absolute elasticity zero point five: volume up ten percent to one hundred ten; new revenue forty-four thousand. If absolute elasticity two point zero: volume up forty percent to one hundred forty; new revenue fifty-six thousand. A discount can raise or lower revenue; if pads already bind at one hundred trips, the elastic plus-forty-percent volume never materialises. Sandbox is not Sandbox X. Near concept-overlap with elasticity SVG — this visualises the exact dollar table.</desc>
+  <desc id="a10-desc">Classroom discount and revenue. Starting price five hundred Hong Kong dollars; volume one hundred; revenue fifty thousand. Twenty percent cut to four hundred. If absolute elasticity zero point five: volume up ten percent to one hundred ten; new revenue forty-four thousand. If absolute elasticity two point zero: volume up forty percent to one hundred forty; new revenue fifty-six thousand. A discount can raise or lower revenue; if pads already bind at one hundred trips, the elastic plus-forty-percent volume never materialises.</desc>
   <rect x="12" y="12" width="696" height="376" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Discount → rev · |E|=0.5 → 44k / |E|=2.0 → 56k</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">20% cut HK$500→400 · start vol 100 · rev HK$50k</text>
@@ -386,7 +386,7 @@ A discount can raise or lower revenue depending on response. Profit also needs c
   <rect x="60" y="278" width="600" height="40" rx="8" fill="#003366"/>
   <text x="360" y="304" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Discount can raise or lower rev — if pads bind, +40% never lands</text>
   <rect x="60" y="334" width="600" height="28" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">≠ #w04-elasticity-svg (concept) · Sandbox ≠ X · no invented K</text>
+  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Classroom arithmetic only · not a Hong Kong forecast</text>
 </svg>
 
 </figure>
@@ -398,9 +398,9 @@ Average elasticities hide differences. **Heterogeneity** and product differentia
 
 ## 7. Heterogeneity and differentiated products
 
-Customers differ in urgency, VOT, budget, reliability needs, access, booking flexibility, and willingness to try a new mode. One corridor may contain several segments with different demand curves.
-
-Managers may offer different products, booking rules, service levels, memberships, or time-based prices — if operationally feasible, transparent, lawful, and acceptable. Do not assume one demographic label perfectly predicts behaviour. Prefer offers defined by **product attributes** (flexibility, refundability, priority, timing) rather than protected personal characteristics.
+- Customers differ in urgency, VOT, budget, reliability needs, access, booking flexibility, and willingness to try a new mode. One corridor may contain several segments with different demand curves.
+- Managers may offer different products, booking rules, service levels, memberships, or time-based prices — if operationally feasible, transparent, lawful, and acceptable.
+- Do not assume one demographic label perfectly predicts behaviour. Prefer offers defined by **product attributes** (flexibility, refundability, priority, timing) rather than protected personal characteristics.
 
 In words: total revenue is the sum across products of each product’s price times the quantity that product attracts at that price.
 
@@ -421,10 +421,10 @@ Differentiation can raise revenue under assumed responses; still check cost, cap
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w04-hetero-svg" aria-labelledby="w04-hetero-svg-title">
-<p class="wdiag-cap" id="w04-hetero-svg-title"><strong>Uniform vs differentiated — HK$3.00M → HK$4.09M</strong> — Classroom airport corridor: uniform fare <strong>HK$500</strong> (flexible-business 4,000; advance 2,000) → revenue <strong>HK$3.00M</strong>. Differentiated: flexible <strong>HK$800</strong> → 3,800; restricted <strong>HK$300</strong> → 3,500 → revenue <strong>HK$4.09M</strong>. Still check cost, capacity, cannibalization, fairness, and lawful product attributes. Differentiation ≠ mode share</p>
+<p class="wdiag-cap" id="w04-hetero-svg-title"><strong>Uniform vs differentiated — HK$3.00M → HK$4.09M</strong> — Classroom airport corridor: uniform fare <strong>HK$500</strong> (flexible-business 4,000; advance 2,000) → revenue <strong>HK$3.00M</strong>. Differentiated: flexible <strong>HK$800</strong> → 3,800; restricted <strong>HK$300</strong> → 3,500 → revenue <strong>HK$4.09M</strong>. Still check cost, capacity, cannibalization, fairness, and lawful product attributes. Differentiation is not mode share.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="u1-title u1-desc">
   <title id="u1-title">Uniform fare Hong Kong dollar 500 yields 3.00 million versus differentiated flexible 800 and restricted 300 yields 4.09 million</title>
-  <desc id="u1-desc">Classroom airport-corridor illustration. Uniform fare five hundred Hong Kong dollars with flexible-business four thousand and advance two thousand yields revenue three point zero zero million. Differentiated offers: flexible eight hundred attracts three thousand eight hundred; restricted three hundred attracts three thousand five hundred; revenue four point zero nine million. Differentiation can raise revenue under assumed responses; still check cost, capacity, cannibalization, fairness, and lawful product attributes. Differentiation is not mode share. Sandbox is not Sandbox X.</desc>
+  <desc id="u1-desc">Classroom airport-corridor illustration. Uniform fare five hundred Hong Kong dollars with flexible-business four thousand and advance two thousand yields revenue three point zero zero million. Differentiated offers: flexible eight hundred attracts three thousand eight hundred; restricted three hundred attracts three thousand five hundred; revenue four point zero nine million. Differentiation can raise revenue under assumed responses; still check cost, capacity, cannibalization, fairness, and lawful product attributes. Differentiation is not mode share.</desc>
   <rect x="12" y="12" width="696" height="336" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Uniform vs differentiated revenue</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Classroom airport corridor · not a HK forecast</text>
@@ -443,7 +443,7 @@ Differentiation can raise revenue under assumed responses; still check cost, cap
   <rect x="60" y="238" width="600" height="40" rx="8" fill="#003366"/>
   <text x="360" y="264" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Still check cost · capacity · cannibalization · fairness</text>
   <rect x="60" y="296" width="600" height="36" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Differentiation ≠ mode share · Sandbox ≠ Sandbox X</text>
+  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Differentiation is not mode share · classroom numbers only</text>
 </svg>
 
 </figure>
@@ -451,7 +451,7 @@ Differentiation can raise revenue under assumed responses; still check cost, cap
 
 ---
 
-Apply this distinction in the [in-class pricing exercise](#in-class-exercise-the-pricing-sweet-spot). Its spreadsheet is distributed in class; confirm assessment details on the teaching platform.
+Apply this distinction in the [in-class pricing exercise](#in-class-exercise-the-pricing-sweet-spot), working from the §6 and §7 tables above.
 
 ---
 
@@ -475,16 +475,16 @@ $$
 \text{Scenario demand} = \text{Base demand} \times \text{Acceptance adjustment}
 $$
 
-The factor is an **analyst-defined scenario input**, not an official AiRMOUR coefficient. Try several values (for example 0.6, 0.8, 1.0) and justify them. Avoid double counting if acceptance already sits inside mode share or GC. Over time replace assumptions with survey, pilot, complaint, booking, and revealed-behaviour evidence.
-
-**Base (illustrative):** 4,200 potential trips/day before adjustment.
+- **Base (illustrative):** 4,200 potential trips/day before adjustment.
+- The factor is an **analyst-defined scenario input**, not an official AiRMOUR coefficient. Try several values (for example 0.6, 0.8, 1.0) and justify them.
+- Avoid double counting if acceptance already sits inside mode share or GC. Over time replace assumptions with survey, pilot, complaint, booking, and revealed-behaviour evidence.
+- **Comparators, not Hong Kong evidence.** EASA’s European societal-acceptance study ([Readings](#readings)) is **comparator evidence**, not a Hong Kong survey. AiRMOUR’s EMS (emergency medical) focus is a research lens, not a claim that Hong Kong medical missions already enjoy high acceptance or cleared corridors.
+- Keep **Regulatory Sandbox ≠ Sandbox X**: trial participation is not a measured citywide acceptance rate.
 
 | Scenario | Adjustment | Demand |
 |----------|------------|--------|
 | Higher acceptance | 0.9 | **3,780**/day |
 | Lower acceptance | 0.6 | **2,520**/day |
-
-**Connecting idea.** EASA’s European societal-acceptance study ([Readings](#readings)) is **comparator evidence**, not a Hong Kong survey. AiRMOUR’s EMS (emergency medical) focus is a research lens, not a claim that Hong Kong medical missions already enjoy high acceptance or cleared corridors. Keep **Regulatory Sandbox ≠ Sandbox X**: trial participation is not a measured citywide acceptance rate.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w04-acceptance-svg" aria-labelledby="w04-acceptance-svg-title">
@@ -499,7 +499,7 @@ The factor is an **analyst-defined scenario input**, not an official AiRMOUR coe
   <rect x="100" y="70" width="520" height="48" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Base demand × acceptance adjustment</text>
 
-  <text x="360" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#9a9488">↓</text>
+  <text x="360" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#6b6558">↓</text>
 
   <rect x="36" y="152" width="310" height="80" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="191" y="184" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Higher acceptance</text>
@@ -556,10 +556,10 @@ Responses can include reserves, flexible capacity, alternative modes, committed 
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w04-shock-svg" aria-labelledby="w04-shock-svg-title">
-<p class="wdiag-cap" id="w04-shock-svg-title"><strong>Q_served = min; no magic shock penalty</strong> — demand, capacity, price/cost, and policy shocks must be modelled as separate channels. $Q_{\mathrm{served}}=\min\{Q_d,Q_k\}$. Classroom weekly capacity shock: normal <strong>100 trips · HK$50,000</strong> revenue vs <strong>30% capacity loss → 70 trips · HK$35,000</strong>. Do <strong>not</strong> apply one unexplained “shock penalty” to revenue.</p>
+<p class="wdiag-cap" id="w04-shock-svg-title"><strong>Q_served = min; no magic shock penalty</strong> — demand, capacity, price/cost, and policy shocks must be modelled as separate channels. Q_served = min(Q_demand, Q_capacity). Classroom weekly capacity shock: normal <strong>100 trips · HK$50,000</strong> revenue vs <strong>30% capacity loss → 70 trips · HK$35,000</strong>. Do <strong>not</strong> apply one unexplained “shock penalty” to revenue.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 350" role="img" aria-labelledby="p1-title p1-desc">
   <title id="p1-title">Q_served = min; no magic shock penalty</title>
-  <desc id="p1-desc">Scenario shocks: demand, capacity, price or cost, and policy or acceptance. Served quantity equals the minimum of demand and capacity. Do not apply one unexplained shock penalty to revenue. Classroom weekly capacity shock: normal 100 trips and HK dollar 50,000 revenue versus 30 percent capacity loss with 70 trips and HK dollar 35,000 revenue. Illustrative trips only. Sandbox is not Sandbox X.</desc>
+  <desc id="p1-desc">Scenario shocks: demand, capacity, price or cost, and policy or acceptance. Served quantity equals the minimum of demand and capacity. Do not apply one unexplained shock penalty to revenue. Classroom weekly capacity shock: normal 100 trips and HK dollar 50,000 revenue versus 30 percent capacity loss with 70 trips and HK dollar 35,000 revenue. Illustrative trips only.</desc>
   <rect x="12" y="12" width="696" height="326" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Q_served = min · no magic shock penalty</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Scenario analysis · classroom capacity shock</text>
@@ -604,9 +604,8 @@ Scenarios need place. **Hong Kong and GBA demand hypotheses** ask where GC advan
 | Scale | Limited local geography | Broader network potential |
 | Key question | Value per trip | Volume and network reach |
 
-Hypotheses for analysis, not universal conclusions. Use route-specific data on customers, alternatives, access, capacity, and regulation. Keep **Regulatory Sandbox ≠ Sandbox X**; neither is a demand forecast ([Who decides what?](regulators.qmd#standing-caveats)).
-
-Strong MTR / Airport Express / taxi alternatives raise the bar for GC advantage in Hong Kong; that is a **hypothesis about competition**, not a claim that air options cannot win on some corridors for some segments.
+- Hypotheses for analysis, not universal conclusions. Use route-specific data on customers, alternatives, access, capacity, and regulation. Keep **Regulatory Sandbox ≠ Sandbox X**; neither is a demand forecast ([Who decides what?](regulators.qmd#standing-caveats)).
+- Strong MTR / Airport Express / taxi alternatives raise the bar for GC advantage in Hong Kong; that is a **hypothesis about competition**, not a claim that air options cannot win on some corridors for some segments.
 
 ---
 
@@ -617,7 +616,7 @@ Hypotheses need a sequence. The **tool map** walks trips → WTP/GC → elastici
 | Step | Ask | Output |
 |------|-----|--------|
 | 1 | What trips are relevant? | Trip generation / market definition |
-| 2 | Which OD pairs / corridor? | Distribution / corridor share |
+| 2 | Which origin–destination (OD) pairs / corridor? | Distribution / corridor share |
 | 3 | What share might choose LAE? | Mode share (GC + preferences) |
 | 4 | What capacity can we offer? | Flights × seats × feasible load |
 | 5 | How many can we serve? | $\min\{\text{potential},\ \text{capacity}\}$ |
@@ -630,7 +629,7 @@ If step 9 fails, fix price, cost, capacity, product design, or the corridor defi
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w04-toolmap-svg" aria-labelledby="w04-toolmap-svg-title">
-<p class="wdiag-cap" id="w04-toolmap-svg-title"><strong>From trips to cash (tool map)</strong> — (1) relevant trips → (2) OD/corridor → (3) mode share → (4) capacity → (5) served = min(potential, K) → (6) price/products → (7) acceptance → (8) shocks → (9) Week 3 breakeven. If step 9 fails, fix price, cost, capacity, product, or corridor — <strong>do not</strong> silently inflate mode share. Scenarios, not certainties.</p>
+<p class="wdiag-cap" id="w04-toolmap-svg-title"><strong>From trips to cash (tool map)</strong> — (1) relevant trips → (2) origin–destination (OD) / corridor → (3) mode share → (4) capacity → (5) served = min(potential, capacity) → (6) price/products → (7) acceptance → (8) shocks → (9) Week 3 breakeven. If step 9 fails, fix price, cost, capacity, product, or corridor — <strong>do not</strong> silently inflate mode share. Scenarios, not certainties.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="h3-title h3-desc">
   <title id="h3-title">From trips to cash (tool map)</title>
   <desc id="h3-desc">Nine-step Week 4 tool map from trips to cash. One: relevant trips. Two: OD or corridor. Three: mode share. Four: capacity offered. Five: served equals minimum of potential and capacity. Six: price and products. Seven: acceptance scenarios. Eight: weather or policy shocks. Nine: Week 3 breakeven check. If step nine fails, fix price, cost, capacity, product, or corridor — do not silently inflate mode share.</desc>
@@ -652,11 +651,11 @@ If step 9 fails, fix price, cost, capacity, product design, or the corridor defi
 
   <rect x="28" y="134" width="210" height="58" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="133" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">4 · Capacity</text>
-  <text x="133" y="176" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#5f5f5f">Flights × seats × LF</text>
+  <text x="133" y="176" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#5f5f5f">Flights × seats × feasible load</text>
 
   <rect x="254" y="134" width="210" height="58" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="359" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">5 · Served</text>
-  <text x="359" y="176" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#5f5f5f">min(potential, K)</text>
+  <text x="359" y="176" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#5f5f5f">min(potential, capacity)</text>
 
   <rect x="480" y="134" width="210" height="58" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="585" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">6 · Price / products</text>
@@ -694,18 +693,18 @@ Pull the thread. Start from WTP. Keep modelling limits honest. Use the funnel an
 
 ### In-class exercise: The Pricing Sweet Spot
 
-In groups of four or five, use a **hypothetical Hong Kong airport shuttle** and allow 15 minutes for a two-segment pricing test, followed by 5 minutes of discussion. The old slide distinguishes business travellers from tourists; it supplies a spreadsheet template in class, not observed Hong Kong demand data.
+In groups of four or five, use a **hypothetical Hong Kong airport shuttle** and allow 15 minutes for a two-segment pricing test, followed by 5 minutes of discussion. The exercise distinguishes business travellers from tourists and uses classroom assumptions, not observed Hong Kong demand data. Work directly from the tables on this page: the [§6 discount table](#elasticity-of-demand) (HK$500 price, 100 trips, elasticity 0.5 and 2.0 for a 20% cut) and the [§7 uniform-vs-differentiated table](#heterogeneity-and-differentiated-products) show how volume and revenue are calculated.
 
-1. Set a base price and a separate offer for each segment.
-2. State an elasticity assumption for each group and calculate how each offer changes volume.
+1. Set a base price (for example the HK$500 in the §6 table) and a separate offer for each segment.
+2. State an elasticity assumption for each group (the §6 table uses 0.5 and 2.0) and calculate how each offer changes volume.
 3. Compare total revenue, then apply capacity and incremental cost before recommending a price.
 4. Explain which assumption would most change the decision.
 
-| Dashboard input | Dashboard output |
+| Inputs | Outputs |
 |-----------------|------------------|
 | Base price; business and tourist offers; segment response assumptions | Segment volumes; total revenue; capacity-limited served demand; contribution after incremental cost |
 
-An inelastic segment need not receive a discount merely because a spreadsheet permits one. Check the result against the worked discount example in [§6](#elasticity-of-demand) and Week 3's breakeven test.
+An inelastic segment need not receive a discount merely because the model permits one. Check the result against the worked discount example in [§6](#elasticity-of-demand) and Week 3's breakeven test.
 
 ---
 
@@ -730,9 +729,17 @@ An inelastic segment need not receive a discount merely because a spreadsheet pe
 7. Contrast own-price and cross-elasticity; say when a discount raises vs lowers revenue.  
 8. Build a two-product revenue example and name cannibalization / fairness checks.  
 9. Apply an **explicit** acceptance factor and justify it — never an invisible haircut.  
-10. Run a capacity shock and recompute revenue with $Q_{\text{served}}=\min\{Q_d,Q_c\}$.  
+10. Run a capacity shock and recompute revenue with $Q_{\text{served}}=\min\{Q_{\text{demand}},Q_{\text{capacity}}\}$.  
 11. Link served demand to Week 3 **breakeven / required activity**.  
 12. Keep **Sandbox ≠ Sandbox X**; treat NASA / AiRMOUR / EASA as **comparators**, not HK demand quotes.
+
+### Looking ahead to Week 5
+
+Week 5 turns to **infrastructure economics and management**. Sites — not only aircraft — can bind. We look at vertiport types and throughput, breakeven activity, staged investment, and scarce slots.
+
+- **Preview question:** how should these demand forecasts shape where expensive vertiports go in land-scarce Hong Kong?
+
+Continue: [Week 5](week-05.qmd) · [Course overview](overview.qmd).
 
 ---
 
@@ -747,7 +754,7 @@ Private practice after the Study checklist. Choose one option, tap **Check answe
 ## Readings {#readings}
 
 - **Course links:** [Week 1](week-01.qmd) · [Week 3](week-03.qmd) · [Week 5](week-05.qmd) · [Glossary](glossary.qmd) · [Key numbers](key-figures.qmd).  
-- **Class outline:** [week04-demand.pdf](slides/week04-demand.pdf). This week page is the main notes; the PDF is the shorter class outline. Assessment logistics stay on the teaching platform; the PDF also carries the Week 4 assignment brief used in class.
+- **Class notes and slides:** this week page is the main notes, and **Present lesson** (top of the page) shows it as slides. Course logistics stay on the teaching platform.
 
 ### Main references
 
@@ -757,21 +764,13 @@ Private practice after the Study checklist. Choose one option, tap **Check answe
 
 **Academic**
 
-- [Fu, M., Rothfeld, R., & Antoniou, C. (2019). Exploring Preferences for Transportation Modes in an Urban Air Mobility Environment: Munich Case Study. *Transportation Research Record*, 2673(10), 427–442. doi:10.1177/0361198119843858](https://doi.org/10.1177/0361198119843858) — Stated-preference mode-choice model for UAM (Munich); a template for demand estimation.
+- [Fu, M., Rothfeld, R., & Antoniou, C. (2019). Exploring Preferences for Transportation Modes in an Urban Air Mobility Environment: Munich Case Study. *Transportation Research Record*, 2673(10), 427–442. doi:10.1177/0361198119843858](https://doi.org/10.1177/0361198119843858) — Stated-preference mode-choice model for UAM (Munich); a model for demand estimation.
 - [Al Haddad, C., Chaniotakis, E., Straubinger, A., Plötner, K., & Antoniou, C. (2020). Factors affecting the adoption and use of urban air mobility. *Transportation Research Part A*, 132, 696–712. doi:10.1016/j.tra.2019.12.020](https://doi.org/10.1016/j.tra.2019.12.020) — Adoption factors from a survey; inputs for willingness-to-use assumptions.
 - [Doole, M., Ellerbroek, J., & Hoekstra, J. (2020). Estimation of traffic density from drone-based delivery in very low level urban airspace. *Journal of Air Transport Management*, 88, 101862. doi:10.1016/j.jairtraman.2020.101862](https://doi.org/10.1016/j.jairtraman.2020.101862) — Estimates delivery-drone traffic density from demand scenarios; links demand to airspace load.
 
 **Official**
 
 - [EASA. *Full Report – Study on the societal acceptance of Urban Air Mobility in Europe*. European Union Aviation Safety Agency (publication date not shown on landing page).](https://www.easa.europa.eu/en/full-report-study-societal-acceptance-urban-air-mobility-europe) — n.d. — European regulator's survey of public acceptance; demand-side constraint evidence.
-
-### Looking ahead to Week 5
-
-Week 5 turns to **infrastructure economics and management**. Sites — not only aircraft — can bind. We look at vertiport types and throughput, breakeven activity, staged investment, and scarce slots.
-
-**Preview question:** how should these demand forecasts shape where expensive vertiports go in land-scarce Hong Kong?
-
-Continue: [Week 5](week-05.qmd) · [Course overview](overview.qmd).
 
 ---
 
