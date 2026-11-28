@@ -1,7 +1,7 @@
 ---
 title: "Week 12: LAE Future Frontiers and Final Review"
 subtitle: "Networks, service roles, and the course viability test"
-as_of: "2026-11-08"
+as_of: "2026-11-24"
 page-layout: article
 toc: true
 toc-location: right
@@ -15,7 +15,9 @@ format:
 
 [← Week 11](week-11.qmd)
 
-**Class outline (PDF):** [week12-future.pdf](slides/week12-future.pdf)
+::: {.lae-present-here}
+**Class slides:** this page is also the class slide deck — use **Present lesson** below to teach or review it as slides.
+:::
 
 **This week:** screen which network links could become viable services, assess digital coordination and Hong Kong service roles, then practise a conditional decision. Start with [§1](#the-next-horizon); for revision, use the [five-step exam method](#final-review-five-step-exam-method) and its [worked shock](#worked-illustration-capacity-and-cost-shock). Review the [summary](#summary) and [self-check](#self-check) afterward. Worked numbers are classroom examples, not current Hong Kong market data.
 
@@ -56,9 +58,8 @@ By the end of Week 12 you should be able to:
 
 The final week asks how an LAE project moves from a controlled trial to a **repeatable operating system** (a service you can run again and again under clear rules). A larger network may create more useful connections — and more coordination, repositioning, infrastructure, and regulatory requirements. Growth should follow evidence on demand, reliable capacity, unit economics, safety, and stakeholder impact.
 
-Which part of the value chain is most likely to create durable value — aircraft, operations, infrastructure, software, finance, or professional services — is an empirical question (settled by evidence), not a slogan ([How does LAE work?](business-overview.qmd)).
-
-**Connecting idea.** Week 11’s recommendation (proceed / stage / redesign / reject) is the input to Week 12’s network question: if you stage, which **node** or **link** earns the next gate — not “add twenty vertiports because $L$ looks large.”
+- Which part of the value chain is most likely to create durable value — aircraft, operations, infrastructure, software, finance, or professional services — is an empirical question (settled by evidence), not a slogan ([How does LAE work?](business-overview.qmd)).
+- **Connecting idea.** Week 11’s recommendation (proceed / stage / redesign / reject) is the input to Week 12’s network question: if you stage, which **node** or **link** earns the next gate — not “add twenty vertiports because $L$ looks large.”
 
 ---
 
@@ -81,7 +82,7 @@ A **corridor** is one link. A **network** is many links among many nodes. Adding
   <rect x="120" y="72" width="480" height="48" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="102" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">N nodes → L = N(N−1)/2 possible pairs</text>
 
-  <text x="360" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#9a9488">↓ screen each link</text>
+  <text x="360" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓ screen each link</text>
 
   <rect x="40" y="156" width="150" height="56" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="115" y="190" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Demand</text>
@@ -93,7 +94,7 @@ A **corridor** is one link. A **network** is many links among many nodes. Adding
   <text x="606" y="180" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Cost /</text>
   <text x="606" y="198" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">acceptance</text>
 
-  <text x="360" y="236" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#9a9488">↓</text>
+  <text x="360" y="236" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓</text>
 
   <rect x="140" y="248" width="440" height="56" rx="6" fill="#003366"/>
   <text x="360" y="272" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Candidate services only where all pass</text>
@@ -111,9 +112,8 @@ A **network** links several origins, destinations, operators, and supporting fac
 - More nodes create more possible connections, but only some will have sufficient demand and feasible operations.  
 - Network value depends on frequency, reliability, access, transfer quality, compatible systems, and customer needs.  
 - Cross-boundary services also require coordination on permissions, customs, immigration, quarantine, data, communications, liability, and emergency response.  
-- Empty repositioning, unbalanced demand, congestion, and duplicated infrastructure can offset network benefits.  
-
-**Classroom lesson:** count possible links first, then test which links are useful, serviceable, and commercially viable. Do **not** claim GBA corridors as day-to-day operating service on the evidence tracked here.
+- Empty repositioning, unbalanced demand, congestion, and duplicated infrastructure can offset network benefits.
+- **Classroom lesson:** count possible links first, then test which links are useful, serviceable, and commercially viable. Do **not** claim Greater Bay Area (GBA) corridors as day-to-day operating service on the evidence tracked here.
 
 ### Counting possible connections {#counting-possible-connections}
 
@@ -129,8 +129,6 @@ L
 \end{aligned}
 $$
 
-If direction matters, possible origin–destination links are $N(N-1)$. The formula counts **possibilities**, not scheduled routes, flights, demand, profit, or network value. Link counts grow **quadratically** with $N$ (order $N^{2}$), **not** exponentially. Each proposed link still needs demand, capacity, infrastructure, operating permission, and acceptable cost.
-
 **Illustrative expansion:**
 
 | | Five nodes | Twenty nodes |
@@ -141,14 +139,20 @@ If direction matters, possible origin–destination links are $N(N-1)$. The form
 
 More nodes increase the option set; viable service grows only where demand, capacity, regulation, and operations align. Screening rates are classroom assumptions — not a GBA forecast.
 
-**Connecting idea.** FAA UAM ConOps and AAM Implementation Plan ([Readings](#readings)) describe **maturation pathways** for US concepts of operations — they are comparators for structuring a network roadmap, not Hong Kong corridor licences.
+### Possibilities, not routes
+
+- If direction matters, possible origin–destination links are $N(N-1)$.
+- The formula counts **possibilities**, not scheduled routes, flights, demand, profit, or network value.
+- Link counts grow **quadratically** with $N$ (order $N^{2}$), **not** exponentially.
+- Each proposed link still needs demand, capacity, infrastructure, operating permission, and acceptable cost.
+- **Connecting idea.** FAA UAM ConOps and AAM Implementation Plan ([Readings](#readings)) describe **maturation pathways** for US concepts of operations — they are comparators for structuring a network roadmap, not Hong Kong corridor licences.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w12-count-links-svg" aria-labelledby="w12-count-links-svg-title">
-<p class="wdiag-cap" id="w12-count-links-svg-title"><strong>Count-links · 5→6 candidates / 20→≈29</strong> — Classroom: <em>L</em>=<em>N</em>(<em>N</em>−1)/2. Five nodes → 10 pairs → suppose <strong>6</strong> pass. Twenty nodes → 190 pairs → 15% pass → <strong>≈29</strong> candidates. Quadratic <em>options</em> ≠ viable services; screening rates illustrative ≠ GBA forecast. ≠ <code>#w12-network-svg</code> (concept)</p>
+<p class="wdiag-cap" id="w12-count-links-svg-title"><strong>Count-links · 5→6 candidates / 20→≈29</strong> — Classroom: <em>L</em>=<em>N</em>(<em>N</em>−1)/2. Five nodes → 10 pairs → suppose <strong>6</strong> pass. Twenty nodes → 190 pairs → 15% pass → <strong>≈29</strong> candidates. Quadratic <em>options</em> ≠ viable services; screening rates illustrative ≠ GBA forecast.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="a6-title a6-desc">
   <title id="a6-title">Count links: five nodes yield six candidates; twenty nodes about twenty-nine after screening</title>
-  <desc id="a6-desc">Classroom counting possible connections. Five nodes: ten undirected pairs; suppose six pass screening to six candidate links. Twenty nodes: one hundred ninety pairs; fifteen percent pass yields about twenty-nine candidates. Quadratic options are not viable services; screening rates are illustrative, not a GBA forecast. Do not invent corridor capacity. OHKF three hundred fifty billion is value-added only. Sandbox is not Sandbox X. Distinct from the network concept SVG.</desc>
+  <desc id="a6-desc">Classroom counting possible connections. Five nodes: ten undirected pairs; suppose six pass screening to six candidate links. Twenty nodes: one hundred ninety pairs; fifteen percent pass yields about twenty-nine candidates. Quadratic options are not viable services; screening rates are illustrative, not a GBA forecast.</desc>
   <rect x="12" y="12" width="696" height="376" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Count-links · 5→6 candidates / 20→≈29</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">L = N(N−1)/2 · options ≠ viable services (classroom)</text>
@@ -167,7 +171,7 @@ More nodes increase the option set; viable service grows only where demand, capa
   <rect x="60" y="278" width="600" height="40" rx="8" fill="#003366"/>
   <text x="360" y="304" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Quadratic options ≠ scheduled routes — screen each link</text>
   <rect x="60" y="334" width="600" height="28" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">≠ #w12-network-svg · no invented K · OHKF 350bn = VA · Sandbox ≠ X</text>
+  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Screening rates are classroom assumptions — not a GBA forecast</text>
 </svg>
 
 </figure>
@@ -179,9 +183,12 @@ Networks need coordination. **Digital coordination and governance** put net savi
 
 ## 3. Digital coordination and governance
 
-Digital systems can support planning, authorization, identification, traffic information, monitoring, and conflict management (Week 8 UTM / U-space discussion). **U-space is not Hong Kong law.** Automation may reduce repetitive manual work and improve consistency at higher volumes — operators and service providers still need defined responsibilities, qualified personnel, cybersecurity, assurance, incident response, and regulatory oversight. Human roles may change rather than disappear (exceptions, emergencies, degradation, accountability). Algorithmic decisions should be traceable, testable, secure, and subject to appropriate review.
+Digital systems can support planning, authorization, identification, traffic information, monitoring, and conflict management (Week 8 unmanned traffic management (UTM) / U-space discussion). **U-space is not Hong Kong law.**
 
-**Classroom lesson:** evaluate the complete socio-technical system, not simply the cost of an algorithm.
+- Automation may reduce repetitive manual work and improve consistency at higher volumes — operators and service providers still need defined responsibilities, qualified personnel, cybersecurity, assurance, incident response, and regulatory oversight.
+- Human roles may change rather than disappear (exceptions, emergencies, degradation, accountability).
+- Algorithmic decisions should be traceable, testable, secure, and subject to appropriate review.
+- **Classroom lesson:** evaluate the complete socio-technical system, not simply the cost of an algorithm.
 
 ### Digital-coordination business case
 
@@ -213,19 +220,19 @@ Include software, communications, cybersecurity, certification, human oversight,
   <text x="160" y="104" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">C_legacy</text>
   <text x="160" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Current process</text>
 
-  <text x="260" y="110" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" fill="#9a9488">−</text>
+  <text x="260" y="110" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" fill="#6b6558">−</text>
 
   <rect x="280" y="72" width="160" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="104" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">C_dig</text>
   <text x="360" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Recurring digital</text>
 
-  <text x="460" y="110" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" fill="#9a9488">−</text>
+  <text x="460" y="110" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" fill="#6b6558">−</text>
 
   <rect x="480" y="72" width="160" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="560" y="104" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">C_trans</text>
   <text x="560" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Migration</text>
 
-  <text x="360" y="166" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#9a9488">↓</text>
+  <text x="360" y="166" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#6b6558">↓</text>
 
   <rect x="160" y="178" width="400" height="48" rx="8" fill="#003366"/>
   <text x="360" y="210" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">S_net = C_legacy − C_dig − C_trans</text>
@@ -256,7 +263,7 @@ Better evidence may support underwriting and risk management; premium reductions
 <p class="wdiag-cap" id="w12-risk-evidence-svg-title"><strong>Risk evidence · put $ in the same CF path</strong> — Classroom: annual premium without project-specific evidence <strong>HK$12.5M</strong>. Improved risk case: premium <strong>HK$9M</strong> + evidence/control <strong>HK$3M</strong> → total <strong>HK$12M</strong> → first-year save <strong>HK$0.5M</strong>. Premium reductions are <strong>not</strong> automatic. Put evidence cost and any credible premium change in the same CF path (Week 8 roadmap NPV). Not an insurance quotation or a measured Sandbox X effect</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="x3-title x3-desc">
   <title id="x3-title">Better risk evidence: premium twelve point five million versus nine million plus three million evidence cost saves zero point five million in year one</title>
-  <desc id="x3-desc">Illustrative risk evidence. No demonstrated improvement: premium twelve point five million Hong Kong dollars, evidence cost zero, total twelve point five million. Improved risk case: premium nine million plus evidence and control cost three million equals total twelve million, first-year saving zero point five million. Premium reductions are not automatic. Not an insurance quotation or measured Sandbox X effect. Sandbox is not Sandbox X.</desc>
+  <desc id="x3-desc">Illustrative risk evidence. No demonstrated improvement: premium twelve point five million Hong Kong dollars, evidence cost zero, total twelve point five million. Improved risk case: premium nine million plus evidence and control cost three million equals total twelve million, first-year saving zero point five million. Premium reductions are not automatic. Not an insurance quotation or measured Sandbox X effect.</desc>
   <rect x="12" y="12" width="696" height="336" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Risk evidence · put $ in the same CF path</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Premium cuts are not automatic (classroom)</text>
@@ -275,7 +282,7 @@ Better evidence may support underwriting and risk management; premium reductions
   <rect x="60" y="238" width="600" height="40" rx="8" fill="#003366"/>
   <text x="360" y="264" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">First-year save HK$0.5M · evidence cost + premium in same CF</text>
   <rect x="60" y="296" width="600" height="36" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">≠ insurance quote · ≠ measured Sandbox X · Sandbox ≠ X</text>
+  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Not an insurance quotation or a measured Sandbox X effect</text>
 </svg>
 
 </figure>
@@ -289,16 +296,17 @@ Digital layers are general. **Hong Kong service roles** (including leasing and s
 
 A **2025 Our Hong Kong Foundation** projection assigns a large share of potential **2050** LAE **value added** to **supporting services** ([Week 9](week-09.qmd) · [Readings there](week-09.qmd#readings)). Possible roles include finance, leasing, insurance, legal and professional services, certification support, data assurance, cybersecurity, research, and training.
 
-Hong Kong’s actual advantage must be tested through capability, cost, regulation, customer demand, access to regional markets, and competition. Manufacturing, operations, infrastructure, and services are **complementary** layers — not mutually exclusive. High value added does **not** imply high margin, low risk, or automatic market leadership.
-
-**Classroom lesson:** identify a specific service, customer problem, capability, revenue model, and defensible source of advantage.
+- Hong Kong’s actual advantage must be tested through capability, cost, regulation, customer demand, access to regional markets, and competition.
+- Manufacturing, operations, infrastructure, and services are **complementary** layers — not mutually exclusive.
+- High value added does **not** imply high margin, low risk, or automatic market leadership.
+- **Classroom lesson:** identify a specific service, customer problem, capability, revenue model, and defensible source of advantage.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w12-hk-roles-svg" aria-labelledby="w12-hk-roles-svg-title">
 <p class="wdiag-cap" id="w12-hk-roles-svg-title"><strong>Hong Kong service roles — test them</strong> — OHKF (2025) assigns a large share of potential <strong>2050</strong> LAE <strong>industry value added</strong> to supporting services (finance, leasing, insurance, professional, data assurance). That is a <strong>hypothesis to evaluate</strong>, not a predetermined outcome. Test capability, cost, regulation, demand, regional access, and rivalry. Name a specific service, customer problem, capability, revenue model, and advantage. <strong>OHKF HK$350bn = value-added projection only</strong> — not SOM, revenue, GDP, or a government target</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="l2-title l2-desc">
   <title id="l2-title">Hong Kong service roles — test them</title>
-  <desc id="l2-desc">Our Hong Kong Foundation 2025 projection assigns a large share of potential 2050 LAE industry value added to supporting services. Hong Kong actual advantage must be tested through capability, cost, regulation, customer demand, regional access and competition. Classroom lesson: identify a specific service, customer problem, capability, revenue model and defensible source of advantage. OHKF figure is value-added projection only — not SOM, revenue, GDP or a government target. Sandbox is not Sandbox X.</desc>
+  <desc id="l2-desc">Our Hong Kong Foundation 2025 projection assigns a large share of potential 2050 LAE industry value added to supporting services. Hong Kong actual advantage must be tested through capability, cost, regulation, customer demand, regional access and competition. Classroom lesson: identify a specific service, customer problem, capability, revenue model and defensible source of advantage. OHKF figure is value-added projection only — not SOM, revenue, GDP or a government target.</desc>
   <rect x="12" y="12" width="696" height="316" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Hong Kong service roles — test them</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">OHKF services-layer share = hypothesis to evaluate</text>
@@ -306,7 +314,7 @@ Hong Kong’s actual advantage must be tested through capability, cost, regulati
   <rect x="80" y="70" width="560" height="48" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Finance · leasing · insurance · professional · data assurance</text>
 
-  <text x="360" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#9a9488">↓ must pass</text>
+  <text x="360" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓ must pass</text>
 
   <rect x="36" y="152" width="200" height="70" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="136" y="182" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Capability</text>
@@ -355,6 +363,8 @@ $$
 
 Depreciation is an accounting allocation; residual value and cash expenditures belong in the cash-flow appraisal. The lessor retains asset-value, financing, technology, maintenance, repossession, legal, and lessee-credit risks. Lease receipts are contractual — not risk-free.
 
+### Monthly lease scenario
+
 **Illustrative monthly scenario:** lease payment HK\$300k.
 
 | | Operator | Lessor |
@@ -369,7 +379,7 @@ Leasing **reallocates** risks between parties; it does not create a risk-free ma
 <p class="wdiag-cap" id="w12-leasing-svg-title"><strong>Lease HK$300k · risk reallocates ≠ vanishes</strong> — Classroom monthly: operator revenue after disruption <strong>HK$250k</strong> vs lease <strong>HK$300k</strong> → shortfall <strong>HK$50k</strong> (bears demand/operating risk). Lessor receipt 300k − financing/asset-management <strong>HK$150k</strong> → CF <strong>HK$150k</strong> before credit loss; <strong>default puts receipt and asset value at risk</strong>. Leasing reallocates risks; it does not create a risk-free margin. Excludes maintenance, insurance, tax, residual, recovery in this screen</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="x4-title x4-desc">
   <title id="x4-title">Leasing reallocates risk: operator shortfall fifty thousand; lessor cash flow one hundred fifty thousand before credit loss</title>
-  <desc id="x4-desc">Illustrative monthly lease three hundred thousand Hong Kong dollars. Operator revenue after disruption two hundred fifty thousand against lease three hundred thousand yields shortfall fifty thousand and bears demand and operating risk. Lessor contractual receipt three hundred thousand minus financing and asset-management one hundred fifty thousand yields cash flow one hundred fifty thousand before credit loss; default puts receipt and asset value at risk. Leasing reallocates risk; it does not vanish. OHKF three hundred fifty billion is value-added projection only. Sandbox is not Sandbox X.</desc>
+  <desc id="x4-desc">Illustrative monthly lease three hundred thousand Hong Kong dollars. Operator revenue after disruption two hundred fifty thousand against lease three hundred thousand yields shortfall fifty thousand and bears demand and operating risk. Lessor contractual receipt three hundred thousand minus financing and asset-management one hundred fifty thousand yields cash flow one hundred fifty thousand before credit loss; default puts receipt and asset value at risk. Leasing reallocates risk; it does not vanish.</desc>
   <rect x="12" y="12" width="696" height="336" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Lease HK$300k · risk reallocates ≠ vanishes</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Illustrative monthly scenario (classroom)</text>
@@ -388,7 +398,7 @@ Leasing **reallocates** risks between parties; it does not create a risk-free ma
   <rect x="60" y="238" width="600" height="40" rx="8" fill="#003366"/>
   <text x="360" y="264" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Default puts receipt AND asset value at risk</text>
   <rect x="60" y="296" width="600" height="36" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">OHKF HK$350bn = VA only · Sandbox ≠ X · ≠ risk-free margin</text>
+  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Leasing reallocates risk — not a risk-free margin</text>
 </svg>
 
 </figure>
@@ -396,13 +406,19 @@ Leasing **reallocates** risks between parties; it does not create a risk-free ma
 
 ### From local evidence to transferable capability
 
-Controlled trials can produce evidence on aircraft performance, communications, navigation, weather, emergency response, infrastructure, simultaneous operations, and user feedback. That evidence may support local policy, procedures, assurance services, and commercial refinement. Moving it to another jurisdiction is **not** automatic — rules, environments, aircraft, routes, and acceptance differ. A credible capability you can export may include testing methods, data governance, assurance, training, technical integration, or professional advice. Claims of a global “gold standard” need outside checks: validation, reproducibility (others can repeat the result), interoperability (systems work together), and recognition by the relevant authorities.
+Controlled trials can produce evidence on aircraft performance, communications, navigation, weather, emergency response, infrastructure, simultaneous operations, and user feedback. That evidence may support local policy, procedures, assurance services, and commercial refinement.
 
-**Classroom lesson:** export validated methods and capabilities — not an assumption that one local rulebook will be adopted everywhere. Keep **Sandbox ≠ Sandbox X**; Sandbox X supports controlled testing and evidence collection — it does **not** bypass legal or safety requirements.
+- Moving it to another jurisdiction is **not** automatic — rules, environments, aircraft, routes, and acceptance differ.
+- A credible capability you can export may include testing methods, data governance, assurance, training, technical integration, or professional advice.
+- Claims of a global “gold standard” need outside checks: validation, reproducibility (others can repeat the result), interoperability (systems work together), and recognition by the relevant authorities.
 
-Mainland ATM rules drafts (e.g. CAAC consultation on Readings) remain **draft only** until promulgated — do not treat them as in-force Hong Kong or Mainland law. EASA SC-VTOL ([Readings](#readings)) is a **certification** comparator for passenger VTOL concepts — not a Hong Kong operating approval.
+### Rules and comparators
 
-**Connecting idea.** OHKF’s supporting-services share of HK\$350bn value added is a **scenario composition**, not a booking for any one lessor, insurer, or consultancy. Size the service with Week 9’s funnel, then stress-test credit and residual-value risk as above.
+- **Classroom lesson:** export validated methods and capabilities — not an assumption that one local rulebook will be adopted everywhere.
+- Keep **Sandbox ≠ Sandbox X**; Sandbox X supports controlled testing and evidence collection — it does **not** bypass legal or safety requirements.
+- Mainland air traffic management (ATM) rules drafts (e.g. the Civil Aviation Administration of China (CAAC) consultation on Readings) remain **draft only** until promulgated — do not treat them as in-force Hong Kong or Mainland law.
+- EASA SC-VTOL ([Readings](#readings)) is a **certification** comparator for passenger vertical take-off and landing (VTOL) concepts — not a Hong Kong operating approval.
+- **Connecting idea.** OHKF’s supporting-services share of HK\$350bn value added is a **scenario composition**, not a booking for any one lessor, insurer, or consultancy. Size the service with Week 9’s funnel, then stress-test credit and residual-value risk as above.
 
 ---
 
@@ -424,25 +440,25 @@ Roles and networks feed the exam. The **five-step exam method** (define → meas
   <text x="100" y="94" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">1</text>
   <text x="130" y="94" font-family="system-ui,Segoe UI,sans-serif" font-size="13" fill="#1a1a1a">Define the decision &amp; alternative</text>
 
-  <text x="360" y="122" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#9a9488">↓</text>
+  <text x="360" y="122" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓</text>
 
   <rect x="80" y="130" width="560" height="40" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="100" y="156" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">2</text>
   <text x="130" y="156" font-family="system-ui,Segoe UI,sans-serif" font-size="13" fill="#1a1a1a">Served activity  min{D, K}</text>
 
-  <text x="360" y="184" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#9a9488">↓</text>
+  <text x="360" y="184" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓</text>
 
   <rect x="80" y="192" width="560" height="40" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="100" y="218" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">3</text>
   <text x="130" y="218" font-family="system-ui,Segoe UI,sans-serif" font-size="13" fill="#1a1a1a">Viability (p, v, F, specified charges)</text>
 
-  <text x="360" y="246" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#9a9488">↓</text>
+  <text x="360" y="246" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓</text>
 
   <rect x="80" y="254" width="560" height="40" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="100" y="280" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">4</text>
   <text x="130" y="280" font-family="system-ui,Segoe UI,sans-serif" font-size="13" fill="#1a1a1a">Map each constraint once</text>
 
-  <text x="360" y="308" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#9a9488">↓</text>
+  <text x="360" y="308" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓</text>
 
   <rect x="80" y="316" width="560" height="48" rx="6" fill="#003366"/>
   <text x="100" y="346" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">5</text>
@@ -452,15 +468,13 @@ Roles and networks feed the exam. The **five-step exam method** (define → meas
 </figure>
 ```
 
-For an integrated LAE scenario:
+The aim is not to force every course tool into every answer. Use only the tools that clarify the decision. For an integrated LAE scenario:
 
 1. **Define the decision** — What is being chosen, for whom, over what period, and compared with what alternative?  
 2. **Find served activity** — Compare customer demand with reliable capacity.  
 3. **Calculate viability** — Use price, variable cost, served activity, fixed cost, and any specified charges or payments.  
 4. **Map each constraint once** — Show whether it changes demand, capacity, price, cost, timing, or risk.  
 5. **Recommend conditionally** — Address safety, regulation, sustainability, distribution, uncertainty, and the evidence needed to proceed.  
-
-The aim is not to force every course tool into every answer. Use only the tools that clarify the decision.
 
 ### The viability test (reapplied)
 
@@ -481,7 +495,11 @@ D_{\mathrm{served}}
 \end{aligned}
 $$
 
-Add any specified tax, fee, subsidy, or committed payment in the correct place (e.g. subtract a per-flight noise charge inside the contribution term, or add $P_{\mathrm{PS}}$ as in Week 10). Recalculate $D_{\mathrm{served}}$ when a shock changes demand or capacity. Then discuss regulation, safety, sustainability, and distributional effects (Week 11).
+### Adding charges and shocks
+
+- Add any specified tax, fee, subsidy, or committed payment in the correct place (e.g. subtract a per-flight noise charge inside the contribution term, or add $P_{\mathrm{PS}}$ as in Week 10).
+- Recalculate $D_{\mathrm{served}}$ when a shock changes demand or capacity.
+- Then discuss regulation, safety, sustainability, and distributional effects (Week 11).
 
 ### Quantitative toolkit recap
 
@@ -506,16 +524,21 @@ Start with the decision and units. Do not begin with an all-purpose “super-for
 | Contribution | $(500-100-50)\times 160$ = HK\$56,000 |
 | Operating profit | $56{,}000-40{,}000$ = **HK\$16,000/day** |
 
-In symbols: $\Pi_{\mathrm{op}} = (p - v - c_{\mathrm{noise}})\, D_{\mathrm{served}} - F$. The service remains profitable under the stated assumptions. Compare mitigation cost with the expected reduction in the charge and other benefits. Do **not** recommend visual masking as a noise remedy — privacy and noise require different controls (Week 10). Not a current Hong Kong noise charge or capacity rule.
+### Reading the exam shock
 
-**Connecting idea.** If the examiner adds a regulatory delay, put it in **timing / probability of launch** — do not multiply another arbitrary revenue haircut on top of an already permission-conditioned $D$ (Week 9).
+- In symbols: $\Pi_{\mathrm{op}} = (p - v - c_{\mathrm{noise}})\, D_{\mathrm{served}} - F$.
+- The service remains profitable under the stated assumptions.
+- Compare mitigation cost with the expected reduction in the charge and other benefits.
+- Do **not** recommend visual masking as a noise remedy — privacy and noise require different controls (Week 10).
+- Not a current Hong Kong noise charge or capacity rule.
+- **Connecting idea.** If the examiner adds a regulatory delay, put it in **timing / probability of launch** — do not multiply another arbitrary revenue haircut on top of an already permission-conditioned $D$ (Week 9).
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w12-exam-shock-svg" aria-labelledby="w12-exam-shock-svg-title">
-<p class="wdiag-cap" id="w12-exam-shock-svg-title"><strong>Exam shock · Π = HK$16,000/day</strong> — Classroom: <em>D</em>=200 flights/day; <em>K</em>=160 after disruption; <em>p</em>=500; <em>v</em>=100; <em>F</em>=HK$40,000/day; specified noise charge <em>c</em>_noise=HK$50/flight. Served min{200,160}=160 → contribution (500−100−50)×160 = HK$56,000 → operating profit <strong>HK$16,000/day</strong>. Still profitable under stated assumptions. Do not recommend visual masking as a noise remedy. Put regulatory delay in timing/probability — not a second haircut. Illustrative — not a current Hong Kong noise charge or capacity rule. U-space ≠ HK law</p>
+<p class="wdiag-cap" id="w12-exam-shock-svg-title"><strong>Exam shock · Π = HK$16,000/day</strong> — Classroom: <em>D</em>=200 flights/day; <em>K</em>=160 after disruption; <em>p</em>=500; <em>v</em>=100; <em>F</em>=HK$40,000/day; specified noise charge <em>c</em>_noise=HK$50/flight. Served min{200,160}=160 → contribution (500−100−50)×160 = HK$56,000 → operating profit <strong>HK$16,000/day</strong>. Still profitable under stated assumptions. Do not recommend visual masking as a noise remedy. Put regulatory delay in timing/probability — not a second haircut. Illustrative — not a current Hong Kong noise charge or capacity rule.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="y1-title y1-desc">
   <title id="y1-title">Exam shock: operating profit sixteen thousand per day with noise charge when capacity one hundred sixty binds</title>
-  <desc id="y1-desc">Classroom exam shock. Demand two hundred flights per day, reliable capacity one hundred sixty after disruption, price five hundred, variable cost one hundred, fixed cost forty thousand per day, specified noise charge fifty per flight. Served one hundred sixty. Contribution fifty-six thousand. Operating profit sixteen thousand Hong Kong dollars per day. Illustrative — not a current Hong Kong noise charge or capacity rule. Sandbox is not Sandbox X. U-space is not Hong Kong law. No invented corridor capacity.</desc>
+  <desc id="y1-desc">Classroom exam shock. Demand two hundred flights per day, reliable capacity one hundred sixty after disruption, price five hundred, variable cost one hundred, fixed cost forty thousand per day, specified noise charge fifty per flight. Served one hundred sixty. Contribution fifty-six thousand. Operating profit sixteen thousand Hong Kong dollars per day. Illustrative — not a current Hong Kong noise charge or capacity rule.</desc>
   <rect x="12" y="12" width="696" height="376" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Exam shock · Π = HK$16,000/day</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">D=200 · K=160 · p=500 · v=100 · F=40,000 · c_noise=50 (classroom)</text>
@@ -539,7 +562,7 @@ In symbols: $\Pi_{\mathrm{op}} = (p - v - c_{\mathrm{noise}})\, D_{\mathrm{serve
   <rect x="60" y="268" width="600" height="40" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="294" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">No visual-masking “noise fix” · put regulatory delay in timing/probability, not a second haircut</text>
   <rect x="60" y="326" width="600" height="40" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="352" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">≠ HK noise charge / capacity rule · Sandbox ≠ X · U-space ≠ HK law · no corridor K</text>
+  <text x="360" y="352" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Not a current Hong Kong noise charge or capacity rule</text>
 </svg>
 
 </figure>
@@ -562,9 +585,13 @@ A strong answer combines correct calculation with a recommendation that respects
 
 ### Conclusion: from analysis to decision
 
-The Low Altitude Economy remains an emerging field in which technology, regulation, business models, and public expectations continue to develop. Good analysis separates evidence from assumptions. Good modelling connects demand, reliable capacity, cost, finance, risk, and impact without double counting. Good strategy uses staged commitments and evidence-based decision gates. Good policy considers safety, efficiency, innovation, competition, accessibility, privacy, environmental impact, and distribution.
+The Low Altitude Economy remains an emerging field in which technology, regulation, business models, and public expectations continue to develop.
 
-**The objective is not to predict the future with certainty, but to make better decisions as evidence develops.**
+- Good analysis separates evidence from assumptions.
+- Good modelling connects demand, reliable capacity, cost, finance, risk, and impact without double counting.
+- Good strategy uses staged commitments and evidence-based decision gates.
+- Good policy considers safety, efficiency, innovation, competition, accessibility, privacy, environmental impact, and distribution.
+- **The objective is not to predict the future with certainty, but to make better decisions as evidence develops.**
 
 Exam logistics and timing stay on the teaching platform.
 
@@ -585,9 +612,9 @@ Exam logistics and timing stay on the teaching platform.
 
 ---
 
-Pull the thread. Set the horizon. Screen the network. Keep digital NPV discipline. Weigh Hong Kong service roles. Use the exam method. Give a conditional judgment. Keep absolute facts with issuers. Keep Sandbox ≠ Sandbox X to the end.
-
 ## 7. Putting Week 12 together
+
+Pull the thread. Set the horizon. Screen the network. Keep digital NPV discipline. Weigh Hong Kong service roles. Use the exam method. Give a conditional judgment. Keep absolute facts with issuers. Keep Sandbox ≠ Sandbox X to the end.
 
 - Adding nodes raises possible connections — it does not guarantee viable demand or value. Judge digital coordination by total system cost, reliability, oversight, and governance.
 - Hong Kong roles in services and assurance still carry risk; leasing and similar plays do not make risk disappear. Reapply the viability test before recommending a path.
@@ -632,7 +659,7 @@ Private practice after the Study checklist. Choose one option, tap **Check answe
 ## Readings {#readings}
 
 - **Course links:** [Week 11](week-11.qmd) · [Week 9](week-09.qmd) · [Course overview](overview.qmd) · [Key numbers](key-figures.qmd) · [Official status](tracker.qmd).  
-- **Class outline:** [week12-future.pdf](slides/week12-future.pdf). This week page is the main notes; the PDF is the shorter class outline.
+- **Class notes and slides:** this week page is the main notes, and **Present lesson** (top of the page) shows it as slides. Course logistics stay on the teaching platform.
 
 ### Main references
 
