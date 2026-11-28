@@ -1,7 +1,7 @@
 ---
 title: "Week 5: Infrastructure Economics and Management"
 subtitle: "Sites, throughput, scarce slots, and network design"
-as_of: "2026-11-08"
+as_of: "2026-11-24"
 page-layout: article
 toc: true
 toc-location: right
@@ -15,7 +15,9 @@ format:
 
 [← Week 4](week-04.qmd) · [Week 6 →](week-06.qmd)
 
-**Class outline (PDF):** [week05-infrastructure.pdf](slides/week05-infrastructure.pdf)
+::: {.lae-present-here}
+**Class slides:** this page is also the class slide deck — use **Present lesson** below to teach or review it as slides.
+:::
 
 **This week:** test whether sites and reliable capacity can serve the demand estimated in Week 4, then decide how to allocate scarce slots. Start with [§1](#the-infrastructure-bottleneck); use the [summary](#summary) and [self-check](#self-check) after reading.
 
@@ -54,9 +56,8 @@ By the end of Week 5 you should be able to:
 
 ## 1. The infrastructure bottleneck
 
-Imagine planning a new LAE service in Hong Kong. Aircraft may be available, but the service also needs a safe operating site, power, communications, passenger or cargo access, maintenance support, and enough **throughput**. A shortage of suitable infrastructure can constrain the whole network.
-
-**Classroom question:** which resource is most likely to bind — aircraft, landing capacity, charging, airspace access, or customer access? Week 4 demand forecasts only matter if sites can serve them.
+- Imagine planning a new LAE service in Hong Kong. Aircraft may be available, but the service also needs a safe operating site, power, communications, passenger or cargo access, maintenance support, and enough **throughput**. A shortage of suitable infrastructure can constrain the whole network.
+- **Classroom question:** which resource is most likely to bind — aircraft, landing capacity, charging, airspace access, or customer access? Week 4 demand forecasts only matter if sites can serve them.
 
 ::: {.callout-note appearance="simple"}
 **Classroom numbers.** Worked examples use round figures for learning, not current Hong Kong market data. Sourced programme figures stay on [Key numbers](key-figures.qmd) · [Who decides what?](regulators.qmd#standing-caveats).
@@ -64,7 +65,7 @@ Imagine planning a new LAE service in Hong Kong. Aircraft may be available, but 
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w05-bottleneck-svg" aria-labelledby="w05-bottleneck-svg-title">
-<p class="wdiag-cap" id="w05-bottleneck-svg-title"><strong>Diagnose which resource binds</strong> — pad/stand/gate; charging/energy; passenger/cargo process; airspace/procedure. Allocate the scarce resource you actually have — a pad auction cannot fix an airspace bind (and vice versa). No invented Harbour/GBA “drones per minute.” Trial sites ≠ permanent slots</p>
+<p class="wdiag-cap" id="w05-bottleneck-svg-title"><strong>Diagnose which resource binds</strong> — pad/stand/gate; charging/energy; passenger/cargo process; airspace/procedure. Allocate the scarce resource you actually have — a pad auction cannot fix an airspace bind (and vice versa). Do not invent Harbour/GBA “drones per minute.” Trial sites ≠ permanent slots</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="f1-title f1-desc">
   <title id="f1-title">Diagnose which resource binds</title>
   <desc id="f1-desc">Four infrastructure resources that can bind: pad stand or gate; charging or energy; passenger or cargo process; airspace or procedure. Allocate the scarce resource you actually have — a pad auction cannot fix an airspace bind and vice versa. Do not invent drones-per-minute for Harbour or GBA corridors. Keep Sandbox separate from Sandbox X.</desc>
@@ -92,14 +93,14 @@ Imagine planning a new LAE service in Hong Kong. Aircraft may be available, but 
   <text x="609" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">procedure</text>
   <text x="609" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Separations · hours</text>
 
-  <text x="360" y="186" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#9a9488">↓</text>
+  <text x="360" y="186" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#6b6558">↓</text>
 
   <rect x="100" y="200" width="520" height="70" rx="8" fill="#003366"/>
   <text x="360" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Allocate the scarce resource you actually have</text>
   <text x="360" y="252" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">A pad auction cannot fix an airspace bind (and vice versa)</text>
 
   <rect x="40" y="292" width="640" height="52" rx="8" fill="#ffffff" stroke="#d9d4c7"/>
-  <text x="360" y="314" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">No invented “drones per minute” for Harbour or GBA corridors.</text>
+  <text x="360" y="314" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Do not invent “drones per minute” for Harbour or GBA corridors.</text>
   <text x="360" y="332" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Trial sites ≠ permanent slots · Sandbox ≠ Sandbox X</text>
 
 </svg>
@@ -108,9 +109,8 @@ Imagine planning a new LAE service in Hong Kong. Aircraft may be available, but 
 
 ### Link back to Weeks 2–4
 
-Week 2 treated scarce pads as a source of competitive advantage and co-opetition pressure. Week 3 put site fees and charging into the cost stack. Week 4 showed **potential** demand can far exceed **served** trips once capacity binds. Week 5 asks how to choose, size, stage, and allocate that capacity without confusing planning language with operating facilities.
-
-Policy language in Hong Kong already names planning of facilities such as vertiports alongside spectrum, air route networks, and a smart low-altitude traffic-management system (Policy Address framing; status on [Official status](tracker.qmd) / [Timeline](dates.qmd)). That is **planning language**, not proof that a dedicated vertiport statute exists, and not proof that named corridors already operate as day-to-day commercial sites.
+- Week 2 treated scarce pads as a source of competitive advantage and co-opetition pressure. Week 3 put site fees and charging into the cost stack. Week 4 showed **potential** demand can far exceed **served** trips once capacity binds. Week 5 asks how to choose, size, stage, and allocate that capacity without confusing planning language with operating facilities.
+- Policy language in Hong Kong already names planning of facilities such as vertiports alongside spectrum, air route networks, and a smart low-altitude traffic-management system (Policy Address framing; status on [Official status](tracker.qmd) / [Timeline](dates.qmd)). That is **planning language**, not proof that a dedicated vertiport statute exists, and not proof that named corridors already operate as day-to-day commercial sites.
 
 ::: {.callout-note appearance="simple"}
 **Trial programmes.** Keep the first Regulatory Sandbox and Sandbox X separate — see [Who decides what?](regulators.qmd#standing-caveats).
@@ -180,7 +180,11 @@ Actual design depends on aircraft, operations, safety requirements, and local ap
 </figure>
 ```
 
-**Connecting idea.** Calling a site a “vertiport” in class does not create a Cap. 448G category or a zoning entitlement. Use the archetype labels to organise **cost / access / expandability** trade-offs. For regulation and land use, stay with current SUA / aviation / planning instruments and issuer documents — not imported EU labels as if they were local statutes.
+### Archetypes are classroom labels
+
+- Calling a site a “vertiport” in class does not create a Cap. 448G category or a zoning entitlement.
+- Use the archetype labels to organise **cost / access / expandability** trade-offs.
+- For regulation and land use, stay with current SUA / aviation / planning instruments and issuer documents — not imported EU labels as if they were local statutes.
 
 ---
 
@@ -198,10 +202,10 @@ A workable site balances:
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w05-site-screen-svg" aria-labelledby="w05-site-screen-svg-title">
-<p class="wdiag-cap" id="w05-site-screen-svg-title"><strong>Site selection — five screens</strong> — safety/obstacles; customer access (Week 4 GC); utilities and operations; capacity and expandability; cost and approval. Lower <strong>generalized site cost</strong> is <strong>not</strong> automatically better if the site fails safety, capacity, or service requirements. Screening only — <strong>not</strong> a safety verdict. No invented Hong Kong sites.</p>
+<p class="wdiag-cap" id="w05-site-screen-svg-title"><strong>Site selection — five screens</strong> — safety/obstacles; customer access (Week 4 GC); utilities and operations; capacity and expandability; cost and approval. Lower <strong>generalized site cost</strong> is <strong>not</strong> automatically better if the site fails safety, capacity, or service requirements. Screening only — <strong>not</strong> a safety verdict. Hypothetical sites only.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="j2-title j2-desc">
   <title id="j2-title">Site selection — five screens</title>
-  <desc id="j2-desc">A workable site balances five criteria: safety and obstacles; customer access; utilities and operations; capacity and expandability; cost and approval. Lower generalized site cost is not automatically better if the site fails safety, capacity, or service requirements. Screening only — not a safety verdict. No invented Hong Kong sites.</desc>
+  <desc id="j2-desc">A workable site balances five criteria: safety and obstacles; customer access; utilities and operations; capacity and expandability; cost and approval. Lower generalized site cost is not automatically better if the site fails safety, capacity, or service requirements. Screening only — not a safety verdict. Hypothetical sites only.</desc>
   <rect x="12" y="12" width="696" height="266" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="32" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Site selection — five screens</text>
   <text x="360" y="50" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Balance all five · screening, not a safety verdict</text>
@@ -253,11 +257,12 @@ $$
 \end{aligned}
 $$
 
-Lower generalized cost is **not** automatically better if the site fails safety, capacity, or service requirements.
+- Lower generalized cost is **not** automatically better if the site fails safety, capacity, or service requirements.
 
 ### Worked illustration (two archetypes)
 
-**Assumptions (illustrative):** 100 passenger-trips/day; value of access time HK$15/minute.
+- **Assumptions (illustrative):** 100 passenger-trips/day; value of access time HK$15/minute.
+- Actual choice still depends on demand, safety, capacity, network value, and feasible access.
 
 | | Building-based | Ground-based |
 |--|----------------|--------------|
@@ -267,16 +272,16 @@ Lower generalized cost is **not** automatically better if the site fails safety,
 | Access burden | $8 \times 15 \times 100 =$ HK$12,000 | $3 \times 15 \times 100 =$ HK$4,500 |
 | **Generalized site cost/day** | **HK$25,000** | **HK$7,500** |
 
-Under these assumptions the ground site looks cheaper. Actual choice still depends on demand, safety, capacity, network value, and feasible access. A cheap site with weak customer access can raise door-to-door GC enough to destroy Week 4 mode share — the “cheap land, empty pads” trap.
+Under these assumptions the ground site looks cheaper. A cheap site with weak customer access can raise door-to-door GC enough to destroy Week 4 mode share — the “cheap land, empty pads” trap.
 
 **Connecting idea.** Access burden is paid by **passengers or cargo shippers**, not automatically by the site owner. If you omit it from the site screen, you systematically favour remote cheap land and then wonder why demand fails to materialise.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w05-site-cost-svg" aria-labelledby="w05-site-cost-svg-title">
-<p class="wdiag-cap" id="w05-site-cost-svg-title"><strong>Site cost · building HK$25k vs ground HK$7.5k/day</strong> — Classroom: <strong>100</strong> trips/day; VOT <strong>HK$15/min</strong>. Building: infra 5k + OPEX 8k + access burden 12k = <strong>HK$25,000</strong>/day. Ground: 1k + 2k + 4.5k = <strong>HK$7,500</strong>. Cheap land with weak access can wreck Week 4 mode share — access burden is paid by users, not the site owner. ≠ <code>#w05-archetypes</code> / <code>#w05-site-screen-svg</code> / <code>#w05-reliable-k-svg</code>. No invented HK sites</p>
+<p class="wdiag-cap" id="w05-site-cost-svg-title"><strong>Site cost · building HK$25k vs ground HK$7.5k/day</strong> — Classroom: <strong>100</strong> trips/day; VOT <strong>HK$15/min</strong>. Building: infra 5k + OPEX 8k + access burden 12k = <strong>HK$25,000</strong>/day. Ground: 1k + 2k + 4.5k = <strong>HK$7,500</strong>. Cheap land with weak access can wreck Week 4 mode share — access burden is paid by users, not the site owner. Hypothetical sites only.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 420" role="img" aria-labelledby="a9-title a9-desc">
   <title id="a9-title">Generalized site cost: building twenty-five thousand per day versus ground seven thousand five hundred</title>
-  <desc id="a9-desc">Classroom generalized site cost for two archetypes. One hundred passenger-trips per day; value of access time fifteen Hong Kong dollars per minute. Building-based: infrastructure five thousand, OPEX eight thousand, access burden twelve thousand, generalized site cost twenty-five thousand per day. Ground-based: infrastructure one thousand, OPEX two thousand, access burden four thousand five hundred, generalized site cost seven thousand five hundred. Cheap land with weak access can wreck Week 4 mode share. Access burden is paid by users, not the site owner. No invented Hong Kong sites. Sandbox is not Sandbox X. Distinct from archetype cards and five-screen SVG.</desc>
+  <desc id="a9-desc">Classroom generalized site cost for two archetypes. One hundred passenger-trips per day; value of access time fifteen Hong Kong dollars per minute. Building-based: infrastructure five thousand, OPEX eight thousand, access burden twelve thousand, generalized site cost twenty-five thousand per day. Ground-based: infrastructure one thousand, OPEX two thousand, access burden four thousand five hundred, generalized site cost seven thousand five hundred. Cheap land with weak access can wreck Week 4 mode share. Access burden is paid by users, not the site owner. Hypothetical sites only.</desc>
   <rect x="12" y="12" width="696" height="396" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="32" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Site cost · building HK$25k vs ground HK$7.5k/day</text>
   <text x="360" y="50" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">100 trips/day · VOT HK$15/min (classroom)</text>
@@ -297,7 +302,7 @@ Under these assumptions the ground site looks cheaper. Actual choice still depen
   <rect x="60" y="294" width="600" height="40" rx="8" fill="#003366"/>
   <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Access burden paid by users — omit it → favour empty cheap land</text>
   <rect x="60" y="350" width="600" height="36" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="374" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">≠ #w05-archetypes / site-screen / reliable-k · no invented HK sites</text>
+  <text x="360" y="374" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Classroom numbers · hypothetical sites only</text>
 </svg>
 
 </figure>
@@ -309,11 +314,9 @@ A chosen site still needs **throughput and reliability**. Breakeven capacity use
 
 ## 4. Throughput, reliability, and breakeven capacity use
 
-[**Throughput**](glossary.qmd#throughput) — movements, passengers, or missions a facility can process in a period. It depends on pads, stands, turnaround, charging, processing, staffing, airspace, and procedures.
-
-**Reliability** — ability to deliver planned capacity when needed. Downtime cuts usable capacity and can create delays, diversions, refunds, or lost demand.
-
-**Classroom lesson:** prefer **reliable, serviceable capacity** over theoretical maximum throughput.
+- [**Throughput**](glossary.qmd#throughput) — movements, passengers, or missions a facility can process in a period. It depends on pads, stands, turnaround, charging, processing, staffing, airspace, and procedures.
+- **Reliability** — ability to deliver planned capacity when needed. Downtime cuts usable capacity and can create delays, diversions, refunds, or lost demand.
+- **Classroom lesson:** prefer **reliable, serviceable capacity** over theoretical maximum throughput.
 
 ### Breakeven capacity use
 
@@ -329,7 +332,9 @@ $$
 \end{aligned}
 $$
 
-Contribution per movement ≈ facility fee − variable facility cost for that movement. Reliable capacity should reflect hours, turnaround, maintenance, weather, and priority access. This is **not** “percent of hours in the day the facility must be open.”
+- Contribution per movement ≈ facility fee − variable facility cost for that movement.
+- Reliable capacity should reflect hours, turnaround, maintenance, weather, and priority access.
+- This is **not** “percent of hours in the day the facility must be open.”
 
 ### Worked illustration
 
@@ -344,32 +349,32 @@ A higher-cost site needs more activity, higher contribution per movement, or com
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w05-reliable-k-svg" aria-labelledby="w05-reliable-k-svg-title">
-<p class="wdiag-cap" id="w05-reliable-k-svg-title"><strong>Prefer reliable capacity over theoretical max</strong> — breakeven capacity use = fixed daily facility cost ÷ (reliable daily capacity × contribution per movement). Classroom: higher-cost site ≈ <strong>75%</strong> of reliable <em>K</em>; lower-cost ≈ <strong>20%</strong>. This is <strong>not</strong> “percent of hours in the day the facility must be open.” Weather, turnaround, and priority access cut usable capacity.</p>
+<p class="wdiag-cap" id="w05-reliable-k-svg-title"><strong>Prefer reliable capacity over theoretical max</strong> — breakeven capacity use = fixed daily facility cost ÷ (reliable daily capacity × contribution per movement). Classroom: higher-cost site ≈ <strong>75%</strong> of reliable capacity; lower-cost ≈ <strong>20%</strong>. This is <strong>not</strong> “percent of hours in the day the facility must be open.” Weather, turnaround, and priority access cut usable capacity.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="n4-title n4-desc">
   <title id="n4-title">Prefer reliable capacity over theoretical max</title>
-  <desc id="n4-desc">Prefer reliable, serviceable capacity over theoretical maximum throughput. Breakeven capacity use equals fixed daily facility cost divided by reliable daily capacity times contribution per movement. Classroom: higher-cost site needs about 75 percent of reliable capacity; lower-cost site about 20 percent. This is not percent of clock hours. Sandbox is not Sandbox X. No invented corridor capacity.</desc>
+  <desc id="n4-desc">Prefer reliable, serviceable capacity over theoretical maximum throughput. Breakeven capacity use equals fixed daily facility cost divided by reliable daily capacity times contribution per movement. Classroom: higher-cost site needs about 75 percent of reliable capacity; lower-cost site about 20 percent. This is not percent of clock hours.</desc>
   <rect x="12" y="12" width="696" height="306" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Prefer reliable capacity over theoretical max</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Breakeven capacity use · classroom only</text>
   <rect x="40" y="70" width="200" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="140" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Fixed daily FC</text>
   <text x="140" y="122" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Facility cost</text>
-  <text x="260" y="110" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" fill="#9a9488">÷</text>
+  <text x="260" y="110" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" fill="#6b6558">÷</text>
   <rect x="280" y="70" width="180" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="370" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">K_reliable ×</text>
   <text x="370" y="122" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">contrib / movement</text>
-  <text x="490" y="110" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" fill="#9a9488">=</text>
+  <text x="490" y="110" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" fill="#6b6558">=</text>
   <rect x="520" y="70" width="160" height="70" rx="8" fill="#003366"/>
   <text x="600" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Breakeven</text>
   <text x="600" y="122" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#F7F6F3">share of K_rel</text>
   <rect x="36" y="162" width="300" height="80" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="186" y="192" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Higher-cost site</text>
-  <text x="186" y="216" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" fill="#1a1a1a">≈ 75% of reliable K</text>
+  <text x="186" y="216" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" fill="#1a1a1a">≈ 75% of reliable capacity</text>
   <rect x="384" y="162" width="300" height="80" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="534" y="192" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Lower-cost site</text>
-  <text x="534" y="216" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" fill="#1a1a1a">≈ 20% of reliable K</text>
+  <text x="534" y="216" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" fill="#1a1a1a">≈ 20% of reliable capacity</text>
   <rect x="60" y="262" width="600" height="40" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="288" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Not % of clock hours · weather &amp; priority cut usable K</text>
+  <text x="360" y="288" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Not % of clock hours · weather &amp; priority cut usable capacity</text>
 </svg>
 
 </figure>
@@ -381,9 +386,8 @@ Mature throughput is rarely ready on day one. **Staged ramp-up** protects cash o
 
 ## 5. Staged ramp-up and liquidity
 
-New infrastructure rarely reaches mature demand at once. Early use may be limited by adoption, aircraft availability, approvals, operating experience, and network coverage. A **staged plan** links investment to evidence and milestones (temporary or modular site, limited hours, selected users, later expansion). The financial plan needs working capital for early losses and contingencies.
-
-**Question:** which investment is reversible or expandable if demand differs from forecast?
+- New infrastructure rarely reaches mature demand at once. Early use may be limited by adoption, aircraft availability, approvals, operating experience, and network coverage. A **staged plan** links investment to evidence and milestones (temporary or modular site, limited hours, selected users, later expansion). The financial plan needs working capital for early losses and contingencies.
+- **Question:** which investment is reversible or expandable if demand differs from forecast?
 
 ### Worked illustration (funding the ramp-up)
 
@@ -399,10 +403,10 @@ Financing must cover the expected ramp-up shortfall **plus** contingency.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w05-ramp-svg" aria-labelledby="w05-ramp-svg-title">
-<p class="wdiag-cap" id="w05-ramp-svg-title"><strong>Staged ramp vs full hub day-one</strong> — mature <strong>80% use</strong> can show a surplus while Year-1 <strong>20% use</strong> shows a shortfall (classroom: investment <strong>HK$10M</strong>; fixed OPEX <strong>HK$2M</strong>/yr; revenue <strong>HK$4M → HK$1M</strong>). Financing must cover the ramp shortfall <strong>plus</strong> contingency. Building the full integrated hub on day one converts demand uncertainty into a <strong>sunk-cost</strong> problem. Staging ≠ Week 6 option math (that returns later).</p>
+<p class="wdiag-cap" id="w05-ramp-svg-title"><strong>Staged ramp vs full hub day-one</strong> — mature <strong>80% use</strong> can show a surplus while Year-1 <strong>20% use</strong> shows a shortfall (classroom: investment <strong>HK$10M</strong>; fixed OPEX <strong>HK$2M</strong>/yr; revenue <strong>HK$4M → HK$1M</strong>). Financing must cover the ramp shortfall <strong>plus</strong> contingency. Building the full integrated hub on day one converts demand uncertainty into a <strong>sunk-cost</strong> problem. Staging is real-options thinking without the full option math.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="q1-title q1-desc">
   <title id="q1-title">Staged ramp versus full hub day-one</title>
-  <desc id="q1-desc">Classroom ramp-up: investment Hong Kong dollar 10 million; annual fixed operating cost 2 million. Mature 80 percent use: revenue 4 million, surplus 2 million. Year-1 20 percent use: revenue 1 million, shortfall 1 million. Financing must cover the shortfall plus contingency. Full integrated hub on day one converts demand uncertainty into a sunk-cost problem. Illustrative only, not Hong Kong weather downtime. Sandbox is not Sandbox X.</desc>
+  <desc id="q1-desc">Classroom ramp-up: investment Hong Kong dollar 10 million; annual fixed operating cost 2 million. Mature 80 percent use: revenue 4 million, surplus 2 million. Year-1 20 percent use: revenue 1 million, shortfall 1 million. Financing must cover the shortfall plus contingency. Full integrated hub on day one converts demand uncertainty into a sunk-cost problem. Illustrative only, not Hong Kong weather downtime.</desc>
   <rect x="12" y="12" width="696" height="336" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Staged ramp vs full hub day-one</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Investment HK$10M · fixed OPEX HK$2M/yr · classroom</text>
@@ -419,7 +423,7 @@ Financing must cover the expected ramp-up shortfall **plus** contingency.
   <rect x="60" y="218" width="600" height="48" rx="8" fill="#003366"/>
   <text x="360" y="248" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Fund shortfall + contingency · stage to evidence</text>
   <rect x="60" y="286" width="600" height="42" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="312" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Full hub day-one = sunk-cost trap · staging ≠ Week 6 option math</text>
+  <text x="360" y="312" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Full hub on day one = sunk-cost trap · stage to keep options open</text>
 </svg>
 
 </figure>
@@ -443,7 +447,10 @@ $$
 \end{aligned}
 $$
 
-Adjusted revenue should reflect serviceable capacity, demand, cancellations, and pricing under the scenario. Some costs fall in downtime; fixed cost, recovery, refunds, and credits may remain or rise. Weather should be modelled from route- and aircraft-specific assumptions — **not** a universal annual percentage. This simple return is **not** full ROI or NPV (timing, financing, tax, residual value omitted).
+- Adjusted revenue should reflect serviceable capacity, demand, cancellations, and pricing under the scenario.
+- Some costs fall in downtime; fixed cost, recovery, refunds, and credits may remain or rise.
+- Weather should be modelled from route- and aircraft-specific assumptions — **not** a universal annual percentage.
+- This simple return is **not** full ROI or NPV (timing, financing, tax, residual value omitted).
 
 ### Worked illustration (downtime stress)
 
@@ -461,7 +468,7 @@ The 20% cut is an **illustrative stress scenario**, not a claim about Hong Kong�
 <p class="wdiag-cap" id="w05-return-svg-title"><strong>Simple return under downtime stress</strong> — (adj. revenue − adj. OPEX) / investment. Classroom: investment <strong>HK$10M</strong>; revenue <strong>HK$4M</strong>; annual cost <strong>HK$2.5M</strong> → surplus <strong>HK$1.5M</strong> / <strong>15%</strong>; with illustrative <strong>20%</strong> revenue cut → surplus <strong>HK$0.7M</strong> / <strong>7%</strong>. Stress scenario ≠ claimed Hong Kong annual weather downtime. Rough screen ≠ full ROI or NPV</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="r1-title r1-desc">
   <title id="r1-title">Simple return screen: 15 percent falls to 7 percent under downtime stress</title>
-  <desc id="r1-desc">Simple return equals adjusted revenue minus adjusted operating cost, divided by initial investment. Classroom: investment Hong Kong dollar 10 million; revenue without disruption 4 million; annual cost 2.5 million. No downtime: surplus 1.5 million, return 15 percent. Under an illustrative 20 percent revenue cut: surplus 0.7 million, return 7 percent. The stress scenario is not a claim about Hong Kong annual weather downtime. Sandbox is not Sandbox X.</desc>
+  <desc id="r1-desc">Simple return equals adjusted revenue minus adjusted operating cost, divided by initial investment. Classroom: investment Hong Kong dollar 10 million; revenue without disruption 4 million; annual cost 2.5 million. No downtime: surplus 1.5 million, return 15 percent. Under an illustrative 20 percent revenue cut: surplus 0.7 million, return 7 percent. The stress scenario is not a claim about Hong Kong annual weather downtime.</desc>
   <rect x="12" y="12" width="696" height="336" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Simple return · 15% → 7% under stress</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">(adj. revenue − adj. OPEX) / investment · not full NPV</text>
@@ -478,7 +485,7 @@ The 20% cut is an **illustrative stress scenario**, not a claim about Hong Kong�
   <rect x="60" y="262" width="600" height="36" rx="8" fill="#003366"/>
   <text x="360" y="286" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Illustrative stress · not HK annual weather downtime %</text>
   <rect x="60" y="312" width="600" height="26" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="330" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Rough screen ≠ full ROI / NPV · Sandbox ≠ Sandbox X</text>
+  <text x="360" y="330" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Rough screen ≠ full ROI / NPV</text>
 </svg>
 
 </figure>
@@ -490,11 +497,9 @@ Return screens need cost inputs. **Infrastructure CAPEX and OPEX** separate buil
 
 ## 7. Infrastructure CAPEX and OPEX
 
-**Investment** may include site acquisition/adaptation; touchdown/lift-off and safety areas; parking and passenger/cargo processing; charging and energy storage; communications, lighting, security, fire protection; access and ground-transport integration; design, testing, approval, and contingency.
-
-**Recurring OPEX** may include staffing and security; electricity, communications, software; inspection and maintenance reserves; lease, insurance, professional services, compliance; disruption recovery and service-level obligations.
-
-**Lesson:** do not assume electricity dominates OPEX — the mix depends on site and operating model (same CAPEX/OPEX discipline as Week 3).
+- **Investment** may include site acquisition/adaptation; touchdown/lift-off and safety areas; parking and passenger/cargo processing; charging and energy storage; communications, lighting, security, fire protection; access and ground-transport integration; design, testing, approval, and contingency.
+- **Recurring OPEX** may include staffing and security; electricity, communications, software; inspection and maintenance reserves; lease, insurance, professional services, compliance; disruption recovery and service-level obligations.
+- **Lesson:** do not assume electricity dominates OPEX — the mix depends on site and operating model (same CAPEX/OPEX discipline as Week 3).
 
 ### Daily infrastructure cost (economic sketch)
 
@@ -508,9 +513,8 @@ $$
 \end{aligned}
 $$
 
-Useful for unit-cost screening; not identical to cash flow, accounting depreciation, mortgage payment, ROI, or NPV.
-
-**Assumptions (illustrative):** ten-year life; no residual value ($10 \times 365 = 3{,}650$ days).
+- Useful for unit-cost screening; not identical to cash flow, accounting depreciation, mortgage payment, ROI, or NPV.
+- **Assumptions (illustrative):** ten-year life; no residual value ($10 \times 365 = 3{,}650$ days).
 
 | | Higher-investment | Lower-investment |
 |--|-------------------|------------------|
@@ -528,7 +532,7 @@ A higher-cost site must create enough extra demand, price, reliability, network 
 <p class="wdiag-cap" id="w05-infra-cost-svg-title"><strong>Daily infrastructure cost — HK$15k vs HK$4k</strong> — (CAPEX − residual) ÷ useful days + daily OPEX. Classroom: higher-investment CAPEX <strong>HK$18.25M</strong> → daily economic cost <strong>HK$15,000</strong>; lower-investment CAPEX <strong>HK$3.65M</strong> → <strong>HK$4,000</strong> (10-year life, no residual, 3,650 days). Higher-cost site must earn extra demand / price / reliability / network value. Unit-cost screen ≠ cash flow or NPV. Digital/data layers ≠ funded vertiport statute</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="r2-title r2-desc">
   <title id="r2-title">Daily infrastructure cost: higher site HK$15,000 versus lower HK$4,000</title>
-  <desc id="r2-desc">Daily infrastructure cost equals CAPEX minus residual value over useful operating days, plus daily OPEX. Classroom: higher-investment CAPEX Hong Kong dollar 18.25 million yields daily economic cost 15 thousand; lower-investment CAPEX 3.65 million yields 4 thousand. Higher-cost site must earn the gap. Not a dedicated Hong Kong vertiport statute. Sandbox is not Sandbox X.</desc>
+  <desc id="r2-desc">Daily infrastructure cost equals CAPEX minus residual value over useful operating days, plus daily OPEX. Classroom: higher-investment CAPEX Hong Kong dollar 18.25 million yields daily economic cost 15 thousand; lower-investment CAPEX 3.65 million yields 4 thousand. Higher-cost site must earn the gap. Not a dedicated Hong Kong vertiport statute.</desc>
   <rect x="12" y="12" width="696" height="336" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Daily infra cost · HK$15k vs HK$4k</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">(CAPEX − residual) ÷ useful days + daily OPEX</text>
@@ -549,7 +553,7 @@ A higher-cost site must create enough extra demand, price, reliability, network 
   <rect x="60" y="274" width="600" height="32" rx="8" fill="#003366"/>
   <text x="360" y="295" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Digital/data layers ≠ funded vertiport statute</text>
   <rect x="60" y="316" width="600" height="22" rx="6" fill="#ffffff" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="360" y="331" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Unit-cost screen ≠ NPV · Sandbox ≠ Sandbox X</text>
+  <text x="360" y="331" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Unit-cost screen ≠ NPV</text>
 </svg>
 
 </figure>
@@ -567,8 +571,7 @@ When requests exceed safe, reliable capacity, managers need a **transparent** ru
 - **Market-based** — posted peak pricing or auctions where appropriate.  
 - **Priority rules** — emergency, public-service, or other protected operations under predefined procedures.  
 - **Operational controls** — reservations, buffers, delay management, diversions, cancellations.  
-
-**Objective:** balance safety, efficiency, predictability, access, competition, and public-service obligations. Week 8 returns to airspace congestion in more depth.
+- **Objective:** balance safety, efficiency, predictability, access, competition, and public-service obligations. Week 8 returns to airspace congestion in more depth.
 
 ### Illustrative peak-pricing rule (design choice, not a regulation)
 
@@ -586,9 +589,11 @@ $$
 \end{aligned}
 $$
 
-Peak charges may shift flexible demand only if operators can change timing, route, or facility. Pricing must sit with safety limits, priority rules, competition policy, transparency, and access obligations. **Revenue maximisation alone is not the goal** of scarce infrastructure allocation.
-
-**Assumptions (illustrative):** base fee HK$100; congestion parameter HK$200.
+- Peak charges may shift flexible demand only if operators can change timing, route, or facility.
+- Pricing must sit with safety limits, priority rules, competition policy, transparency, and access obligations. **Revenue maximisation alone is not the goal** of scarce infrastructure allocation.
+- Sandbox / Sandbox X participation does **not** create a permanent commercial slot right ([Who decides what?](regulators.qmd#standing-caveats)).
+- **Connecting idea.** Peak pricing without priority rules can price out emergency or contracted public missions — or force them into side deals that destroy transparency. Peak pricing without competition safeguards can entrench the pad owner from Week 2’s scarcity story. Treat the formula as a **teaching design**, not a proposed Hong Kong tariff.
+- **Assumptions (illustrative):** base fee HK$100; congestion parameter HK$200.
 
 | | 2 requests / 2 slots | 8 requests / 2 slots |
 |--|----------------------|----------------------|
@@ -597,14 +602,12 @@ Peak charges may shift flexible demand only if operators can change timing, rout
 
 Higher fees may shift flexible trips; estimate response. Price alone does not identify which missions create the greatest social value.
 
-Sandbox / Sandbox X participation does **not** create a permanent commercial slot right ([Who decides what?](regulators.qmd#standing-caveats)).
-
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w05-slots-svg" aria-labelledby="w05-slots-svg-title">
 <p class="wdiag-cap" id="w05-slots-svg-title"><strong>Scarce slots — four controls; revenue max ≠ goal</strong> — administrative · market · priority · operational controls. Illustrative peak fee: base <strong>HK$100</strong> + congestion <strong>HK$200</strong> × (requests / slots) → <strong>2/2 → HK$300</strong>; <strong>8/2 → HK$900</strong>. Design choice, <strong>not</strong> a Hong Kong tariff. Revenue maximisation alone is <strong>not</strong> the goal of scarce infrastructure allocation</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 380" role="img" aria-labelledby="q2-title q2-desc">
   <title id="q2-title">Scarce slots — revenue maximisation is not the goal</title>
-  <desc id="q2-desc">Four allocation controls: administrative, market-based, priority rules, and operational controls. Illustrative peak fee equals base Hong Kong dollar 100 plus congestion charge 200 times requests over available slots. Two requests over two slots equals 300; eight over two equals 900. Design choice, not a Hong Kong tariff. Revenue maximisation alone is not the goal. Sandbox is not Sandbox X and does not create a permanent commercial slot right. No invented corridor capacity.</desc>
+  <desc id="q2-desc">Four allocation controls: administrative, market-based, priority rules, and operational controls. Illustrative peak fee equals base Hong Kong dollar 100 plus congestion charge 200 times requests over available slots. Two requests over two slots equals 300; eight over two equals 900. Design choice, not a Hong Kong tariff. Revenue maximisation alone is not the goal. Sandbox is not Sandbox X and does not create a permanent commercial slot right.</desc>
   <rect x="12" y="12" width="696" height="356" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Scarce slots · revenue max ≠ goal</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Admin · market · priority · ops · classroom fee</text>
@@ -630,13 +633,11 @@ Sandbox / Sandbox X participation does **not** create a permanent commercial slo
   <text x="529" y="262" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" fill="#1a1a1a">Fee = HK$900</text>
   <rect x="60" y="302" width="600" height="48" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
   <text x="360" y="322" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Teaching design ≠ HK tariff · Sandbox ≠ slot right</text>
-  <text x="360" y="340" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">No invented corridor K · Week 8 returns to congestion</text>
+  <text x="360" y="340" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Do not invent corridor capacity · Week 8 returns to congestion</text>
 </svg>
 
 </figure>
 ```
-
-**Connecting idea.** Peak pricing without priority rules can price out emergency or contracted public missions — or force them into side deals that destroy transparency. Peak pricing without competition safeguards can entrench the pad owner from Week 2’s scarcity story. Treat the formula as a **teaching design**, not a proposed Hong Kong tariff.
 
 ---
 
@@ -644,13 +645,13 @@ Slots are local; networks are not. **Hub, distributed, or hybrid** design change
 
 ## 9. Network design: hub, distributed, hybrid
 
+There is **no** universal “Hong Kong strategy” or “GBA strategy.” Configuration depends on demand, geography, capacity, and service purpose.
+
 | Design | Possible strengths | Possible weaknesses |
 |--------|--------------------|---------------------|
 | **Concentrated hub** | Shared facilities, high throughput, connections, specialised services | Longer access; vulnerable to single-site disruption |
 | **Distributed** | Better customer access; resilience | Duplicated fixed cost; thinner activity per site |
 | **Hybrid** | Major hubs plus feeders / specialised sites | Coordination complexity |
-
-There is **no** universal “Hong Kong strategy” or “GBA strategy.” Configuration depends on demand, geography, capacity, and service purpose.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w05-network-topo" aria-labelledby="w05-network-topo-title">
@@ -738,9 +739,9 @@ $$
 \end{aligned}
 $$
 
-Use **served** trips (after capacity), not unconstrained forecast demand (Week 4).
-
-**Assumptions (illustrative):** 4,000 served passenger-trips/day; VOT HK$15/minute.
+- Use **served** trips (after capacity), not unconstrained forecast demand (Week 4).
+- **Assumptions (illustrative):** 4,000 served passenger-trips/day; value of travel time (VOT) HK$15/minute.
+- The ranking can reverse if demand, reliability, sites, or network cost change.
 
 | | Concentrated | Distributed |
 |--|--------------|-------------|
@@ -749,7 +750,7 @@ Use **served** trips (after capacity), not unconstrained forecast demand (Week 4
 | Access burden/trip | $8 \times 15 =$ HK$120 | $2 \times 15 =$ HK$30 |
 | **GC per trip** | **HK$123.75** | **HK$41.25** |
 
-Distributed wins under these assumed volumes and access times; the ranking can reverse if demand, reliability, sites, or network cost change. (4,000 refers to passenger-trips, not flights.) If served trips fall to 800 because pads bind, the fixed-cost-per-trip term explodes — network design and Week 4 capacity checks are the same problem at different scales.
+Distributed wins under these assumed volumes and access times. (4,000 refers to passenger-trips, not flights.) If served trips fall to 800 because pads bind, the fixed-cost-per-trip term explodes — network design and Week 4 capacity checks are the same problem at different scales.
 
 ### Hong Kong and GBA infrastructure hypotheses
 
@@ -760,9 +761,9 @@ Distributed wins under these assumed volumes and access times; the ranking can r
 | Infrastructure role | Integration and specialised services | Larger network / production scale |
 | Key question | Value per scarce site | Network coverage and volume |
 
-Route-specific analysis beats predetermined templates. OHKF *Taking Flight* (infra / supporting-services segment structure) is a **think-tank** framing on [Readings](#readings) — not an HKSAR government figure ([Key numbers](key-figures.qmd)). Do not treat OHKF’s ~HK$350bn value-added horizon as a vertiport CAPEX budget or as GDP.
+Route-specific analysis beats predetermined templates. OHKF *Taking Flight* (infra / supporting-services segment structure) is a **think-tank** framing on [Readings](#readings) — not an HKSAR government figure ([Key numbers](key-figures.qmd)). Do not treat OHKF’s ~HK$350bn 2050 value-added projection as a vertiport CAPEX budget or as GDP.
 
-**Slide exercise:** stress-test a hypothetical **two-pad facility**. Estimate reliable daily capacity, contribution per movement, breakeven capacity use, and a simple annual return. Then reduce serviceable capacity for weather or maintenance and reserve **five daily slots** for priority public service. Recommend a fee, availability payment, subsidy, or cost reduction that keeps the project viable while respecting capacity and priority rules. The [class outline](slides/week05-infrastructure.pdf) has the full exercise and assignment brief.
+**Slide exercise:** stress-test a hypothetical **two-pad facility** using the tables above: the [§4 breakeven table](#throughput-reliability-and-breakeven-capacity-use) (reliable capacity 100 movements/day, fee HK$200/movement), the [§6 downtime table](#reliability-scenarios-simple-return-screen) and the [§8 slot-fee table](#allocating-scarce-slots). Estimate reliable daily capacity, contribution per movement, breakeven capacity use, and a simple annual return. Then reduce serviceable capacity for weather or maintenance and reserve **five daily slots** for priority public service. Recommend a fee, availability payment, subsidy, or cost reduction that keeps the project viable while respecting capacity and priority rules.
 
 ---
 
@@ -785,7 +786,7 @@ Network choice needs a sequence. The **tool map** walks site screen → throughp
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w05-toolmap-svg" aria-labelledby="w05-toolmap-svg-title">
-<p class="wdiag-cap" id="w05-toolmap-svg-title"><strong>From site choice to slots</strong> — (1) what binds → (2) archetype → (3) criteria shortlist → (4) generalized site cost → (5) reliable K → (6) breakeven capacity use → (7) stage CAPEX/liquidity → (8) slot rules → (9) network on <strong>served</strong> trips → (10) Week 4 demand vs Week 3 contribution: go / redesign / wait. Site screen is <strong>not</strong> a safety verdict. No invented Hong Kong sites.</p>
+<p class="wdiag-cap" id="w05-toolmap-svg-title"><strong>From site choice to slots</strong> — (1) what binds → (2) archetype → (3) criteria shortlist → (4) generalized site cost → (5) reliable capacity → (6) breakeven capacity use → (7) stage CAPEX/liquidity → (8) slot rules → (9) network on <strong>served</strong> trips → (10) Week 4 demand vs Week 3 contribution: go / redesign / wait. Site screen is <strong>not</strong> a safety verdict. Hypothetical sites only.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="j3-title j3-desc">
   <title id="j3-title">From site choice to slots</title>
   <desc id="j3-desc">Ten-step Week 5 tool map from site choice to slots: bottleneck diagnosis; archetype; multi-criteria shortlist; generalized site cost screen; reliable daily capacity; breakeven capacity use; staging and liquidity; slot allocation rules; hub distributed or hybrid on served trips; Week 4 demand versus Week 3 contribution go redesign or wait. Site screen is not a safety verdict.</desc>
@@ -810,7 +811,7 @@ Network choice needs a sequence. The **tool map** walks site screen → throughp
   <text x="503" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="9" fill="#5f5f5f">+ access burden</text>
 
   <rect x="576" y="58" width="120" height="48" rx="5" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="636" y="78" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">5 · Reliable K</text>
+  <text x="636" y="78" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">5 · Reliable capacity</text>
   <text x="636" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="9" fill="#5f5f5f">Hours/weather</text>
 
   <rect x="24" y="118" width="130" height="48" rx="5" fill="#F7F6F3" stroke="#d9d4c7"/>
@@ -841,9 +842,9 @@ Network choice needs a sequence. The **tool map** walks site screen → throughp
 
 ---
 
-Pull the thread. Diagnose the bottleneck. Compare archetypes. Measure site cost. Plan throughput and staging. Check reliability. Separate CAPEX and OPEX. Allocate slots and think in network terms. Then refuse sandbox counts as vertiport capacity.
-
 ## 11. Putting Week 5 together
+
+Pull the thread. Diagnose the bottleneck. Compare archetypes. Measure site cost. Plan throughput and staging. Check reliability. Separate CAPEX and OPEX. Allocate slots and think in network terms. Then refuse sandbox counts as vertiport capacity.
 
 - Infrastructure strategy balances safety, access, utilities, **reliable** capacity, cost, expandability, and community impact. Breakeven uses reliable capacity and contribution per movement — not paper maximums.
 - Stage investment and fund the ramp-up. Model weather and maintenance through explicit capacity / demand / cost / recovery channels. Allocate scarce slots with clear rules; peak pricing is one tool among several.
@@ -876,6 +877,14 @@ Pull the thread. Diagnose the bottleneck. Compare archetypes. Measure site cost.
 11. Compare hub vs distributed **GC per served trip**; say when the ranking reverses.  
 12. Keep **no dedicated HK vertiport statute**; **Sandbox ≠ Sandbox X**; OHKF / EASA / Shenzhen Chapter 2 as **comparators / think-tank / GBA law**, not Cap. 448G.
 
+### Looking ahead to Week 6
+
+Week 6 turns to **strategic partnerships and business models**. Asset-heavy vs service vs platform designs; when a public–private partnership might help; usage vs availability payments; and co-opetition on shared facilities.
+
+- **Preview question:** who pays for the chargers?
+
+Continue: [Week 6](week-06.qmd) · [Course overview](overview.qmd).
+
 ---
 
 ## Self-check {#self-check}
@@ -889,7 +898,7 @@ Private practice after the Study checklist. Choose one option, tap **Check answe
 ## Readings {#readings}
 
 - **Course links:** [Week 3](week-03.qmd) · [Week 4](week-04.qmd) · [Glossary · infrastructure](glossary.qmd#infrastructure) · [Landscape](landscape.qmd) · [Key numbers](key-figures.qmd).  
-- **Class outline:** [week05-infrastructure.pdf](slides/week05-infrastructure.pdf). This week page is the main notes; the PDF is the shorter class outline. Assessment logistics stay on the teaching platform; the PDF also carries the Week 5 assignment brief used in class.
+- **Class notes and slides:** this week page is the main notes, and **Present lesson** (top of the page) shows it as slides. Course logistics stay on the teaching platform.
 
 ### Main references
 
@@ -907,14 +916,6 @@ Private practice after the Study checklist. Choose one option, tap **Check answe
 - [EASA (24 March 2022). *Prototype Technical Design Specifications for Vertiports* (PTS-VPT-DSN).](https://www.easa.europa.eu/en/document-library/general-publications/prototype-technical-design-specifications-vertiports) — Regulator's prototype vertiport design specification; the official design constraint.
 - [HKSAR Government (25 June 2025). LCQ3: Developing low-altitude economy. Press release P2025062500305, info.gov.hk.](https://www.info.gov.hk/gia/general/202506/25/P2025062500305.htm) — HK government on 3D spatial data, the CSDI and a unified data-sharing platform as LAE infrastructure.
 - [[深圳市人民代表大会常务委员会 (2023年12月29日通过；2024年2月1日起施行). 《深圳经济特区低空经济产业促进条例》, 公告第一二八号, 深圳市政府公报2024年第4期（总第1319期）.]{lang="zh-Hans"}](https://www.sz.gov.cn/zfgb/2024/gb1319/content/post_11127288.html) — Chapter 2 (基础设施) sets out who plans, builds and runs physical and digital low-altitude infrastructure in Shenzhen. English gloss: Shenzhen Special Economic Zone Regulations on Promoting the Low-Altitude Economy Industry. *Also listed in [Week 2](week-02.qmd).*
-
-### Looking ahead to Week 6
-
-Week 6 turns to **strategic partnerships and business models**. Asset-heavy vs service vs platform designs; when a public–private partnership might help; usage vs availability payments; and co-opetition on shared facilities.
-
-**Preview question:** who pays for the chargers?
-
-Continue: [Week 6](week-06.qmd) · [Course overview](overview.qmd).
 
 ---
 
