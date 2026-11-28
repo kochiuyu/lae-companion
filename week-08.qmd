@@ -1,7 +1,7 @@
 ---
 title: "Week 8: Airspace Access and Integration"
 subtitle: "Scarce capacity, allocation rules, and digital coordination"
-as_of: "2026-11-08"
+as_of: "2026-11-24"
 page-layout: article
 toc: true
 toc-location: right
@@ -15,7 +15,9 @@ format:
 
 [← Week 7](week-07.qmd) · [Week 9 →](week-09.qmd)
 
-**Class outline (PDF):** [week08-airspace.pdf](slides/week08-airspace.pdf)
+::: {.lae-present-here}
+**Class slides:** this page is also the class slide deck — use **Present lesson** below to teach or review it as slides.
+:::
 
 **This week:** identify which part of the operating system limits safe capacity, then compare ways to allocate scarce slots and coordinate more flights. Start with [§1](#the-800-am-capacity-conflict); use the [summary](#summary) and [self-check](#self-check) after reading. Worked numbers are classroom examples, not published Hong Kong corridor capacities.
 
@@ -54,9 +56,8 @@ By the end of Week 8 you should be able to:
 
 ## 1. The 8:00 AM capacity conflict
 
-Imagine that two operations request the same constrained corridor and time window. One is a time-sensitive public-service delivery; the other is a scheduled commercial passenger or cargo operation. Only one request can be served safely within the available window.
-
-Should priority depend on arrival time, reservation, social value, price, or a predefined public-service rule? Every rule solves one problem and creates another — queues favour early requesters, prices favour high willingness to pay, priority rules protect designated missions but need clear triggers.
+- Imagine that two operations request the same constrained corridor and time window. One is a time-sensitive public-service delivery; the other is a scheduled commercial passenger or cargo operation. Only one request can be served safely within the available window.
+- Should priority depend on arrival time, reservation, social value, price, or a predefined public-service rule? Every rule solves one problem and creates another — queues favour early requesters, prices favour high willingness to pay, priority rules protect designated missions but need clear triggers.
 
 ### Link back to Weeks 5–7
 
@@ -83,27 +84,27 @@ Section 1 opened with an 8:00 AM conflict. Zoom out: the **airspace bottleneck**
     <text x="103" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">Route /</text>
     <text x="103" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">separation</text>
 
-    <text x="188" y="116" text-anchor="middle" font-size="18" fill="#9a9488">·</text>
+    <text x="188" y="116" text-anchor="middle" font-size="18" fill="#6b6558">·</text>
 
     <rect x="200" y="78" width="150" height="64" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
     <text x="275" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">Surveillance</text>
     <text x="275" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">&amp; C2</text>
 
-    <text x="360" y="116" text-anchor="middle" font-size="18" fill="#9a9488">·</text>
+    <text x="360" y="116" text-anchor="middle" font-size="18" fill="#6b6558">·</text>
 
     <rect x="372" y="78" width="150" height="64" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
     <text x="447" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">Weather</text>
     <text x="447" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">&amp; hours</text>
 
-    <text x="532" y="116" text-anchor="middle" font-size="18" fill="#9a9488">·</text>
+    <text x="532" y="116" text-anchor="middle" font-size="18" fill="#6b6558">·</text>
 
     <rect x="544" y="78" width="148" height="64" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
     <text x="618" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">Vertiport /</text>
     <text x="618" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">charging</text>
   </g>
 
-  <text x="360" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#9a9488">↓</text>
-  <text x="360" y="188" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">whichever binds first sets reliable K</text>
+  <text x="360" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#6b6558">↓</text>
+  <text x="360" y="188" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">whichever binds first sets reliable capacity</text>
 
   <rect x="80" y="208" width="560" height="52" rx="8" fill="#003366"/>
   <text x="360" y="232" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">Safe capacity = whole operating system</text>
@@ -111,7 +112,7 @@ Section 1 opened with an 8:00 AM conflict. Zoom out: the **airspace bottleneck**
 
   <rect x="40" y="278" width="640" height="54" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
   <text x="360" y="300" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Fact discipline</text>
-  <text x="360" y="318" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Cap. 448G height ≠ ~1,000 m policy band · Sandbox ≠ Sandbox X · no invented Harbour K</text>
+  <text x="360" y="318" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Cap. 448G height ≠ ~1,000 m policy band · no published Harbour capacity</text>
 </svg>
 </figure>
 ```
@@ -121,7 +122,7 @@ Section 1 opened with an 8:00 AM conflict. Zoom out: the **airspace bottleneck**
 <p class="wdiag-cap" id="w08-bind-first-title"><strong>Reliable capacity = whichever link binds first</strong> — route/separation, surveillance &amp; C2, weather &amp; hours, and vertiport/charging jointly set safe capacity. Diagnose the binding resource before designing auctions or prices. Cap. 448G height bands ≠ ~1,000 m policy working description</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="c8-title c8-desc">
   <title id="c8-title">Reliable capacity = whichever link binds first</title>
-  <desc id="c8-desc">Four capacity links in a chain: route and separation, surveillance and command-and-control, weather and hours, and vertiport or charging. An arrow says whichever binds first sets reliable capacity K. A note says if pads bind first, a corridor auction allocates the wrong scarce resource. Keep Cap. 448G height bands separate from the about 1,000 metre policy working description, and Regulatory Sandbox separate from Sandbox X. No invented corridor capacity.</desc>
+  <desc id="c8-desc">Four capacity links in a chain: route and separation, surveillance and command-and-control, weather and hours, and vertiport or charging. An arrow says whichever binds first sets reliable capacity K. A note says if pads bind first, a corridor auction allocates the wrong scarce resource. Keep Cap. 448G height bands separate from the about 1,000 metre policy working description, and Regulatory Sandbox separate from Sandbox X.</desc>
   <rect x="12" y="12" width="696" height="366" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="38" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Reliable capacity = whichever link binds first</text>
   <text x="360" y="56" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Whole-system view · not a drones-per-minute claim</text>
@@ -132,35 +133,35 @@ Section 1 opened with an 8:00 AM conflict. Zoom out: the **airspace bottleneck**
     <text x="103" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">Route /</text>
     <text x="103" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">separation</text>
 
-    <text x="188" y="130" text-anchor="middle" font-size="18" fill="#9a9488">·</text>
+    <text x="188" y="130" text-anchor="middle" font-size="18" fill="#6b6558">·</text>
 
     <rect x="200" y="90" width="150" height="70" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
     <text x="275" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">Surveillance</text>
     <text x="275" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">&amp; C2</text>
 
-    <text x="360" y="130" text-anchor="middle" font-size="18" fill="#9a9488">·</text>
+    <text x="360" y="130" text-anchor="middle" font-size="18" fill="#6b6558">·</text>
 
     <rect x="372" y="90" width="150" height="70" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
     <text x="447" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">Weather</text>
     <text x="447" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">&amp; hours</text>
 
-    <text x="532" y="130" text-anchor="middle" font-size="18" fill="#9a9488">·</text>
+    <text x="532" y="130" text-anchor="middle" font-size="18" fill="#6b6558">·</text>
 
     <rect x="544" y="90" width="148" height="70" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
     <text x="618" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">Vertiport /</text>
     <text x="618" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">charging</text>
   </g>
 
-  <text x="360" y="190" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#9a9488">↓</text>
+  <text x="360" y="190" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#6b6558">↓</text>
   <text x="360" y="210" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">whichever binds first</text>
 
   <rect x="180" y="228" width="360" height="56" rx="8" fill="#003366"/>
-  <text x="360" y="252" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">sets reliable capacity K</text>
+  <text x="360" y="252" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">sets reliable capacity</text>
   <text x="360" y="272" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">diagnose before you allocate</text>
 
   <rect x="40" y="308" width="640" height="56" rx="8" fill="#ffffff" stroke="#d9d4c7"/>
   <text x="360" y="330" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">If pads bind first, a corridor auction allocates the wrong scarce resource.</text>
-  <text x="360" y="348" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Cap. 448G height bands ≠ ~1,000 m policy band · Sandbox ≠ Sandbox X · no invented Harbour K</text>
+  <text x="360" y="348" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Cap. 448G height bands ≠ ~1,000 m policy band · no published Harbour capacity</text>
 
 </svg>
 </figure>
@@ -170,18 +171,19 @@ Airspace capacity is **not** simply a fixed number of drones per minute. Safe ca
 
 Hong Kong facts to keep straight ([Key numbers](key-figures.qmd) · [Glossary](glossary.qmd)):
 
-- Cap. **448G** operating height limits (e.g. Category A1 **100 ft** AGL; Category A2 **300 ft** AGL ≈ 91 m) are **not** the same as the policy working description of LAE as economic activities generally below about **1,000 m**.  
-- **Restricted flying zones** and HKAIP special-use airspace constrain where SUA may fly; cite current CAD notices/maps, not press maps.  
+- Cap. **448G** operating height limits (e.g. Category A1 **100 ft** above ground level (AGL); Category A2 **300 ft** AGL ≈ 91 m) are **not** the same as the policy working description of LAE as economic activities generally below about **1,000 m**.  
+- **Restricted flying zones** (RFZ) and Hong Kong Aeronautical Information Publication (HKAIP) special-use airspace constrain where SUA may fly; cite current CAD notices/maps, not press maps.  
 - **Sandbox X** includes controlled trials related to airspace management and simultaneous unmanned-aircraft operations — it does **not** establish a general published capacity for Victoria Harbour (or other) corridors.  
 - Keep **Sandbox ≠ Sandbox X**. Cross-boundary corridor aims are **not** day-to-day operating service on the evidence tracked here.
 
-**Classroom lesson:** define the constrained resource and the time interval **before** you design an allocation mechanism.
+### Diagnose before you allocate
+
+- **Classroom lesson:** define the constrained resource and the time interval **before** you design an allocation mechanism.
+- **Connecting idea.** If pads bind first, a sophisticated corridor auction allocates the wrong scarce resource. Diagnose the bottleneck (airspace vs vertiport vs charging vs communications) the way Week 5 diagnosed site bottlenecks — then pick the mechanism.
 
 ::: {.callout-note appearance="simple"}
 **Capacity discipline.** Do not invent “drones per minute” for Harbour or GBA corridors. Classroom delay and bid numbers below are teaching screens, not published CAD capacities.
 :::
-
-**Connecting idea.** If pads bind first, a sophisticated corridor auction allocates the wrong scarce resource. Diagnose the bottleneck (airspace vs vertiport vs charging vs communications) the way Week 5 diagnosed site bottlenecks — then pick the mechanism.
 
 ---
 
@@ -191,9 +193,11 @@ When capacity binds, delay spills onto other users. A **[congestion externality]
 
 A **congestion externality** is the extra delay (and related cost) you impose on others when you use scarce airspace or pad capacity. Your private decision may ignore that cost — so total delay can rise too far.
 
-It arises when one more operation increases delay, risk-management effort, or disruption for other users, and you do not bear the full resulting cost. A congestion charge aims to reflect that extra cost imposed on others. Relevant costs may include aircraft operating cost, passenger or cargo delay, schedule disruption, and extra coordination effort.
-
-Pricing is only one response. Reservations, quotas, priority rules, rerouting, and capacity investment may also fit. Some public-service missions should follow **explicit priority rules** rather than willingness to pay.
+- It arises when one more operation increases delay, risk-management effort, or disruption for other users, and you do not bear the full resulting cost.
+- A congestion charge aims to reflect that extra cost imposed on others.
+- Relevant costs may include aircraft operating cost, passenger or cargo delay, schedule disruption, and extra coordination effort.
+- Pricing is only one response. Reservations, quotas, priority rules, rerouting, and capacity investment may also fit.
+- Some public-service missions should follow **explicit priority rules** rather than willingness to pay.
 
 ### Marginal congestion cost (illustrative)
 
@@ -211,14 +215,18 @@ S_{\mathrm{delay}} &= \sum_j \left( D_j \times v_j \right) \\
 \end{aligned}
 $$
 
-Sum the extra delay imposed on **all** affected users, not only the next aircraft. Values may differ across passengers, cargo, aircraft, public services, and schedule commitments. In theory, the right charge equals the marginal external cost. That cost is hard to observe precisely in real time, so a practical peak charge may use estimated bands and periodic review.
+### Summing delay across users
+
+- Sum the extra delay imposed on **all** affected users, not only the next aircraft.
+- Values may differ across passengers, cargo, aircraft, public services, and schedule commitments.
+- In theory, the right charge equals the marginal external cost. That cost is hard to observe precisely in real time, so a practical peak charge may use estimated bands and periodic review.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-mcc-svg" aria-labelledby="w08-mcc-svg-title">
-<p class="wdiag-cap" id="w08-mcc-svg-title"><strong>Congestion cost is what you impose on others</strong> — marginal congestion cost sums additional delay × value of delay across affected users, then adds other incremental costs (MCC). Pricing is only one response. Reservations, quotas, priority rules, rerouting, and capacity investment may also fit. Some public-service missions need <strong>explicit priority</strong> rather than willingness to pay. Classroom delay screens only — not published CAD capacities. Do not invent corridor <em>K</em>.</p>
+<p class="wdiag-cap" id="w08-mcc-svg-title"><strong>Congestion cost is what you impose on others</strong> — marginal congestion cost sums additional delay × value of delay across affected users, then adds other incremental costs (MCC). Pricing is only one response. Reservations, quotas, priority rules, rerouting, and capacity investment may also fit. Some public-service missions need <strong>explicit priority</strong> rather than willingness to pay. Classroom delay screens only — not published CAD capacities. Do not invent corridor capacity.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="m5-title m5-desc">
   <title id="m5-title">Congestion cost is what you impose on others</title>
-  <desc id="m5-desc">Marginal congestion cost sums additional delay times value of delay across affected users, then adds other incremental costs. Pricing is only one response. Some public-service missions need explicit priority rules rather than willingness to pay. Classroom delay numbers only. Do not invent corridor capacity. Sandbox is not Sandbox X.</desc>
+  <desc id="m5-desc">Marginal congestion cost sums additional delay times value of delay across affected users, then adds other incremental costs. Pricing is only one response. Some public-service missions need explicit priority rules rather than willingness to pay. Classroom delay numbers only.</desc>
   <rect x="12" y="12" width="696" height="316" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Congestion cost is what you impose on others</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">MCC teaching identity · not published CAD capacities</text>
@@ -226,11 +234,11 @@ Sum the extra delay imposed on **all** affected users, not only the next aircraf
   <text x="140" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Σ (Dj × vj)</text>
   <text x="140" y="122" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Delay × value</text>
   <text x="140" y="138" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">across affected users</text>
-  <text x="270" y="112" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" fill="#9a9488">+</text>
+  <text x="270" y="112" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" fill="#6b6558">+</text>
   <rect x="300" y="70" width="160" height="78" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="380" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">C_other</text>
   <text x="380" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Extra coordination</text>
-  <text x="490" y="112" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" fill="#9a9488">=</text>
+  <text x="490" y="112" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" fill="#6b6558">=</text>
   <rect x="520" y="70" width="160" height="78" rx="8" fill="#003366"/>
   <text x="600" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">MCC</text>
   <text x="600" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#F7F6F3">Marginal congestion</text>
@@ -246,14 +254,19 @@ Sum the extra delay imposed on **all** affected users, not only the next aircraf
   <rect x="556" y="188" width="136" height="48" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="624" y="218" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Invest / reroute</text>
   <rect x="60" y="258" width="600" height="52" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="280" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Public missions may need priority ≠ pure WTP</text>
-  <text x="360" y="298" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">No invented corridor K · Sandbox ≠ Sandbox X</text>
+  <text x="360" y="280" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Public missions may need priority ≠ pure willingness to pay</text>
+  <text x="360" y="298" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Classroom delay screen · not a published CAD capacity</text>
 </svg>
 
 </figure>
 ```
 
-**Scenario (illustrative):** one additional operation delays three other flights by five minutes each.
+### Worked delay screen
+
+- **Scenario (illustrative):** one additional operation delays three other flights by five minutes each.
+- A peak charge near this amount may encourage a flexible operation to move; response is not guaranteed.
+- Excludes safety, environmental, and schedule-recovery costs in this classroom screen.
+- **Connecting idea.** A charge that ignores public-service priority will look “efficient” on willingness-to-pay and still violate Week 6 / Week 7 service obligations. Mechanism choice is not only price versus queue — it is which missions are allowed to bid at all.
 
 | Affected user | Delay value |
 |---------------|-------------|
@@ -262,16 +275,14 @@ Sum the extra delay imposed on **all** affected users, not only the next aircraf
 | Flight 3 | HK$40/min |
 | **Total** | **HK$200/min** |
 
-External delay cost ≈ $5 \times 200$ = **HK$1,000** (here $C_{\mathrm{other}}=0$). A peak charge near this amount may encourage a flexible operation to move; response is not guaranteed. Excludes safety, environmental, and schedule-recovery costs in this classroom screen.
-
-**Connecting idea.** A charge that ignores public-service priority will look “efficient” on willingness-to-pay and still violate Week 6 / Week 7 service obligations. Mechanism choice is not only price versus queue — it is which missions are allowed to bid at all.
+External delay cost ≈ $5 \times 200$ = **HK$1,000** (here $C_{\mathrm{other}}=0$).
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-mcc-delay-svg" aria-labelledby="w08-mcc-delay-svg-title">
-<p class="wdiag-cap" id="w08-mcc-delay-svg-title"><strong>MCC delay · 5 min × HK$200/min → HK$1,000</strong> — Classroom: one extra operation delays three flights by <strong>5 min</strong> each. Delay values are <strong>HK$100 / 60 / 40</strong> per min. That totals <strong>HK$200/min</strong>. External delay ≈ 5×200 = <strong>HK$1,000</strong> when <em>C</em><sub>other</sub>=0. A peak charge near this may encourage a flexible operation to move — the response is not guaranteed. This screen excludes safety, environmental, and schedule-recovery costs. ≠ <code>#w08-mcc-svg</code> (formula chips)</p>
+<p class="wdiag-cap" id="w08-mcc-delay-svg-title"><strong>MCC delay · 5 min × HK$200/min → HK$1,000</strong> — Classroom: one extra operation delays three flights by <strong>5 min</strong> each. Delay values are <strong>HK$100 / 60 / 40</strong> per min. That totals <strong>HK$200/min</strong>. External delay ≈ 5×200 = <strong>HK$1,000</strong> when <em>C</em><sub>other</sub>=0. A peak charge near this may encourage a flexible operation to move — the response is not guaranteed. This screen excludes safety, environmental, and schedule-recovery costs.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="a1-title a1-desc">
   <title id="a1-title">MCC delay screen: five minutes times two hundred dollars per minute equals one thousand dollars external delay cost</title>
-  <desc id="a1-desc">Classroom marginal congestion cost delay screen. One additional operation delays three other flights by five minutes each. Delay values one hundred, sixty, and forty Hong Kong dollars per minute; total two hundred per minute. External delay cost five times two hundred equals one thousand Hong Kong dollars when other incremental costs are zero. Peak charge near this amount may move a flexible operation; response is not guaranteed. Excludes safety, environmental, and schedule-recovery costs. Do not invent corridor capacity. Sandbox is not Sandbox X. Distinct from the MCC formula SVG.</desc>
+  <desc id="a1-desc">Classroom marginal congestion cost delay screen. One additional operation delays three other flights by five minutes each. Delay values one hundred, sixty, and forty Hong Kong dollars per minute; total two hundred per minute. External delay cost five times two hundred equals one thousand Hong Kong dollars when other incremental costs are zero. Peak charge near this amount may move a flexible operation; response is not guaranteed. Excludes safety, environmental, and schedule-recovery costs.</desc>
   <rect x="12" y="12" width="696" height="376" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">MCC delay · 5 min × HK$200/min → HK$1,000</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">One extra op delays 3 flights × 5 min (classroom)</text>
@@ -294,8 +305,8 @@ External delay cost ≈ $5 \times 200$ = **HK$1,000** (here $C_{\mathrm{other}}=
   <text x="360" y="260" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Total 200/min × 5 = external delay HK$1,000  (C_other=0)</text>
   <text x="360" y="280" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#C5A572">Peak charge ≈ MCC may move flexible ops — not guaranteed</text>
   <rect x="60" y="308" width="600" height="52" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="330" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">≠ #w08-mcc-svg (formula) · no invented corridor K</text>
-  <text x="360" y="348" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Sandbox ≠ X · public missions may need priority ≠ pure WTP</text>
+  <text x="360" y="330" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Excludes safety, environmental, and schedule-recovery costs</text>
+  <text x="360" y="348" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Public missions may need priority ≠ pure willingness to pay</text>
 </svg>
 
 </figure>
@@ -338,7 +349,7 @@ Externalities are why the rules matter. **Mechanism design and slot allocation**
   <text x="529" y="256" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Linked reservations</text>
 
   <rect x="36" y="296" width="648" height="56" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">High WTP ≠ automatic social priority</text>
+  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">High willingness to pay ≠ automatic social priority</text>
   <text x="360" y="340" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">No linked slot → reject / reschedule — not an unsafe flight. Diagnose the bind first (Week 8 §2).</text>
 
 </svg>
@@ -354,7 +365,9 @@ Mechanism design asks how the rules shape what participants know, what they want
 | **Auctions** | Bids for scarce time windows or route access |
 | **Package allocation** | Linked departure, corridor, arrival, and charging reservations allocated together |
 
-**Design criteria:** safety, efficiency, fairness, competition, transparency, reliability, simplicity, and access for new entrants. Failure to obtain a linked slot should lead to **rejection or rescheduling**, not an unsafe flight. Week 5’s scarce-slot logic at sites applies again in the corridor.
+- **Design criteria:** safety, efficiency, fairness, competition, transparency, reliability, simplicity, and access for new entrants.
+- Failure to obtain a linked slot should lead to **rejection or rescheduling**, not an unsafe flight.
+- Week 5’s scarce-slot logic at sites applies again in the corridor.
 
 ### Maximum affordable slot payment
 
@@ -369,9 +382,13 @@ $$
 B_{\max} = R_{\Delta} - C_{\Delta} - \pi_{\mathrm{req}}
 $$
 
-Use incremental values associated with obtaining the slot — not total company revenue and OPEX. Required contribution may cover fixed cost, risk, or a target return. The rational bid also depends on auction rules, expected rival bids, alternative slots, and the risk that linked resources are unavailable. A high bid does **not** automatically imply high social value or justify excluding smaller operators.
+### What a bidder can afford
 
-**Scenario (illustrative):** two operators value the same commercial slot.
+- Use incremental values associated with obtaining the slot — not total company revenue and OPEX.
+- Required contribution may cover fixed cost, risk, or a target return.
+- The rational bid also depends on auction rules, expected rival bids, alternative slots, and the risk that linked resources are unavailable.
+- A high bid does **not** automatically imply high social value or justify excluding smaller operators.
+- **Scenario (illustrative):** two operators value the same commercial slot.
 
 | | Operator A | Operator B |
 |--|------------|------------|
@@ -382,16 +399,14 @@ Use incremental values associated with obtaining the slot — not total company 
 
 Operator B can afford a higher bid under these assumptions. Actual payment depends on auction design and competing bids — not necessarily “one dollar above A.” Commercial slots remain subject to safety, priority, and competition rules.
 
-**Slide exercise — allocating a scarce slot:** disruption reduces three planned corridors to one available commercial slot. In commercial-operator, public-service customer, airspace-manager, and community roles, calculate each operator’s maximum affordable payment; choose an allocation rule and its objective; apply any predefined public-service priority; decide what happens to cancelled or displaced flights; and assess efficiency, fairness, competition, and daily breakeven. The class format is 15 minutes plus 5 minutes of discussion.
-
-**Exercise ledger (classroom):** cargo $B_{\max}$ = revenue − cost − contribution = $800 - 400 - 100$ = **HK$300**; passenger = $2000 - 600 - 400$ = **HK$1,000**. If priority public service is triggered, record who bears displacement cost and whether compensation, rescheduling, or reserved capacity applies.
+**Slide exercise — allocating a scarce slot:** disruption reduces three planned corridors to one available commercial slot. In commercial-operator, public-service customer, airspace-manager, and community roles, calculate each operator’s maximum affordable payment; choose an allocation rule and its objective; apply any predefined public-service priority; decide what happens to cancelled or displaced flights; and assess efficiency, fairness, competition, and daily breakeven. The class format is 15 minutes plus 5 minutes of discussion. **Exercise ledger (classroom):** cargo $B_{\max}$ = revenue − cost − contribution = $800 - 400 - 100$ = **HK$300**; passenger = $2000 - 600 - 400$ = **HK$1,000**. If priority public service is triggered, record who bears displacement cost and whether compensation, rescheduling, or reserved capacity applies.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-bmax-svg" aria-labelledby="w08-bmax-svg-title">
-<p class="wdiag-cap" id="w08-bmax-svg-title"><strong>B_max · bid ≠ social priority</strong> — Classroom: <em>B</em>_max = <em>R</em>_Δ − <em>C</em>_Δ − π_req. Operator A: 2,000 − 1,200 − 300 = <strong>HK$500</strong>. Operator B: 2,000 − 600 − 300 = <strong>HK$1,100</strong>. Exercise ledger: cargo 800 − 400 − 100 = <strong>HK$300</strong>; passenger 2,000 − 600 − 400 = <strong>HK$1,000</strong>. A high bid ≠ high social value. Public-service displacement needs explicit rules. Not a CAD tariff</p>
+<p class="wdiag-cap" id="w08-bmax-svg-title"><strong>B_max · bid ≠ social priority</strong> — Classroom: <em>B</em>_max = <em>R</em>_Δ − <em>C</em>_Δ − π_req. Operator A: 2,000 − 1,200 − 300 = <strong>HK$500</strong>. Operator B: 2,000 − 600 − 300 = <strong>HK$1,100</strong>. Exercise ledger: cargo 800 − 400 − 100 = <strong>HK$300</strong>; passenger 2,000 − 600 − 400 = <strong>HK$1,000</strong>. A high bid ≠ high social value. Public-service displacement needs explicit rules. Not a Civil Aviation Department (CAD) tariff.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 380" role="img" aria-labelledby="x5-title x5-desc">
   <title id="x5-title">Maximum affordable slot payment: operator A five hundred versus B one thousand one hundred; cargo three hundred versus passenger one thousand</title>
-  <desc id="x5-desc">Classroom B max equals incremental revenue minus incremental cost minus required contribution. Operator A: two thousand minus one thousand two hundred minus three hundred equals five hundred. Operator B: two thousand minus six hundred minus three hundred equals one thousand one hundred. Exercise ledger: cargo eight hundred minus four hundred minus one hundred equals three hundred; passenger two thousand minus six hundred minus four hundred equals one thousand. High bid is not social priority. Not a CAD tariff. Sandbox is not Sandbox X. No invented corridor capacity.</desc>
+  <desc id="x5-desc">Classroom B max equals incremental revenue minus incremental cost minus required contribution. Operator A: two thousand minus one thousand two hundred minus three hundred equals five hundred. Operator B: two thousand minus six hundred minus three hundred equals one thousand one hundred. Exercise ledger: cargo eight hundred minus four hundred minus one hundred equals three hundred; passenger two thousand minus six hundred minus four hundred equals one thousand. High bid is not social priority. Not a CAD tariff.</desc>
   <rect x="12" y="12" width="696" height="356" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="32" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">B_max · bid ≠ social priority</text>
   <text x="360" y="50" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">B_max = R_Δ − C_Δ − π_req (classroom)</text>
@@ -414,8 +429,8 @@ Operator B can afford a higher bid under these assumptions. Actual payment depen
   <text x="529" y="260" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#003366">HK$1,000</text>
   <text x="529" y="278" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#5f5f5f">2,000 − 600 − 400</text>
   <rect x="60" y="300" width="600" height="48" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="322" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">High bid ≠ social priority · ≠ CAD tariff</text>
-  <text x="360" y="338" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Sandbox ≠ X · no invented corridor K · safety/priority rules still bind</text>
+  <text x="360" y="322" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">High bid ≠ social priority · not a CAD tariff</text>
+  <text x="360" y="338" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Safety and priority rules still bind</text>
 </svg>
 
 </figure>
@@ -429,16 +444,15 @@ Slots allocate a facility. [**Network effects**](glossary.qmd#network-effects) a
 
 A **network effect** exists when participation by additional compatible users increases the value of the network to existing users. Common interfaces and timely information may improve route planning, conflict detection, situational awareness, and coordination. More participants can also increase congestion, cybersecurity exposure, monitoring needs, and system complexity.
 
-Shared data does **not** automatically make a system safer — data quality, latency, coverage, governance, and operational use matter. Some benefits are network effects; others are economies of scale or standardization. Do not treat them as identical.
-
-**Connecting idea.** Network effects can lock in a coordination platform the way Week 2 density locked in pad advantage. Interoperability standards and open interfaces are therefore competition policy as well as engineering — not only “IT efficiency.”
+- Shared data does **not** automatically make a system safer — data quality, latency, coverage, governance, and operational use matter. Some benefits are network effects; others are economies of scale or standardization. Do not treat them as identical.
+- **Connecting idea.** Network effects can lock in a coordination platform the way Week 2 density locked in pad advantage. Interoperability standards and open interfaces are therefore competition policy as well as engineering — not only “IT efficiency.”
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-network-svg" aria-labelledby="w08-network-svg-title">
-<p class="wdiag-cap" id="w08-network-svg-title"><strong>Network effects — value ↑ and load ↑</strong> — more compatible users can improve route planning, conflict detection, and coordination. The same growth can raise congestion, cybersecurity exposure, monitoring, and complexity. Shared data ≠ automatic safety (quality, latency, coverage, governance, operational use). Distinct from Week 12 links≠viable</p>
+<p class="wdiag-cap" id="w08-network-svg-title"><strong>Network effects — value ↑ and load ↑</strong> — more compatible users can improve route planning, conflict detection, and coordination. The same growth can raise congestion, cybersecurity exposure, monitoring, and complexity. Shared data ≠ automatic safety (quality, latency, coverage, governance, operational use).</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="r4-title r4-desc">
   <title id="r4-title">Network effects raise value and congestion; shared data is not automatic safety</title>
-  <desc id="r4-desc">More compatible users can raise network value and also raise congestion, cybersecurity exposure, monitoring needs, and complexity. Shared data does not automatically make a system safer — data quality, latency, coverage, governance, and operational use matter. Do not invent corridor capacity. U-space is not Hong Kong law. Sandbox is not Sandbox X.</desc>
+  <desc id="r4-desc">More compatible users can raise network value and also raise congestion, cybersecurity exposure, monitoring needs, and complexity. Shared data does not automatically make a system safer — data quality, latency, coverage, governance, and operational use matter.</desc>
   <rect x="12" y="12" width="696" height="336" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Network effects · value ↑ and load ↑</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Compatible users · shared info · not auto-safety</text>
@@ -464,7 +478,7 @@ Shared data does **not** automatically make a system safer — data quality, lat
   <text x="587" y="272" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">≠ scale alone</text>
   <text x="587" y="288" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#5f5f5f">Standards ≠ free</text>
   <rect x="60" y="316" width="600" height="22" rx="6" fill="#ffffff" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="360" y="331" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">No invented corridor K · U-space ≠ HK law · Sandbox ≠ X</text>
+  <text x="360" y="331" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Network effects ≠ scale or standardization</text>
 </svg>
 
 </figure>
@@ -478,9 +492,12 @@ Network value needs working pipes. **Digital coordination and interoperability**
 
 Week 7 introduced U-space (EU framework) and UTM as broader traffic-management labels. **U-space is not Hong Kong law** — do not write that Hong Kong “has U-space” ([Glossary · U-space](glossary.qmd#airspace-and-traffic)). Hong Kong’s traffic-management system remains a technical study / development topic on official pages; Sandbox X UTM demonstration modules are selected batches on [Key numbers](key-figures.qmd), not a published city-wide capacity.
 
-**[Interoperability](glossary.qmd#interoperability)** is the ability of authorized systems and organizations to exchange, interpret, and use information consistently. It may rely on common data models, interfaces, identity and access controls, service levels, and conformance testing. Shared standards can have public-good characteristics, but systems, operations, cybersecurity, and assurance remain costly. Open standards do **not** require unrestricted public access to operational data. Governance must address data minimization, confidentiality, liability, competition, resilience, vendor dependence, and incident response.
-
-**Classroom lesson:** technical compatibility is necessary but not sufficient; institutions and incentives must also align.
+- **[Interoperability](glossary.qmd#interoperability)** is the ability of authorized systems and organizations to exchange, interpret, and use information consistently.
+- It may rely on common data models, interfaces, identity and access controls, service levels, and conformance testing.
+- Shared standards can have public-good characteristics, but systems, operations, cybersecurity, and assurance remain costly.
+- Open standards do **not** require unrestricted public access to operational data.
+- Governance must address data minimization, confidentiality, liability, competition, resilience, vendor dependence, and incident response.
+- **Classroom lesson:** technical compatibility is necessary but not sufficient; institutions and incentives must also align.
 
 ### Coordination-cost savings
 
@@ -494,9 +511,12 @@ $$
 S_{\mathrm{day}} = C_{\mathrm{legacy}} - C_{\mathrm{interop}}
 $$
 
-Include fixed systems, usage fees, communications, human oversight, cybersecurity, integration, certification, and exception handling. Interoperability can reduce duplicate interfaces and repeated manual data entry — and may create migration cost, common dependencies, governance disputes, and switching risks. Do not assume API or digital-services cost is near zero.
+### What to count
 
-**Assumptions (illustrative):** 1,000 operations/day; 30 operating days/month.
+- Include fixed systems, usage fees, communications, human oversight, cybersecurity, integration, certification, and exception handling.
+- Interoperability can reduce duplicate interfaces and repeated manual data entry — and may create migration cost, common dependencies, governance disputes, and switching risks.
+- Do not assume API or digital-services cost is near zero.
+- **Assumptions (illustrative):** 1,000 operations/day; 30 operating days/month.
 
 | | Less-integrated | Interoperable digital |
 |--|-----------------|------------------------|
@@ -507,17 +527,16 @@ Illustrative monthly saving HK$450,000 — only if reliability, security, and se
 
 ### Spectrum and cross-boundary access (absolute facts)
 
-- **OFCA** has made the **1430–1444 MHz** (1.4 GHz) band available for UAS under a dedicated licence; at present the band is confined to projects under the LAE **Regulatory Sandbox** launched by the Government ([Readings](#readings)). Do not treat it as open commercial spectrum.  
+- The Office of the Communications Authority (**OFCA**) has made the **1430–1444 MHz** (1.4 GHz) band available for UAS under a dedicated licence; at present the band is confined to projects under the LAE **Regulatory Sandbox** launched by the Government ([Readings](#readings)). Do not treat it as open commercial spectrum.  
 - **CAD AC-017** covers cross-boundary SUA permission **inside Regulatory Sandbox X** ([Readings](#readings)). Time-slot and path approvals follow that circular — not a general corridor licence.
-
-**Connecting idea.** Mixing OFCA’s Sandbox-confined 1.4 GHz fact with AC-017’s Sandbox X cross-boundary pathway is the same category error as merging AC-013 and AC-017 in Week 7. Keep programmes and circulars separate when you design allocation and communications assumptions.
+- **Connecting idea.** Mixing OFCA’s Sandbox-confined 1.4 GHz fact with AC-017’s Sandbox X cross-boundary pathway is the same category error as merging AC-013 and AC-017 in Week 7. Keep programmes and circulars separate when you design allocation and communications assumptions.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-interop-svg" aria-labelledby="w08-interop-svg-title">
 <p class="wdiag-cap" id="w08-interop-svg-title"><strong>Interop monthly cost — HK$900k → HK$450k</strong> — Classroom: 1,000 ops/day · 30 days. Less-integrated cost HK$30/op → <strong>HK$900,000</strong>/mo. Interoperable fixed HK$12k + HK$3/op → <strong>HK$450,000</strong>/mo. The saving holds only if reliability, security, and service quality hold. Interop ≠ free. Not a HK UTM or EU U-space cost estimate. <strong>OFCA 1.4 GHz</strong> = Sandbox-confined. <strong>AC-017</strong> = Sandbox X only. U-space ≠ HK law</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="t1-title t1-desc">
   <title id="t1-title">Interop monthly cost Hong Kong dollar 900 thousand down to 450 thousand</title>
-  <desc id="t1-desc">Illustrative coordination costs for one thousand operations per day and thirty operating days per month. Less-integrated process costs thirty dollars per operation, or thirty thousand per day, nine hundred thousand per month. Interoperable process costs twelve thousand fixed plus three dollars per operation, or fifteen thousand per day, four hundred fifty thousand per month. Illustrative monthly saving four hundred fifty thousand only if reliability, security, and service quality hold. Not a Hong Kong UTM or European U-space cost estimate. OFCA 1.4 gigahertz band is Sandbox-confined. CAD AC-017 is Sandbox X only. U-space is not Hong Kong law. Sandbox is not Sandbox X. Do not invent corridor capacity.</desc>
+  <desc id="t1-desc">Illustrative coordination costs for one thousand operations per day and thirty operating days per month. Less-integrated process costs thirty dollars per operation, or thirty thousand per day, nine hundred thousand per month. Interoperable process costs twelve thousand fixed plus three dollars per operation, or fifteen thousand per day, four hundred fifty thousand per month. Illustrative monthly saving four hundred fifty thousand only if reliability, security, and service quality hold. Not a Hong Kong UTM or European U-space cost estimate. OFCA 1.4 gigahertz band is Sandbox-confined. CAD AC-017 is Sandbox X only. U-space is not Hong Kong law. Sandbox is not Sandbox X.</desc>
   <rect x="12" y="12" width="696" height="336" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Interop · HK$900k → HK$450k / mo</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">S_day = C_legacy − C_interop · 1,000 ops/day · 30 days</text>
@@ -532,13 +551,13 @@ Illustrative monthly saving HK$450,000 — only if reliability, security, and se
   <text x="529" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">HK$450,000 / mo</text>
   <text x="529" y="174" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Saving only if reliability / security hold</text>
   <rect x="60" y="216" width="600" height="36" rx="8" fill="#003366"/>
-  <text x="360" y="240" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Illustrative saving HK$450k/mo · interop ≠ free · ≠ U-space</text>
+  <text x="360" y="240" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Illustrative saving HK$450k/mo · interop ≠ free · not a U-space estimate</text>
   <rect x="28" y="268" width="320" height="36" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="188" y="292" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">OFCA 1.4 GHz · Sandbox-confined</text>
   <rect x="372" y="268" width="320" height="36" rx="8" fill="#003366"/>
   <text x="532" y="292" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#C5A572">AC-017 · Sandbox X only</text>
   <rect x="60" y="316" width="600" height="22" rx="6" fill="#ffffff" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="360" y="332" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">U-space ≠ HK law · Sandbox ≠ X · no invented corridor K</text>
+  <text x="360" y="332" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">U-space ≠ HK law · Sandbox ≠ Sandbox X</text>
 </svg>
 
 </figure>
@@ -562,7 +581,7 @@ Cross-boundary development also requires coordination on customs, immigration, q
 
 ### Phased roadmap value
 
-In words: form year-$t$ net cash flow as inflow minus outflow, then discount and sum. Use an upright multi-letter label for cash flow so KaTeX does not read CF as the product $C \cdot F$:
+In words: form year-$t$ net cash flow as inflow minus outflow, then discount and sum. Symbols:
 
 - $I_{t}$ — incremental cash inflow in year $t$  
 - $O_{t}$ — incremental cash outflow in year $t$  
@@ -580,9 +599,14 @@ $$
 \end{aligned}
 $$
 
-Include implementation cost in the year it occurs. Cash flows should reflect probability of reaching each phase, operating limits, demand, cost, and possible abandonment. Decision gates preserve flexibility to pause, redesign, or expand when evidence changes (Week 6 staging). A positive NPV under assumptions does **not** prove that the wider market is viable.
+### Reading the roadmap NPV
 
-**Assumptions (illustrative):** discount rate 10%; net cash flows already combine phase revenue and implementation/operating cost.
+- Include implementation cost in the year it occurs.
+- Cash flows should reflect probability of reaching each phase, operating limits, demand, cost, and possible abandonment.
+- Decision gates preserve flexibility to pause, redesign, or expand when evidence changes (Week 6 staging).
+- A positive NPV under assumptions does **not** prove that the wider market is viable.
+- **Assumptions (illustrative):** discount rate 10%; net cash flows already combine phase revenue and implementation/operating cost.
+- Probabilities, decision gates, terminal value, and cross-boundary dependencies still require analysis. Not a forecast of Hong Kong–GBA operations.
 
 | Year | Net cash flow | Present value (approx.) |
 |------|---------------|-------------------------|
@@ -593,14 +617,14 @@ Include implementation cost in the year it occurs. Cash flows should reflect pro
 | **PV of future nets** | | **≈ HK$79.8M** |
 | **Roadmap NPV** | | **≈ HK$29.8M** |
 
-Attractive under these assumed cash flows. Probabilities, decision gates, terminal value, and cross-boundary dependencies still require analysis. Not a forecast of Hong Kong–GBA operations.
+Attractive under these assumed cash flows.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-roadmap-svg" aria-labelledby="w08-roadmap-svg-title">
 <p class="wdiag-cap" id="w08-roadmap-svg-title"><strong>Roadmap NPV ≈ HK$29.8M</strong> — Classroom CF @ 10%: year 0 <strong>−HK$50M</strong>; year 1 <strong>+HK$10M</strong> (PV ≈ HK$9.1M); year 2 <strong>+HK$40M</strong> (PV ≈ HK$33.1M); year 3 <strong>+HK$50M</strong> (PV ≈ HK$37.6M). PV of future nets ≈ HK$79.8M. Roadmap NPV ≈ <strong>HK$29.8M</strong>. Positive NPV under assumptions ≠ a viable market. Not a HK–GBA forecast</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="s4-title s4-desc">
   <title id="s4-title">Airspace-integration roadmap NPV about Hong Kong dollar 29.8 million under classroom cash flows</title>
-  <desc id="s4-desc">Illustrative phased cash flows at ten percent discount: year zero minus fifty million, year one plus ten million, year two plus forty million, year three plus fifty million. Present values about minus fifty, plus nine point one, plus thirty-three point one, plus thirty-seven point six million. Roadmap NPV about twenty-nine point eight million. Positive NPV under assumptions does not prove the wider market is viable. Do not invent corridor capacity. U-space is not Hong Kong law. Sandbox is not Sandbox X.</desc>
+  <desc id="s4-desc">Illustrative phased cash flows at ten percent discount: year zero minus fifty million, year one plus ten million, year two plus forty million, year three plus fifty million. Present values about minus fifty, plus nine point one, plus thirty-three point one, plus thirty-seven point six million. Roadmap NPV about twenty-nine point eight million. Positive NPV under assumptions does not prove the wider market is viable.</desc>
   <rect x="12" y="12" width="696" height="336" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Roadmap NPV ≈ HK$29.8M</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Classroom CF @ 10% · −50 / +10 / +40 / +50</text>
@@ -626,7 +650,7 @@ Attractive under these assumed cash flows. Probabilities, decision gates, termin
   <rect x="60" y="256" width="600" height="36" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="360" y="280" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Positive NPV ≠ viable market · not a HK–GBA forecast</text>
   <rect x="60" y="306" width="600" height="28" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="325" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">No invented corridor K · U-space ≠ HK law · Sandbox ≠ X</text>
+  <text x="360" y="325" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Gates keep the option to pause, redesign, or expand</text>
 </svg>
 
 </figure>
@@ -702,7 +726,7 @@ Roadmaps need a sequence. The **tool map** walks bottleneck → congestion cost 
   <text x="636" y="154" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="9" fill="#ffffff">Discipline</text>
 
   <rect x="40" y="182" width="640" height="40" rx="6" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Sandbox ≠ Sandbox X · U-space ≠ HK law · no invented corridor K</text>
+  <text x="360" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Sandbox ≠ Sandbox X · U-space ≠ HK law · no invented corridor capacity</text>
 
 </svg>
 </figure>
@@ -710,9 +734,9 @@ Roadmaps need a sequence. The **tool map** walks bottleneck → congestion cost 
 
 ---
 
-Pull the thread. Start from the capacity conflict. Find the system bottleneck. Price congestion carefully. Allocate slots. Weigh network effects. Keep digital facts straight. Write the roadmap. Then refuse mixing Sandbox spectrum notes with invented corridor throughput.
-
 ## 9. Putting Week 8 together
+
+Pull the thread. Start from the capacity conflict. Find the system bottleneck. Price congestion carefully. Allocate slots. Weigh network effects. Keep digital facts straight. Write the roadmap. Then refuse mixing Sandbox spectrum notes with invented corridor throughput.
 
 - Airspace capacity depends on the **complete operating system**, not an unsupported “drones per minute” number. Queues, reservations, priority rules, and auctions serve different objectives; auctions need safeguards for safety, competition, and public-service access.
 - Interoperability and network participation may reduce duplicate coordination — they do not make digital services free or automatically safe. A credible roadmap links each capacity expansion to evidence, review, and a financially consistent gate.
@@ -749,6 +773,14 @@ For sourced programme figures and status, use [Key numbers](key-figures.qmd) and
 11. Build a three-stage roadmap with evidence gates and $\mathrm{NPV}$ from $\mathrm{CF}_{t}$.  
 12. Connect Week 5 site slots and Week 7 permissions to this week’s airspace allocation.
 
+### Looking ahead to Week 9
+
+Week 9 turns to the **economic and social impact of LAE**: jobs, productivity, who gains or bears costs, the environment, and public acceptance. The question is whether low-altitude services improve everyday life — not only whether operators earn a contribution margin.
+
+- **Preview question:** after eight weeks on commercial models, does LAE actually make life better for citizens?
+
+Continue: [Week 9](week-09.qmd) · [Course overview](overview.qmd).
+
 ---
 
 ---
@@ -764,7 +796,7 @@ Private practice after the Study checklist. Choose one option, tap **Check answe
 ## Readings {#readings}
 
 - **Course links:** [Week 7](week-07.qmd) · [Week 5](week-05.qmd) · [Who decides what?](regulators.qmd) · [Key numbers](key-figures.qmd) · [Glossary · airspace](glossary.qmd#airspace-and-traffic).  
-- **Class outline:** [week08-airspace.pdf](slides/week08-airspace.pdf). This week page is the main notes; the PDF is the shorter class outline. Assessment logistics stay on the teaching platform; the PDF also carries the Week 8 assignment brief used in class.
+- **Class notes and slides:** this week page is the main notes, and **Present lesson** (top of the page) shows it as slides. Course logistics stay on the teaching platform.
 
 ### Main references
 
@@ -789,14 +821,6 @@ Private practice after the Study checklist. Choose one option, tap **Check answe
 - [Thipphavong, D. P., Apaza, R. D., Barmore, B. E., Battiste, V., Belcastro, C. M., et al. (2018). *Urban Air Mobility Airspace Integration Concepts and Considerations*. NASA NTRS 20180005218 (ARC-E-DAA-TN57126).](https://ntrs.nasa.gov/citations/20180005218) — NASA's multi-author airspace integration concepts paper.
 - [FAA (2020). *Unmanned Aircraft System (UAS) Traffic Management (UTM) Concept of Operations*, v2.0. Federal Aviation Administration.](https://www.nasa.gov/wp-content/uploads/2024/04/2020-03-faa-nextgen-utm-conops-v2-508-1.pdf) ([faa.gov PDF](https://www.faa.gov/sites/faa.gov/files/2022-08/UTM_ConOps_v2.pdf)) — FAA's UTM concept of operations; a reference model for low-altitude traffic management. Primary link is the same FAA ConOps v2.0 file on a NASA host (faa.gov PDF may return 403 from some networks, including parts of Mainland China).
 - [FAA (26 April 2023). *Urban Air Mobility (UAM) Concept of Operations*, Version 2.0. Federal Aviation Administration.](https://www.faa.gov/sites/faa.gov/files/Urban%20Air%20Mobility%20%28UAM%29%20Concept%20of%20Operations%202.0_0.pdf) — FAA UAM ConOps 2.0: corridors and the roles of PSUs and operators.
-
-### Looking ahead to Week 9
-
-Week 9 turns to the **economic and social impact of LAE**: jobs, productivity, who gains or bears costs, the environment, and public acceptance. The question is whether low-altitude services improve everyday life — not only whether operators earn a contribution margin.
-
-**Preview question:** after eight weeks on commercial models, does LAE actually make life better for citizens?
-
-Continue: [Week 9](week-09.qmd) · [Course overview](overview.qmd).
 
 ---
 

@@ -3420,27 +3420,27 @@ Open in [Week 8 notes](week-08.qmd#w08-capacity-svg).
     <text x="103" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">Route /</text>
     <text x="103" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">separation</text>
 
-    <text x="188" y="116" text-anchor="middle" font-size="18" fill="#9a9488">·</text>
+    <text x="188" y="116" text-anchor="middle" font-size="18" fill="#6b6558">·</text>
 
     <rect x="200" y="78" width="150" height="64" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
     <text x="275" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">Surveillance</text>
     <text x="275" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">&amp; C2</text>
 
-    <text x="360" y="116" text-anchor="middle" font-size="18" fill="#9a9488">·</text>
+    <text x="360" y="116" text-anchor="middle" font-size="18" fill="#6b6558">·</text>
 
     <rect x="372" y="78" width="150" height="64" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
     <text x="447" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">Weather</text>
     <text x="447" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">&amp; hours</text>
 
-    <text x="532" y="116" text-anchor="middle" font-size="18" fill="#9a9488">·</text>
+    <text x="532" y="116" text-anchor="middle" font-size="18" fill="#6b6558">·</text>
 
     <rect x="544" y="78" width="148" height="64" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
     <text x="618" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">Vertiport /</text>
     <text x="618" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">charging</text>
   </g>
 
-  <text x="360" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#9a9488">↓</text>
-  <text x="360" y="188" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">whichever binds first sets reliable K</text>
+  <text x="360" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#6b6558">↓</text>
+  <text x="360" y="188" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">whichever binds first sets reliable capacity</text>
 
   <rect x="80" y="208" width="560" height="52" rx="8" fill="#003366"/>
   <text x="360" y="232" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">Safe capacity = whole operating system</text>
@@ -3448,7 +3448,7 @@ Open in [Week 8 notes](week-08.qmd#w08-capacity-svg).
 
   <rect x="40" y="278" width="640" height="54" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
   <text x="360" y="300" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Fact discipline</text>
-  <text x="360" y="318" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Cap. 448G height ≠ ~1,000 m policy band · Sandbox ≠ Sandbox X · no invented Harbour K</text>
+  <text x="360" y="318" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Cap. 448G height ≠ ~1,000 m policy band · no published Harbour capacity</text>
 </svg>
 </figure>
 ```
@@ -3461,7 +3461,7 @@ Open in [Week 8 notes](week-08.qmd#w08-bind-first).
 <p class="wdiag-cap" id="w08-bind-first-title"><strong>Reliable capacity = whichever link binds first</strong> — route/separation, surveillance &amp; C2, weather &amp; hours, and vertiport/charging jointly set safe capacity. Diagnose the binding resource before designing auctions or prices. Cap. 448G height bands ≠ ~1,000 m policy working description</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="c8-title c8-desc">
   <title id="c8-title">Reliable capacity = whichever link binds first</title>
-  <desc id="c8-desc">Four capacity links in a chain: route and separation, surveillance and command-and-control, weather and hours, and vertiport or charging. An arrow says whichever binds first sets reliable capacity K. A note says if pads bind first, a corridor auction allocates the wrong scarce resource. Keep Cap. 448G height bands separate from the about 1,000 metre policy working description, and Regulatory Sandbox separate from Sandbox X. No invented corridor capacity.</desc>
+  <desc id="c8-desc">Four capacity links in a chain: route and separation, surveillance and command-and-control, weather and hours, and vertiport or charging. An arrow says whichever binds first sets reliable capacity K. A note says if pads bind first, a corridor auction allocates the wrong scarce resource. Keep Cap. 448G height bands separate from the about 1,000 metre policy working description, and Regulatory Sandbox separate from Sandbox X.</desc>
   <rect x="12" y="12" width="696" height="366" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="38" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Reliable capacity = whichever link binds first</text>
   <text x="360" y="56" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Whole-system view · not a drones-per-minute claim</text>
@@ -3472,35 +3472,35 @@ Open in [Week 8 notes](week-08.qmd#w08-bind-first).
     <text x="103" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">Route /</text>
     <text x="103" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">separation</text>
 
-    <text x="188" y="130" text-anchor="middle" font-size="18" fill="#9a9488">·</text>
+    <text x="188" y="130" text-anchor="middle" font-size="18" fill="#6b6558">·</text>
 
     <rect x="200" y="90" width="150" height="70" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
     <text x="275" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">Surveillance</text>
     <text x="275" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">&amp; C2</text>
 
-    <text x="360" y="130" text-anchor="middle" font-size="18" fill="#9a9488">·</text>
+    <text x="360" y="130" text-anchor="middle" font-size="18" fill="#6b6558">·</text>
 
     <rect x="372" y="90" width="150" height="70" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
     <text x="447" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">Weather</text>
     <text x="447" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">&amp; hours</text>
 
-    <text x="532" y="130" text-anchor="middle" font-size="18" fill="#9a9488">·</text>
+    <text x="532" y="130" text-anchor="middle" font-size="18" fill="#6b6558">·</text>
 
     <rect x="544" y="90" width="148" height="70" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
     <text x="618" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">Vertiport /</text>
     <text x="618" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">charging</text>
   </g>
 
-  <text x="360" y="190" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#9a9488">↓</text>
+  <text x="360" y="190" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#6b6558">↓</text>
   <text x="360" y="210" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">whichever binds first</text>
 
   <rect x="180" y="228" width="360" height="56" rx="8" fill="#003366"/>
-  <text x="360" y="252" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">sets reliable capacity K</text>
+  <text x="360" y="252" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">sets reliable capacity</text>
   <text x="360" y="272" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">diagnose before you allocate</text>
 
   <rect x="40" y="308" width="640" height="56" rx="8" fill="#ffffff" stroke="#d9d4c7"/>
   <text x="360" y="330" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">If pads bind first, a corridor auction allocates the wrong scarce resource.</text>
-  <text x="360" y="348" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Cap. 448G height bands ≠ ~1,000 m policy band · Sandbox ≠ Sandbox X · no invented Harbour K</text>
+  <text x="360" y="348" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Cap. 448G height bands ≠ ~1,000 m policy band · no published Harbour capacity</text>
 
 </svg>
 </figure>
@@ -3511,10 +3511,10 @@ Open in [Week 8 notes](week-08.qmd#w08-mcc-svg).
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-mcc-svg" aria-labelledby="w08-mcc-svg-title">
-<p class="wdiag-cap" id="w08-mcc-svg-title"><strong>Congestion cost is what you impose on others</strong> — marginal congestion cost sums additional delay × value of delay across affected users, then adds other incremental costs (MCC). Pricing is only one response. Reservations, quotas, priority rules, rerouting, and capacity investment may also fit. Some public-service missions need <strong>explicit priority</strong> rather than willingness to pay. Classroom delay screens only — not published CAD capacities. Do not invent corridor <em>K</em>.</p>
+<p class="wdiag-cap" id="w08-mcc-svg-title"><strong>Congestion cost is what you impose on others</strong> — marginal congestion cost sums additional delay × value of delay across affected users, then adds other incremental costs (MCC). Pricing is only one response. Reservations, quotas, priority rules, rerouting, and capacity investment may also fit. Some public-service missions need <strong>explicit priority</strong> rather than willingness to pay. Classroom delay screens only — not published CAD capacities. Do not invent corridor capacity.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="m5-title m5-desc">
   <title id="m5-title">Congestion cost is what you impose on others</title>
-  <desc id="m5-desc">Marginal congestion cost sums additional delay times value of delay across affected users, then adds other incremental costs. Pricing is only one response. Some public-service missions need explicit priority rules rather than willingness to pay. Classroom delay numbers only. Do not invent corridor capacity. Sandbox is not Sandbox X.</desc>
+  <desc id="m5-desc">Marginal congestion cost sums additional delay times value of delay across affected users, then adds other incremental costs. Pricing is only one response. Some public-service missions need explicit priority rules rather than willingness to pay. Classroom delay numbers only.</desc>
   <rect x="12" y="12" width="696" height="316" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Congestion cost is what you impose on others</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">MCC teaching identity · not published CAD capacities</text>
@@ -3522,11 +3522,11 @@ Open in [Week 8 notes](week-08.qmd#w08-mcc-svg).
   <text x="140" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Σ (Dj × vj)</text>
   <text x="140" y="122" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Delay × value</text>
   <text x="140" y="138" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">across affected users</text>
-  <text x="270" y="112" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" fill="#9a9488">+</text>
+  <text x="270" y="112" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" fill="#6b6558">+</text>
   <rect x="300" y="70" width="160" height="78" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="380" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">C_other</text>
   <text x="380" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Extra coordination</text>
-  <text x="490" y="112" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" fill="#9a9488">=</text>
+  <text x="490" y="112" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" fill="#6b6558">=</text>
   <rect x="520" y="70" width="160" height="78" rx="8" fill="#003366"/>
   <text x="600" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">MCC</text>
   <text x="600" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#F7F6F3">Marginal congestion</text>
@@ -3542,8 +3542,8 @@ Open in [Week 8 notes](week-08.qmd#w08-mcc-svg).
   <rect x="556" y="188" width="136" height="48" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="624" y="218" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Invest / reroute</text>
   <rect x="60" y="258" width="600" height="52" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="280" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Public missions may need priority ≠ pure WTP</text>
-  <text x="360" y="298" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">No invented corridor K · Sandbox ≠ Sandbox X</text>
+  <text x="360" y="280" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Public missions may need priority ≠ pure willingness to pay</text>
+  <text x="360" y="298" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Classroom delay screen · not a published CAD capacity</text>
 </svg>
 
 </figure>
@@ -3554,10 +3554,10 @@ Open in [Week 8 notes](week-08.qmd#w08-mcc-delay-svg).
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-mcc-delay-svg" aria-labelledby="w08-mcc-delay-svg-title">
-<p class="wdiag-cap" id="w08-mcc-delay-svg-title"><strong>MCC delay · 5 min × HK$200/min → HK$1,000</strong> — Classroom: one extra operation delays three flights by <strong>5 min</strong> each. Delay values are <strong>HK$100 / 60 / 40</strong> per min. That totals <strong>HK$200/min</strong>. External delay ≈ 5×200 = <strong>HK$1,000</strong> when <em>C</em><sub>other</sub>=0. A peak charge near this may encourage a flexible operation to move — the response is not guaranteed. This screen excludes safety, environmental, and schedule-recovery costs. ≠ <code>#w08-mcc-svg</code> (formula chips)</p>
+<p class="wdiag-cap" id="w08-mcc-delay-svg-title"><strong>MCC delay · 5 min × HK$200/min → HK$1,000</strong> — Classroom: one extra operation delays three flights by <strong>5 min</strong> each. Delay values are <strong>HK$100 / 60 / 40</strong> per min. That totals <strong>HK$200/min</strong>. External delay ≈ 5×200 = <strong>HK$1,000</strong> when <em>C</em><sub>other</sub>=0. A peak charge near this may encourage a flexible operation to move — the response is not guaranteed. This screen excludes safety, environmental, and schedule-recovery costs.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="a1-title a1-desc">
   <title id="a1-title">MCC delay screen: five minutes times two hundred dollars per minute equals one thousand dollars external delay cost</title>
-  <desc id="a1-desc">Classroom marginal congestion cost delay screen. One additional operation delays three other flights by five minutes each. Delay values one hundred, sixty, and forty Hong Kong dollars per minute; total two hundred per minute. External delay cost five times two hundred equals one thousand Hong Kong dollars when other incremental costs are zero. Peak charge near this amount may move a flexible operation; response is not guaranteed. Excludes safety, environmental, and schedule-recovery costs. Do not invent corridor capacity. Sandbox is not Sandbox X. Distinct from the MCC formula SVG.</desc>
+  <desc id="a1-desc">Classroom marginal congestion cost delay screen. One additional operation delays three other flights by five minutes each. Delay values one hundred, sixty, and forty Hong Kong dollars per minute; total two hundred per minute. External delay cost five times two hundred equals one thousand Hong Kong dollars when other incremental costs are zero. Peak charge near this amount may move a flexible operation; response is not guaranteed. Excludes safety, environmental, and schedule-recovery costs.</desc>
   <rect x="12" y="12" width="696" height="376" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">MCC delay · 5 min × HK$200/min → HK$1,000</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">One extra op delays 3 flights × 5 min (classroom)</text>
@@ -3580,8 +3580,8 @@ Open in [Week 8 notes](week-08.qmd#w08-mcc-delay-svg).
   <text x="360" y="260" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Total 200/min × 5 = external delay HK$1,000  (C_other=0)</text>
   <text x="360" y="280" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#C5A572">Peak charge ≈ MCC may move flexible ops — not guaranteed</text>
   <rect x="60" y="308" width="600" height="52" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="330" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">≠ #w08-mcc-svg (formula) · no invented corridor K</text>
-  <text x="360" y="348" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Sandbox ≠ X · public missions may need priority ≠ pure WTP</text>
+  <text x="360" y="330" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Excludes safety, environmental, and schedule-recovery costs</text>
+  <text x="360" y="348" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Public missions may need priority ≠ pure willingness to pay</text>
 </svg>
 
 </figure>
@@ -3621,7 +3621,7 @@ Open in [Week 8 notes](week-08.qmd#w08-mech-svg).
   <text x="529" y="256" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Linked reservations</text>
 
   <rect x="36" y="296" width="648" height="56" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">High WTP ≠ automatic social priority</text>
+  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">High willingness to pay ≠ automatic social priority</text>
   <text x="360" y="340" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">No linked slot → reject / reschedule — not an unsafe flight. Diagnose the bind first (Week 8 §2).</text>
 
 </svg>
@@ -3633,10 +3633,10 @@ Open in [Week 8 notes](week-08.qmd#w08-bmax-svg).
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-bmax-svg" aria-labelledby="w08-bmax-svg-title">
-<p class="wdiag-cap" id="w08-bmax-svg-title"><strong>B_max · bid ≠ social priority</strong> — Classroom: <em>B</em>_max = <em>R</em>_Δ − <em>C</em>_Δ − π_req. Operator A: 2,000 − 1,200 − 300 = <strong>HK$500</strong>. Operator B: 2,000 − 600 − 300 = <strong>HK$1,100</strong>. Exercise ledger: cargo 800 − 400 − 100 = <strong>HK$300</strong>; passenger 2,000 − 600 − 400 = <strong>HK$1,000</strong>. A high bid ≠ high social value. Public-service displacement needs explicit rules. Not a CAD tariff</p>
+<p class="wdiag-cap" id="w08-bmax-svg-title"><strong>B_max · bid ≠ social priority</strong> — Classroom: <em>B</em>_max = <em>R</em>_Δ − <em>C</em>_Δ − π_req. Operator A: 2,000 − 1,200 − 300 = <strong>HK$500</strong>. Operator B: 2,000 − 600 − 300 = <strong>HK$1,100</strong>. Exercise ledger: cargo 800 − 400 − 100 = <strong>HK$300</strong>; passenger 2,000 − 600 − 400 = <strong>HK$1,000</strong>. A high bid ≠ high social value. Public-service displacement needs explicit rules. Not a Civil Aviation Department (CAD) tariff.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 380" role="img" aria-labelledby="x5-title x5-desc">
   <title id="x5-title">Maximum affordable slot payment: operator A five hundred versus B one thousand one hundred; cargo three hundred versus passenger one thousand</title>
-  <desc id="x5-desc">Classroom B max equals incremental revenue minus incremental cost minus required contribution. Operator A: two thousand minus one thousand two hundred minus three hundred equals five hundred. Operator B: two thousand minus six hundred minus three hundred equals one thousand one hundred. Exercise ledger: cargo eight hundred minus four hundred minus one hundred equals three hundred; passenger two thousand minus six hundred minus four hundred equals one thousand. High bid is not social priority. Not a CAD tariff. Sandbox is not Sandbox X. No invented corridor capacity.</desc>
+  <desc id="x5-desc">Classroom B max equals incremental revenue minus incremental cost minus required contribution. Operator A: two thousand minus one thousand two hundred minus three hundred equals five hundred. Operator B: two thousand minus six hundred minus three hundred equals one thousand one hundred. Exercise ledger: cargo eight hundred minus four hundred minus one hundred equals three hundred; passenger two thousand minus six hundred minus four hundred equals one thousand. High bid is not social priority. Not a CAD tariff.</desc>
   <rect x="12" y="12" width="696" height="356" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="32" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">B_max · bid ≠ social priority</text>
   <text x="360" y="50" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">B_max = R_Δ − C_Δ − π_req (classroom)</text>
@@ -3659,8 +3659,8 @@ Open in [Week 8 notes](week-08.qmd#w08-bmax-svg).
   <text x="529" y="260" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#003366">HK$1,000</text>
   <text x="529" y="278" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#5f5f5f">2,000 − 600 − 400</text>
   <rect x="60" y="300" width="600" height="48" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="322" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">High bid ≠ social priority · ≠ CAD tariff</text>
-  <text x="360" y="338" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Sandbox ≠ X · no invented corridor K · safety/priority rules still bind</text>
+  <text x="360" y="322" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">High bid ≠ social priority · not a CAD tariff</text>
+  <text x="360" y="338" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Safety and priority rules still bind</text>
 </svg>
 
 </figure>
@@ -3671,10 +3671,10 @@ Open in [Week 8 notes](week-08.qmd#w08-network-svg).
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-network-svg" aria-labelledby="w08-network-svg-title">
-<p class="wdiag-cap" id="w08-network-svg-title"><strong>Network effects — value ↑ and load ↑</strong> — more compatible users can improve route planning, conflict detection, and coordination. The same growth can raise congestion, cybersecurity exposure, monitoring, and complexity. Shared data ≠ automatic safety (quality, latency, coverage, governance, operational use). Distinct from Week 12 links≠viable</p>
+<p class="wdiag-cap" id="w08-network-svg-title"><strong>Network effects — value ↑ and load ↑</strong> — more compatible users can improve route planning, conflict detection, and coordination. The same growth can raise congestion, cybersecurity exposure, monitoring, and complexity. Shared data ≠ automatic safety (quality, latency, coverage, governance, operational use).</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="r4-title r4-desc">
   <title id="r4-title">Network effects raise value and congestion; shared data is not automatic safety</title>
-  <desc id="r4-desc">More compatible users can raise network value and also raise congestion, cybersecurity exposure, monitoring needs, and complexity. Shared data does not automatically make a system safer — data quality, latency, coverage, governance, and operational use matter. Do not invent corridor capacity. U-space is not Hong Kong law. Sandbox is not Sandbox X.</desc>
+  <desc id="r4-desc">More compatible users can raise network value and also raise congestion, cybersecurity exposure, monitoring needs, and complexity. Shared data does not automatically make a system safer — data quality, latency, coverage, governance, and operational use matter.</desc>
   <rect x="12" y="12" width="696" height="336" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Network effects · value ↑ and load ↑</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Compatible users · shared info · not auto-safety</text>
@@ -3700,7 +3700,7 @@ Open in [Week 8 notes](week-08.qmd#w08-network-svg).
   <text x="587" y="272" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">≠ scale alone</text>
   <text x="587" y="288" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#5f5f5f">Standards ≠ free</text>
   <rect x="60" y="316" width="600" height="22" rx="6" fill="#ffffff" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="360" y="331" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">No invented corridor K · U-space ≠ HK law · Sandbox ≠ X</text>
+  <text x="360" y="331" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Network effects ≠ scale or standardization</text>
 </svg>
 
 </figure>
@@ -3714,7 +3714,7 @@ Open in [Week 8 notes](week-08.qmd#w08-interop-svg).
 <p class="wdiag-cap" id="w08-interop-svg-title"><strong>Interop monthly cost — HK$900k → HK$450k</strong> — Classroom: 1,000 ops/day · 30 days. Less-integrated cost HK$30/op → <strong>HK$900,000</strong>/mo. Interoperable fixed HK$12k + HK$3/op → <strong>HK$450,000</strong>/mo. The saving holds only if reliability, security, and service quality hold. Interop ≠ free. Not a HK UTM or EU U-space cost estimate. <strong>OFCA 1.4 GHz</strong> = Sandbox-confined. <strong>AC-017</strong> = Sandbox X only. U-space ≠ HK law</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="t1-title t1-desc">
   <title id="t1-title">Interop monthly cost Hong Kong dollar 900 thousand down to 450 thousand</title>
-  <desc id="t1-desc">Illustrative coordination costs for one thousand operations per day and thirty operating days per month. Less-integrated process costs thirty dollars per operation, or thirty thousand per day, nine hundred thousand per month. Interoperable process costs twelve thousand fixed plus three dollars per operation, or fifteen thousand per day, four hundred fifty thousand per month. Illustrative monthly saving four hundred fifty thousand only if reliability, security, and service quality hold. Not a Hong Kong UTM or European U-space cost estimate. OFCA 1.4 gigahertz band is Sandbox-confined. CAD AC-017 is Sandbox X only. U-space is not Hong Kong law. Sandbox is not Sandbox X. Do not invent corridor capacity.</desc>
+  <desc id="t1-desc">Illustrative coordination costs for one thousand operations per day and thirty operating days per month. Less-integrated process costs thirty dollars per operation, or thirty thousand per day, nine hundred thousand per month. Interoperable process costs twelve thousand fixed plus three dollars per operation, or fifteen thousand per day, four hundred fifty thousand per month. Illustrative monthly saving four hundred fifty thousand only if reliability, security, and service quality hold. Not a Hong Kong UTM or European U-space cost estimate. OFCA 1.4 gigahertz band is Sandbox-confined. CAD AC-017 is Sandbox X only. U-space is not Hong Kong law. Sandbox is not Sandbox X.</desc>
   <rect x="12" y="12" width="696" height="336" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Interop · HK$900k → HK$450k / mo</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">S_day = C_legacy − C_interop · 1,000 ops/day · 30 days</text>
@@ -3729,13 +3729,13 @@ Open in [Week 8 notes](week-08.qmd#w08-interop-svg).
   <text x="529" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">HK$450,000 / mo</text>
   <text x="529" y="174" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#5f5f5f">Saving only if reliability / security hold</text>
   <rect x="60" y="216" width="600" height="36" rx="8" fill="#003366"/>
-  <text x="360" y="240" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Illustrative saving HK$450k/mo · interop ≠ free · ≠ U-space</text>
+  <text x="360" y="240" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Illustrative saving HK$450k/mo · interop ≠ free · not a U-space estimate</text>
   <rect x="28" y="268" width="320" height="36" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="188" y="292" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">OFCA 1.4 GHz · Sandbox-confined</text>
   <rect x="372" y="268" width="320" height="36" rx="8" fill="#003366"/>
   <text x="532" y="292" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#C5A572">AC-017 · Sandbox X only</text>
   <rect x="60" y="316" width="600" height="22" rx="6" fill="#ffffff" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="360" y="332" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">U-space ≠ HK law · Sandbox ≠ X · no invented corridor K</text>
+  <text x="360" y="332" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">U-space ≠ HK law · Sandbox ≠ Sandbox X</text>
 </svg>
 
 </figure>
@@ -3749,7 +3749,7 @@ Open in [Week 8 notes](week-08.qmd#w08-roadmap-svg).
 <p class="wdiag-cap" id="w08-roadmap-svg-title"><strong>Roadmap NPV ≈ HK$29.8M</strong> — Classroom CF @ 10%: year 0 <strong>−HK$50M</strong>; year 1 <strong>+HK$10M</strong> (PV ≈ HK$9.1M); year 2 <strong>+HK$40M</strong> (PV ≈ HK$33.1M); year 3 <strong>+HK$50M</strong> (PV ≈ HK$37.6M). PV of future nets ≈ HK$79.8M. Roadmap NPV ≈ <strong>HK$29.8M</strong>. Positive NPV under assumptions ≠ a viable market. Not a HK–GBA forecast</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="s4-title s4-desc">
   <title id="s4-title">Airspace-integration roadmap NPV about Hong Kong dollar 29.8 million under classroom cash flows</title>
-  <desc id="s4-desc">Illustrative phased cash flows at ten percent discount: year zero minus fifty million, year one plus ten million, year two plus forty million, year three plus fifty million. Present values about minus fifty, plus nine point one, plus thirty-three point one, plus thirty-seven point six million. Roadmap NPV about twenty-nine point eight million. Positive NPV under assumptions does not prove the wider market is viable. Do not invent corridor capacity. U-space is not Hong Kong law. Sandbox is not Sandbox X.</desc>
+  <desc id="s4-desc">Illustrative phased cash flows at ten percent discount: year zero minus fifty million, year one plus ten million, year two plus forty million, year three plus fifty million. Present values about minus fifty, plus nine point one, plus thirty-three point one, plus thirty-seven point six million. Roadmap NPV about twenty-nine point eight million. Positive NPV under assumptions does not prove the wider market is viable.</desc>
   <rect x="12" y="12" width="696" height="336" rx="10" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">Roadmap NPV ≈ HK$29.8M</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#5f5f5f">Classroom CF @ 10% · −50 / +10 / +40 / +50</text>
@@ -3775,7 +3775,7 @@ Open in [Week 8 notes](week-08.qmd#w08-roadmap-svg).
   <rect x="60" y="256" width="600" height="36" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="360" y="280" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Positive NPV ≠ viable market · not a HK–GBA forecast</text>
   <rect x="60" y="306" width="600" height="28" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="325" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">No invented corridor K · U-space ≠ HK law · Sandbox ≠ X</text>
+  <text x="360" y="325" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Gates keep the option to pause, redesign, or expand</text>
 </svg>
 
 </figure>
@@ -3835,7 +3835,7 @@ Open in [Week 8 notes](week-08.qmd#w08-toolmap-svg).
   <text x="636" y="154" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="9" fill="#ffffff">Discipline</text>
 
   <rect x="40" y="182" width="640" height="40" rx="6" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Sandbox ≠ Sandbox X · U-space ≠ HK law · no invented corridor K</text>
+  <text x="360" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Sandbox ≠ Sandbox X · U-space ≠ HK law · no invented corridor capacity</text>
 
 </svg>
 </figure>
