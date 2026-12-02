@@ -3,6 +3,10 @@ title: "Low Altitude Economics"
 subtitle: "For a 12-week low-altitude economy course"
 as_of: "2026-12-02"
 toc: false
+page-layout: article
+format:
+  html:
+    body-classes: "page-home"
 ---
 
 Explore how low-altitude services work, who pays for them, and what it takes to make them viable. This companion to a 12-week course has weekly notes, readings, practice questions, and a **Present lesson** slide view on each week page.
@@ -17,9 +21,9 @@ Start with [How to use this site](howto.qmd). It lists all eight Orient pages in
 
 ::: {.hub-grid}
 ::: {.hub-card}
-<p class="hub-card-title">Orient</p>
+<h2 class="hub-card-title">Orient</h2>
 
-![Orient](assets/orient-illustrations/home-orient.svg){.orient-illust}
+![](assets/orient-illustrations/home-orient.svg){.orient-illust fig-alt=""}
 Week map, primers, how the business works, FAQ, key numbers, short videos, and how to use this site.
 
 - [How to use this site](howto.qmd)
@@ -33,10 +37,10 @@ Week map, primers, how the business works, FAQ, key numbers, short videos, and h
 :::
 
 ::: {.hub-card}
-<p class="hub-card-title">Teach</p>
+<h2 class="hub-card-title">Teach</h2>
 
-![Teach](assets/orient-illustrations/home-teach.svg){.orient-illust}
-Weekly lecture material — notes, readings, and a class-outline PDF. Each week ends with a short Self-check.
+![](assets/orient-illustrations/home-teach.svg){.orient-illust fig-alt=""}
+Weekly lecture material — notes, readings, and a Present lesson slide view. Each week ends with a short Self-check.
 
 - [Week 1: Intro](week-01.qmd)
 - [Week 2: Markets](week-02.qmd)
@@ -53,9 +57,9 @@ Weekly lecture material — notes, readings, and a class-outline PDF. Each week 
 :::
 
 ::: {.hub-card}
-<p class="hub-card-title">Review</p>
+<h2 class="hub-card-title">Review</h2>
 
-![Review](assets/orient-illustrations/home-review.svg){.orient-illust}
+![](assets/orient-illustrations/home-review.svg){.orient-illust fig-alt=""}
 Formulas, tables, figures, readings, and Self-check quizzes collected from the week notes.
 
 - [Formulas](formulas.qmd)
@@ -66,9 +70,9 @@ Formulas, tables, figures, readings, and Self-check quizzes collected from the w
 :::
 
 ::: {.hub-card}
-<p class="hub-card-title">Official facts</p>
+<h2 class="hub-card-title">Official facts</h2>
 
-![Official facts](assets/orient-illustrations/home-official.svg){.orient-illust}
+![](assets/orient-illustrations/home-official.svg){.orient-illust fig-alt=""}
 Terms, checked status, and who is in the market (firms and sectors).
 
 - [Glossary](glossary.qmd)
@@ -77,9 +81,9 @@ Terms, checked status, and who is in the market (firms and sectors).
 :::
 
 ::: {.hub-card}
-<p class="hub-card-title">Updates</p>
+<h2 class="hub-card-title">Updates</h2>
 
-![Updates](assets/orient-illustrations/home-updates.svg){.orient-illust}
+![](assets/orient-illustrations/home-updates.svg){.orient-illust fig-alt=""}
 Dated government and business news, trial and operating use cases, and the timeline.
 
 - [Government news](news.qmd)

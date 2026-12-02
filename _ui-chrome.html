@@ -1,0 +1,38 @@
+<!-- Site-wide chrome: wrap tables for overflow without display:block; show Back to top after scroll. -->
+<script>
+(function () {
+  function wrapTables() {
+    var root = document.querySelector("#quarto-document-content") || document.querySelector("main") || document;
+    var tables = root.querySelectorAll("table");
+    for (var i = 0; i < tables.length; i++) {
+      var t = tables[i];
+      if (t.closest(".table-scroll, .table-responsive, .slides, .reveal, #lae-present, .lae-present")) continue;
+      var wrap = document.createElement("div");
+      wrap.className = "table-scroll";
+      t.parentNode.insertBefore(wrap, t);
+      wrap.appendChild(t);
+    }
+  }
+
+  function setupBackToTop() {
+    var btn = document.getElementById("quarto-back-to-top");
+    if (!btn) return;
+    var toggle = function () {
+      if (window.scrollY > 400) btn.classList.add("is-visible");
+      else btn.classList.remove("is-visible");
+    };
+    toggle();
+    window.addEventListener("scroll", toggle, { passive: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      wrapTables();
+      setupBackToTop();
+    });
+  } else {
+    wrapTables();
+    setupBackToTop();
+  }
+})();
+</script>

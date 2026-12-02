@@ -7,6 +7,7 @@
   --navy-hover: #001f3d;
   --beige: #F7F6F3;
   --gold: #C5A572;
+  --gold-ink: #7a5c1e;
   --status-open: #9b3a3a;
   --status-open-bg: #f8e8e8;
   --status-watch: #9a5b00;
@@ -32,22 +33,22 @@ a:hover { color: #001f3d; }
 
 .navbar { border-bottom: 3px solid #003366; }
 
-/* Tables: denser, clearer borders, horizontal scroll */
-.table-responsive,
-div.sourceCode + table,
-main > table,
-main .cell > table,
-.quarto-layout-panel table {
-  display: block;
+/* Tables: denser, clearer borders. Scroll the wrapper, not the table
+   (keeps table semantics; a small after-body script adds .table-scroll). */
+.table-scroll,
+.table-responsive {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
 
 table {
+  display: table;
   font-size: 0.88em;
   border-collapse: collapse;
   width: 100%;
+  min-width: 100%;
   margin-bottom: 1rem;
 }
 
@@ -170,6 +171,7 @@ div.callout-caution {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 0.9rem;
   margin: 1rem 0 1.4rem;
+  max-width: 76rem;
 }
 
 .hub-card {
@@ -413,18 +415,7 @@ a.quarto-color-scheme {
   }
 }
 
-/* Tables anywhere in main content: horizontal scroll on narrow screens */
-.content table,
-main table,
-#quarto-document-content table,
-.quarto-layout-panel table,
-.table-responsive {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
+/* Overflow stays on the wrapper added above; do not blockify <table>. */
 
 /* ============================================================
    Week-page teaching diagrams (HTML/CSS; no Mermaid)
@@ -537,7 +528,16 @@ main table,
   font-weight: 600;
   text-decoration: none !important;
   line-height: 1;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+}
+
+#quarto-back-to-top.is-visible {
   opacity: 0.96;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 #quarto-back-to-top:hover,
@@ -546,7 +546,7 @@ main table,
   color: #F7F6F3 !important;
 }
 
-/* Visible on mobile / tablet; Quarto may style BTT as footer-ish on desktop */
+/* Keep the control fixed on mobile / tablet once it is shown after scroll */
 @media (max-width: 991.98px) {
   #quarto-back-to-top {
     display: inline-flex !important;
@@ -583,7 +583,7 @@ main table,
 
   .mobile-toc > summary::before {
     content: "▸ ";
-    color: #C5A572;
+    color: #7a5c1e;
   }
 
   .mobile-toc[open] > summary::before {
@@ -684,7 +684,7 @@ div.math.display {
 }
 
 .site-breadcrumbs .breadcrumb-item + .breadcrumb-item::before {
-  color: #C5A572;
+  color: #7a5c1e;
   content: ">";
   padding-right: 0.4rem;
   float: none;
@@ -1374,6 +1374,21 @@ body.page-week .wdiag.wdiag-text {
 
 
 
+
+/* Home hub: article measure, not full-bleed five-card stretch */
+body.page-home #quarto-document-content,
+body.page-home main.content {
+  max-width: 76rem;
+}
+body.page-home {
+  padding-bottom: 3rem;
+}
+
+/* Soft-redirect stubs */
+body.page-moved .start-cta {
+  display: inline-block;
+  margin-top: 0.4rem;
+}
 /* ============================================================
    Long article hubs (.page-prose): readable measure outside Teach.
    body-classes: "page-prose" on glossary / news / industry / faq

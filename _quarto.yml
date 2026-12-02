@@ -72,29 +72,29 @@ website:
       - text: Teach
         menu:
           - href: week-01.qmd
-            text: Week 1
+            text: "Week 1: Intro"
           - href: week-02.qmd
-            text: Week 2
+            text: "Week 2: Markets"
           - href: week-03.qmd
-            text: Week 3
+            text: "Week 3: Costs"
           - href: week-04.qmd
-            text: Week 4
+            text: "Week 4: Demand"
           - href: week-05.qmd
-            text: Week 5
+            text: "Week 5: Infrastructure"
           - href: week-06.qmd
-            text: Week 6
+            text: "Week 6: Partnerships"
           - href: week-07.qmd
-            text: Week 7
+            text: "Week 7: Policy"
           - href: week-08.qmd
-            text: Week 8
+            text: "Week 8: Airspace"
           - href: week-09.qmd
-            text: Week 9
+            text: "Week 9: Sizing"
           - href: week-10.qmd
-            text: Week 10
+            text: "Week 10: Sustainability"
           - href: week-11.qmd
-            text: Week 11
+            text: "Week 11: Capstone"
           - href: week-12.qmd
-            text: Week 12
+            text: "Week 12: Frontiers"
       - text: Review
         menu:
           - href: formulas.qmd
@@ -127,7 +127,6 @@ website:
             text: Timeline
   page-footer:
     left: "12-week LAE course · Chiu Yu Ko"
-    right: "Updated 17 October 2026"
 
 format:
   html:
@@ -143,6 +142,7 @@ format:
       - _lightbox.html
       - _selfcheck.html
       - _presentation.html
+      - _ui-chrome.html
     toc: true
     toc-location: right
     toc-title: "Sections"
