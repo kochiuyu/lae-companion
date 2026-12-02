@@ -1,7 +1,7 @@
 ---
 title: "Use cases"
 subtitle: "Dated trial and operating applications"
-as_of: "2026-11-29"
+as_of: "2026-12-02"
 page-layout: article
 toc: true
 toc-location: right
@@ -22,7 +22,7 @@ Item tags are **Trial** (sandbox, demo, one-off, MoU or signing) or **Operating*
 - **Independently reported:** a news outlet’s own reporting.
 - **Officially confirmed:** confirmed in a linked official release or document.
 
-**Board last checked 29 Nov 2026** (`as_of`). Census: **74** use-case items (51 trial · 23 operating), grouped by application below — newest first within each section.
+**Board last checked 2 Dec 2026** (`as_of`). Census: **74** use-case items (51 trial · 23 operating), grouped by application below — newest first within each section. The 30 Nov FEHD GIA on drones used for aerial surveillance in a one-off Lo Wu enforcement operation is on [Government news](news.qmd#press-item-2026-11-30-fehd-lo-wu); it is not added to this census (not a standing programme).
 
 ## By application
 
@@ -53,7 +53,7 @@ a.uc-back{font-size:.82rem;font-weight:400;margin-left:.45rem;white-space:nowrap
 @media (max-width:640px){.itl-grid{grid-template-columns:1fr}.itl{font-size:.88rem}}
 </style>
 <div class="itl" id="uc-by-app">
-<p class="itl-head"><strong>Use cases by application</strong> (board last checked 29 Nov 2026) — 74 items (51 trial · 23 operating). Prefer Officially confirmed and Independently reported.</p>
+<p class="itl-head"><strong>Use cases by application</strong> (board last checked 2 Dec 2026) — 74 items (51 trial · 23 operating). Prefer Officially confirmed and Independently reported.</p>
 <div class="itl-grid">
 <details class="itl-card" open><summary>Delivery<span class="n">30 items · 15 trial · 15 operating</span></summary><ol>
 <li id="tl-uc-2026-11-27-hepu-weizhou" class="st-open"><a href="#uc-item-2026-11-27-hepu-weizhou"><span class="chip">27 Nov 2026</span> · 广西交投低空物流 × 中国邮政广西 — Hepu–Weizhou Island maiden flight (trial, not a regular service)<span class="badge b-tr">Trial</span><span class="badge b-ind">Indep.</span></a></li>
@@ -157,6 +157,7 @@ a.uc-back{font-size:.82rem;font-weight:400;margin-left:.45rem;white-space:nowrap
   - Status: **Trial** · Domain: Delivery · Geography: Mainland-other (Guangxi / Beihai–Weizhou)
   - Tag: Independently reported (state news agency). Not upgraded to officially confirmed (no CAAC or provincial instrument opened).
   - What's happening: A reported maiden flight on an island logistics feeder. It is not a regular service.
+  - Annotate (2 Dec 2026): A China Post Guangxi branch page dated 28 Nov, opened this run, still describes the 27 Nov flight as a 首飞 that lays a foundation for a 常态化 route — still **trial / maiden flight**, not a regular service ([中国邮政广西](https://guangxi.chinapost.com.cn/gx/report/2611/8734-1.htm)).
   - Read instead: [Business news](industry.qmd#industry-item-2026-11-27-hepu-weizhou); [Companies & sectors](landscape.qmd#firm-guangxi-jiaotou-low-altitude-logistics).
 
   ::: {.callout-note collapse="true" appearance="simple" title="原文 · Chinese original"}
@@ -310,6 +311,7 @@ a.uc-back{font-size:.82rem;font-weight:400;margin-left:.45rem;white-space:nowrap
   - What's happening: Keeta expands Sandbox meal delivery across Tolo Harbour. Company “scale-up / everyday ops” language does not remove the Sandbox frame.
   - Note: Still Regulatory Sandbox — status stays trial.
   - Annotate (24 Nov 2026): GIA 23 Nov announces a territory-wide temporary RFZ from **00:01 30 Nov to 17:00 3 Dec 2026 HKT** (one zone for SUA and helicopters / light aircraft, with stated exceptions). The restriction is **not yet in force** and is not on CAD `sua_new`. No official or operator notice names this Sandbox route as paused. [Official status](tracker.qmd) · [Government news](news.qmd#press-item-2026-11-23-hk-temp-rfz-interpol).
+  - Annotate (2 Dec 2026): the INTERPOL territory-wide RFZ is **now in force** until **17:00 on 3 Dec 2026 HKT** (AIP SUP 27/26). No official or operator route-specific pause notice was opened for this Sandbox route. This item does not invent a pause status for the named route in the absence of such a notice, but the territory-wide restriction is in force. [Official status](tracker.qmd) · [Government news](news.qmd#press-item-2026-11-23-hk-temp-rfz-interpol).
   - Read instead: [Official status](tracker.qmd) (Regulatory Sandbox); [Business news](industry.qmd#industry-item-2026-09-21-keeta).
 
   ::: {.callout-note collapse="true" appearance="simple" title="原文 · Chinese original"}
@@ -335,6 +337,7 @@ a.uc-back{font-size:.82rem;font-weight:400;margin-left:.45rem;white-space:nowrap
   - Annotate (19 Nov 2026): Shenzhen pause still in effect; no resumption notice opened this window. City-wide control still runs to 21 Nov.
   - Annotate (22 Nov 2026): the scheduled Shenzhen pause *window* ended 21 Nov; **no resumption notice** opened this run — do not invent that Shenzhen service has resumed. Other-city routes were stated as unaffected. Temporary Hong Kong RFZs have now **expired as scheduled** (separate instrument; no named-route pause or restart notice). Status stays **operating** for the underlying service.
   - Annotate (24 Nov 2026): still **no official resumption notice** after the 21 Nov window end. Third-party “already resumed” claims are not used. Status stays **operating** for the underlying service (other cities were never paused); Shenzhen resumption is **not** inferred.
+  - Annotate (2 Dec 2026): still **no official resumption notice**. The 30 Nov Longhua official page is not used as a resumption, and third-party or unverified snippets are not used. Status stays **operating** for the underlying service; Shenzhen resumption is **not** inferred.
   - Annotate (10 Nov 2026 · 科技日报 via 新华网, 9 Nov): Meituan Drone’s Shenzhen pause is due to begin **11 Nov** (company notice; no resumption notice found). Separately, 深圳美团低空物流科技有限公司 signed a **Dalian MoU (labelled)** with 大连市沙河口区人民政府; the Xinghai Bay route is **planned, not opened**, so it is **not** a use case. [新华网](https://www.news.cn/tech/20261109/b948ad5595e8431380e7ae9597920b0f/c.html) · [Business news](industry.qmd#industry-item-2026-11-09-meituan-dalian-shahekou)
   - Read instead: [Companies & sectors](landscape.qmd) (Meituan Drone).
 
