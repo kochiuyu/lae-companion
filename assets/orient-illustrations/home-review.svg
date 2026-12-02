@@ -1,9 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 136" fill="none" stroke="#003366" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-  <rect x="8" y="8" width="224" height="120" rx="16" fill="#F7F6F3" stroke="#D9D4C7" stroke-width="2"/>
-  <rect x="52" y="31" width="123" height="68" rx="9" fill="#D9D4C7"/>
-  <rect x="61" y="39" width="123" height="68" rx="9" fill="#B4C1A5"/>
-  <rect x="70" y="47" width="123" height="68" rx="9" fill="#FAF5E8"/>
-  <rect x="85" y="62" width="93" height="26" rx="6" fill="#F7F6F3" stroke="#D9D4C7"/>
-  <path d="M97 69H109V81H97ZM126 69V81M120 75H132M146 72H157M146 78H157"/>
-  <circle cx="174" cy="100" r="4" fill="#C4A35A" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 136" fill="none">
+  <defs>
+    <linearGradient id="hr-plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBFBF8"/>
+      <stop offset="100%" stop-color="#F1EFE8"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="232" height="128" rx="18" fill="url(#hr-plate)" stroke="#D9D4C7" stroke-width="1"/>
+  <rect x="8.5" y="8.5" width="223" height="119" rx="14.5" fill="none" stroke="#E8E4D8" stroke-width="0.75"/>
+  <defs>
+    <linearGradient id="hr-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D4B88A"/>
+      <stop offset="100%" stop-color="#A8884E"/>
+    </linearGradient>
+    <linearGradient id="hr-front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#FAF5E8"/>
+    </linearGradient>
+    <pattern id="hr-rules" width="120" height="6" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="5.5" x2="120" y2="5.5" stroke="#D9D4C7" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+  <ellipse cx="126" cy="118" rx="78" ry="5.5" fill="#003366" opacity="0.08"/>
+
+  <!-- back card + thickness -->
+  <path d="M48 36h126a10 10 0 0 1 10 10v56a10 10 0 0 1-10 10H48a10 10 0 0 1-10-10V46a10 10 0 0 1 10-10Z" fill="#C8C2B4"/>
+  <path d="M174 46v56a10 10 0 0 1-10 10h-3V46a10 10 0 0 1 10-10h3a10 10 0 0 0-10 10Z" fill="#B5AFA0"/>
+  <rect x="38" y="36" width="126" height="76" rx="10" fill="#C8C2B4" stroke="#003366" stroke-width="1.15"/>
+
+  <!-- mid card -->
+  <rect x="49" y="44" width="126" height="76" rx="10" fill="#B4C1A5" stroke="#003366" stroke-width="1.15"/>
+  <path d="M175 54v56a10 10 0 0 1-10 10h-3V54a10 10 0 0 1 10-10h3a10 10 0 0 0-10 10Z" fill="#9AA88C"/>
+
+  <!-- front card -->
+  <rect x="60" y="52" width="128" height="76" rx="10" fill="url(#hr-front)" stroke="#003366" stroke-width="1.7"/>
+  <path d="M188 62v56a10 10 0 0 1-10 10h-3V62a10 10 0 0 1 10-10h3a10 10 0 0 0-10 10Z" fill="#E8E0D0"/>
+  <!-- gold top rule on the front card -->
+  <path d="M70 61H178" stroke="#C5A572" stroke-width="1.7" stroke-linecap="round"/>
+  <!-- faint writing rules -->
+  <rect x="72" y="68" width="104" height="42" fill="url(#hr-rules)" opacity="0.85"/>
+
+  <!-- abstract formula: term + term = result — no lecture symbols -->
+  <rect x="72" y="78" width="20" height="22" rx="3" fill="#FAF9F6" stroke="#003366" stroke-width="1.15"/>
+  <rect x="77.5" y="84.5" width="9" height="9" rx="1.2" fill="none" stroke="#003366" stroke-width="1.15"/>
+  <path d="M98 89H110" stroke="#003366" stroke-width="1.55" stroke-linecap="round"/>
+  <path d="M104 82.5V95.5" stroke="#003366" stroke-width="1.55" stroke-linecap="round"/>
+  <rect x="116" y="78" width="20" height="22" rx="3" fill="#FAF9F6" stroke="#003366" stroke-width="1.15"/>
+  <rect x="121.5" y="84.5" width="9" height="9" rx="1.2" fill="none" stroke="#003366" stroke-width="1.15"/>
+  <path d="M142 85.5H154" stroke="#003366" stroke-width="1.45" stroke-linecap="round"/>
+  <path d="M142 92.5H154" stroke="#003366" stroke-width="1.45" stroke-linecap="round"/>
+  <rect x="160" y="78" width="20" height="22" rx="3" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.45"/>
+  <rect x="165.5" y="84.5" width="9" height="9" rx="1.2" fill="none" stroke="#003366" stroke-width="1.15"/>
+
+  <!-- gold index tab + stud -->
+  <path d="M164 52V42.5A4 4 0 0 1 168 38.5h10A4 4 0 0 1 182 42.5V52Z" fill="url(#hr-gold)" stroke="#003366" stroke-width="0.85" stroke-linejoin="round"/>
+  <circle cx="174" cy="116" r="4.3" fill="url(#hr-gold)" stroke="#003366" stroke-width="0.8"/>
+  <circle cx="174" cy="116" r="1.5" fill="#FAF9F6"/>
 </svg>

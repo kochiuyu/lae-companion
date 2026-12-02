@@ -1,9 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 136" fill="none" stroke="#003366" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-  <rect x="8" y="8" width="224" height="120" rx="16" fill="#F7F6F3" stroke="#D9D4C7" stroke-width="2"/>
-  <path d="M43 99H198M55 93V105M98 93V105M141 93V105M184 93V105"/>
-  <rect x="48" y="48" width="56" height="34" rx="6" fill="#FAF5E8"/>
-  <rect x="129" y="31" width="62" height="43" rx="6" fill="#D9D4C7"/>
-  <path d="M76 82V98M160 74V98" stroke="#B4C1A5"/>
-  <path d="M59 59H91M59 69H79M141 44H178M141 55H169"/>
-  <circle cx="160" cy="31" r="4" fill="#C4A35A" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 136" fill="none">
+  <defs>
+    <linearGradient id="hu-plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBFBF8"/>
+      <stop offset="100%" stop-color="#F1EFE8"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="232" height="128" rx="18" fill="url(#hu-plate)" stroke="#D9D4C7" stroke-width="1"/>
+  <rect x="8.5" y="8.5" width="223" height="119" rx="14.5" fill="none" stroke="#E8E4D8" stroke-width="0.75"/>
+  <defs>
+    <linearGradient id="hu-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D4B88A"/>
+      <stop offset="100%" stop-color="#A8884E"/>
+    </linearGradient>
+    <linearGradient id="hu-card-a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#FAF5E8"/>
+    </linearGradient>
+    <linearGradient id="hu-card-b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F3EFE4"/>
+      <stop offset="100%" stop-color="#E6E0D2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- axis shadow + rail -->
+  <ellipse cx="120" cy="112" rx="92" ry="4.5" fill="#003366" opacity="0.07"/>
+  <path d="M28 104H212" stroke="#003366" stroke-width="3.1" stroke-linecap="round"/>
+  <path d="M28 104H212" stroke="#C5A572" stroke-width="1" stroke-linecap="round" opacity="0.55"/>
+  <!-- ticks: longer majors, shorter minors (continuation of a line, not dated events) -->
+  <path d="M44 97V111M88 97V111M132 97V111M176 97V111" stroke="#003366" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M66 100V108M110 100V108M154 100V108M198 100V108" stroke="#003366" stroke-width="1.05" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- left (earlier) notice, smaller -->
+  <path d="M74 84V104" stroke="#9AA88C" stroke-width="2.2" stroke-linecap="round"/>
+  <g>
+    <rect x="44" y="42" width="60" height="42" rx="7" fill="url(#hu-card-a)" stroke="#003366" stroke-width="1.5"/>
+    <path d="M44 50.5H104" stroke="#C5A572" stroke-width="1.4"/>
+    <path d="M54 60H94" stroke="#6b6558" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M54 69H84" stroke="#6b6558" stroke-width="1.2" stroke-linecap="round"/>
+    <!-- modest pin -->
+    <circle cx="74" cy="42" r="4.1" fill="#FAF9F6" stroke="#003366" stroke-width="1.1"/>
+    <circle cx="74" cy="42" r="1.6" fill="#003366"/>
+  </g>
+
+  <!-- right (later) notice, larger, in front -->
+  <path d="M156 78V104" stroke="#9AA88C" stroke-width="2.2" stroke-linecap="round"/>
+  <g>
+    <rect x="122" y="26" width="70" height="52" rx="8" fill="url(#hu-card-b)" stroke="#003366" stroke-width="1.7"/>
+    <path d="M122 35.5H192" stroke="#C5A572" stroke-width="1.7"/>
+    <path d="M134 46H182" stroke="#6b6558" stroke-width="1.25" stroke-linecap="round"/>
+    <path d="M134 56H174" stroke="#6b6558" stroke-width="1.25" stroke-linecap="round"/>
+    <path d="M134 66H164" stroke="#6b6558" stroke-width="1.25" stroke-linecap="round"/>
+    <!-- gold map-pin -->
+    <path d="M156 18C163.2 18 169 23.4 169 30.2C169 37.6 156 50 156 50C156 50 143 37.6 143 30.2C143 23.4 148.8 18 156 18Z" fill="url(#hu-gold)" stroke="#003366" stroke-width="1.15" stroke-linejoin="round"/>
+    <circle cx="156" cy="29.2" r="4.4" fill="#FAF9F6" stroke="#003366" stroke-width="0.85"/>
+    <circle cx="156" cy="29.2" r="1.7" fill="#003366"/>
+  </g>
 </svg>
