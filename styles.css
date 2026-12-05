@@ -1384,6 +1384,40 @@ body.page-home {
   padding-bottom: 3rem;
 }
 
+/* Related external tool under Home hubs (not a sixth course hub) */
+.related-tool {
+  max-width: 76rem;
+  margin: 0.15rem 0 1.6rem;
+}
+.related-tool-eyebrow {
+  margin: 0 0 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #7a5c1e;
+}
+.related-tool .hub-card-external {
+  max-width: 28rem;
+  border-top-color: #C5A572;
+}
+.related-tool .hub-card-external .hub-card-title::after {
+  content: "";
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-left: 0.4rem;
+  vertical-align: 0.12em;
+  border-top: 1.5px solid #7a5c1e;
+  border-right: 1.5px solid #7a5c1e;
+  transform: rotate(45deg);
+}
+@media (max-width: 640px) {
+  .related-tool .hub-card-external {
+    max-width: 100%;
+  }
+}
+
 /* Soft-redirect stubs */
 body.page-moved .start-cta {
   display: inline-block;
