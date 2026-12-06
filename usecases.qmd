@@ -1,7 +1,7 @@
 ---
 title: "Use cases"
 subtitle: "Dated trial and operating applications"
-as_of: "2026-12-03"
+as_of: "2026-12-06"
 page-layout: article
 toc: true
 toc-location: right
@@ -22,7 +22,7 @@ Item tags are **Trial** (sandbox, demo, one-off, MoU or signing) or **Operating*
 - **Independently reported:** a news outlet’s own reporting.
 - **Officially confirmed:** confirmed in a linked official release or document.
 
-**Board last checked 3 Dec 2026** (`as_of`). Census: **74** use-case items (51 trial · 23 operating), grouped by application below — newest first within each section. The 30 Nov FEHD GIA on drones used for aerial surveillance in a one-off Lo Wu enforcement operation is on [Government news](news.qmd#press-item-2026-11-30-fehd-lo-wu); it is not added to this census (not a standing programme).
+**Board last checked 6 Dec 2026** (`as_of`). Census: **75** use-case items (52 trial · 23 operating), grouped by application below — newest first within each section. The 30 Nov FEHD GIA on drones used for aerial surveillance in a one-off Lo Wu enforcement operation is on [Government news](news.qmd#press-item-2026-11-30-fehd-lo-wu); it is not added to this census (not a standing programme).
 
 ## By application
 
@@ -53,7 +53,7 @@ a.uc-back{font-size:.82rem;font-weight:400;margin-left:.45rem;white-space:nowrap
 @media (max-width:640px){.itl-grid{grid-template-columns:1fr}.itl{font-size:.88rem}}
 </style>
 <div class="itl" id="uc-by-app">
-<p class="itl-head"><strong>Use cases by application</strong> (board last checked 3 Dec 2026) — 74 items (51 trial · 23 operating). Prefer Officially confirmed and Independently reported.</p>
+<p class="itl-head"><strong>Use cases by application</strong> (board last checked 6 Dec 2026) — 75 items (52 trial · 23 operating). Prefer Officially confirmed and Independently reported.</p>
 <div class="itl-grid">
 <details class="itl-card" open><summary>Delivery<span class="n">30 items · 15 trial · 15 operating</span></summary><ol>
 <li id="tl-uc-2026-11-27-hepu-weizhou" class="st-open"><a href="#uc-item-2026-11-27-hepu-weizhou"><span class="chip">27 Nov 2026</span> · 广西交投低空物流 × 中国邮政广西 — Hepu–Weizhou Island maiden flight (trial, not a regular service)<span class="badge b-tr">Trial</span><span class="badge b-ind">Indep.</span></a></li>
@@ -109,7 +109,8 @@ a.uc-back{font-size:.82rem;font-weight:400;margin-left:.45rem;white-space:nowrap
 <li id="tl-uc-2026-03-31-tlb-cedd" class="st-open"><a href="#uc-item-2026-03-31-tlb-cedd"><span class="chip">31 Mar 2026</span> · TLB list — CEDD Tai Mong Tsai infrastructure surveillance<span class="badge b-tr">Trial</span><span class="badge b-off">Official</span></a></li>
 <li id="tl-uc-2025-08-10-devb-nui-po-shan" class="st-open"><a href="#uc-item-2025-08-10-devb-nui-po-shan"><span class="chip">10 Aug 2025</span> · DEVB — Nui Po Shan Sandbox BVLOS site-management drones<span class="badge b-tr">Trial</span><span class="badge b-off">Official</span></a></li>
 </ol></details>
-<details class="itl-card" open><summary>Public service<span class="n">11 items · 7 trial · 4 operating</span></summary><ol>
+<details class="itl-card" open><summary>Public service<span class="n">12 items · 8 trial · 4 operating</span></summary><ol>
+<li id="tl-uc-2026-12-03-ehang-lliria" class="st-open"><a href="#uc-item-2026-12-03-ehang-lliria"><span class="chip">3 Dec 2026</span> · EHang EH216-S — ALAIRE emergency-response validation, Llíria, Spain (demonstration / simulation)<span class="badge b-tr">Trial</span><span class="badge b-ind">Indep.</span></a></li>
 <li id="tl-uc-2026-11-17-hkpc-uom" class="st-open"><a href="#uc-item-2026-11-17-hkpc-uom"><span class="chip">17 Nov 2026</span> · HKPC — UOM Demonstration Centre / Sandbox X shared-platform showcase<span class="badge b-tr">Trial</span><span class="badge b-ind">Indep.</span></a></li>
 <li id="tl-uc-2026-11-17-td-brownfield-parking"><a href="#uc-item-2026-11-17-td-brownfield-parking"><span class="chip">17 Nov 2026</span> · Transport Department — Sandbox X brownfield-parking survey (BVLOS + AI)<span class="badge b-tr">Trial</span><span class="badge b-ind">Indep.</span></a></li>
 <li id="tl-uc-2026-10-25-cas-sandbox"><a href="#uc-item-2026-10-25-cas-sandbox"><span class="chip">25 Oct 2026</span> · Civil Aid Service — Sandbox patrol / hill-fire / AED plan<span class="badge b-tr">Trial</span><span class="badge b-off">Official</span></a></li>
@@ -320,6 +321,8 @@ a.uc-back{font-size:.82rem;font-weight:400;margin-left:.45rem;white-space:nowrap
   [「美團旗下美團無人機(Keeta Drone)開通香港科學園至沙田頌安村頌和樓航線，公司指，此為無人機配送服務首次進入公共屋村，無人機業務正由特定場景試點，轉向規模化、日常化營運。」]{lang="zh-Hant"} ([source](https://hk.on.cc/hk/bkn/cnt/finance/20260921/bkn-20260921161357730-0921_00842_001.html))
   :::
 
+  - Annotate (6 Dec 2026): the INTERPOL territory-wide temporary RFZ **expired as scheduled** at **17:00 HKT on 3 Dec 2026** (AIP SUP 27/26; dropped from the current AIS index on 4 Dec). **No official or operator pause or resumption notice** was opened. Do not infer that the route “resumed because the RFZ ended”. Status stays **trial**.
+
 - []{#uc-item-2026-09-10-meituan-mcd .uc-item}**10 Sep 2026 · Meituan newsroom; 每日经济新闻; TechNode:** Dedicated restaurant-brand drone-delivery route at Shanghai Xuhui West Bund (Longteng Avenue McDonald’s → West Bund pickup). [Meituan](https://www.meituan.com/news/NN260911177010407) · [TechNode](https://technode.com/2026/09/11/meituan-and-mcdonalds-open-chinas-first-dedicated-drone-delivery-route-for-a-restaurant-brand/)
   - Status: **Operating** · Domain: Delivery · Geography: Mainland-other (Shanghai)
   - Tag: Company-announced
@@ -341,6 +344,7 @@ a.uc-back{font-size:.82rem;font-weight:400;margin-left:.45rem;white-space:nowrap
   - Annotate (24 Nov 2026): still **no official resumption notice** after the 21 Nov window end. Third-party “already resumed” claims are not used. Status stays **operating** for the underlying service (other cities were never paused); Shenzhen resumption is **not** inferred.
   - Annotate (2 Dec 2026): still **no official resumption notice**. The 30 Nov Longhua official page is not used as a resumption, and third-party or unverified snippets are not used. Status stays **operating** for the underlying service; Shenzhen resumption is **not** inferred.
   - Annotate (3 Dec 2026): still **no official Shenzhen resumption notice**. Third-party or unverified snippets are not used. Status stays **operating** for the underlying service; Shenzhen resumption is **not** inferred.
+  - Annotate (6 Dec 2026): official Shenzhen resumption still **OPEN**. No official Meituan resumption notice was opened. Do not invent a resumption date. The Hong Kong INTERPOL RFZ expiry is a separate instrument and does not itself resume Shenzhen deliveries.
   - Annotate (10 Nov 2026 · 科技日报 via 新华网, 9 Nov): Meituan Drone’s Shenzhen pause is due to begin **11 Nov** (company notice; no resumption notice found). Separately, 深圳美团低空物流科技有限公司 signed a **Dalian MoU (labelled)** with 大连市沙河口区人民政府; the Xinghai Bay route is **planned, not opened**, so it is **not** a use case. [新华网](https://www.news.cn/tech/20261109/b948ad5595e8431380e7ae9597920b0f/c.html) · [Business news](industry.qmd#industry-item-2026-11-09-meituan-dalian-shahekou)
   - Read instead: [Companies & sectors](landscape.qmd) (Meituan Drone).
 
@@ -677,6 +681,21 @@ a.uc-back{font-size:.82rem;font-weight:400;margin-left:.45rem;white-space:nowrap
 
 ## Public service {#uc-public}
 
+- []{#uc-item-2026-12-03-ehang-lliria .uc-item}**3 Dec 2026 · EHang official ZH (published 6 Dec); Universitat Politècnica de València (3 Dec); 中国民航网 (6 Dec 15:36, attributing the item to the company):** EHang announced that on 3 Dec the EH216-S took part in flight-validation activities in Llíria, Valencian Community, Spain, under the EU project ALAIRE, in an emergency-response application demonstration and U-space integration work. UPV independently reported the same demonstration as a simulated industrial-fire exercise at Les Carrasses, including a simulated air-taxi evacuation, and described it as the first time in Spain that EHang’s EH216-S had been used in a simulation of this kind. **Trial / demonstration**, not a commercial operating certificate or an EASA passenger-service approval. “圆满收官” is the company’s description of the project-demonstration work. An English EHang mirror of the 6 Dec release was not opened. Engineering notes (source-stated only): UPV describes the aircraft as “weighing over 600 kilos”; other drones were used for thermal imaging, loudspeaker evacuation warnings, and delivery of emergency equipment to a modular vertiport designed by URJATO — that vertiport is not a Hong Kong legal category. No economic figures are stated. The Colombo Port City test programme remains on this page and on [Companies & sectors](landscape.qmd#firm-ehang-holdings); it was rotated off the live ≤12 board only to make space, not because it is found to have stopped. [EHang ZH](https://www.ehang.com/cn/news/1426.html) · [UPV](https://www.upv.es/noticias-upv/noticia-16203-la-upv-ensaya-en.html) · [中国民航网](http://www.caacnews.com.cn/1/10/202612/t20261206_1398798.html) · [Business news](industry.qmd#industry-item-2026-12-06-ehang-lliria) [↑ Back](#tl-uc-2026-12-03-ehang-lliria){.uc-back}
+  - Status: **Trial** · Domain: Public service · Geography: Global (Llíria, Spain)
+  - What's happening: Final demonstration of the EU project ALAIRE. Simulation, including a simulated EH216-S evacuation. Not operating service.
+  - Note: Trial / demonstration only.
+
+  ::: {.callout-note collapse="true" appearance="simple" title="Official English"}
+  Official English (UPV, verbatim): “The final demonstration of the ALAIRE project recreates an industrial fire in Llíria and simulates the air evacuation using the EHang EH216 electric air taxi.” ([source](https://www.upv.es/noticias-upv/noticia-16203-la-upv-ensaya-en.html))
+  :::
+
+  ::: {.callout-note collapse="true" appearance="simple" title="原文 · Chinese original"}
+  [「西班牙利里亚，2026年12月6日——……亿航智能控股有限公司……宣布，公司于12月3日成功完成欧盟项目ALAIRE在西班牙瓦伦西亚自治区利里亚市的飞行验证活动，亿航智能EH216-S无人驾驶载人航空器参与应急响应场景的综合应用示范，推动无人驾驶电动垂直起降航空器（eVTOL）与欧洲U-space低空空域管理体系的融合应用……」]{lang="zh-Hans"} ([source](https://www.ehang.com/cn/news/1426.html))
+
+  English (LAE-Intel translation): “Llíria, Spain, 6 December 2026 — EHang Holdings Limited announced that on 3 December it successfully completed flight-validation activities in Llíria, Valencian Community, Spain, under the EU project ALAIRE. The EH216-S pilotless passenger aircraft took part in a comprehensive application demonstration of an emergency-response scenario, advancing the integrated use of unmanned eVTOL aircraft with Europe’s U-space low-altitude airspace management system…”
+  :::
+
 11 items · 7 trial · 4 operating
 
 [↑ Back to applications](#uc-by-app){.uc-back}
@@ -886,6 +905,8 @@ a.uc-back{font-size:.82rem;font-weight:400;margin-left:.45rem;white-space:nowrap
   - Tag: Independently reported
   - What's happening: Testing is planned over about six months (Deputy Minister: about five months) **before** any decision on commercial passenger services. **Not** commercial operation; no fares, route network or operating metrics stated.
   - Read instead: [Business news](industry.qmd#industry-item-2026-11-11-ehang-sri-lanka); [Companies & sectors](landscape.qmd#firm-ehang-holdings).
+
+  - Note (6 Dec 2026): rotated off the live ≤12 board only to make space for the Llíria ALAIRE demonstration. This is **not** a finding that the Colombo programme stopped; the item stays on this census and on [Companies & sectors](landscape.qmd#firm-ehang-holdings).
 
 - []{#uc-item-2026-10-12-virginia-tech .uc-item}**12 Oct 2026 · WDBJ7:** Experimental vertiport trials at Blackstone airport, Roanoke airport and VTTI urban-style pad under MAAP Smart Airspace / eIPP-linked programme; flights described as summer 2026. Hybrid-electric Electra EL2 and VTOL-transition Textron Aerosonde named by press. [WDBJ7](https://www.wdbj7.com/2026/10/12/virginia-techs-smart-airspace-project-tests-electric-aircraft-southwest-virginia/)
   - Status: **Trial** · Domain: eVTOL passenger · Geography: Global (US — Virginia)
