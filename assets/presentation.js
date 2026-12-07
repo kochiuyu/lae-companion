@@ -226,6 +226,19 @@
     const coreSet = new Set(coreIds);
     const core = frames.filter(frame => coreSet.has(frame.id));
     if (core.length === coreIds.length) {
+      const classTitles = {
+        'one-completed-mission-visual-1': 'LAE is a mission system',
+        'policy-band-vs-flying-limits-visual-1': 'Policy scope is not flight permission',
+        'how-to-read-each-family-economically-visual-1': 'Four services: value and constraints',
+        'door-to-door-friction-destroys-value-visual-1': 'Waiting erases time savings',
+        'finding-a-maximum-ticket-price-against-airport-express': 'What is the traveller’s maximum fare?',
+        'finding-a-maximum-ticket-price-against-airport-express-equation-1': 'Solve the fare ceiling',
+        'illustrative-unit-economics-not-market-data-visual-1': 'Where a HK$300 fare goes',
+        'illustrative-comparison-visual-1': 'Fuller flights lower unit cost'
+      };
+      core.forEach(frame => { if (classTitles[frame.id]) frame.title = classTitles[frame.id]; });
+      const familyTable = core.find(frame => frame.id === 'how-to-read-each-family-economically-visual-1');
+      familyTable.nodes = familyTable.nodes.filter(node => !node.matches('p'));
       const appendix = frames.filter(frame => !coreSet.has(frame.id));
       appendix.forEach(frame => { frame.appendix = true; });
       const divider = document.createElement('div');
