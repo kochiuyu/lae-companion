@@ -208,6 +208,22 @@
 
   // Keep the reading pages complete; place optional presentation frames after each class route.
   let coreCount = 0;
+  const breakFrame = (id, weekNumber, nextSlot, topic, source) => {
+    const divider = document.createElement('div');
+    divider.className = 'lae-cover';
+    const label = document.createElement('p');
+    label.className = 'lae-cover-label';
+    label.textContent = `LAE Course · Week ${weekNumber}`;
+    const heading = document.createElement('h2');
+    heading.className = 'lae-cover-heading';
+    heading.textContent = 'Break';
+    const detail = document.createElement('p');
+    detail.className = 'lae-cover-subtitle';
+    detail.textContent = `Next: Slot ${nextSlot} · ${topic}`;
+    divider.append(label, heading, detail);
+    return {id, title: `Break · before Slot ${nextSlot}`, cover: true,
+      breakDivider: true, source, nodes: [divider], notes: []};
+  };
   if (week?.[1] === '1') {
     const coreIds = [
       'title', 'learning-objectives', 'one-completed-mission',
@@ -246,8 +262,12 @@
       const divider = document.createElement('div');
       divider.className = 'lae-cover';
       divider.innerHTML = '<p class="lae-cover-label">LAE Course · Week 1</p><h2 class="lae-cover-heading">Appendix</h2><p class="lae-cover-subtitle">Optional detail, additional examples, and reference tables. The 20-slide class route ends here.</p>';
-      coreCount = core.length;
-      frames.splice(0, frames.length, ...core, {
+      const breakAfter = core.findIndex(frame => frame.id === 'a-three-step-viability-screen');
+      const classFrames = [...core];
+      classFrames.splice(breakAfter + 1, 0, breakFrame('break-before-slot-2', 1, 2,
+        'Traveller choice, fare, regulation, and unit economics', core[breakAfter + 1].source));
+      coreCount = classFrames.length;
+      frames.splice(0, frames.length, ...classFrames, {
         id: 'appendix', title: 'Appendix · optional material', cover: true,
         source: sections[0], nodes: [divider], notes: [], appendixDivider: true
       }, ...appendix);
@@ -289,12 +309,10 @@
       };
       const breaks = {
         'connecting-idea-what-hhi-does-not-tell-you': {
-          id: 'slot-2', heading: 'Slot 2 · Cost and entry',
-          detail: 'Fixed cost, route density, and the barriers facing a new operator.'
+          id: 'slot-2', slot: 2, topic: 'Cost and entry'
         },
         'hong-kong-experimentation-and-gba-scale': {
-          id: 'slot-3', heading: 'Slot 3 · Price and sharing',
-          detail: 'Capacity, price competition, shared sites, and a 20-minute market simulation.'
+          id: 'slot-3', slot: 3, topic: 'Price, sharing, and market simulation'
         }
       };
       const classFrames = [];
@@ -303,27 +321,15 @@
         classFrames.push(frame);
         const nextSlot = breaks[frame.id];
         if (nextSlot) {
-          const divider = document.createElement('div');
-          divider.className = 'lae-cover';
-          const label = document.createElement('p');
-          label.className = 'lae-cover-label';
-          label.textContent = 'LAE Course · Week 2';
-          const heading = document.createElement('h2');
-          heading.className = 'lae-cover-heading';
-          heading.textContent = nextSlot.heading;
-          const detail = document.createElement('p');
-          detail.className = 'lae-cover-subtitle';
-          detail.textContent = nextSlot.detail;
-          divider.append(label, heading, detail);
-          classFrames.push({id: nextSlot.id, title: nextSlot.heading, cover: true,
-            source: core[index + 1]?.source || frame.source, nodes: [divider], notes: []});
+          classFrames.push(breakFrame(nextSlot.id, 2, nextSlot.slot, nextSlot.topic,
+            core[index + 1]?.source || frame.source));
         }
       });
       const appendix = frames.filter(frame => !coreSet.has(frame.id));
       appendix.forEach(frame => { frame.appendix = true; });
       const divider = document.createElement('div');
       divider.className = 'lae-cover';
-      divider.innerHTML = '<p class="lae-cover-label">LAE Course · Week 2</p><h2 class="lae-cover-heading">Appendix</h2><p class="lae-cover-subtitle">Optional detail and extra examples. The 27-slide class route ends here.</p>';
+      divider.innerHTML = '<p class="lae-cover-label">LAE Course · Week 2</p><h2 class="lae-cover-heading">Appendix</h2><p class="lae-cover-subtitle">Optional detail and extra examples. The 25-slide class route ends here.</p>';
       coreCount = classFrames.length;
       frames.splice(0, frames.length, ...classFrames, {
         id: 'appendix', title: 'Appendix · optional material', cover: true,
@@ -331,6 +337,11 @@
       }, ...appendix);
     } else console.warn('Week 2 presentation route has a missing frame; showing the complete deck in source order.');
   }
+
+  let classSlideCount = 0;
+  frames.slice(0, coreCount).forEach(frame => {
+    if (!frame.breakDivider) frame.classNumber = ++classSlideCount;
+  });
 
   const launch = document.createElement('button');
   launch.type = 'button';
@@ -366,7 +377,8 @@
     option.value = String(index);
     option.textContent = !coreCount ? `${index + 1}. ${frame.title}` :
       frame.appendixDivider ? 'Appendix · optional material' :
-      frame.appendix ? `A${index - coreCount}. ${frame.title}` : `${index + 1}. ${frame.title}`;
+      frame.appendix ? `A${index - coreCount}. ${frame.title}` :
+      frame.breakDivider ? frame.title : `${frame.classNumber}. ${frame.title}`;
     chooser.append(option);
   });
   let current = 0;
@@ -398,7 +410,8 @@
     typesetMath(get('.lae-notes-body'));
     fit();
     get('.lae-slide-counter').textContent = !coreCount ? `${current + 1} / ${frames.length}` :
-      current < coreCount ? `Class ${current + 1} / ${coreCount}` :
+      current < coreCount ? (frame.breakDivider ? frame.title :
+        `Class ${frame.classNumber} / ${classSlideCount}`) :
       current === coreCount ? 'Appendix · optional material' :
       `Appendix ${current - coreCount} / ${frames.length - coreCount - 1}`;
     chooser.value = String(current);
