@@ -206,6 +206,39 @@
   frames.unshift({id: 'title', title: courseTitle, cover: true, source: sections[0],
     nodes: [cover], notes: contentChildren(sections[0]).map(clean)});
 
+  // The first Week 1 class has two 45-minute teaching slots after Orient.
+  // Keep the reading page complete; put optional presentation frames after the class route.
+  let coreCount = 0;
+  if (week?.[1] === '1') {
+    const coreIds = [
+      'title', 'learning-objectives', 'one-completed-mission',
+      'one-completed-mission-visual-1', 'policy-band-vs-flying-limits-visual-1',
+      'how-lae-differs-from-traditional-aviation', 'four-ways-to-create-value-in-the-sky',
+      'how-to-read-each-family-economically-visual-1', 'value-of-time-vot',
+      'a-three-step-viability-screen', 'generalized-cost-and-mode-choice',
+      'door-to-door-friction-destroys-value-visual-1',
+      'finding-a-maximum-ticket-price-against-airport-express',
+      'finding-a-maximum-ticket-price-against-airport-express-equation-1',
+      'illustrative-unit-economics-not-market-data-visual-1',
+      'regulatory-sandboxes-in-hong-kong', 'the-empty-seat-problem-and-unit-cost',
+      'illustrative-comparison-visual-1', 'in-class-exercise-map-the-money', 'summary'
+    ];
+    const coreSet = new Set(coreIds);
+    const core = frames.filter(frame => coreSet.has(frame.id));
+    if (core.length === coreIds.length) {
+      const appendix = frames.filter(frame => !coreSet.has(frame.id));
+      appendix.forEach(frame => { frame.appendix = true; });
+      const divider = document.createElement('div');
+      divider.className = 'lae-cover';
+      divider.innerHTML = '<p class="lae-cover-label">LAE Course · Week 1</p><h2 class="lae-cover-heading">Appendix</h2><p class="lae-cover-subtitle">Optional detail, additional examples, and reference tables. The 20-slide class route ends here.</p>';
+      coreCount = core.length;
+      frames.splice(0, frames.length, ...core, {
+        id: 'appendix', title: 'Appendix · optional material', cover: true,
+        source: sections[0], nodes: [divider], notes: [], appendixDivider: true
+      }, ...appendix);
+    } else console.warn('Week 1 presentation route has a missing frame; showing the complete deck in source order.');
+  }
+
   const launch = document.createElement('button');
   launch.type = 'button';
   launch.className = 'lae-present-launch';
@@ -238,7 +271,9 @@
   frames.forEach((frame, index) => {
     const option = document.createElement('option');
     option.value = String(index);
-    option.textContent = `${index + 1}. ${frame.title}`;
+    option.textContent = !coreCount ? `${index + 1}. ${frame.title}` :
+      frame.appendixDivider ? 'Appendix · optional material' :
+      frame.appendix ? `A${index - coreCount}. ${frame.title}` : `${index + 1}. ${frame.title}`;
     chooser.append(option);
   });
   let current = 0;
@@ -269,7 +304,10 @@
     typesetMath(get('.lae-slide-body'));
     typesetMath(get('.lae-notes-body'));
     fit();
-    get('.lae-slide-counter').textContent = `${current + 1} / ${frames.length}`;
+    get('.lae-slide-counter').textContent = !coreCount ? `${current + 1} / ${frames.length}` :
+      current < coreCount ? `Class ${current + 1} / ${coreCount}` :
+      current === coreCount ? 'Appendix · optional material' :
+      `Appendix ${current - coreCount} / ${frames.length - coreCount - 1}`;
     chooser.value = String(current);
     get('[data-prev]').disabled = current === 0;
     get('[data-next]').disabled = current === frames.length - 1;
@@ -311,13 +349,13 @@
     else if (dialog.requestFullscreen) { await dialog.requestFullscreen(); ownsFullscreen = true; }
   });
   get('[data-print]').addEventListener('click', () => {
-    printDeck.replaceChildren(...frames.map(frame => {
+    printDeck.replaceChildren(...frames.map((frame, index) => {
       const page = document.createElement('section');
       page.className = 'lae-print-slide';
       if (frame.cover) { page.classList.add('lae-print-cover'); page.append(...frame.nodes.map(clean)); }
       else {
         const heading = document.createElement('h2');
-        heading.textContent = frame.title;
+        heading.textContent = frame.appendix ? `A${index - coreCount}. ${frame.title}` : frame.title;
         page.append(heading, ...frame.nodes.map(clean));
       }
       return page;
