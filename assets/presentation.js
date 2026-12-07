@@ -239,6 +239,9 @@
       core.forEach(frame => { if (classTitles[frame.id]) frame.title = classTitles[frame.id]; });
       const familyTable = core.find(frame => frame.id === 'how-to-read-each-family-economically-visual-1');
       familyTable.nodes = familyTable.nodes.filter(node => !node.matches('p'));
+      const fareTable = core.find(frame => frame.id === 'illustrative-unit-economics-not-market-data-visual-1');
+      fareTable.nodes.find(node => node.matches('p')).textContent =
+        'Separate classroom scenario: suppose a passenger pays HK$300. Where does that fare go?';
       const appendix = frames.filter(frame => !coreSet.has(frame.id));
       appendix.forEach(frame => { frame.appendix = true; });
       const divider = document.createElement('div');
