@@ -335,6 +335,71 @@
         source: sections[0], nodes: [divider], notes: [], appendixDivider: true
       }, ...appendix);
     } else console.warn('Week 2 presentation route has a missing frame; showing the complete deck in source order.');
+  } else if (week?.[1] === '3') {
+    // Three 45-minute slots: cost stack; unit economics and revenue; breakeven and weather risk.
+    const coreIds = [
+      'title', 'learning-objectives', 'why-cost-and-revenue-structure-come-next',
+      'capex-vs-opex', 'capex-vs-opex-visual-2',
+      'a-simple-daily-economic-cost-approximation',
+      'worked-illustration-investment-level-and-unit-cost-visual-1',
+      'from-cost-stack-to-unit-economics-tool-chain-visual-1',
+      'unit-economics-cask-and-mission-kilometres',
+      'cask-cost-per-available-seat-kilometre',
+      'worked-illustration-utilization-and-cask-visual-1',
+      'cost-per-mission-kilometre', 'cost-per-mission-kilometre-visual-1',
+      'revenue-models-more-than-one-transaction-type-visual-1',
+      'revenue-management-not-fill-every-seat',
+      'revenue-management-not-fill-every-seat-equation-1',
+      'breakeven-volume', 'worked-illustration-price-and-breakeven-visual-1',
+      'worked-illustration-load-factor-and-breakeven-flights-visual-1',
+      'weather-downtime-and-risk-responses', 'managing-weather-risk',
+      'profit-under-a-mixed-revenue-sketch',
+      'worked-illustration-five-grounded-days-visual-1',
+      'one-page-tool-map-from-investment-to-cash-visual-1', 'summary'
+    ];
+    const coreSet = new Set(coreIds);
+    const core = frames.filter(frame => coreSet.has(frame.id));
+    if (core.length === coreIds.length) {
+      const classTitles = {
+        'capex-vs-opex-visual-2': 'CAPEX / OPEX and fixed / variable are different axes',
+        'worked-illustration-investment-level-and-unit-cost-visual-1': 'Investment level changes cost per mission',
+        'from-cost-stack-to-unit-economics-tool-chain-visual-1': 'Cost to cash: the tool chain',
+        'worked-illustration-utilization-and-cask-visual-1': 'More trips lower CASK',
+        'cost-per-mission-kilometre-visual-1': 'More missions lower allocated cost per km',
+        'revenue-models-more-than-one-transaction-type-visual-1': 'Who bears usage risk?',
+        'revenue-management-not-fill-every-seat-equation-1': 'Revenue per flight',
+        'worked-illustration-price-and-breakeven-visual-1': 'Price changes breakeven volume',
+        'worked-illustration-load-factor-and-breakeven-flights-visual-1': 'Load factor changes breakeven flights',
+        'worked-illustration-five-grounded-days-visual-1': 'Five grounded days: usage versus commitment',
+        'one-page-tool-map-from-investment-to-cash-visual-1': 'From investment to cash'
+      };
+      const breaks = {
+        'from-cost-stack-to-unit-economics-tool-chain-visual-1': {
+          id: 'slot-2', slot: 2, topic: 'Unit economics and revenue'
+        },
+        'revenue-management-not-fill-every-seat-equation-1': {
+          id: 'slot-3', slot: 3, topic: 'Breakeven and weather risk'
+        }
+      };
+      const classFrames = [];
+      core.forEach((frame, index) => {
+        if (classTitles[frame.id]) frame.title = classTitles[frame.id];
+        classFrames.push(frame);
+        const nextSlot = breaks[frame.id];
+        if (nextSlot) classFrames.push(breakFrame(nextSlot.id, 3, nextSlot.slot, nextSlot.topic,
+          core[index + 1]?.source || frame.source));
+      });
+      const appendix = frames.filter(frame => !coreSet.has(frame.id));
+      appendix.forEach(frame => { frame.appendix = true; });
+      const divider = document.createElement('div');
+      divider.className = 'lae-cover';
+      divider.innerHTML = '<p class="lae-cover-label">LAE Course · Week 3</p><h2 class="lae-cover-heading">Appendix</h2><p class="lae-cover-subtitle">Optional detail, additional examples, and study prompts. The 25-slide class route ends here.</p>';
+      coreCount = classFrames.length;
+      frames.splice(0, frames.length, ...classFrames, {
+        id: 'appendix', title: 'Appendix · optional material', cover: true,
+        source: sections[0], nodes: [divider], notes: [], appendixDivider: true
+      }, ...appendix);
+    } else console.warn('Week 3 presentation route has a missing frame; showing the complete deck in source order.');
   }
 
   let classSlideCount = 0;
