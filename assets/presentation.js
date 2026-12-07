@@ -206,8 +206,7 @@
   frames.unshift({id: 'title', title: courseTitle, cover: true, source: sections[0],
     nodes: [cover], notes: contentChildren(sections[0]).map(clean)});
 
-  // The first Week 1 class has two 45-minute teaching slots after Orient.
-  // Keep the reading page complete; put optional presentation frames after the class route.
+  // Keep the reading pages complete; place optional presentation frames after each class route.
   let coreCount = 0;
   if (week?.[1] === '1') {
     const coreIds = [
@@ -253,6 +252,84 @@
         source: sections[0], nodes: [divider], notes: [], appendixDivider: true
       }, ...appendix);
     } else console.warn('Week 1 presentation route has a missing frame; showing the complete deck in source order.');
+  } else if (week?.[1] === '2') {
+    // Three 45-minute slots: structure and HHI; costs and entry; pricing and sharing.
+    const coreIds = [
+      'title', 'learning-objectives', 'why-market-structure-matters-in-lae',
+      'what-economists-mean-by-market-structure-visual-1',
+      'four-segments-four-competitive-logics', 'four-segments-four-competitive-logics-visual-1',
+      'herfindahlhirschman-index-hhi', 'worked-illustration-classroom-shares-visual-1',
+      'connecting-idea-what-hhi-does-not-tell-you',
+      'fixed-cost-marginal-cost-and-average-cost-per-flight',
+      'worked-illustration-rooftop-rent-visual-1',
+      'economies-of-density-not-bigger-vehicles-visual-1',
+      'entry-barriers-a-nasa-style-checklist', 'sunk-costs', 'limit-pricing',
+      'worked-illustration-limit-price-and-shared-pads-visual-1',
+      'hong-kong-experimentation-and-gba-scale',
+      'bertrand-intuition', 'why-scarce-pads-change-the-story',
+      'worked-illustration-capacity-vs-price-war-visual-1',
+      'co-opetition-compete-on-service-share-the-roof',
+      'worked-illustration-shared-rooftop-visual-1',
+      'in-class-market-simulation', 'in-class-market-simulation-visual-1', 'summary'
+    ];
+    const coreSet = new Set(coreIds);
+    const core = frames.filter(frame => coreSet.has(frame.id));
+    if (core.length === coreIds.length) {
+      const classTitles = {
+        'what-economists-mean-by-market-structure-visual-1': 'Define the market, then its structure',
+        'four-segments-four-competitive-logics-visual-1': 'Four segments, four ways to compete',
+        'worked-illustration-classroom-shares-visual-1': 'Equal shares or a dominant firm?',
+        'fixed-cost-marginal-cost-and-average-cost-per-flight': 'Why flight volume changes average cost',
+        'worked-illustration-rooftop-rent-visual-1': 'More flights spread pad rent',
+        'economies-of-density-not-bigger-vehicles-visual-1': 'Density can reward an early operator',
+        'worked-illustration-limit-price-and-shared-pads-visual-1': 'Shared pads lower an entrant’s cost',
+        'worked-illustration-capacity-vs-price-war-visual-1': 'Scarce pads can soften a price war',
+        'worked-illustration-shared-rooftop-visual-1': 'A shared roof cuts rent per flight',
+        'in-class-market-simulation-visual-1': 'High price or low price?'
+      };
+      const breaks = {
+        'connecting-idea-what-hhi-does-not-tell-you': {
+          id: 'slot-2', heading: 'Slot 2 · Cost and entry',
+          detail: 'Fixed cost, route density, and the barriers facing a new operator.'
+        },
+        'hong-kong-experimentation-and-gba-scale': {
+          id: 'slot-3', heading: 'Slot 3 · Price and sharing',
+          detail: 'Capacity, price competition, shared sites, and a 20-minute market simulation.'
+        }
+      };
+      const classFrames = [];
+      core.forEach((frame, index) => {
+        if (classTitles[frame.id]) frame.title = classTitles[frame.id];
+        classFrames.push(frame);
+        const nextSlot = breaks[frame.id];
+        if (nextSlot) {
+          const divider = document.createElement('div');
+          divider.className = 'lae-cover';
+          const label = document.createElement('p');
+          label.className = 'lae-cover-label';
+          label.textContent = 'LAE Course · Week 2';
+          const heading = document.createElement('h2');
+          heading.className = 'lae-cover-heading';
+          heading.textContent = nextSlot.heading;
+          const detail = document.createElement('p');
+          detail.className = 'lae-cover-subtitle';
+          detail.textContent = nextSlot.detail;
+          divider.append(label, heading, detail);
+          classFrames.push({id: nextSlot.id, title: nextSlot.heading, cover: true,
+            source: core[index + 1]?.source || frame.source, nodes: [divider], notes: []});
+        }
+      });
+      const appendix = frames.filter(frame => !coreSet.has(frame.id));
+      appendix.forEach(frame => { frame.appendix = true; });
+      const divider = document.createElement('div');
+      divider.className = 'lae-cover';
+      divider.innerHTML = '<p class="lae-cover-label">LAE Course · Week 2</p><h2 class="lae-cover-heading">Appendix</h2><p class="lae-cover-subtitle">Optional detail and extra examples. The 27-slide class route ends here.</p>';
+      coreCount = classFrames.length;
+      frames.splice(0, frames.length, ...classFrames, {
+        id: 'appendix', title: 'Appendix · optional material', cover: true,
+        source: sections[0], nodes: [divider], notes: [], appendixDivider: true
+      }, ...appendix);
+    } else console.warn('Week 2 presentation route has a missing frame; showing the complete deck in source order.');
   }
 
   const launch = document.createElement('button');
