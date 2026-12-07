@@ -290,7 +290,7 @@
       'worked-illustration-capacity-vs-price-war-visual-1',
       'co-opetition-compete-on-service-share-the-roof',
       'worked-illustration-shared-rooftop-visual-1',
-      'in-class-market-simulation', 'in-class-market-simulation-visual-1', 'summary'
+      'summary'
     ];
     const coreSet = new Set(coreIds);
     const core = frames.filter(frame => coreSet.has(frame.id));
@@ -304,15 +304,14 @@
         'economies-of-density-not-bigger-vehicles-visual-1': 'Density can reward an early operator',
         'worked-illustration-limit-price-and-shared-pads-visual-1': 'Shared pads lower an entrant’s cost',
         'worked-illustration-capacity-vs-price-war-visual-1': 'Scarce pads can soften a price war',
-        'worked-illustration-shared-rooftop-visual-1': 'A shared roof cuts rent per flight',
-        'in-class-market-simulation-visual-1': 'High price or low price?'
+        'worked-illustration-shared-rooftop-visual-1': 'A shared roof cuts rent per flight'
       };
       const breaks = {
         'connecting-idea-what-hhi-does-not-tell-you': {
           id: 'slot-2', slot: 2, topic: 'Cost and entry'
         },
         'hong-kong-experimentation-and-gba-scale': {
-          id: 'slot-3', slot: 3, topic: 'Price, sharing, and market simulation'
+          id: 'slot-3', slot: 3, topic: 'Price competition and shared sites'
         }
       };
       const classFrames = [];
@@ -329,7 +328,7 @@
       appendix.forEach(frame => { frame.appendix = true; });
       const divider = document.createElement('div');
       divider.className = 'lae-cover';
-      divider.innerHTML = '<p class="lae-cover-label">LAE Course · Week 2</p><h2 class="lae-cover-heading">Appendix</h2><p class="lae-cover-subtitle">Optional detail and extra examples. The 25-slide class route ends here.</p>';
+      divider.innerHTML = '<p class="lae-cover-label">LAE Course · Week 2</p><h2 class="lae-cover-heading">Appendix</h2><p class="lae-cover-subtitle">Optional detail and extra examples. The 23-slide class route ends here.</p>';
       coreCount = classFrames.length;
       frames.splice(0, frames.length, ...classFrames, {
         id: 'appendix', title: 'Appendix · optional material', cover: true,
