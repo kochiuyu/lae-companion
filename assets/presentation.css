@@ -86,3 +86,46 @@
   .lae-print-slide table { font-size: .75rem; }
   @page { size: landscape; margin: 0; }
 }
+
+
+/* Week 1 Present slide 17: three labelled drivers under the empty-seat opening. */
+.lae-slide-body > .lae-empty-drivers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  margin-block: .8rem 1rem;
+}
+.lae-empty-drivers > div {
+  background: #F7F6F3;
+  border: 1px solid #d9d4c7;
+  border-radius: 10px;
+  padding: .7rem .85rem .8rem;
+  text-align: center;
+}
+.lae-empty-drivers strong {
+  display: block;
+  color: #003366;
+  font-size: 1.05em;
+}
+.lae-empty-drivers span {
+  display: block;
+  margin-top: .2rem;
+  color: #3d3a34;
+}
+.lae-slide-body > .lae-empty-lesson {
+  background: #003366;
+  color: #ffffff;
+  border-top: 0;
+  border-radius: 10px;
+  padding: .7rem 1rem;
+}
+.lae-slide-body > .lae-empty-lesson strong { color: #ffffff; }
+
+.lae-empty-drivers b {
+  display: block;
+  font-size: .78em;
+  font-weight: 600;
+  letter-spacing: .01em;
+  color: #6b6558;
+  margin-bottom: .15rem;
+}

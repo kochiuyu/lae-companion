@@ -279,6 +279,28 @@
         }
         maxFare.nodes.splice(aeEquation, 0, label);
       }
+      // Present-only: slide 17 labels the three parts that spread fixed cost.
+      const emptySeat = core.find(frame => frame.id === 'the-empty-seat-problem-and-unit-cost');
+      const emptyOpening = emptySeat.nodes.find(node => node.matches('p') && !node.querySelector('.math.display'));
+      if (emptyOpening) {
+        emptyOpening.innerHTML =
+          'Airlines amortise expensive aircraft across hundreds of seats. ' +
+          'Many eVTOL concepts under discussion have only a handful of seats (class examples often use <strong>four</strong>).';
+      }
+      const drivers = document.createElement('div');
+      drivers.className = 'lae-empty-drivers';
+      drivers.innerHTML =
+        '<div><b>Flights per day</b><strong>Utilization</strong><span>How often the aircraft flies</span></div>' +
+        '<div><b>Seats per flight</b><strong>Seats</strong><span>Capacity available</span></div>' +
+        '<div><strong>Load factor</strong><span>Share of seats filled</span></div>';
+      const unitFormula = emptySeat.nodes.findIndex(node => node.querySelector('.math.display'));
+      if (unitFormula >= 0) emptySeat.nodes.splice(unitFormula + 1, 0, drivers);
+      if (!emptySeat.nodes.some(node => node.textContent.includes('Core lesson'))) {
+        const lesson = document.createElement('p');
+        lesson.className = 'lae-slide-takeaway lae-empty-lesson';
+        lesson.innerHTML = '<strong>Core lesson:</strong> operators need both frequent operations <em>and</em> sufficient demand. Flying often does not help if the aircraft repeatedly flies empty.';
+        emptySeat.nodes.push(lesson);
+      }
       const appendix = frames.filter(frame => !coreSet.has(frame.id));
       appendix.forEach(frame => { frame.appendix = true; });
       const divider = document.createElement('div');
