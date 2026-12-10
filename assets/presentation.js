@@ -255,8 +255,16 @@
       const familyTable = core.find(frame => frame.id === 'how-to-read-each-family-economically-visual-1');
       familyTable.nodes = familyTable.nodes.filter(node => !node.matches('p'));
       const fareTable = core.find(frame => frame.id === 'illustrative-unit-economics-not-market-data-visual-1');
-      fareTable.nodes.find(node => node.matches('p')).textContent =
-        'Separate classroom scenario: suppose a passenger pays HK$300. Where does that fare go?';
+      const fareLead = fareTable.nodes.find(node => node.matches('p'));
+      if (fareLead) {
+        fareLead.textContent =
+          'Separate from the HK$275 fare ceiling. A passenger pays HK$300. This table shows who keeps it.';
+      }
+      const fareNote = [...fareTable.source.children].find(node =>
+        node.matches('p') && node.textContent.includes('cutting the fare by HK$50'));
+      if (fareNote && !fareTable.nodes.some(node => node.textContent.includes('cutting the fare by HK$50'))) {
+        fareTable.nodes.push(brief(fareNote, 'lae-slide-takeaway'));
+      }
       const appendix = frames.filter(frame => !coreSet.has(frame.id));
       appendix.forEach(frame => { frame.appendix = true; });
       const divider = document.createElement('div');

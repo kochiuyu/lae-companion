@@ -116,17 +116,30 @@ Teaching table from the week notes. [Roles](week-01.qmd#roles)
 
 ### Illustrative unit economics (payments) {#t01-unit-economics-payments}
 
-| Payment | Amount |
-|---------|--------|
-| Vertiport fee | HK$100 |
-| UTM and digital services | HK$20 |
-| Insurance and financing | HK$30 |
-| Aircraft lease allocation | HK$50 |
-| **Partner payments** | **HK$200** |
-| Cash left for operator | HK$100 |
-| Energy | HK$20 |
-| Maintenance and labour | HK$50 |
-| **Operator margin** | **HK$30** |
+```{=html}
+<table class="caption-top table fare-split">
+<thead>
+<tr class="header">
+<th>Step</th>
+<th class="fare-amt">Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr class="fare-total"><td><strong>Passenger pays</strong></td><td class="fare-amt"><strong>HK$300</strong></td></tr>
+<tr class="fare-group"><td colspan="2">Paid to partners</td></tr>
+<tr><td class="fare-indent">Vertiport fee</td><td class="fare-amt">HK$100</td></tr>
+<tr><td class="fare-indent">UTM and digital services</td><td class="fare-amt">HK$20</td></tr>
+<tr><td class="fare-indent">Insurance and financing</td><td class="fare-amt">HK$30</td></tr>
+<tr><td class="fare-indent">Aircraft lease allocation</td><td class="fare-amt">HK$50</td></tr>
+<tr class="fare-sub"><td><strong>Partner payments</strong></td><td class="fare-amt"><strong>HK$200</strong></td></tr>
+<tr class="fare-left"><td>Cash left for the operator (300 − 200)</td><td class="fare-amt">HK$100</td></tr>
+<tr class="fare-group"><td colspan="2">Operator’s own costs</td></tr>
+<tr><td class="fare-indent">Energy</td><td class="fare-amt">HK$20</td></tr>
+<tr><td class="fare-indent">Maintenance and labour</td><td class="fare-amt">HK$50</td></tr>
+<tr class="fare-margin"><td>Operator margin (100 − 20 − 50)</td><td class="fare-amt">HK$30</td></tr>
+</tbody>
+</table>
+```
 
 Teaching table from the week notes. [Illustrative unit economics (not market data)](week-01.qmd#illustrative-unit-economics-not-market-data)
 

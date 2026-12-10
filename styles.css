@@ -1570,3 +1570,38 @@ body.page-prose p.fig-title {
   width: min(100%, 13rem);
   margin: .2rem auto .65rem;
 }
+
+/* Week 1 HK$300 fare split: group partner payments and the operator’s own costs. */
+.fare-split thead th {
+  text-align: left;
+}
+.fare-split td.fare-amt,
+.fare-split th.fare-amt {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.fare-split tbody tr:nth-child(even),
+.fare-split tbody tr:nth-child(odd) {
+  background: transparent;
+}
+.fare-split td.fare-indent {
+  padding-left: 1.75rem;
+}
+.fare-split tbody tr.fare-group td {
+  background: #F7F6F3;
+  color: #003366;
+  font-weight: 700;
+}
+.fare-split tbody tr.fare-total td,
+.fare-split tbody tr.fare-sub td {
+  font-weight: 700;
+}
+.fare-split tbody tr.fare-left td {
+  background: #f4f1ea;
+}
+.fare-split tbody tr.fare-margin td {
+  background: #003366;
+  color: #ffffff;
+  font-weight: 700;
+}
