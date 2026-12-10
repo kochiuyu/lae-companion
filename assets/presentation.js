@@ -234,6 +234,7 @@
       'door-to-door-friction-destroys-value-visual-1',
       'finding-a-maximum-ticket-price-against-airport-express',
       'finding-a-maximum-ticket-price-against-airport-express-equation-1',
+      'hong-kongmacao-exercise-compare-price-ceilings-visual-1',
       'illustrative-unit-economics-not-market-data-visual-1',
       'regulatory-sandboxes-in-hong-kong', 'the-empty-seat-problem-and-unit-cost',
       'illustrative-comparison-visual-1', 'in-class-exercise-map-the-money', 'summary'
@@ -248,6 +249,7 @@
         'door-to-door-friction-destroys-value-visual-1': 'Waiting erases time savings',
         'finding-a-maximum-ticket-price-against-airport-express': 'What is the traveller’s maximum fare?',
         'finding-a-maximum-ticket-price-against-airport-express-equation-1': 'Solve the fare ceiling',
+        'hong-kongmacao-exercise-compare-price-ceilings-visual-1': 'Hong Kong–Macao exercise: compare price ceilings',
         'illustrative-unit-economics-not-market-data-visual-1': 'Where a HK$300 fare goes',
         'illustrative-comparison-visual-1': 'Fuller flights lower unit cost'
       };
@@ -279,6 +281,15 @@
         }
         maxFare.nodes.splice(aeEquation, 0, label);
       }
+      // Present-only: the Hong Kong–Macao exercise slide carries the task sentence that follows the table on the reading page.
+      const macaoExercise = core.find(frame => frame.id === 'hong-kongmacao-exercise-compare-price-ceilings-visual-1');
+      const macaoTask = [...macaoExercise.source.children].find(node =>
+        node.matches('p') && node.textContent.trim().startsWith('Compute and compare price ceilings'));
+      if (macaoTask && !macaoExercise.nodes.some(node => node.textContent.includes('Compute and compare price ceilings'))) {
+        const prompt = brief(macaoTask, 'lae-slide-takeaway');
+        prompt.classList.add('lae-exercise-prompt');
+        macaoExercise.nodes.push(prompt);
+      }
       // Present-only: slide 17 labels the three parts that spread fixed cost.
       const emptySeat = core.find(frame => frame.id === 'the-empty-seat-problem-and-unit-cost');
       const emptyOpening = emptySeat.nodes.find(node => node.matches('p') && !node.querySelector('.math.display'));
@@ -305,7 +316,7 @@
       appendix.forEach(frame => { frame.appendix = true; });
       const divider = document.createElement('div');
       divider.className = 'lae-cover';
-      divider.innerHTML = '<p class="lae-cover-label">LAE Course · Week 1</p><h2 class="lae-cover-heading">Appendix</h2><p class="lae-cover-subtitle">Optional detail, additional examples, and reference tables. The 20-slide class route ends here.</p>';
+      divider.innerHTML = '<p class="lae-cover-label">LAE Course · Week 1</p><h2 class="lae-cover-heading">Appendix</h2><p class="lae-cover-subtitle">Optional detail, additional examples, and reference tables. The 21-slide class route ends here.</p>';
       const breakAfter = core.findIndex(frame => frame.id === 'a-three-step-viability-screen');
       const classFrames = [...core];
       classFrames.splice(breakAfter + 1, 0, breakFrame('break-before-slot-2', 1, 2,
