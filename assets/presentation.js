@@ -265,6 +265,20 @@
       if (fareNote && !fareTable.nodes.some(node => node.textContent.includes('cutting the fare by HK$50'))) {
         fareTable.nodes.push(brief(fareNote, 'lae-slide-takeaway'));
       }
+      // Present-only: slide 13 names the Airport Express inputs before the GC equation (caveat stays in Notes).
+      const maxFare = core.find(frame => frame.id === 'finding-a-maximum-ticket-price-against-airport-express');
+      const aeInputs = [...maxFare.source.children].find(node =>
+        node.matches('p') && node.textContent.trim().startsWith('Airport Express (assumed for the exercise):'));
+      const aeEquation = maxFare.nodes.findIndex(node => node.querySelector('.math.display'));
+      if (aeInputs && aeEquation >= 0 && !maxFare.nodes.includes(aeInputs)) {
+        const label = clean(aeInputs);
+        const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+        for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+          const caveat = text.data.indexOf('(The HK$115 figure');
+          if (caveat >= 0) { text.data = text.data.slice(0, caveat).trimEnd(); break; }
+        }
+        maxFare.nodes.splice(aeEquation, 0, label);
+      }
       const appendix = frames.filter(frame => !coreSet.has(frame.id));
       appendix.forEach(frame => { frame.appendix = true; });
       const divider = document.createElement('div');
