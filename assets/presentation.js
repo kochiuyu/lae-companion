@@ -331,6 +331,7 @@
     // Three 45-minute slots: structure and HHI; costs and entry; pricing and sharing.
     const coreIds = [
       'title', 'learning-objectives', 'why-market-structure-matters-in-lae',
+      'why-market-structure-matters-in-lae-visual-1',
       'what-economists-mean-by-market-structure-visual-1',
       'four-segments-four-competitive-logics', 'four-segments-four-competitive-logics-visual-1',
       'herfindahlhirschman-index-hhi', 'worked-illustration-classroom-shares-visual-1',
@@ -345,12 +346,16 @@
       'worked-illustration-capacity-vs-price-war-visual-1',
       'co-opetition-compete-on-service-share-the-roof',
       'worked-illustration-shared-rooftop-visual-1',
+      'five-forces-as-a-closing-organiser',
+      'in-class-exercise-one-corridor-one-chain-visual-1',
       'summary'
     ];
     const coreSet = new Set(coreIds);
     const core = frames.filter(frame => coreSet.has(frame.id));
     if (core.length === coreIds.length) {
       const classTitles = {
+        'why-market-structure-matters-in-lae': 'From traditional aviation to LAE',
+        'why-market-structure-matters-in-lae-visual-1': 'Week 2 map: sites along the value chain',
         'what-economists-mean-by-market-structure-visual-1': 'Define the market, then its structure',
         'four-segments-four-competitive-logics-visual-1': 'Four segments, four ways to compete',
         'worked-illustration-classroom-shares-visual-1': 'Equal shares or a dominant firm?',
@@ -359,8 +364,28 @@
         'economies-of-density-not-bigger-vehicles-visual-1': 'Density can reward an early operator',
         'worked-illustration-limit-price-and-shared-pads-visual-1': 'Shared pads lower an entrant’s cost',
         'worked-illustration-capacity-vs-price-war-visual-1': 'Scarce pads can soften a price war',
-        'worked-illustration-shared-rooftop-visual-1': 'A shared roof cuts rent per flight'
+        'worked-illustration-shared-rooftop-visual-1': 'A shared roof cuts rent per flight',
+        'five-forces-as-a-closing-organiser': 'Five forces as a closing organiser',
+        'in-class-exercise-one-corridor-one-chain-visual-1': 'In-class exercise: one corridor, one chain'
       };
+
+      // Present-only: Week 2 exercise slide carries setup + task under the prompt table.
+      const w2Exercise = core.find(frame => frame.id === 'in-class-exercise-one-corridor-one-chain-visual-1');
+      if (w2Exercise) {
+        const w2Setup = [...w2Exercise.source.children].find(node =>
+          node.matches('p') && node.textContent.includes('Classroom exercise'));
+        if (w2Setup && !w2Exercise.nodes.some(node => node.textContent.includes('Classroom exercise'))) {
+          w2Exercise.nodes.unshift(brief(w2Setup, 'lae-slide-context'));
+        }
+        const w2Task = [...w2Exercise.source.children].find(node =>
+          node.matches('p') && node.textContent.trim().startsWith('Apply the Week 2 chain'));
+        if (w2Task && !w2Exercise.nodes.some(node => node.textContent.includes('Apply the Week 2 chain'))) {
+          const prompt = brief(w2Task, 'lae-slide-takeaway');
+          prompt.classList.add('lae-exercise-prompt');
+          w2Exercise.nodes.push(prompt);
+        }
+      }
+
       const breaks = {
         'connecting-idea-what-hhi-does-not-tell-you': {
           id: 'slot-2', slot: 2, topic: 'Cost and entry'
@@ -383,7 +408,7 @@
       appendix.forEach(frame => { frame.appendix = true; });
       const divider = document.createElement('div');
       divider.className = 'lae-cover';
-      divider.innerHTML = '<p class="lae-cover-label">LAE Course · Week 2</p><h2 class="lae-cover-heading">Appendix</h2><p class="lae-cover-subtitle">Optional detail and extra examples. The 23-slide class route ends here.</p>';
+      divider.innerHTML = '<p class="lae-cover-label">LAE Course · Week 2</p><h2 class="lae-cover-heading">Appendix</h2><p class="lae-cover-subtitle">Optional detail and extra examples. The 26-slide class route ends here.</p>';
       coreCount = classFrames.length;
       frames.splice(0, frames.length, ...classFrames, {
         id: 'appendix', title: 'Appendix · optional material', cover: true,

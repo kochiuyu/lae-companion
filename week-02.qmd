@@ -19,7 +19,7 @@ format:
 **Class slides:** this page is also the class slide deck — use **Present lesson** below to teach or review it as slides.
 :::
 
-**This week:** define who competes in a specific LAE market, then use concentration, cost, entry, and pricing tools to explain the result. Start with [§1](#why-market-structure-matters-in-lae); use the [summary](#summary) and [self-check](#self-check) after reading.
+**This week:** start from traditional aviation markets students may already know, then map who competes in a specific LAE market and follow one decision chain — concentration, site cost and density, entry, pricing, and sharing. Start with [§1](#why-market-structure-matters-in-lae); use the [summary](#summary) and [self-check](#self-check) after reading.
 
 ## Learning objectives
 
@@ -28,7 +28,7 @@ By the end of Week 2 you should be able to:
 1. **Explain** how market structure shapes competition in different LAE services (and why LAE is not one single market).  
 2. **Explain** how utilization and route density can reduce average cost when fixed costs are large.  
 3. **Identify** main barriers that make entry costly or difficult (including NASA-style categories used in class).  
-4. **Use** simple tools — HHI as a screen, average-cost / density equations, limit pricing, Bertrand intuition with capacity, and a co-opetition cost split — to organise an argument.  
+4. **Connect** the week's tools in one argument: define the market, screen concentration with HHI, trace how site costs and density change average cost, test entry barriers and limit pricing, examine price competition when capacity is scarce, and decide whether sharing reduces cost.  
 5. **Evaluate** how Hong Kong and the wider GBA may contribute complementary capabilities without treating trial participation as proof of market dominance.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
@@ -37,7 +37,7 @@ By the end of Week 2 you should be able to:
 
 | Part | Sections | Focus |
 |------|----------|--------|
-| Structure | §§1–3 | Why structure matters; monopoly / oligopoly / competition; four segments |
+| Structure | §§1–3 | From traditional aviation to LAE; conceptual map; monopoly / oligopoly / competition; four segments |
 | Cost & concentration | §§4–6 | HHI screen; fixed vs marginal cost; economies of density |
 | Moats & place | §§7–8 | NASA-style barriers; sunk costs; limit pricing; HK / GBA |
 | Price & sharing | §§9–11 | Bertrand + scarce pads; co-opetition; global comparators |
@@ -45,7 +45,7 @@ By the end of Week 2 you should be able to:
 
 **Suggested paths** (same-page anchors)
 
-- **Core:** [Structure (§1)](#why-market-structure-matters-in-lae) → [HHI / cost (§4)](#market-concentration-and-the-hhi-screen) → [Putting together (§12)](#putting-week-2-together) → [Self-check](#self-check)
+- **Core:** [Structure (§1)](#why-market-structure-matters-in-lae) (traditional aviation → LAE map) → [HHI / cost (§4)](#market-concentration-and-the-hhi-screen) → [Putting together (§12)](#putting-week-2-together) → [Self-check](#self-check)
 - **Moats & price:** [Barriers (§7)](#entry-barriers-a-nasa-style-checklist) → [Bertrand + pads (§9)](#price-competition-when-capacity-is-scarce) → [Co-opetition (§10)](#co-opetition-compete-on-service-share-the-roof)
 - **Exam close:** [Study checklist](#study-checklist) → [Self-check](#self-check) → [Summary](#summary)
 
@@ -57,10 +57,95 @@ By the end of Week 2 you should be able to:
 
 ## 1. Why market structure matters in LAE
 
-Week 1 asked whether a service might create value and cover cost. Week 2 asks a different classroom question: **in this corridor or segment, who has bargaining power — and why?**
+**Review: traditional aviation.** Traditional scheduled aviation typically uses large, expensive aircraft, large centralized airports, and long high-altitude flights. It is organised as an **airline network**, and a large jet spreads aircraft cost across many seats ([Week 1 §2](week-01.qmd#how-lae-differs-from-traditional-aviation)).
 
-- **Two operators, one city.** Imagine two operators in Hong Kong airspace. One pushes low prices on drone cargo to the New Territories; another locks scarce air-taxi access toward the airport. They are not only fighting for customers. In a dense city they also fight for **physical landing and handling space** — rooftops, pads, charging, and related access that cannot be duplicated cheaply.
-- **Not one fight.** That fight does not look the same in every LAE application. Competition may differ by **service type**, **corridor**, and **infrastructure layer** (aircraft vs sites vs digital coordination vs supporting services). Roles and firm lists for Hong Kong / GBA sit on [How does LAE work?](business-overview.qmd) and [Companies & sectors](landscape.qmd). This week gives the economic language to read those lists.
+- **Then LAE.** LAE is not a mini-airline. Operations are short-distance and high-frequency, inside or between cities. The business is an **entire ecosystem** — sites, charging, digital coordination, insurance, and maintenance — not only an airframe. Sites, charging, and digital coordination can claim a large slice of a short-trip fare.
+- **Week 2 question.** Week 1 asked whether a service might create value and cover cost. Week 2 asks: in this corridor or segment, who has bargaining power, and why? In a dense city, operators compete for customers and for scarce landing and handling space — rooftops, pads, and charging.
+
+Competition may differ by **service type**, **corridor**, and **infrastructure layer** (aircraft vs sites vs digital coordination vs supporting services — the same layers as Week 1’s [value chain](week-01.qmd#the-lae-value-chain-who-creates-value-and-who-gets-paid)). This week follows one **decision chain** along those layers — the map below. Roles and firm lists for Hong Kong / GBA sit on [How does LAE work?](business-overview.qmd) and [Companies & sectors](landscape.qmd).
+
+```{=html}
+<figure class="wdiag wdiag-svg" id="w02-concept-map-svg" aria-labelledby="w02-concept-map-svg-title">
+<p class="wdiag-cap" id="w02-concept-map-svg-title"><strong>From traditional aviation markets to the Week 2 map</strong> — Start from airline / airport economics students may already know (large aircraft, centralized airports, long high-altitude flights). LAE is not a mini-airline: short-distance, high-frequency; an entire ecosystem; different cost structures. Trace the Week 2 decision chain along the value-chain layers (aircraft · sites · operator · digital · supporting). Scarce pads sit on the sites layer and drive density → average cost → entry / limit price → price rivalry or sharing. Structural map only — no invented Hong Kong firm shares.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="w02-map-title w02-map-desc">
+  <title id="w02-map-title">From traditional aviation markets to the Week 2 map</title>
+  <desc id="w02-map-desc">Traditional aviation baseline: large expensive aircraft, large centralized airports, long high-altitude flights, airline network. LAE is not a mini-airline: short-distance high-frequency; whole ecosystem; different cost structures. Value-chain layers: aircraft, sites, operator, digital, supporting. Week 2 chain: define the market, screen with HHI, trace site costs and density, test entry barriers, examine price and capacity, decide whether sharing reduces cost. Scarce pads on the sites layer connect density to average cost, entry, and rivalry or co-opetition. Structural map only.</desc>
+  <rect x="12" y="12" width="696" height="406" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
+
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">From traditional aviation markets to the Week 2 map</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Start from airline economics · then follow scarce sites through the LAE value chain</text>
+
+  <!-- Traditional baseline -->
+  <rect x="28" y="66" width="320" height="100" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
+  <text x="188" y="88" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Traditional aviation market</text>
+  <text x="188" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Large aircraft · centralized airports</text>
+  <text x="188" y="126" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Long high-altitude flights · airline network</text>
+  <text x="188" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Many seats amortise aircraft cost</text>
+
+  <!-- LAE contrast -->
+  <rect x="372" y="66" width="320" height="100" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="2"/>
+  <text x="532" y="88" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">LAE is not a mini-airline</text>
+  <text x="532" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Short-distance · high-frequency</text>
+  <text x="532" y="126" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Whole ecosystem · different cost structure</text>
+  <text x="532" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Sites, charging, digital can claim a large fare slice</text>
+
+  <!-- Value-chain layers -->
+  <text x="360" y="192" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Value-chain layers (who creates value / who gets paid)</text>
+  <rect x="28" y="202" width="120" height="44" rx="6" fill="#ffffff" stroke="#d9d4c7"/>
+  <text x="88" y="228" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Aircraft</text>
+  <rect x="158" y="202" width="120" height="44" rx="6" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
+  <text x="218" y="220" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Sites</text>
+  <text x="218" y="236" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="9" fill="#6b6558">scarce pads</text>
+  <rect x="288" y="202" width="120" height="44" rx="6" fill="#ffffff" stroke="#d9d4c7"/>
+  <text x="348" y="228" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Operator</text>
+  <rect x="418" y="202" width="120" height="44" rx="6" fill="#ffffff" stroke="#d9d4c7"/>
+  <text x="478" y="228" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Digital</text>
+  <rect x="548" y="202" width="144" height="44" rx="6" fill="#ffffff" stroke="#d9d4c7"/>
+  <text x="620" y="228" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Supporting</text>
+
+  <!-- Decision chain -->
+  <text x="360" y="274" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Week 2 decision chain — one argument, in order</text>
+
+  <rect x="28" y="286" width="100" height="52" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
+  <text x="78" y="308" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">1. Define</text>
+  <text x="78" y="324" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">the market</text>
+
+  <text x="134" y="316" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#C5A572">→</text>
+
+  <rect x="148" y="286" width="100" height="52" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
+  <text x="198" y="308" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">2. Screen</text>
+  <text x="198" y="324" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">HHI</text>
+
+  <text x="254" y="316" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#C5A572">→</text>
+
+  <rect x="268" y="286" width="100" height="52" rx="6" fill="#F7F6F3" stroke="#C5A572" stroke-width="2"/>
+  <text x="318" y="308" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">3. Sites &amp;</text>
+  <text x="318" y="324" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">density → ATC</text>
+
+  <text x="374" y="316" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#C5A572">→</text>
+
+  <rect x="388" y="286" width="100" height="52" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
+  <text x="438" y="308" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">4. Entry /</text>
+  <text x="438" y="324" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">limit price</text>
+
+  <text x="494" y="316" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#C5A572">→</text>
+
+  <rect x="508" y="286" width="90" height="52" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
+  <text x="553" y="308" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">5. Price &amp;</text>
+  <text x="553" y="324" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">capacity</text>
+
+  <text x="604" y="316" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#C5A572">→</text>
+
+  <rect x="618" y="286" width="74" height="52" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
+  <text x="655" y="308" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">6. Share</text>
+  <text x="655" y="324" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">the roof?</text>
+
+  <rect x="28" y="356" width="664" height="48" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
+  <text x="360" y="376" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Big picture: who has bargaining power in this corridor — and why?</text>
+  <text x="360" y="394" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Scarce pads → density → ATC → entry / limit price → Bertrand or co-opetition · define the layer before HHI</text>
+</svg>
+</figure>
+```
 
 ### Link back to Week 1
 
@@ -826,6 +911,28 @@ Pull the thread. Define the market. Use segment logic. Apply HHI with eyes open.
 4. Test entry barriers.
 5. Examine price and capacity.
 6. Decide whether sharing reduces cost.
+
+### Five forces as a closing organiser
+
+After you walk the Week 2 decision chain for one defined market, sort what you found into five pressures. The chain is the story; these five forces are a **closing checklist** — not a new set of facts. Classroom tools only. Sandbox selection is not market share; keep **Sandbox ≠ Sandbox X**.
+
+- **Rivalry among operators.** HHI as a screen; Bertrand undercutting; scarce pads may soften a price war.
+- **Threat of new entrants.** Entry-barrier checklist, sunk costs, limit pricing, and shared pads.
+- **Bargaining power of suppliers.** Scarce pads, rooftops, and landing access; rooftop-rent and shared-roof calculations.
+- **Bargaining power of buyers.** Week 1 traveller’s maximum fare against a substitute, and the Hong Kong–Macao ceiling exercise.
+- **Threat of substitutes.** Week 1 generalized cost and mode choice.
+
+### In-class exercise: one corridor, one chain
+
+**Classroom exercise.** Two operators on a hypothetical Northern Metropolis delivery corridor, with one scarce landing pad. Define the market, walk the Week 2 chain with class calculations as evidence, then organise with the five forces. **Setup only — no worked answers.** Not Hong Kong firm data; sandbox ≠ market share.
+
+| Step | Prompt |
+|------|--------|
+| 1. Define the market | Product + geography + customer + layer for this corridor |
+| 2. Walk the decision chain | Screen HHI; trace site costs and density; test entry / limit price; examine price and capacity; ask whether sharing reduces cost |
+| 3. Close with five forces | Sort the same evidence under rivalry, entry, suppliers, buyers, and substitutes |
+
+**Apply the Week 2 chain, then organise with the five forces.**
 
 ### In-class market simulation
 
