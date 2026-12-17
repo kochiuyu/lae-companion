@@ -251,7 +251,8 @@
         'finding-a-maximum-ticket-price-against-airport-express-equation-1': 'Solve the fare ceiling',
         'hong-kongmacao-exercise-compare-price-ceilings-visual-1': 'Hong Kong–Macao exercise: compare price ceilings',
         'illustrative-unit-economics-not-market-data-visual-1': 'Where a HK$300 fare goes',
-        'illustrative-comparison-visual-1': 'Fuller flights lower unit cost'
+        'illustrative-comparison-visual-1': 'Fuller flights lower unit cost',
+        'in-class-exercise-map-the-money': 'In-class exercise: does the fare cover the cost?'
       };
       core.forEach(frame => { if (classTitles[frame.id]) frame.title = classTitles[frame.id]; });
       const familyTable = core.find(frame => frame.id === 'how-to-read-each-family-economically-visual-1');
@@ -312,7 +313,172 @@
         lesson.innerHTML = '<strong>Core lesson:</strong> operators need both frequent operations <em>and</em> sufficient demand. Flying often does not help if the aircraft repeatedly flies empty.';
         emptySeat.nodes.push(lesson);
       }
+      // Present-only talking points. Reading page and Notes keep the full text.
+      const talking = (id, html) => {
+        const frame = core.find(item => item.id === id);
+        if (!frame) return;
+        const box = document.createElement('div');
+        box.className = 'lae-talking-points';
+        box.innerHTML = html;
+        frame.nodes = [box];
+      };
+      talking('one-completed-mission',
+        '<p><strong>LAE</strong> is economic activity in low-altitude airspace, plus everything needed to complete a mission.</p>' +
+        '<ul>' +
+        '<li>Someone needs an <strong>outcome</strong>: delivery, inspection, or a medical transfer.</li>' +
+        '<li>An <strong>operator</strong> flies or manages the aircraft.</li>' +
+        '<li>Sites, energy, and maintenance.</li>' +
+        '<li>Someone coordinates communications and traffic.</li>' +
+        '<li>A customer or sponsor <strong>pays</strong>.</li>' +
+        '<li>Finance, insurance, and other supporting services.</li>' +
+        '</ul>');
+      talking('how-lae-differs-from-traditional-aviation',
+        '<ul>' +
+        '<li><strong>Traditional:</strong> large aircraft, centralized airports, long high-altitude flights.</li>' +
+        '<li><strong>LAE:</strong> short-distance, high-frequency, inside or between cities.</li>' +
+        '<li>An <strong>entire ecosystem</strong> — sites, charging, digital coordination, insurance, maintenance — not only an airframe.</li>' +
+        '<li>Different cost structures, operating models, and regulatory needs.</li>' +
+        '</ul>');
+      talking('four-ways-to-create-value-in-the-sky',
+        '<ul>' +
+        '<li><strong>Cargo and logistics</strong> — speed, reliability, or access.</li>' +
+        '<li><strong>Passenger air mobility</strong> — door-to-door time savings.</li>' +
+        '<li><strong>Industrial inspection</strong> — less disruption and risk.</li>' +
+        '<li><strong>Emergency and public services</strong> — medical delivery, response, monitoring.</li>' +
+        '</ul>' +
+        '<p>Which of these creates enough value to cover cost?</p>');
+      talking('value-of-time-vot',
+        '<ul>' +
+        '<li><strong>VOT:</strong> what a customer will pay to save time.</li>' +
+        '<li>It varies by customer and by purpose.</li>' +
+        '<li>Value of time saved = <strong>VOT × ΔT</strong>.</li>' +
+        '</ul>');
+      talking('generalized-cost-and-mode-choice',
+        '<ul>' +
+        '<li>Money cost: the fare.</li>' +
+        '<li>Time cost: travel, waiting, boarding, transfers.</li>' +
+        '<li><strong>GC = ticket price + VOT × travel time</strong>.</li><li>Also reliability, convenience, comfort, and perceived safety.</li>' +
+        '<li>A faster mode can charge more, only up to the time it saves.</li>' +
+        '</ul>');
+      const waiting = core.find(frame => frame.id === 'door-to-door-friction-destroys-value-visual-1');
+      if (waiting) {
+        waiting.nodes = waiting.nodes.filter(node => {
+          const text = node.textContent || '';
+          return !text.includes('The next two examples apply VOT');
+        });
+      }
+      const solved = core.find(frame => frame.id === 'finding-a-maximum-ticket-price-against-airport-express-equation-1');
+      if (solved) {
+        solved.nodes = solved.nodes.filter(node => {
+          const text = node.textContent || '';
+          return !text.includes('Actual demand also depends');
+        });
+      }
+      talking('regulatory-sandboxes-in-hong-kong',
+        '<ul>' +
+        '<li>Test selected applications under <strong>controlled conditions</strong>.</li>' +
+        '<li>Learn early, before wider deployment.</li>' +
+        '<li>Reduce uncertainty before large investments.</li>' +
+        '<li>Trial results help shape operating and safety requirements.</li>' +
+        '<li>A sandbox does <strong>not</strong> remove safety requirements.</li>' +
+        '<li>The Regulatory Sandbox is <strong>not</strong> Sandbox X.</li>' +
+        '</ul>');
+      talking('summary',
+        '<ul>' +
+        '<li>LAE is a <strong>whole system</strong>, not only an aircraft.</li>' +
+        '<li>Value comes from time, cost or risk, access, or a mission other modes cannot do well.</li>' +
+        '<li>Viability: willingness to pay, demand, utilization, load factor, and cost.</li>' +
+        '<li>A sandbox supports testing. It does not remove safety duties.</li><li>Technology matters when it improves the economics of the full service.</li>' +
+        '</ul>');
+
+      const macao = core.find(frame => frame.id === 'hong-kongmacao-exercise-compare-price-ceilings-visual-1');
+      if (macao) {
+        const lead = macao.nodes.find(node => node.matches && node.matches('p') && (node.textContent || '').includes('Classroom exercise'));
+        if (lead) lead.textContent = 'Setup only. VOT = HK$10 per minute. Classroom assumptions, not market fares.';
+      }
+      const split = core.find(frame => frame.id === 'illustrative-unit-economics-not-market-data-visual-1');
+      if (split) {
+        const lead = split.nodes.find(node => node.matches && node.matches('p') && (node.textContent || '').includes('HK$300'));
+        if (lead) lead.textContent = 'Who keeps the HK$300?';
+        const tail = split.nodes.find(node => node.matches && node.matches('p') && (node.textContent || '').includes('HK$50'));
+        if (tail) tail.textContent = 'A HK$50 fare cut turns the HK$30 margin into a HK$20 loss.';
+      }
+      const empty = core.find(frame => frame.id === 'the-empty-seat-problem-and-unit-cost');
+      if (empty) {
+        empty.nodes = empty.nodes.filter(node => !(node.matches && node.matches('p') && (node.textContent || '').includes('Airlines amortise')));
+        const lesson = empty.nodes.find(node => (node.textContent || '').includes('Core lesson'));
+        if (lesson) lesson.textContent = 'Need both frequent flights and filled seats.';
+      }
+
+      const mapMoney = core.find(frame => frame.id === 'in-class-exercise-map-the-money');
+      let mapMoneyAppendix = null;
+      if (mapMoney) {
+        mapMoneyAppendix = {
+          ...mapMoney,
+          id: 'in-class-exercise-map-the-money-appendix',
+          title: 'In-class exercise: Map the Money',
+          nodes: mapMoney.nodes.map(node => node.cloneNode(true)),
+          appendix: true
+        };
+        const box = document.createElement('div');
+        box.className = 'lae-talking-points';
+        box.innerHTML =
+          '<p>An air link between Hong Kong International Airport and Shenzhen airport.</p>' +
+          '<table><thead><tr><th>Step</th><th>Prompt</th></tr></thead><tbody>' +
+          '<tr><td>1. Fare ceiling</td><td>What is the most a traveller would pay for this air link, compared with the existing way of making the trip? Use VOT and generalized cost.</td></tr>' +
+          '<tr><td>2. Who gets paid</td><td>Use the HK$300 fare split. Who along the value chain is paid, and what is left for the operator?</td></tr>' +
+          '<tr><td>3. Cost per passenger</td><td>What is the cost per passenger? Use flights per day, seats, and load factor.</td></tr>' +
+          '<tr><td>4. Meet in the middle</td><td>Does the fare a traveller will pay cover the cost per passenger? What does a lower load factor change?</td></tr>' +
+          '</tbody></table>' +
+          '<p class="lae-slide-takeaway lae-exercise-prompt"><strong>Apply the Week 1 tools: ceiling, who gets paid, then cost per passenger.</strong></p>';
+        mapMoney.nodes = [box];
+      }
+
+      const rewriteText = (root, pairs) => {
+        if (!root) return;
+        const walk = node => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            let value = node.nodeValue;
+            pairs.forEach(([from, to]) => { if (value.includes(from)) value = value.split(from).join(to); });
+            node.nodeValue = value;
+            return;
+          }
+          [...node.childNodes].forEach(walk);
+        };
+        walk(root);
+      };
+      core.forEach(frame => {
+        frame.nodes.forEach(node => rewriteText(node, [
+          ['Scenario (illustrative):', 'Scenario:'],
+          ['Airport Express (assumed for the exercise):', 'Airport Express:'],
+          ['Air taxi (assumed):', 'Air taxi:'],
+          ['Assumptions (classroom):', 'Assumptions:'],
+          ['Setup only. VOT = HK$10 per minute. Classroom assumptions, not market fares.', 'VOT = HK$10 per minute.'],
+          ['Classroom exercise. Consider a hypothetical air link between Hong Kong International Airport and Shenzhen airport. Setup only — no worked answers. Not an operating service.', 'An air link between Hong Kong International Airport and Shenzhen airport.']
+        ]));
+        frame.nodes.forEach(node => {
+          const hits = [];
+          const collect = el => {
+            if (el.nodeType !== 1) return;
+            const t = (el.textContent || '').trim();
+            if (t === 'Not market shares · not firm names' || t.startsWith('Wide definition:')) hits.push(el);
+            [...el.children].forEach(collect);
+          };
+          collect(node);
+          hits.forEach(el => el.remove());
+        });
+      });
+      const sandbox = core.find(frame => frame.id === 'regulatory-sandboxes-in-hong-kong');
+      if (sandbox) {
+        sandbox.nodes.forEach(node => {
+          node.querySelectorAll('li').forEach(item => {
+            if ((item.textContent || '').includes('Sandbox X')) item.remove();
+          });
+        });
+      }
+
       const appendix = frames.filter(frame => !coreSet.has(frame.id));
+      if (mapMoneyAppendix) appendix.unshift(mapMoneyAppendix);
       appendix.forEach(frame => { frame.appendix = true; });
       const divider = document.createElement('div');
       divider.className = 'lae-cover';
