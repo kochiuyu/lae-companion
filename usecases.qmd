@@ -1,7 +1,7 @@
 ---
 title: "Use cases"
 subtitle: "Dated trial and operating applications"
-as_of: "2026-12-13"
+as_of: "2026-12-17"
 page-layout: article
 toc: true
 toc-location: right
@@ -22,7 +22,7 @@ Item tags are **Trial** (sandbox, demo, one-off, MoU or signing) or **Operating*
 - **Independently reported:** a news outlet’s own reporting.
 - **Officially confirmed:** confirmed in a linked official release or document.
 
-**Board last checked 13 Dec 2026** (`as_of`). Census: **75** use-case items (52 trial · 23 operating), grouped by application below — newest first within each section. The 30 Nov FEHD GIA on drones used for aerial surveillance in a one-off Lo Wu enforcement operation is on [Government news](news.qmd#press-item-2026-11-30-fehd-lo-wu); it is not added to this census (not a standing programme).
+**Board last checked 17 Dec 2026** (`as_of`). Census: **75** use-case items (52 trial · 23 operating), grouped by application below — newest first within each section. The 30 Nov FEHD GIA on drones used for aerial surveillance in a one-off Lo Wu enforcement operation is on [Government news](news.qmd#press-item-2026-11-30-fehd-lo-wu); it is not added to this census (not a standing programme). Likewise, the 15 Dec EPD GIA (drone aerial detection in a livestock-farm wastewater case) and the 15 Dec press reports of an Immigration Department drone patrol are on [Government news](news.qmd#press-item-2026-12-15-epd-drone-detection) and [Companies & sectors](landscape.qmd); they are not added to this census (single-episode descriptions, no operation date or cadence stated).
 
 ## By application
 
@@ -53,7 +53,7 @@ a.uc-back{font-size:.82rem;font-weight:400;margin-left:.45rem;white-space:nowrap
 @media (max-width:640px){.itl-grid{grid-template-columns:1fr}.itl{font-size:.88rem}}
 </style>
 <div class="itl" id="uc-by-app">
-<p class="itl-head"><strong>Use cases by application</strong> (board last checked 13 Dec 2026) — 75 items (52 trial · 23 operating). Prefer Officially confirmed and Independently reported.</p>
+<p class="itl-head"><strong>Use cases by application</strong> (board last checked 17 Dec 2026) — 75 items (52 trial · 23 operating). Prefer Officially confirmed and Independently reported.</p>
 <div class="itl-grid">
 <details class="itl-card" open><summary>Delivery<span class="n">30 items · 15 trial · 15 operating</span></summary><ol>
 <li id="tl-uc-2026-11-27-hepu-weizhou" class="st-open"><a href="#uc-item-2026-11-27-hepu-weizhou"><span class="chip">27 Nov 2026</span> · 广西交投低空物流 × 中国邮政广西 — Hepu–Weizhou Island maiden flight (trial, not a regular service)<span class="badge b-tr">Trial</span><span class="badge b-ind">Indep.</span></a></li>
@@ -323,6 +323,7 @@ a.uc-back{font-size:.82rem;font-weight:400;margin-left:.45rem;white-space:nowrap
 
   - Annotate (6 Dec 2026): the INTERPOL territory-wide temporary RFZ **expired as scheduled** at **17:00 HKT on 3 Dec 2026** (AIP SUP 27/26; dropped from the current AIS index on 4 Dec). **No official or operator pause or resumption notice** was opened. Do not infer that the route “resumed because the RFZ ended”. Status stays **trial**.
   - Annotate (13 Dec 2026): CAD AIS **AIP SUP 30/26** (11 Dec 2026) supersedes AIP SUP 23/26 and lists **31** LAE regulatory sandbox BVLOS SUA locations, against **33** in SUP 23/26; “Parts of Sheung Shui Treatment Works” and “Parts of Lower Shing Mun Reservoir” are not carried over, with no reason given. No official or operator source links this route to the change. This item names neither location, and no cancellation is inferred. Status stays **trial**. [AIP SUP 30/26](https://www.ais.gov.hk/HKAIP/sup/SUP30-26.pdf) · [Official status](tracker.qmd)
+  - Annotate (17 Dec 2026): CAD `sua_new` (revised 14 Dec 2026) now lists Gazette notice **G.N. 7989** (dated 4 Dec 2026), which took effect on **12 Dec 2026**, supersedes G.N. 7132, and designates **31** LAE Regulatory Sandbox pilot RFZs — the same set as AIP SUP 30/26. The notice names no board item. Legal-permission context only; no cancellation is inferred. Status stays **trial**. [G.N. 7989](https://www.cad.gov.hk/documents/G.N.7989_E.pdf) · [Official status](tracker.qmd)
 
 - []{#uc-item-2026-09-10-meituan-mcd .uc-item}**10 Sep 2026 · Meituan newsroom; 每日经济新闻; TechNode:** Dedicated restaurant-brand drone-delivery route at Shanghai Xuhui West Bund (Longteng Avenue McDonald’s → West Bund pickup). [Meituan](https://www.meituan.com/news/NN260911177010407) · [TechNode](https://technode.com/2026/09/11/meituan-and-mcdonalds-open-chinas-first-dedicated-drone-delivery-route-for-a-restaurant-brand/)
   - Status: **Operating** · Domain: Delivery · Geography: Mainland-other (Shanghai)
