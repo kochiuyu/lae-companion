@@ -495,13 +495,15 @@
     } else console.warn('Week 1 presentation route has a missing frame; showing the complete deck in source order.');
   } else if (week?.[1] === '2') {
     // Three 45-minute slots: structure and HHI; costs and entry; pricing and sharing.
+    // Lesson-2-aligned class route (Present-only). Reading page unchanged.
+    // Moved to appendix: four-segments prose twin, "what HHI does not tell you".
+    // Breaks moved to where Lesson 2 actually paused: after the four segments, after limit pricing.
     const coreIds = [
       'title', 'learning-objectives', 'why-market-structure-matters-in-lae',
       'why-market-structure-matters-in-lae-visual-1',
       'what-economists-mean-by-market-structure-visual-1',
-      'four-segments-four-competitive-logics', 'four-segments-four-competitive-logics-visual-1',
+      'four-segments-four-competitive-logics',
       'herfindahlhirschman-index-hhi', 'worked-illustration-classroom-shares-visual-1',
-      'connecting-idea-what-hhi-does-not-tell-you',
       'fixed-cost-marginal-cost-and-average-cost-per-flight',
       'worked-illustration-rooftop-rent-visual-1',
       'economies-of-density-not-bigger-vehicles-visual-1',
@@ -532,7 +534,8 @@
         'worked-illustration-capacity-vs-price-war-visual-1': 'Scarce pads can soften a price war',
         'worked-illustration-shared-rooftop-visual-1': 'A shared roof cuts rent per flight',
         'five-forces-as-a-closing-organiser': 'Five forces as a closing organiser',
-        'in-class-exercise-one-corridor-one-chain-visual-1': 'In-class exercise: one corridor, one chain'
+        'in-class-exercise-one-corridor-one-chain-visual-1': 'Group exercise: one corridor, one chain',
+        'four-segments-four-competitive-logics': 'Four segments, four ways to compete'
       };
 
       // Present-only: Week 2 exercise slide carries setup + task under the prompt table.
@@ -553,11 +556,11 @@
       }
 
       const breaks = {
-        'connecting-idea-what-hhi-does-not-tell-you': {
-          id: 'slot-2', slot: 2, topic: 'Cost and entry'
+        'four-segments-four-competitive-logics': {
+          id: 'slot-2', slot: 2, topic: 'Concentration, cost and entry'
         },
-        'hong-kong-experimentation-and-gba-scale': {
-          id: 'slot-3', slot: 3, topic: 'Price competition and shared sites'
+        'limit-pricing': {
+          id: 'slot-3', slot: 3, topic: 'Shared pads, price competition and five forces'
         }
       };
       const classFrames = [];
@@ -570,11 +573,289 @@
             core[index + 1]?.source || frame.source));
         }
       });
+      // Present-only talking points for Week 2. Reading page and Notes keep the full text.
+      const w2talking = (id, html) => {
+        const frame = core.find(item => item.id === id);
+        if (!frame) return;
+        const box = document.createElement('div');
+        box.className = 'lae-talking-points';
+        box.innerHTML = html;
+        frame.nodes = [box];
+      };
+      const w2drop = (id, phrases) => {
+        const frame = core.find(item => item.id === id);
+        if (!frame) return;
+        frame.nodes.forEach(node => {
+          const hits = [];
+          const collect = el => {
+            if (el.nodeType !== 1) return;
+            const t = (el.textContent || '').trim();
+            if (phrases.some(ph => t === ph || t.startsWith(ph))) hits.push(el);
+            [...el.children].forEach(collect);
+          };
+          collect(node);
+          hits.forEach(el => el.remove());
+        });
+      };
+      const w2replace = (id, pairs) => {
+        const frame = core.find(item => item.id === id);
+        if (!frame) return;
+        frame.nodes.forEach(root => {
+          const walk = node => {
+            if (node.nodeType === Node.TEXT_NODE) {
+              let v = node.nodeValue;
+              pairs.forEach(([a, b]) => { if (v.includes(a)) v = v.split(a).join(b); });
+              node.nodeValue = v;
+              return;
+            }
+            [...node.childNodes].forEach(walk);
+          };
+          walk(root);
+        });
+      };
+
+      w2talking('learning-objectives',
+        '<p>By the end of Week 2 you should be able to:</p><ol>' +
+        '<li><strong>Explain</strong> how market structure shapes competition in different LAE services.</li>' +
+        '<li><strong>Explain</strong> how utilization and route density can reduce average cost.</li>' +
+        '<li><strong>Identify</strong> the main barriers that make entry costly or difficult.</li>' +
+        '<li><strong>Connect</strong> the tools: define the market → HHI → sites and density → entry and limit pricing → price and capacity → sharing.</li>' +
+        '<li><strong>Evaluate</strong> how Hong Kong and the wider GBA may contribute complementary capabilities.</li>' +
+        '</ol>');
+
+      w2talking('why-market-structure-matters-in-lae',
+        '<ul>' +
+        '<li><strong>Review: traditional aviation.</strong> Large aircraft, centralized airports, long flights, an airline network. The players are well known.</li>' +
+        '<li><strong>Then LAE.</strong> Not a mini-airline: short-distance, high-frequency, an entire ecosystem — sites, charging, digital coordination, insurance, maintenance.</li>' +
+        '<li>Many sites instead of one airport, so operators must coordinate landing, take-off and storage themselves.</li>' +
+        '<li><strong>Week 2 question:</strong> in this corridor or segment, who has bargaining power, and why?</li>' +
+        '</ul>');
+
+      w2talking('what-economists-mean-by-market-structure-visual-1',
+        '<p>Name the <strong>defined market</strong> first: product + geography + customer type.</p>' +
+        '<table><thead><tr><th>Structure</th><th>Plain meaning</th><th>Effect on the Week 1 calculation</th></tr></thead><tbody>' +
+        '<tr><td><strong>Monopoly</strong></td><td>One provider serves the defined market.</td><td>Week 1 assumed this: calculate the price, then viability.</td></tr>' +
+        '<tr><td><strong>Oligopoly</strong></td><td>A small number of large players watch each other.</td><td>Price roughly holds; quantity is shared.</td></tr>' +
+        '<tr><td><strong>Perfect competition</strong></td><td>Many small sellers of a homogeneous product.</td><td>Price falls toward cost plus a markup; only cost or other advantages remain.</td></tr>' +
+        '</tbody></table>' +
+        '<p>What moves a market from one to the next? <strong>Entry barriers.</strong></p>' +
+        '<p>LAE is not one market: logistics, air taxis, inspection and EMS can be different competitive games.</p>');
+
+      w2talking('four-segments-four-competitive-logics',
+        '<p>Who rivals whom, and on what?</p><ol>' +
+        '<li><strong>Last-mile logistics</strong> — competes with road and rider delivery; speed and cost rule.</li>' +
+        '<li><strong>Passenger air taxis</strong> — time is the product.</li>' +
+        '<li><strong>Industrial inspection and surveying</strong> — competes with satellites, balloons and planes; reliability, access and cost.</li>' +
+        '<li><strong>Emergency medical services (EMS)</strong> — competes with helicopters; high willingness to pay.</li>' +
+        '</ol>' +
+        '<p>Which segment has the highest entry barrier? Which would you enter?</p>');
+
+      {
+        const f = core.find(item => item.id === 'herfindahlhirschman-index-hhi');
+        if (f) {
+          f.nodes = f.nodes.filter(n => {
+            const t = n.textContent || '';
+            return !t.startsWith('Concentration asks') && !t.startsWith('HHI is a concentration score');
+          });
+          f.nodes.forEach(n => {
+            if (!n.querySelectorAll) return;
+            n.querySelectorAll('li').forEach(li => {
+              const t = li.textContent || '';
+              if (t.startsWith('Policy use in this course')) li.remove();
+              else if (t.includes('market share') && t.includes('percent'))
+                li.textContent = 'Square each firm’s market share (in percent) and add them up. One firm with 100%: 100² = 10,000. Two equal firms: 50² + 50² = 5,000.';
+            });
+          });
+          const tail = document.createElement('ul');
+          tail.innerHTML = '<li>Higher HHI = more concentrated = less competitive.</li><li>Governments also use HHI, for example when firms merge.</li>';
+          f.nodes.push(tail);
+        }
+      }
+
+      w2replace('worked-illustration-classroom-shares-visual-1', [['Scenario (illustrative):', 'Scenario:']]);
+      {
+        const f = core.find(item => item.id === 'worked-illustration-classroom-shares-visual-1');
+        if (f) {
+          f.nodes = f.nodes.filter(n => !(n.textContent || '').includes('Case B is far more concentrated'));
+          const q = document.createElement('p');
+          q.className = 'lae-slide-takeaway';
+          q.innerHTML = '<strong>Which market would you enter, A or B?</strong>';
+          f.nodes.push(q);
+        }
+      }
+
+      w2replace('worked-illustration-rooftop-rent-visual-1', [['Assumptions (illustrative):', 'Assumptions:']]);
+      w2replace('worked-illustration-limit-price-and-shared-pads-visual-1', [['Assumptions (illustrative):', 'Assumptions:']]);
+      w2replace('worked-illustration-capacity-vs-price-war-visual-1', [['Assumptions (illustrative):', 'Assumptions:']]);
+      {
+        const f = core.find(item => item.id === 'worked-illustration-capacity-vs-price-war-visual-1');
+        if (f) f.nodes.forEach(node => {
+          if (!node.querySelectorAll) return;
+          node.querySelectorAll('td').forEach(td => {
+            if (!(td.textContent || '').includes('Scarcity can support margins')) return;
+            const w = document.createTreeWalker(td, NodeFilter.SHOW_TEXT);
+            let n; let cut = false;
+            const rm = [];
+            while ((n = w.nextNode())) {
+              if (cut) { rm.push(n); continue; }
+              const i = n.nodeValue.indexOf('not a promise');
+              if (i >= 0) { n.nodeValue = n.nodeValue.slice(0, i).replace(/\s*—\s*$/, ''); cut = true; }
+            }
+            rm.forEach(x => x.parentNode.removeChild(x));
+          });
+        });
+      }
+
+      w2talking('entry-barriers-a-nasa-style-checklist',
+        '<p>NASA’s UAM market work (2018) — three barriers:</p><ol>' +
+        '<li><strong>Regulatory / certification</strong> — testing, documentation and approvals.</li>' +
+        '<li><strong>Infrastructure availability</strong> — scarce sites, power and ground systems.</li>' +
+        '<li><strong>Public perception</strong> — noise, privacy, or visual concerns.</li>' +
+        '</ol>');
+
+      w2talking('sunk-costs',
+        '<ul>' +
+        '<li><strong>Sunk cost:</strong> spending you cannot recover if you exit.</li>' +
+        '<li>Examples: certification, building a pad or vertiport, building hospital connections.</li>' +
+        '<li>High sunk entry costs deter start-ups — and protect whoever has already entered.</li>' +
+        '</ul>');
+
+      {
+        const f = core.find(item => item.id === 'limit-pricing');
+        if (f) {
+          const formula = f.nodes.filter(n => !(n.matches && n.matches('p') && (n.textContent || '').includes('Limit pricing')));
+          const list = document.createElement('ul');
+          list.innerHTML =
+            '<li>A high monopoly price attracts entry.</li>' +
+            '<li><strong>Limit pricing:</strong> price low enough that an entrant cannot cover its average cost, including its sunk entry cost.</li>' +
+            '<li>The entrant must pay the sunk cost; the incumbent already paid it.</li>' +
+            '<li>Compare with the Week 1 maximum price customers will pay.</li>';
+          f.nodes = [list, ...formula];
+        }
+      }
+
+      {
+        const f = core.find(item => item.id === 'worked-illustration-limit-price-and-shared-pads-visual-1');
+        if (f) {
+          f.nodes = f.nodes.filter(n => !(n.textContent || '').includes('moat'));
+          const q = document.createElement('p');
+          q.className = 'lae-slide-takeaway';
+          q.innerHTML = 'Higher entry cost → more room to price without attracting entry. Does regulation require each firm to own its pad, or allow sharing?';
+          f.nodes.push(q);
+        }
+      }
+
+      w2talking('hong-kong-experimentation-and-gba-scale',
+        '<ul>' +
+        '<li><strong>GBA:</strong> aircraft, electronics, batteries and supply chains.</li>' +
+        '<li><strong>Hong Kong:</strong> dense urban testing; finance, insurance, logistics, legal and professional services.</li>' +
+        '<li><strong>Sandbox</strong> and <strong>Sandbox X</strong> (two distinct programmes): trials show what is viable.</li>' +
+        '<li>Entering during a sandbox can mean lower sunk cost than entering later.</li>' +
+        '<li>Cross-boundary routes need coordination, including different height limits.</li>' +
+        '</ul>');
+
+      {
+        const f = core.find(item => item.id === 'bertrand-intuition');
+        if (f) {
+          const formula = f.nodes.filter(n => !(n.matches && n.matches('p') && (n.textContent || '').includes('homogeneous service')));
+          const list = document.createElement('ul');
+          list.innerHTML =
+            '<li>Two operators, same service, unconstrained capacity: undercutting drives price toward marginal cost.</li>' +
+            '<li>Escape the trap by being different: reliability (EMS), brand, landing location (passengers).</li>' +
+            '<li>Most likely for drone delivery of goods.</li>';
+          f.nodes = [list, ...formula];
+        }
+      }
+
+      w2talking('five-forces-as-a-closing-organiser',
+        '<ul>' +
+        '<li><strong>Rivalry among operators.</strong> HHI; Bertrand undercutting; scarce pads.</li>' +
+        '<li><strong>Threat of new entrants.</strong> Entry barriers, sunk costs, limit pricing, shared pads.</li>' +
+        '<li><strong>Bargaining power of suppliers.</strong> Drone makers (OEMs); pad, vertiport and rooftop owners.</li>' +
+        '<li><strong>Bargaining power of buyers.</strong> Many small customers vs a few large ones (e.g. hospitals).</li>' +
+        '<li><strong>Threat of substitutes.</strong> Week 1: helicopter, bus or ferry on Hong Kong–Macao.</li>' +
+        '</ul>');
+
+      w2talking('in-class-exercise-one-corridor-one-chain-visual-1',
+        '<p><strong>Group exercise over the break.</strong> Northern Metropolis delivery, one scarce landing pad. Pick the market: food, medicine, survey, or another.</p>' +
+        '<table><thead><tr><th>Step</th><th>Prompt</th></tr></thead><tbody>' +
+        '<tr><td>1. Define the market</td><td>Product + geography + customer + layer</td></tr>' +
+        '<tr><td>2. Use the Week 2 tools</td><td>HHI, density and cost, entry and limit price, price and capacity, sharing</td></tr>' +
+        '<tr><td>3. Organise with five forces</td><td>Rivalry, entry, suppliers, buyers, substitutes</td></tr>' +
+        '</tbody></table>' +
+        '<ul>' +
+        '<li>Group slides: about one per member. Present next class, about one minute per member.</li>' +
+        '<li>Pick one point to go deeper on.</li>' +
+        '<li>Individual comment afterwards: at most half a page.</li>' +
+        '</ul>');
+
+      w2talking('summary',
+        '<ul>' +
+        '<li>Define the market before measuring concentration.</li>' +
+        '<li><strong>Entry barriers</strong> decide whether a market stays profitable.</li>' +
+        '<li>Scarce sites and density can lower average cost and make entry harder.</li>' +
+        '<li>Scarce pads can soften a price war; sharing can cut fixed cost.</li>' +
+        '<li>Five forces: is this market worth entering?</li>' +
+        '</ul>');
+
+      w2replace('worked-illustration-shared-rooftop-visual-1', [
+        ['Assumptions (illustrative):', 'Assumptions:'],
+        [' — if the access rules work', '']
+      ]);
+      w2talking('why-scarce-pads-change-the-story',
+        '<ul>' +
+        '<li>Pad or vertiport rules may cap how many movements each operator can run.</li>' +
+        '<li>If total capacity is below demand, no firm can serve the whole market by cutting price.</li>' +
+        '<li>So capacity limits can soften a price war.</li>' +
+        '<li>Reliability, schedule, access and brand can also set services apart.</li>' +
+        '</ul>');
+      w2talking('co-opetition-compete-on-service-share-the-roof',
+        '<p>Airlines compete for passengers but share lounges or codeshares. Early LAE operators may split the same way:</p>' +
+        '<ul>' +
+        '<li><strong>Compete</strong> on vehicle, app, reliability and brand.</li>' +
+        '<li><strong>Cooperate</strong> on scarce landing sites, charging or digital traffic coordination.</li>' +
+        '<li>Sharing lowers sunk cost for those inside; a new entrant may not get the same access.</li>' +
+        '</ul>');
+
+      // Caveat lines inside Week 2 diagrams (Present only; the SVG on the reading page is unchanged).
+      {
+        const f = core.find(item => item.id === 'economies-of-density-not-bigger-vehicles-visual-1');
+        if (f) f.nodes.forEach(node => {
+          if (!node.querySelectorAll) return;
+          node.querySelectorAll('svg text').forEach(t => {
+            const v = (t.textContent || '').trim();
+            if (v === 'Density feedback — not automatic monopoly') t.textContent = 'Density feedback';
+            else if (v.includes('schematic only')) t.textContent = 'More volume on the same pad / corridor';
+            else if (v === '⚠' || v === 'Not automatic monopoly' || v.startsWith('Entry · regulation · rival pads')) t.remove();
+          });
+          node.querySelectorAll('svg rect[y="300"]').forEach(r => r.remove());
+          node.querySelectorAll('.wdiag-cap, figcaption').forEach(c => {
+            if ((c.textContent || '').includes('not automatic monopoly')) c.remove();
+          });
+        });
+      }
+
       const appendix = frames.filter(frame => !coreSet.has(frame.id));
       appendix.forEach(frame => { frame.appendix = true; });
+      // Present-only: appendix HHI slide states what HHI tells you. Reading page keeps the original section.
+      {
+        const f = appendix.find(item => item.id === 'connecting-idea-what-hhi-does-not-tell-you');
+        if (f) {
+          f.title = 'Connecting idea: what HHI tells you';
+          const box = document.createElement('div');
+          box.className = 'lae-talking-points';
+          box.innerHTML =
+            '<ul>' +
+            '<li>HHI is a concentration score, built from each firm’s market share.</li>' +
+            '<li>A higher HHI means shares are more uneven: more concentrated, and less competitive.</li>' +
+            '<li>HHI describes shares. Cost structure explains why those shares might stick: when <strong>fixed cost</strong> is large relative to marginal cost, average cost falls with volume and scale / density start to look like a moat.</li>' +
+            '</ul>';
+          f.nodes = [box];
+        }
+      }
       const divider = document.createElement('div');
       divider.className = 'lae-cover';
-      divider.innerHTML = '<p class="lae-cover-label">LAE Course · Week 2</p><h2 class="lae-cover-heading">Appendix</h2><p class="lae-cover-subtitle">Optional detail and extra examples. The 26-slide class route ends here.</p>';
+      divider.innerHTML = '<p class="lae-cover-label">LAE Course · Week 2</p><h2 class="lae-cover-heading">Appendix</h2><p class="lae-cover-subtitle">Optional detail and extra examples. The 24-slide class route ends here.</p>';
       coreCount = classFrames.length;
       frames.splice(0, frames.length, ...classFrames, {
         id: 'appendix', title: 'Appendix · optional material', cover: true,
