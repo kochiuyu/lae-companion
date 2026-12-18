@@ -985,7 +985,7 @@
     // Three 45-minute slots: cost stack; unit economics and revenue; breakeven and weather risk.
     const coreIds = [
       'title', 'learning-objectives', 'why-cost-and-revenue-structure-come-next',
-      'capex-vs-opex', 'capex-vs-opex-visual-2',
+      'capex-vs-opex-visual-2',
       'a-simple-daily-economic-cost-approximation',
       'worked-illustration-investment-level-and-unit-cost-visual-1',
       'from-cost-stack-to-unit-economics-tool-chain-visual-1',
@@ -1045,6 +1045,142 @@
         id: 'appendix', title: 'Appendix · optional material', cover: true,
         source: sections[0], nodes: [divider], notes: [], appendixDivider: true
       }, ...appendix);
+      // Present-only: keep the CAPEX/OPEX definitions from the prose slide now in the appendix.
+      const costAxes = core.find(frame => frame.id === 'capex-vs-opex-visual-2');
+      if (costAxes && !costAxes.nodes.some(node => (node.textContent || '').includes('money spent up front on assets'))) {
+        const def = document.createElement('p');
+        def.className = 'lae-slide-context';
+        def.innerHTML = '<strong>CAPEX</strong> is capital expenditure (money spent up front on assets). <strong>OPEX</strong> is operating expenditure (money spent to keep running).';
+        costAxes.nodes.unshift(def);
+      }
+      // Present-only concise wording pass (Week 3). Reading page and Notes keep the full text.
+      const w3set = (id, html) => {
+        const frame = core.find(item => item.id === id);
+        if (!frame) return;
+        const box = document.createElement('div');
+        box.className = 'lae-talking-points';
+        box.innerHTML = html;
+        frame.nodes = [box];
+      };
+      const w3edit = (id, fn) => {
+        const frame = core.find(item => item.id === id);
+        if (frame) frame.nodes.forEach(node => fn(node));
+      };
+      const w3replace = (id, pairs) => w3edit(id, root => {
+        const walk = node => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            let v = node.nodeValue;
+            pairs.forEach(([a, b]) => { if (v.includes(a)) v = v.split(a).join(b); });
+            node.nodeValue = v;
+            return;
+          }
+          [...node.childNodes].forEach(walk);
+        };
+        walk(root);
+      });
+      const w3dropP = (id, startsWith) => {
+        const frame = core.find(item => item.id === id);
+        if (frame) frame.nodes = frame.nodes.filter(node =>
+          !(node.matches && node.matches('p') && (node.textContent || '').trim().startsWith(startsWith)));
+      };
+      const w3dropLi = (id, startsWith) => w3edit(id, root => {
+        if (!root.querySelectorAll) return;
+        root.querySelectorAll('li').forEach(li => {
+          if ((li.textContent || '').trim().startsWith(startsWith)) li.remove();
+        });
+      });
+
+      // Phrases split across <strong> need element-level replacement.
+      const w3html = (id, pairs) => w3edit(id, root => {
+        if (!root.querySelectorAll) return;
+        const els = root.matches && root.matches('p,li') ? [root] : [];
+        root.querySelectorAll('p,li').forEach(el => els.push(el));
+        els.forEach(el => pairs.forEach(([a, b]) => { if (el.innerHTML.includes(a)) el.innerHTML = el.innerHTML.split(a).join(b); }));
+      });
+      w3html('a-simple-daily-economic-cost-approximation', [
+        ['Treat the formula as an <strong>economic-cost sketch</strong>, not complete accounting depreciation or a full cash-flow statement.',
+         'An <strong>economic-cost sketch</strong>, not full accounting depreciation or a cash-flow statement.']
+      ]);
+      w3html('cask-cost-per-available-seat-kilometre', [
+        ['A low CASK does <strong>not</strong> guarantee profit: the operator must still fill seats and earn enough revenue.',
+         'Low CASK does <strong>not</strong> guarantee profit: seats must still be filled.']
+      ]);
+      w3html('managing-weather-risk', [
+        [' Subscriptions and reservation fees transfer risk <strong>only if</strong> customers accept the terms and see real value. None of these tools is a free hedge.',
+         ' Subscriptions and reservation fees transfer risk <strong>only if</strong> customers accept the terms and see real value.']
+      ]);
+      w3set('learning-objectives',
+        '<p>By the end of Week 3 you should be able to:</p><ol>' +
+        '<li><strong>Distinguish</strong> CAPEX from OPEX, and fixed OPEX from variable cost.</li>' +
+        '<li><strong>Calculate</strong> CASK and cost per mission-kilometre.</li>' +
+        '<li><strong>Estimate</strong> breakeven volume; explain how price, load factor, and utilization affect viability.</li>' +
+        '<li><strong>Compare</strong> pay-per-use, subscription, availability-based, and complementary revenue models.</li>' +
+        '<li><strong>Evaluate</strong> how weather downtime and Hong Kong–GBA cost differences affect strategy.</li>' +
+        '</ol>');
+      w3set('why-cost-and-revenue-structure-come-next',
+        '<ul>' +
+        '<li><strong>Feasible is not viable.</strong> Connect asset cost, daily operations, capacity, demand, pricing, and risk.</li>' +
+        '<li><strong>Two reviews, one case:</strong><ul>' +
+        '<li>How do charging, maintenance, and turnaround cap daily missions?</li>' +
+        '<li>Could subscriptions or availability contracts make revenue more predictable?</li>' +
+        '</ul></li>' +
+        '</ul>');
+      // "In words" lines repeat the formula beside them.
+      w3dropP('a-simple-daily-economic-cost-approximation', 'In words:');
+      w3replace('a-simple-daily-economic-cost-approximation', [
+        ['Treat the formula as an economic-cost sketch, not complete accounting depreciation or a full cash-flow statement.',
+         'An economic-cost sketch, not full accounting depreciation or a cash-flow statement.']
+      ]);
+      w3set('unit-economics-cask-and-mission-kilometres',
+        '<p><strong>Unit economics</strong>: revenue and cost for <strong>one</strong> unit of activity.</p><ul>' +
+        '<li><strong>Passenger service</strong> — per flight, seat-km, or paying passenger-trip.</li>' +
+        '<li><strong>Cargo or public-service work</strong> — per mission, mission-km, or kg delivered.</li>' +
+        '</ul>');
+      w3dropP('cask-cost-per-available-seat-kilometre', 'In words:');
+      // Keep the available seat-kilometre definition: it is not repeated on the formula.
+      w3replace('cask-cost-per-available-seat-kilometre', [
+        ['More productive use can spread some fixed operating costs over more seat-km.',
+         'More use spreads fixed operating costs over more seat-km.'],
+        ['A low CASK does not guarantee profit: the operator must still fill seats and earn enough revenue.',
+         'Low CASK does not guarantee profit: seats must still be filled.']
+      ]);
+      w3replace('cost-per-mission-kilometre', [
+        ['Longer missions create more mission-km mechanically — compare routes with attention to length, payload, quality, and complexity.',
+         'Longer missions add mission-km mechanically: compare routes on length, payload, quality, and complexity.']
+      ]);
+      w3replace('cost-per-mission-kilometre-visual-1', [
+        ['Volume can cut allocated unit cost; capacity, demand, turnaround, and service rules constrain how much volume you can actually run (Week 2 density logic returns here).',
+         'Volume can cut allocated unit cost, but capacity, demand, turnaround, and service rules limit it (Week 2 density logic).']
+      ]);
+      w3set('revenue-management-not-fill-every-seat',
+        '<p><strong>Revenue management</strong> allocates limited capacity and adjusts prices to raise <strong>total expected contribution</strong>.</p><ul>' +
+        '<li>Selling too cheaply can fill seats but destroy revenue.</li>' +
+        '<li>Holding seats for later high-value demand can raise contribution.</li>' +
+        '<li>Weigh price, booking time, segment, demand, cancellations, and capacity.</li>' +
+        '</ul>');
+      w3replace('revenue-management-not-fill-every-seat-equation-1', [
+        ['A simple passenger-revenue identity — in words, seats offered times the share occupied by paying passengers times the average fare they pay:',
+         'Seats offered × share occupied by paying passengers × average fare:'],
+        ['Maximising load factor alone is the wrong goal if fares collapse.',
+         'Maximising load factor alone fails if fares collapse.']
+      ]);
+      w3replace('weather-downtime-and-risk-responses', [
+        ['Severe weather can hit an LAE business through several channels at once:',
+         'Severe weather hits several channels at once:']
+      ]);
+      w3replace('managing-weather-risk', [
+        [' Subscriptions and reservation fees transfer risk only if customers accept the terms and see real value. None of these tools is a free hedge.',
+         ' Subscriptions and reservation fees transfer risk only if customers accept the terms and see real value.']
+      ]);
+      w3dropP('profit-under-a-mixed-revenue-sketch', 'In words:');
+      w3replace('worked-illustration-load-factor-and-breakeven-flights-visual-1', [
+        ['Fractional passengers are averages across many flights. Higher load factor can cut required flights ',
+         'Fractional passengers are averages. Higher load factor cuts required flights ']
+      ]);
+      w3replace('one-page-tool-map-from-investment-to-cash-visual-1', [
+        ['If step 6’s required activity exceeds step 4’s physical capacity, the model is inconsistent — fix price, cost, capacity, or the product before defending the case.',
+         'If step 6’s required activity exceeds step 4’s capacity, fix price, cost, capacity, or the product.']
+      ]);
     } else console.warn('Week 3 presentation route has a missing frame; showing the complete deck in source order.');
   }
 
