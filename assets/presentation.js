@@ -929,6 +929,81 @@
     } else console.warn('Week 3 presentation route has a missing frame; showing the complete deck in source order.');
   }
 
+  // Present-only closing application exercises (Weeks 3, 8, 11, 12). Reading pages unchanged.
+  // Setup only: students do the work; no worked answers on the slide.
+  const closingExercises = {
+    '3': {
+      id: 'week-3-closing-exercise',
+      title: 'In-class exercise: does the operation cover its costs?',
+      html: '<p><strong>Group exercise.</strong> Start from the Week 3 load-factor case: four seats, average fare HK$500, fixed cost HK$20,000/day, variable cost HK$100/flight.</p>' +
+        '<ul>' +
+        '<li>Base case: revenue per flight, contribution, and breakeven flights at 40% and 90% load factor.</li>' +
+        '<li>Shock one driver: cut the fare, or lose operating days to typhoons.</li>' +
+        '<li>Recompute daily profit, breakeven flights, and CASK.</li>' +
+        '<li>Which fare or utilization restores viability? Does it fit capacity and demand?</li>' +
+        '<li>Would a subscription or availability contract change who bears the downtime?</li>' +
+        '</ul>'
+    },
+    '8': {
+      id: 'week-8-closing-exercise',
+      title: 'In-class exercise: one scarce window, from bottleneck to roadmap',
+      html: '<p><strong>Group exercise.</strong> Return to the 8:00 AM conflict: a public-service delivery and a commercial operation want the same corridor and time window.</p>' +
+        '<ul>' +
+        '<li>Diagnose what binds: corridor, pad, charging, or communications.</li>' +
+        '<li>Estimate the delay the extra operation imposes on others.</li>' +
+        '<li>Choose an allocation rule and its objective; apply any public-service priority.</li>' +
+        '<li>Work out each operator’s maximum affordable slot payment, and say what happens to displaced flights.</li>' +
+        '<li>Would shared, interoperable coordination cut daily coordination cost?</li>' +
+        '<li>Place the next expansion on the three-stage roadmap and name its gate.</li>' +
+        '</ul>'
+    },
+    '11': {
+      id: 'week-11-closing-exercise',
+      title: 'In-class exercise: one cascade, one recommendation',
+      html: '<p><strong>Group exercise.</strong> Take the Week 11 capacity-shock case: demand 100 flights/day, price HK$600, variable cost HK$100/flight, fixed cost HK$40,000/day.</p>' +
+        '<ul>' +
+        '<li>Base case: served activity and operating profit.</li>' +
+        '<li>Pick one shock: reliable capacity falls, a curfew cuts hours, or mitigation raises fixed cost.</li>' +
+        '<li>Trace the cascade: demand → capacity → served activity → cost → profit.</li>' +
+        '<li>Name the binding limit, and the breakeven served activity.</li>' +
+        '<li>Add one risk-register row: model channel, response, decision trigger.</li>' +
+        '<li>Recommend proceed, stage, redesign, relocate, or reject, and the condition that would change it.</li>' +
+        '</ul>'
+    },
+    '12': {
+      id: 'week-12-closing-exercise',
+      title: 'In-class exercise: from network option to exam recommendation',
+      html: '<p><strong>Group exercise.</strong> A five-node network; one operator considers leasing its aircraft.</p>' +
+        '<ul>' +
+        '<li>Count the possible links. Which links pass demand, reliable capacity, permission, and cost or acceptance?</li>' +
+        '<li>Digital coordination: net saving after recurring and transition cost. Are safety and oversight still met?</li>' +
+        '<li>Leasing: lessor cash flow and NPV. Which risks stay with the lessor?</li>' +
+        '<li>Apply the five-step exam method with one shock, such as capacity plus a noise charge.</li>' +
+        '<li>Recommend proceed, pause, redesign, or stop, and the evidence that would change the call.</li>' +
+        '</ul>'
+    }
+  };
+  const closing = week && closingExercises[week[1]];
+  if (closing) {
+    const summaryIndex = frames.findIndex((frame, index) =>
+      frame.id === 'summary' && (!coreCount || index < coreCount));
+    if (summaryIndex >= 0 && !frames.some(frame => frame.id === closing.id)) {
+      const holder = document.createElement('div');
+      holder.innerHTML = closing.html;
+      frames.splice(summaryIndex, 0, {
+        id: closing.id, title: closing.title, source: frames[summaryIndex].source,
+        nodes: [...holder.children], notes: []
+      });
+      if (coreCount) {
+        coreCount += 1;
+        const breaks = frames.slice(0, coreCount).filter(frame => frame.breakDivider).length;
+        const dividerText = frames.find(frame => frame.appendixDivider)
+          ?.nodes[0]?.querySelector('.lae-cover-subtitle');
+        if (dividerText) dividerText.textContent = dividerText.textContent.replace(/\b\d+-slide class route/, (coreCount - breaks) + '-slide class route');
+      }
+    }
+  }
+
   let classSlideCount = 0;
   frames.slice(0, coreCount).forEach(frame => {
     if (!frame.breakDivider) frame.classNumber = ++classSlideCount;
