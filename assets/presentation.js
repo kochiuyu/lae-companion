@@ -226,9 +226,9 @@
   };
   if (week?.[1] === '1') {
     const coreIds = [
-      'title', 'learning-objectives', 'one-completed-mission',
+      'title', 'learning-objectives',
       'one-completed-mission-visual-1', 'policy-band-vs-flying-limits-visual-1',
-      'how-lae-differs-from-traditional-aviation', 'four-ways-to-create-value-in-the-sky',
+      'how-lae-differs-from-traditional-aviation',
       'how-to-read-each-family-economically-visual-1', 'value-of-time-vot',
       'a-three-step-viability-screen', 'generalized-cost-and-mode-choice',
       'door-to-door-friction-destroys-value-visual-1',
@@ -257,6 +257,25 @@
       core.forEach(frame => { if (classTitles[frame.id]) frame.title = classTitles[frame.id]; });
       const familyTable = core.find(frame => frame.id === 'how-to-read-each-family-economically-visual-1');
       familyTable.nodes = familyTable.nodes.filter(node => !node.matches('p'));
+      // Present-only: the LAE definition from "One completed mission" (now appendix) leads the mission-system diagram.
+      const missionVisual = core.find(frame => frame.id === 'one-completed-mission-visual-1');
+      if (missionVisual && !missionVisual.nodes.some(node => (node.textContent || '').includes('everything needed to complete a mission'))) {
+        const def = document.createElement('p');
+        def.className = 'lae-slide-context';
+        def.innerHTML = '<strong>LAE</strong> is economic activity in low-altitude airspace, plus everything needed to complete a mission.';
+        missionVisual.nodes.unshift(def);
+      }
+      // Present-only: keep the diagram on one screen under the definition line.
+      if (missionVisual) missionVisual.nodes.forEach(node => {
+        if (node.querySelectorAll) node.querySelectorAll('svg').forEach(svg => { svg.style.setProperty('max-width', '44rem', 'important'); });
+      });
+      // Present-only: the discussion question from "Four ways to create value" (now appendix) closes the four-services table.
+      if (!familyTable.nodes.some(node => (node.textContent || '').includes('Which of these creates enough value'))) {
+        const q = document.createElement('p');
+        q.className = 'lae-slide-takeaway';
+        q.textContent = 'Which of these creates enough value to cover cost?';
+        familyTable.nodes.push(q);
+      }
       const fareTable = core.find(frame => frame.id === 'illustrative-unit-economics-not-market-data-visual-1');
       const fareLead = fareTable.nodes.find(node => node.matches('p'));
       if (fareLead) {
@@ -468,6 +487,43 @@
           hits.forEach(el => el.remove());
         });
       });
+      // Present-only concise wording pass (Week 1). Reading page and Notes keep the full text.
+      talking('learning-objectives',
+        '<p>By the end of Week 1 you should be able to:</p><ul>' +
+        '<li><strong>Define</strong> LAE; distinguish it from traditional aviation.</li>' +
+        '<li><strong>Identify</strong> the main LAE business opportunities.</li>' +
+        '<li><strong>Map</strong> who creates value and who gets paid.</li>' +
+        '<li><strong>Explain</strong> how Hong Kong’s regulatory sandbox supports market development without waiving safety requirements.</li>' +
+        '<li><strong>Use</strong> simple calculations to assess commercial viability.</li>' +
+        '</ul>');
+      {
+        const f = core.find(item => item.id === 'a-three-step-viability-screen');
+        if (f) f.nodes = f.nodes.map(node => {
+          if (!(node.matches && node.matches('p') && (node.textContent || '').trim().startsWith('Core lesson: time savings'))) return node;
+          const ul = document.createElement('ul');
+          ul.className = 'lae-concise-lesson';
+          ul.innerHTML = '<li><strong>Core lesson:</strong> time savings support willingness to pay.</li>' +
+            '<li>But fare, demand, costs, and investment determine financial viability.</li>';
+          return ul;
+        });
+      }
+      {
+        const f = core.find(item => item.id === 'finding-a-maximum-ticket-price-against-airport-express');
+        if (f) f.nodes.forEach(node => {
+          if (node.matches && node.matches('p') && (node.textContent || '').includes('what is the most a time-sensitive traveller')) {
+            node.innerHTML = '<strong>Scenario:</strong> the most a time-sensitive traveller would pay for an air taxi rather than the Airport Express. <strong>VOT = HK$10 per minute</strong>.';
+          }
+        });
+      }
+      core.forEach(frame => frame.nodes.forEach(node => rewriteText(node, [
+        ['What is the most a traveller would pay for this air link, compared with the existing way of making the trip? Use VOT and generalized cost.',
+         'Maximum fare vs the existing trip? Use VOT and generalized cost.'],
+        ['Use the HK$300 fare split. Who along the value chain is paid, and what is left for the operator?',
+         'Use the HK$300 fare split: who gets paid, and what is left for the operator?'],
+        ['Does the fare a traveller will pay cover the cost per passenger? What does a lower load factor change?',
+         'Does the traveller’s fare cover the cost per passenger? Effect of a lower load factor?']
+      ])));
+
       const sandbox = core.find(frame => frame.id === 'regulatory-sandboxes-in-hong-kong');
       if (sandbox) {
         sandbox.nodes.forEach(node => {
@@ -482,7 +538,7 @@
       appendix.forEach(frame => { frame.appendix = true; });
       const divider = document.createElement('div');
       divider.className = 'lae-cover';
-      divider.innerHTML = '<p class="lae-cover-label">LAE Course · Week 1</p><h2 class="lae-cover-heading">Appendix</h2><p class="lae-cover-subtitle">Optional detail, additional examples, and reference tables. The 21-slide class route ends here.</p>';
+      divider.innerHTML = '<p class="lae-cover-label">LAE Course · Week 1</p><h2 class="lae-cover-heading">Appendix</h2><p class="lae-cover-subtitle">Optional detail, additional examples, and reference tables. The 19-slide class route ends here.</p>';
       const breakAfter = core.findIndex(frame => frame.id === 'a-three-step-viability-screen');
       const classFrames = [...core];
       classFrames.splice(breakAfter + 1, 0, breakFrame('break-before-slot-2', 1, 2,
@@ -499,18 +555,17 @@
     // Moved to appendix: four-segments prose twin, "what HHI does not tell you".
     // Breaks moved to where Lesson 2 actually paused: after the four segments, after limit pricing.
     const coreIds = [
-      'title', 'learning-objectives', 'why-market-structure-matters-in-lae',
+      'title', 'learning-objectives',
       'why-market-structure-matters-in-lae-visual-1',
       'what-economists-mean-by-market-structure-visual-1',
       'four-segments-four-competitive-logics',
       'herfindahlhirschman-index-hhi', 'worked-illustration-classroom-shares-visual-1',
       'fixed-cost-marginal-cost-and-average-cost-per-flight',
       'worked-illustration-rooftop-rent-visual-1',
-      'economies-of-density-not-bigger-vehicles-visual-1',
       'entry-barriers-a-nasa-style-checklist', 'sunk-costs', 'limit-pricing',
       'worked-illustration-limit-price-and-shared-pads-visual-1',
       'hong-kong-experimentation-and-gba-scale',
-      'bertrand-intuition', 'why-scarce-pads-change-the-story',
+      'bertrand-intuition',
       'worked-illustration-capacity-vs-price-war-visual-1',
       'co-opetition-compete-on-service-share-the-roof',
       'worked-illustration-shared-rooftop-visual-1',
@@ -817,6 +872,70 @@
         '<li>Sharing lowers sunk cost for those inside; a new entrant may not get the same access.</li>' +
         '</ul>');
 
+      // Present-only concise wording pass (Week 2). Reading page and Notes keep the full text.
+      w2talking('learning-objectives',
+        '<p>By the end of Week 2 you should be able to:</p><ol>' +
+        '<li><strong>Explain</strong> how market structure shapes competition across LAE services.</li>' +
+        '<li><strong>Explain</strong> how utilization and route density can reduce average cost.</li>' +
+        '<li><strong>Identify</strong> the main barriers to entry.</li>' +
+        '<li><strong>Connect</strong> the tools: define the market → HHI → sites and density → entry and limit pricing → price and capacity → sharing.</li>' +
+        '<li><strong>Evaluate</strong> how Hong Kong and the wider GBA may contribute complementary capabilities.</li>' +
+        '</ol>');
+      w2replace('what-economists-mean-by-market-structure-visual-1', [
+        ['One provider serves the defined market.', 'One provider.'],
+        ['Week 1 assumed this: calculate the price, then viability.', 'Week 1 assumption: price, then viability.'],
+        ['A small number of large players watch each other.', 'A few large players, watching each other.'],
+        ['Many small sellers of a homogeneous product.', 'Many small sellers; homogeneous product.'],
+        ['Price falls toward cost plus a markup; only cost or other advantages remain.', 'Price nears cost plus a markup; only cost or other advantages remain.'],
+        ['LAE is not one market: logistics, air taxis, inspection and EMS can be different competitive games.', 'LAE is not one market: logistics, air taxis, inspection and EMS can compete differently.']
+      ]);
+      w2replace('herfindahlhirschman-index-hhi', [
+        ['Square each firm’s market share (in percent) and add them up. One firm with 100%: 100² = 10,000. Two equal firms: 50² + 50² = 5,000.',
+         'Square each firm’s share (in percent) and add them up. One firm with 100%: 100² = 10,000. Two equal firms: 50² + 50² = 5,000.'],
+        ['; four equal 25% firms contribute ', '§DROP§']
+      ]);
+      {
+        const f = core.find(item => item.id === 'herfindahlhirschman-index-hhi');
+        if (f) f.nodes.forEach(node => {
+          if (!node.querySelectorAll) return;
+          node.querySelectorAll('li').forEach(li => {
+            const w = document.createTreeWalker(li, NodeFilter.SHOW_TEXT);
+            let n; let cut = false; const rm = [];
+            while ((n = w.nextNode())) {
+              if (cut) { rm.push(n); continue; }
+              const i = n.nodeValue.indexOf('§DROP§');
+              if (i >= 0) { n.nodeValue = n.nodeValue.slice(0, i) + '.'; cut = true; }
+            }
+            rm.forEach(x => x.parentNode.removeChild(x));
+          });
+        });
+      }
+      w2replace('fixed-cost-marginal-cost-and-average-cost-per-flight', [
+        ['To see why landing pads and utilization dominate LAE competition, separate two cost ideas:',
+         'Why landing pads and utilization dominate LAE competition: two cost ideas.']
+      ]);
+      w2replace('limit-pricing', [
+        ['price low enough that an entrant cannot cover its average cost, including its sunk entry cost.',
+         'price low enough that an entrant cannot cover its average cost (including sunk entry cost).'],
+        ['The entrant must pay the sunk cost; the incumbent already paid it.',
+         'Entrant: must still pay the sunk cost. Incumbent: already paid it.']
+      ]);
+      w2replace('co-opetition-compete-on-service-share-the-roof', [
+        ['Airlines compete for passengers but share lounges or codeshares. Early LAE operators may split the same way:',
+         'Airlines compete for passengers but share lounges or codeshares. Early LAE operators may do the same:']
+      ]);
+
+      {
+        const f = core.find(item => item.id === 'in-class-exercise-one-corridor-one-chain-visual-1');
+        if (f) f.nodes.forEach(node => {
+          const ps = node.matches && node.matches('p') ? [node] : [...(node.querySelectorAll ? node.querySelectorAll('p') : [])];
+          ps.forEach(pEl => {
+            if ((pEl.textContent || '').includes('Group exercise over the break')) {
+              pEl.innerHTML = '<strong>Group exercise over the break</strong> · Northern Metropolis delivery · one scarce landing pad<br>Pick a market: food, medicine, survey, or another.';
+            }
+          });
+        });
+      }
       // Caveat lines inside Week 2 diagrams (Present only; the SVG on the reading page is unchanged).
       {
         const f = core.find(item => item.id === 'economies-of-density-not-bigger-vehicles-visual-1');
@@ -855,7 +974,7 @@
       }
       const divider = document.createElement('div');
       divider.className = 'lae-cover';
-      divider.innerHTML = '<p class="lae-cover-label">LAE Course · Week 2</p><h2 class="lae-cover-heading">Appendix</h2><p class="lae-cover-subtitle">Optional detail and extra examples. The 24-slide class route ends here.</p>';
+      divider.innerHTML = '<p class="lae-cover-label">LAE Course · Week 2</p><h2 class="lae-cover-heading">Appendix</h2><p class="lae-cover-subtitle">Optional detail and extra examples. The 21-slide class route ends here.</p>';
       coreCount = classFrames.length;
       frames.splice(0, frames.length, ...classFrames, {
         id: 'appendix', title: 'Appendix · optional material', cover: true,
