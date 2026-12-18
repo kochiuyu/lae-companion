@@ -1182,6 +1182,227 @@
          'If step 6’s required activity exceeds step 4’s capacity, fix price, cost, capacity, or the product.']
       ]);
     } else console.warn('Week 3 presentation route has a missing frame; showing the complete deck in source order.');
+  } else if (week?.[1] === '4') {
+    // Present-only Week 4 class route. Reading page unchanged.
+    // Week 4 had no curated route (full deck, "N / 44"). Repeated table/equation twins move to the appendix.
+    const movedIds = [
+      'worked-illustration-airport-service-prices-visual-1',
+      'managerial-demand-funnel-equation-1',
+      'worked-illustration-demand-vs-capacity-visual-1',
+      'worked-illustration-taxi-vs-air-mobility-visual-1',
+      'worked-illustration-discount-and-revenue-visual-1',
+      'worked-illustration-uniform-vs-two-products-visual-1',
+      'transparent-acceptance-adjustment-visual-1',
+      'one-page-tool-map-from-trips-to-cash-visual-1',
+      'putting-week-4-together',
+      'study-checklist',
+      'study-checklist-points-7',
+      'looking-ahead-to-week-5'
+    ];
+    const movedSet = new Set(movedIds);
+    const classFrames = frames.filter(frame => !movedSet.has(frame.id));
+    const moved = movedIds.map(id => frames.find(frame => frame.id === id));
+    if (moved.every(Boolean) && classFrames.length === frames.length - movedIds.length) {
+      const appendix = frames.filter(frame => movedSet.has(frame.id));
+      appendix.forEach(frame => { frame.appendix = true; });
+      const divider = document.createElement('div');
+      divider.className = 'lae-cover';
+      divider.innerHTML = '<p class="lae-cover-label">LAE Course · Week 4</p><h2 class="lae-cover-heading">Appendix</h2><p class="lae-cover-subtitle">Optional detail and repeated tables. The 32-slide class route ends here.</p>';
+      coreCount = classFrames.length;
+      frames.splice(0, frames.length, ...classFrames, {
+        id: 'appendix', title: 'Appendix · optional material', cover: true,
+        source: sections[0], nodes: [divider], notes: [], appendixDivider: true
+      }, ...appendix);
+
+      const core = classFrames;
+      const find = id => core.find(item => item.id === id);
+      const w4edit = (id, fn) => { const frame = find(id); if (frame) frame.nodes.forEach(node => fn(node)); };
+      const w4replace = (id, pairs) => w4edit(id, root => {
+        const walk = node => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            let v = node.nodeValue;
+            pairs.forEach(([a, b]) => { if (v.includes(a)) v = v.split(a).join(b); });
+            node.nodeValue = v;
+            return;
+          }
+          [...node.childNodes].forEach(walk);
+        };
+        walk(root);
+      });
+      const w4dropP = (id, startsWith) => {
+        const frame = find(id);
+        if (frame) frame.nodes = frame.nodes.filter(node =>
+          !(node.matches && node.matches('p') && (node.textContent || '').trim().startsWith(startsWith)));
+      };
+      const w4html = (id, pairs) => w4edit(id, root => {
+        if (!root.querySelectorAll) return;
+        const els = root.matches && root.matches('p,li') ? [root] : [];
+        root.querySelectorAll('p,li').forEach(el => els.push(el));
+        els.forEach(el => pairs.forEach(([a, b]) => { if (el.innerHTML.includes(a)) el.innerHTML = el.innerHTML.split(a).join(b); }));
+      });
+      const w4note = (id, html, where = 'before') => {
+        const frame = find(id);
+        if (!frame) return;
+        const p = document.createElement('p');
+        p.className = 'lae-slide-context';
+        p.innerHTML = html;
+        if (where === 'before') frame.nodes.unshift(p); else frame.nodes.push(p);
+      };
+
+      // Content carried over from moved slides that the kept slide lacks.
+      const funnelEq = moved.find(frame => frame.id === 'managerial-demand-funnel-equation-1');
+      const funnel = find('managerial-demand-funnel');
+      if (funnel && funnelEq) {
+        const served = funnelEq.nodes.find(node => node.matches && node.matches('p') && node.querySelector('.math.display')
+          && (node.textContent || '').includes('Served'));
+        const potentialIdx = funnel.nodes.findIndex(node => node.matches && node.matches('p') && node.querySelector('.math.display'));
+        if (served && potentialIdx >= 0 && !funnel.nodes.some(node => (node.textContent || '').includes('Served passenger-trips'))) {
+          funnel.nodes.splice(potentialIdx + 1, 0, served.cloneNode(true));
+        }
+      }
+      w4note('worked-illustration-demand-vs-capacity-visual-2',
+        'Capacity: 300 flights/day × 4 seats × 80% load = 960 passenger-trips/day.', 'after');
+      w4note('transparent-acceptance-adjustment-visual-2',
+        'Base 4,200/day: factor 0.9 → 3,780/day; factor 0.6 → 2,520/day.', 'after');
+
+      // Present-only concise wording pass (Week 4). Reading page and Notes keep the full text.
+      w4replace('would-customers-actually-choose-it', [
+        ['Imagine a proposed airport air-mobility service in Hong Kong. The aircraft may be technically able to complete the trip quickly. Customers still compare',
+         'A proposed airport air-mobility service in Hong Kong may fly the trip quickly. Customers still compare'],
+        ['The commercial question is not only whether the service can fly. It is whether',
+         'The commercial question is not only whether it can fly, but whether']
+      ]);
+      const link = find('link-back-to-week-3-and-week-1');
+      if (link) {
+        const src = link.nodes.find(node => node.matches && node.matches('p'));
+        const gcLink = src?.querySelector('a');
+        const dt = src?.querySelector('.math');
+        const box = document.createElement('ul');
+        box.innerHTML = '<li><strong>Week 3</strong> gave a <strong>required activity</strong> (missions or flights per day to cover fixed cost).</li>' +
+          '<li><strong>Week 4</strong> asks whether <strong>demand at a viable price</strong> can deliver it, after capacity binds.</li>' +
+          '<li><strong>Week 1</strong>: friction and access time can destroy ' + (dt ? dt.outerHTML : 'ΔT') + ' even when cruise is fast (' + (gcLink ? gcLink.outerHTML : 'generalized cost') + ').</li>' +
+          '<li>This week puts these ideas into a demand-modelling toolkit.</li>';
+        link.nodes = link.nodes.map(node => node === src ? box : node);
+      }
+      w4html('willingness-to-pay-and-a-simple-demand-curve', [
+        ['Customers differ because they value time, reliability, comfort, and urgency differently. When price exceeds WTP for one option, the customer may leave <em>that</em> option — not necessarily leave travel altogether.',
+         'Customers differ in how they value time, reliability, comfort, and urgency. If price exceeds WTP for one option, the customer may leave <em>that</em> option, not necessarily travel altogether.']
+      ]);
+      // "In words" lines restate the formula or its symbol list.
+      w4dropP('linear-demand-classroom-form', 'In words:');
+      w4replace('caution-from-wtp-to-a-forecast', [
+        ['a survey does not automatically yield a reliable demand curve.', 'a survey does not automatically give a reliable demand curve.'],
+        ['validation against behaviour where possible.', 'check against behaviour where possible.'],
+        ['Individual WTP is not the same object as Week 1’s', 'Individual WTP is not Week 1’s'],
+        ['A market demand curve aggregates many customers’ choices under competition, information, and capacity.',
+         'A market demand curve aggregates many customers’ choices.'],
+        ['and call it a Hong Kong forecast.', 'as a Hong Kong forecast.']
+      ]);
+      w4html('what-demand-modelling-is-and-is-not', [
+        ['Present forecasts as <strong>ranges or scenarios</strong>, not a single certain number.',
+         'Present forecasts as <strong>ranges or scenarios</strong>.'],
+        ['NASA-sponsored UAM market work separates unconstrained and constrained markets:',
+         'NASA-sponsored UAM market work separates unconstrained and constrained markets:'],
+        [' Use that <em>logic</em> in class. Do <strong>not</strong> copy NASA dollar / TAM figures into a Hong Kong business case as local demand. Do not treat NASA as Hong Kong law or as an HKSAR government number.',
+         '']
+      ]);
+      w4dropP('what-demand-modelling-is-and-is-not', 'Once modelling limits are clear');
+      w4dropP('managerial-demand-funnel', 'In words:');
+      w4html('managerial-demand-funnel', [
+        ['Assignment allocates trips on a network — do not treat it as an arbitrary demand haircut.',
+         'Assignment allocates trips on a network, not an arbitrary demand haircut.'],
+        ['Mode share is an <em>outcome</em> of GC, preferences, and constraints — not a free parameter you dial to hit a target.',
+         'Mode share is an <em>outcome</em> of GC, preferences, and constraints, not a dial to hit a target.'],
+        ['you have rewritten the story, not estimated demand.', 'you rewrite the story, not estimate demand.']
+      ]);
+      w4html('generalized-cost-and-door-to-door-comparison', [
+        ['Avoid <strong>double counting</strong> (for example putting the same weather delay in both expected time and a separate penalty unless the terms capture different effects).',
+         'Avoid <strong>double counting</strong>: do not put the same weather delay in both expected time and a separate penalty, unless they capture different effects.'],
+        ['Lower GC raises attractiveness but does <strong>not</strong> imply every customer switches — preferences differ; forecasts stay probabilistic.',
+         'Lower GC raises attractiveness but does <strong>not</strong> mean every customer switches: preferences differ.']
+      ]);
+      w4html('elasticity-of-demand', [
+        ['does <strong>not</strong> mean unlimited ability to charge — budgets, procurement, contracts, and policy still bind.',
+         'does <strong>not</strong> mean unlimited pricing power: budgets, procurement, contracts, and policy still bind.']
+      ]);
+      w4replace('elasticity-of-demand', [
+        ['Elasticity can vary by price, segment, period, and alternatives. Small-change approximations are weaker for large price moves.',
+         'Elasticity can vary by price, segment, period, and alternatives; small-change approximations weaken for large price moves.'],
+        ['does not mean unlimited ability to charge — budgets, procurement, contracts, and policy still bind.',
+         'does not mean unlimited pricing power: budgets, procurement, contracts, and policy still bind.'],
+        ['Own-price elasticity measured in isolation (no alternatives in the survey) can understate switching when MTR or taxi quality changes.',
+         'Own-price elasticity measured without alternatives can understate switching when MTR or taxi quality changes.']
+      ]);
+      w4dropP('heterogeneity-and-differentiated-products', 'In words:');
+      w4replace('heterogeneity-and-differentiated-products', [
+        ['Managers may offer different products, booking rules, service levels, memberships, or time-based prices — if operationally feasible, transparent, lawful, and acceptable.',
+         'Managers may offer different products, booking rules, service levels, memberships, or time-based prices, if feasible, transparent, lawful, and acceptable.']
+      ]);
+      w4replace('public-acceptance-as-scenarios-airmour-lens', [
+        [' was an EU-funded research and innovation project on sustainable urban air mobility. It focused strongly on emergency medical services. Its guidebook links',
+         ' was an EU-funded urban air mobility project, focused strongly on emergency medical services. Its guidebook links'],
+        [' — so acceptance is part of planning, not only a demand discount',
+         ', so acceptance is part of planning, not only a demand discount']
+      ]);
+      w4dropP('transparent-acceptance-adjustment', 'In words:');
+      w4replace('transparent-acceptance-adjustment', [
+        ['Avoid double counting if acceptance already sits inside mode share or GC. Over time replace assumptions with',
+         'Avoid double counting if acceptance is already in mode share or GC. Later, replace assumptions with'],
+        ['AiRMOUR’s EMS (emergency medical) focus is a research lens, not a claim that Hong Kong medical missions already enjoy high acceptance or cleared corridors.',
+         'AiRMOUR’s emergency-medical focus is a research lens, not a claim about Hong Kong medical acceptance.']
+      ]);
+      w4replace('scenario-analysis-and-shocks-equation-1', [
+        ['Model each channel explicitly — do not apply one unexplained “shock penalty” to revenue.',
+         'Model each channel explicitly, not with one unexplained “shock penalty”.'],
+        ['(Week 3 weather channels return here)', '(Week 3 weather channels)']
+      ]);
+      w4replace('worked-illustration-weekly-capacity-shock-visual-1', [
+        ['Raising fare to HK$600 alone yields HK$42,000 only if all 70 customers still travel.',
+         'A fare rise to HK$600 alone yields HK$42,000 only if all 70 still travel.']
+      ]);
+      w4replace('hong-kong-and-the-gba-demand-hypotheses', [
+        ['Hypotheses for analysis, not universal conclusions. Use route-specific data on customers, alternatives, access, capacity, and regulation.',
+         'Hypotheses for analysis, not universal conclusions: use route-specific data on customers, alternatives, access, capacity, and regulation.'],
+        ['raise the bar for GC advantage in Hong Kong; that is a',
+         'raise the bar for a GC advantage in Hong Kong. This is a'],
+        ['Hypotheses need a sequence. The', 'The']
+      ]);
+
+      // Present-only: the closing exercise should use ideas still on the class route.
+      // The §6 and §7 tables are in the appendix. Their diagrams stay in class.
+      const w4exercise = find('in-class-exercise-the-pricing-sweet-spot');
+      if (w4exercise) {
+        const box = document.createElement('div');
+        box.className = 'lae-talking-points';
+        box.innerHTML =
+          '<p>Hypothetical Hong Kong airport shuttle. Groups of four or five: 15 minutes, then 5 minutes of discussion. Classroom assumptions, not observed Hong Kong demand.</p>' +
+          '<p>Use the class slides:</p>' +
+          '<ul>' +
+          '<li><strong>Discount and revenue:</strong> HK$500, 100 trips, a 20% cut, elasticity 0.5 and 2.0.</li>' +
+          '<li><strong>Uniform vs two products:</strong> one fare, or a flexible offer and a restricted offer.</li>' +
+          '</ul>' +
+          '<ol>' +
+          '<li>Set a base price, and a separate offer for each product.</li>' +
+          '<li>State an elasticity for each offer, and calculate how it changes volume.</li>' +
+          '<li>Compare total revenue, then apply capacity and incremental cost before recommending a price.</li>' +
+          '<li>Which assumption would most change the decision?</li>' +
+          '</ol>';
+        w4exercise.nodes = [box];
+      }
+      w4replace('in-class-exercise-the-pricing-sweet-spot-visual-1', [
+        ['business and tourist offers', 'flexible and restricted offers']
+      ]);
+      w4edit('in-class-exercise-the-pricing-sweet-spot-visual-1', root => {
+        const nodes = root.matches && root.matches('p') ? [root] : [];
+        if (root.querySelectorAll) root.querySelectorAll('p').forEach(el => nodes.push(el));
+        nodes.forEach(el => {
+          if ((el.textContent || '').includes('worked discount example')) {
+            el.textContent = 'An inelastic segment need not receive a discount merely because the model permits one. Check the result against the discount-and-revenue slide and Week 3’s breakeven test.';
+          }
+        });
+      });
+
+    } else console.warn('Week 4 presentation route has a missing frame; showing the complete deck in source order.');
   }
 
   // Present-only closing application exercises (Weeks 3, 8, 11, 12). Reading pages unchanged.
