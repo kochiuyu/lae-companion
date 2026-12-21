@@ -1869,6 +1869,182 @@
         });
       });
 
+
+      // First-time learner pass (Week 4, Present only). Reading page and Notes keep the full text.
+      // Every added phrase comes from the Week 4 reading page, Week 1, or the site glossary.
+      const w4L = id => core.find(item => item.id === id);
+      const w4svgText = (id, map) => {
+        const f = w4L(id);
+        if (!f) return;
+        f.nodes.forEach(n => {
+          if (!n.querySelectorAll) return;
+          n.querySelectorAll('svg text').forEach(t => {
+            const v = (t.textContent || '').trim();
+            if (Object.prototype.hasOwnProperty.call(map, v)) map[v](t);
+          });
+        });
+      };
+      const w4svgAddLine = (t, text, dy, size) => {
+        const c = t.cloneNode(false);
+        c.textContent = text;
+        c.setAttribute('y', String(parseFloat(t.getAttribute('y')) + dy));
+        if (size) { c.setAttribute('font-size', size); c.setAttribute('font-weight', '400'); }
+        t.parentNode.insertBefore(c, t.nextSibling);
+        return c;
+      };
+      const w4shrink = (id, maxH) => {
+        const f = w4L(id);
+        if (!f) return;
+        f.nodes.forEach(n => {
+          const svg = n.matches && n.matches('svg') ? n : (n.querySelector ? n.querySelector('svg') : null);
+          if (svg) svg.style.setProperty('max-height', maxH, 'important');
+        });
+      };
+      const w4words = (id, html) => {
+        const f = w4L(id);
+        if (!f || f.nodes.some(n => (n.textContent || '').trim().startsWith('In words:'))) return;
+        const p = document.createElement('p');
+        p.innerHTML = html;
+        const at = f.nodes.findIndex(n => n.matches && n.matches('p') && n.querySelector('.math.display'));
+        f.nodes.splice(at >= 0 ? at : 0, 0, p);
+      };
+
+      // Slide 4: ΔT is Week 1 notation ("time saved relative to the best alternative").
+      {
+        const f = w4L('link-back-to-week-3-and-week-1');
+        if (f) f.nodes.forEach(n => {
+          if (!n.querySelectorAll) return;
+          n.querySelectorAll('li').forEach(li => {
+            const txt = li.textContent || '';
+            if (!txt.includes('destroy') || txt.includes('time saved')) return;
+            const dt = li.querySelector('.math');
+            if (!dt) return;
+            dt.after(document.createTextNode(' (time saved relative to the best alternative)'));
+          });
+        });
+      }
+
+      // Slide 6: restore the reading page's "In words" line.
+      w4words('linear-demand-classroom-form',
+        'In words: expected quantity falls linearly as price rises; the intercept is model demand at a zero price, and the slope says how many units drop for each Hong Kong dollar of price increase.');
+
+      // Slide 8: show the revenue multiplication.
+      w4svgText('worked-illustration-airport-service-prices-visual-2', {
+        'Revenue': t => {
+          const x = parseFloat(t.getAttribute('x'));
+          t.textContent = x < 360 ? 'Revenue = 300 × 5,600' : 'Revenue = 500 × 4,000';
+        }
+      });
+
+      // Slide 9: UAM appears without expansion (glossary: urban air mobility).
+      w4replace('what-demand-modelling-is-and-is-not', [
+        ['NASA-sponsored UAM market work', 'NASA-sponsored UAM (urban air mobility) market work']
+      ]);
+
+      // Slide 11: restore the reading page's "In words" line.
+      w4words('managerial-demand-funnel',
+        'In words: start from relevant trips, keep only the share on your corridor, then keep only the share that chooses your mode — that product is <strong>potential</strong> passenger-trips. Served trips cannot exceed available capacity.');
+
+      // Slide 12: the capacity line sits below the fold (scroll hint). Shrink the diagram so it is visible.
+      w4shrink('worked-illustration-demand-vs-capacity-visual-2', 'calc(100dvh - 14rem - 4.5vw)');
+
+      // Slide 13: expand VOT (reading page: "value of time (VOT)").
+      w4html('generalized-cost-and-door-to-door-comparison', [
+        ['</span> converts time to money.', '</span> (value of time) converts time to money.']
+      ]);
+
+      // Slide 14: show the GC arithmetic (appendix table: 350 + 15(45) + 50; 800 + 15(12) + 80).
+      w4svgText('worked-illustration-taxi-vs-air-mobility-visual-2', {
+        'GC HK$1,075': t => { t.setAttribute('y', '180'); w4svgAddLine(t, '350 + 15 × 45 + 50', 22, '12'); },
+        'GC HK$1,060': t => { t.setAttribute('y', '180'); w4svgAddLine(t, '800 + 15 × 12 + 80', 22, '12'); }
+      });
+
+      // Slide 17: show where +10% and +40% come from (elasticity × 20% price cut).
+      w4svgText('worked-illustration-discount-and-revenue-visual-2', {
+        'Vol +10% → 110': t => { t.textContent = 'Vol +10% (0.5 × 20%) → 110'; },
+        'Vol +40% → 140': t => { t.textContent = 'Vol +40% (2.0 × 20%) → 140'; }
+      });
+
+      // Slide 18: restore the reading page's "In words" line for the revenue sum; it belongs just above the formula.
+      {
+        const f = w4L('heterogeneity-and-differentiated-products');
+        if (f && !f.nodes.some(n => (n.textContent || '').trim().startsWith('In words:'))) {
+          const p = document.createElement('p');
+          p.innerHTML = 'In words: total revenue is the sum across products of each product’s price times the quantity that product attracts at that price.';
+          const at = f.nodes.findIndex(n => n.matches && n.matches('p') && n.querySelector('.math.display'));
+          if (at >= 0) f.nodes.splice(at, 0, p); else f.nodes.push(p);
+        }
+      }
+
+      // Slide 19: show the uniform-fare revenue multiplication.
+      w4svgText('worked-illustration-uniform-vs-two-products-visual-2', {
+        'Revenue': t => { t.textContent = 'Revenue = 500 × (4,000 + 2,000)'; }
+      });
+
+      // Slide 20: expand EASA on first use (glossary: European Union Aviation Safety Agency).
+      w4replace('public-acceptance-as-scenarios-airmour-lens', [
+        ['EASA societal-acceptance work', 'EASA (European Union Aviation Safety Agency) societal-acceptance work']
+      ]);
+
+      // Slide 21: restore the reading page's "In words" line.
+      w4words('transparent-acceptance-adjustment',
+        'In words: take a base demand figure and multiply by an explicit acceptance factor you chose for the scenario — then defend that factor.');
+
+      // Slide 22: the worked numbers sit below the fold (scroll hint). Show them inside the diagram and drop the hidden line.
+      w4svgText('transparent-acceptance-adjustment-visual-2', {
+        'e.g. factor 0.9 · defend it': t => { t.textContent = 'e.g. factor 0.9 · defend it'; w4svgAddLine(t, '4,200 × 0.9 = 3,780/day', 0, '11'); },
+        'e.g. factor 0.6 · defend it': t => { t.textContent = 'e.g. factor 0.6 · defend it'; w4svgAddLine(t, '4,200 × 0.6 = 2,520/day', 0, '11'); }
+      });
+      {
+        const f = w4L('transparent-acceptance-adjustment-visual-2');
+        if (f) {
+          f.nodes.forEach(n => {
+            if (!n.querySelectorAll) return;
+            n.querySelectorAll('svg text').forEach(t => {
+              if (/^4,200 × 0\.[96] =/.test((t.textContent || '').trim())) t.setAttribute('y', '226');
+            });
+          });
+          f.nodes = f.nodes.filter(n => !(n.matches && n.matches('p.lae-slide-context') && (n.textContent || '').startsWith('Base 4,200/day')));
+        }
+      }
+
+      // Slide 25: show the arithmetic behind served trips, revenue, margin, and the HK$600 fare check.
+      {
+        const f = w4L('worked-illustration-weekly-capacity-shock-visual-1');
+        if (f) f.nodes.forEach(n => {
+          if (!n.querySelectorAll) return;
+          n.querySelectorAll('tr').forEach(tr => {
+            const cells = [...tr.children];
+            if (cells.length !== 3) return;
+            const label = (cells[0].textContent || '').trim();
+            if (label === 'Served trips') {
+              cells[2].textContent = '100 × (1 − 30%) = 70';
+            } else if (label === 'Revenue') {
+              cells[1].textContent = '100 × 500 = HK$50,000';
+              cells[2].textContent = '70 × 500 = HK$35,000';
+            } else if (label === 'Margin before variable cost') {
+              cells[1].innerHTML = '50,000 − 40,000 = <strong>HK$10,000</strong>';
+              cells[2].innerHTML = '35,000 − 40,000 = <strong>−HK$5,000</strong>';
+            }
+          });
+          (n.matches && n.matches('p') ? [n] : [...n.querySelectorAll('p')]).forEach(p => {
+            const t = p.textContent || '';
+            if (t.includes('yields HK$42,000') && !t.includes('70 × 600')) {
+              p.innerHTML = p.innerHTML.replace('yields HK$42,000', 'yields 70 × 600 = HK$42,000');
+            }
+          });
+        });
+      }
+
+      // Slide 27: GBA is not expanded anywhere in the Week 4 deck (Week 1 / glossary: Greater Bay Area).
+      w4replace('hong-kong-and-the-gba-demand-hypotheses', [
+        ['Hypotheses for analysis, not universal conclusions:', 'GBA = Greater Bay Area. Hypotheses for analysis, not universal conclusions:']
+      ]);
+
+      // Slide 29: the appendix table spells out OD as origin–destination.
+      w4svgText('one-page-tool-map-from-trips-to-cash-visual-2', {
+        '2 · OD / corridor': t => { t.textContent = '2 · OD (origin–destination) / corridor'; }
+      });
     } else console.warn('Week 4 presentation route has a missing frame; showing the complete deck in source order.');
   }
 
