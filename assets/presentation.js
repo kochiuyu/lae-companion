@@ -684,6 +684,24 @@
           ])); }
       }
 
+      // Present-only: classroom assumptions for the Week 1 closing exercise (slide 18). Setup only; no worked answers.
+      {
+        const f = core.find(item => item.id === 'in-class-exercise-map-the-money');
+        const box = f && f.nodes.find(n => n.matches && n.matches('.lae-talking-points'));
+        if (box && !box.querySelector('.lae-exercise-assumptions')) {
+          const a = document.createElement('div');
+          a.className = 'lae-exercise-assumptions';
+          a.style.cssText = 'display:grid;grid-template-columns:auto 1fr;gap:.25em .9em;align-items:baseline;margin:.2em 0 .6em;padding:.5em .9em;border:1px solid #ddd3e8;border-left:.35em solid #c5a572;border-radius:.45rem;background:#faf9fc;font-size:.82em;line-height:1.35;';
+          a.innerHTML =
+            '<strong style="grid-column:1 / -1;color:#4b2675;">Classroom assumptions</strong>' +
+            '<strong>Existing trip</strong><span>HK$150 fare, 60 min door-to-door.</span>' +
+            '<strong>Air link</strong><span>30 min door-to-door. VOT = HK$5 per minute.</span>' +
+            '<strong>Operations</strong><span>4 seats, 10 flights per day, fixed cost HK$6,000 per day, variable cost HK$100 per flight. Test 80% vs 50% load factor.</span>';
+          const table = box.querySelector('table');
+          if (table) table.before(a); else box.append(a);
+        }
+      }
+
       const appendix = frames.filter(frame => !coreSet.has(frame.id));
       if (mapMoneyAppendix) appendix.unshift(mapMoneyAppendix);
       appendix.forEach(frame => { frame.appendix = true; });
