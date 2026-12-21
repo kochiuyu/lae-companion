@@ -3070,6 +3070,215 @@
     ], 'Pull the thread:');
   }
 
+  if (week?.[1] === '10') {
+    // First-time learner pass (Week 10, Present only). Reading page and Notes keep the full text.
+    // Every added phrase comes from the Week 10 reading page, earlier weeks, or the site glossary.
+    const w0find = id => frames.find(item => item.id === id);
+    const w0each = (id, fn) => {
+      const f = w0find(id);
+      if (!f) return;
+      f.nodes.forEach(n => fn(n, f));
+    };
+    const w0walk = (root, fn) => {
+      const walk = node => {
+        if (node.nodeType === Node.TEXT_NODE) { fn(node); return; }
+        [...node.childNodes].forEach(walk);
+      };
+      walk(root);
+    };
+    const w0els = (root, sel) => [...(root.matches && root.matches(sel) ? [root] : []), ...(root.querySelectorAll ? root.querySelectorAll(sel) : [])];
+    const w0svg = (id, map) => w0each(id, n => {
+      w0els(n, 'svg text').forEach(t => {
+        const v = (t.textContent || '').trim();
+        if (Object.prototype.hasOwnProperty.call(map, v)) map[v](t);
+      });
+    });
+    const w0note = (id, html) => {
+      const f = w0find(id);
+      if (!f) return;
+      const p = document.createElement('p');
+      p.className = 'w10-note';
+      p.innerHTML = html;
+      p.style.marginTop = '0.8em';
+      f.nodes.push(p);
+    };
+    const w0list = (items, tag) => {
+      const ul = document.createElement(tag || 'ul');
+      items.forEach(html => { const li = document.createElement('li'); li.innerHTML = html; ul.appendChild(li); });
+      return ul;
+    };
+    // Turn a paragraph into bullets (optionally after a lead line).
+    const w0bullets = (id, startsWith, items, lead) => w0each(id, root => {
+      w0els(root, 'p').forEach(p => {
+        if (!(p.textContent || '').trim().startsWith(startsWith)) return;
+        const ul = w0list(items);
+        if (lead) { const lp = document.createElement('p'); lp.innerHTML = lead; lp.style.marginBottom = '0.3em'; p.replaceChildren(lp, ul); }
+        else p.replaceChildren(ul);
+        p.style.margin = '0';
+      });
+    });
+    // Turn one list item's trailing prose into sub-bullets, keeping its leading <strong> label.
+    const w0sub = (id, startsWith, label, items) => w0each(id, root => {
+      w0els(root, 'li').forEach(li => {
+        if (!(li.textContent || '').trim().startsWith(startsWith)) return;
+        if (li.querySelector('ul')) return;
+        li.replaceChildren();
+        const s = document.createElement('strong');
+        s.textContent = label;
+        li.append(s, w0list(items));
+      });
+    });
+
+    // Slide 3: opening paragraph, first bullet, link-back and connecting idea become scannable bullets.
+    w0bullets('can-an-lae-service-be-sustainable-and-viable', 'Imagine a proposed', [
+      'Imagine a proposed electric-aircraft corridor near a dense urban community.',
+      'The service may reduce travel time or improve delivery and public-service performance.',
+      'Electricity use, vehicle manufacturing, noise, visual effects, data collection, and infrastructure still create impacts.'
+    ]);
+    w0sub('can-an-lae-service-be-sustainable-and-viable', '“Electric” does not', '“Electric” does not automatically mean zero-emission, quiet, private, equitable, or publicly accepted.', [
+      'The binding constraint for a project may be noise, privacy, greenhouse-gas emissions, energy demand, or unequal distribution of benefits — often more than one at once.',
+      'Week 9 asked who gains and who bears costs; this week builds the measurement tools.'
+    ]);
+    w0sub('can-an-lae-service-be-sustainable-and-viable', 'Link back to Weeks 6', 'Link back to Weeks 6–9.', [
+      'Week 6 availability payments and Week 8 public-service priority already encode who pays for non-commercial missions.',
+      'Week 9 hedonic and distribution tables ask who bears noise and who gains access.',
+      'Week 10 turns those questions into operational metrics: marginal external cost screens, privacy-control cost, Scope 2 / LCA boundaries, and KPIs with owners and corrective action.'
+    ]);
+    w0sub('can-an-lae-service-be-sustainable-and-viable', 'Connecting idea.', 'Connecting idea.', [
+      'A business case that shows positive contribution (Week 9 funnel) can still fail social licence if noise, privacy, or equity leftovers are left unmanaged.',
+      'Sustainability is a set of constraints and a measurement discipline — not a marketing label for electric propulsion.'
+    ]);
+
+    // Slide 9: show the five-year arithmetic and the saving (as on the Slide 10 diagram).
+    w0note('worked-illustration-quieter-technology-visual-1', 'Steps: without upgrade 5 × HK$1.5M = <strong>HK$7.5M</strong>; with upgrade HK$3M + 5 × HK$0.3M = <strong>HK$4.5M</strong>. Five-year saving = HK$7.5M − HK$4.5M = <strong>HK$3M</strong>.');
+
+    // Slide 10: CF is the cash flow named on Slide 9.
+    w0svg('worked-illustration-quieter-technology-visual-2', {
+      'Put quieter-tech in the CF path (or as a capacity cut) — then discount': t => { t.textContent = 'Put quieter-tech in the cash-flow path (or as a capacity cut) — then discount'; }
+    });
+
+    // Slide 13: show the processing multiplication and the annual sum.
+    w0note('two-privacy-designs-visual-1', 'Steps: processing 50,000 × HK$4 = HK$200k; 50,000 × HK$8 = HK$400k. Annual cost = processing + fixed: HK$200k + HK$600k = <strong>HK$800k</strong>; HK$400k + HK$1M = <strong>HK$1.4M</strong> (A = 0).');
+
+    // Slide 14: FOV is field of view (Slide 11: "Minimize field of view…").
+    w0svg('two-privacy-designs-visual-2', {
+      'FOV · retention · identifiers': t => { t.textContent = 'Field of view · retention · identifiers'; }
+    });
+
+    // Slide 17: "on page" is a reading-page reference; the classroom example is on Slides 15–16.
+    w0svg('carbon-cost-scenarios-appraisal-aid-not-a-claimed-cad-tax-visual-3', {
+      'Classroom example on page': t => { t.textContent = 'Classroom example on Slides 15–16'; }
+    });
+
+    // Slide 19: MRO = maintenance, repair, and overhaul (glossary).
+    w0svg('ghg-inventory-and-life-cycle-assessment-visual-1', {
+      '(aircraft, batteries, infra, MRO…)': t => { t.textContent = '(aircraft, batteries, infra, maintenance…)'; }
+    });
+
+    // Slide 22: show the multiplications behind the two results.
+    w0note('two-grid-factors-visual-1', 'Steps: e<sub>op</sub> = E<sub>kWh</sub> × f<sub>grid</sub>: 50 × 0.8 = <strong>40 kg CO₂e/operation</strong>; 50 × 0.2 = <strong>10 kg CO₂e/operation</strong>.');
+
+    // Slide 25: show the additions behind the totals.
+    w0note('two-electricity-mixes-visual-1', 'Steps: total = electricity + allocated embodied: 40 + 12 = <strong>52 kg CO₂e/operation</strong>; 10 + 12 = <strong>22 kg CO₂e/operation</strong>.');
+
+    // Slide 28: short labels expanded from Slide 27 ("Infrastructure maintenance, surveying…")
+    // and Week 1 ("Cargo / logistics").
+    w0svg('public-acceptance-by-use-case-visual-1', {
+      'Infra / survey': t => { t.textContent = 'Infrastructure / survey'; },
+      'Cargo / logistic': t => { t.textContent = 'Cargo / logistics'; }
+    });
+
+    // Slide 31: show the net and opportunity-cost arithmetic.
+    w0note('twenty-priority-slots-visual-1', 'Steps: net with priority slots = HK$32,000 − HK$2,000 = <strong>HK$30,000/day</strong>. Opportunity cost vs all-commercial = HK$40,000 − HK$30,000 = <strong>HK$10,000/day</strong>.');
+
+    // Slide 33: "Opp. cost" abbreviated.
+    w0svg('what-the-commitment-does-not-show-visual-1', {
+      'Opp. cost ~HK$10k/day': t => { t.textContent = 'Opportunity cost ~HK$10k/day'; }
+    });
+
+    // Slide 37: pax-km = passenger-km (Slide 34 table: "kg CO₂e / passenger-km").
+    w0svg('mitigation-scorecard-visual-2', {
+      'pax-km · LCA': t => { t.textContent = 'passenger-km · LCA'; }
+    });
+
+    // Slide 39: short labels expanded from the tool-map caption and Slide 38 table;
+    // the diagram title sits 1.1 px above the outer box, so move it down.
+    w0svg('one-page-tool-map-from-externality-to-kpi-visual-2', {
+      'From externality to KPI': t => t.setAttribute('y', '31'),
+      '5 · Grid f': t => { t.textContent = '5 · Grid factor'; },
+      '7 · Accept': t => { t.textContent = '7 · Acceptance'; },
+      '8 · Public $': t => { t.textContent = '8 · Public service'; },
+      'Funded PS': t => { t.textContent = 'Funded commitment'; },
+      'Owner + fix': t => { t.textContent = 'Owner + action'; }
+    });
+
+    // Slide 40: the opening chain of short sentences becomes bullets.
+    w0bullets('putting-week-10-together', 'Pull the thread', [
+      'Measure externalities.',
+      'Design for privacy.',
+      'Treat carbon as an appraisal dial.',
+      'Keep GHG and LCA boundaries distinct.',
+      'Separate acceptance from licence.',
+      'Fund equity commitments.',
+      'Set KPIs with owners.',
+      'Electric alone is not sufficient.'
+    ], 'Pull the thread:');
+    // Slide 40: each of the two closing bullets holds two points; split them.
+    const w10splitAt = (li, start) => {
+      const walker = document.createTreeWalker(li, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        const i = node.nodeValue.indexOf(start);
+        if (i < 0) continue;
+        const tail = node.splitText(i);
+        const li2 = document.createElement('li');
+        let cur = tail;
+        while (cur) { const nx = cur.nextSibling; li2.appendChild(cur); cur = nx; }
+        let up = tail.parentNode;
+        while (up && up !== li) {
+          let sib = up.nextSibling;
+          while (sib) { const nx = sib.nextSibling; li2.appendChild(sib); sib = nx; }
+          up = up.parentNode;
+        }
+        li.after(li2);
+        node.nodeValue = node.nodeValue.replace(/\s+$/, '');
+        li2.normalize();
+        const first = li2.firstChild;
+        if (first && first.nodeType === Node.TEXT_NODE) first.nodeValue = first.nodeValue.replace(/^\s+/, '');
+        return true;
+      }
+      return false;
+    };
+    w0each('putting-week-10-together', root => {
+      w0els(root, 'li').forEach(li => {
+        if (li.dataset.w10split) return;
+        const t = (li.textContent || '').trim();
+        if (t.startsWith('Address externalities with a mix') && t.includes('Privacy needs lawful purpose')) {
+          li.dataset.w10split = '1';
+          w10splitAt(li, 'Privacy needs lawful purpose');
+        } else if (t.startsWith('Corporate GHG scopes and LCA') && t.includes('Acceptance varies by use case')) {
+          li.dataset.w10split = '1';
+          w10splitAt(li, 'Acceptance varies by use case');
+        }
+      });
+    });
+
+    // Slide 35: reading-page wording "The slide scenario" becomes a slide label (user-approved).
+    w0each('in-class-exercise-sustainability-agreement', root => {
+      w0walk(root, node => {
+        if (node.nodeValue.includes('The slide scenario is a')) {
+          node.nodeValue = node.nodeValue.replace('The slide scenario is a', 'Scenario: a');
+        }
+      });
+    });
+
+    // Slide 37: spell out ESG (Week 9: "ESG (environmental, social and governance) reporting").
+    w0svg('mitigation-scorecard-visual-2', {
+      'No universal LAE ESG score — name boundary and owner': t => { t.textContent = 'No universal LAE environmental, social and governance (ESG) score — name boundary and owner'; }
+    });
+
+  }
+
   // Present-only closing application exercises (Weeks 3, 8, 11, 12). Reading pages unchanged.
   // Setup only: students do the work; no worked answers on the slide.
   const closingExercises = {
