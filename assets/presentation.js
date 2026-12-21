@@ -2726,6 +2726,186 @@
     });
   }
 
+  if (week?.[1] === '8') {
+    // First-time learner pass (Week 8, Present only). Reading page and Notes keep the full text.
+    // Every added phrase comes from the Week 8 reading page, earlier weeks, or the site glossary.
+    const w8find = id => frames.find(item => item.id === id);
+    const w8each = (id, fn) => {
+      const f = w8find(id);
+      if (!f) return;
+      f.nodes.forEach(n => fn(n, f));
+    };
+    const w8walk = (root, fn) => {
+      const walk = node => {
+        if (node.nodeType === Node.TEXT_NODE) { fn(node); return; }
+        [...node.childNodes].forEach(walk);
+      };
+      walk(root);
+    };
+    const w8replace = (id, pairs) => w8each(id, root => w8walk(root, node => {
+      let v = node.nodeValue;
+      pairs.forEach(([a, b]) => { if (v.includes(a)) v = v.split(a).join(b); });
+      node.nodeValue = v;
+    }));
+    const w8els = (root, sel) => [...(root.matches && root.matches(sel) ? [root] : []), ...(root.querySelectorAll ? root.querySelectorAll(sel) : [])];
+    const w8svg = (id, map) => w8each(id, n => {
+      w8els(n, 'svg text').forEach(t => {
+        const v = (t.textContent || '').trim();
+        if (Object.prototype.hasOwnProperty.call(map, v)) map[v](t);
+      });
+    });
+    const w8lines = (t, lines, size) => {
+      const ns = 'http://www.w3.org/2000/svg';
+      t.textContent = '';
+      if (size) t.setAttribute('font-size', String(size));
+      lines.forEach(([txt, dy]) => {
+        const sp = document.createElementNS(ns, 'tspan');
+        sp.setAttribute('x', t.getAttribute('x'));
+        sp.setAttribute('dy', dy);
+        sp.textContent = txt;
+        t.appendChild(sp);
+      });
+    };
+    // Turn a prose paragraph into bullets, splitting at sentence ends that are followed by a capital letter.
+    const w8bullets = (id, startsWith, items) => w8each(id, root => {
+      w8els(root, 'p').forEach(p => {
+        if (!(p.textContent || '').trim().startsWith(startsWith)) return;
+        const ul = document.createElement('ul');
+        ul.className = 'w8-bullets';
+        items.forEach(html => { const li = document.createElement('li'); li.innerHTML = html; ul.appendChild(li); });
+        p.replaceChildren(ul);
+        p.style.margin = '0';
+      });
+    });
+    // A short clarifying line added after a table (or at the end of the slide body).
+    const w8note = (id, html, cls) => {
+      const f = w8find(id);
+      if (!f) return;
+      const p = document.createElement('p');
+      p.className = cls || 'w8-note';
+      p.innerHTML = html;
+      p.style.marginTop = '0.8em';
+      f.nodes.push(p);
+    };
+
+    // Slide 3: long second bullet split into the question and the three rule trade-offs.
+    w8each('the-800-am-capacity-conflict', root => {
+      w8els(root, 'li').forEach(li => {
+        const txt = (li.textContent || '').trim();
+        if (!txt.startsWith('Should priority depend on')) return;
+        li.innerHTML = 'Should priority depend on arrival time, reservation, social value, price, or a predefined public-service rule? Every rule solves one problem and creates another:' +
+          '<ul><li>Queues favour early requesters.</li><li>Prices favour high willingness to pay.</li>' +
+          '<li>Priority rules protect designated missions but need clear triggers.</li></ul>';
+      });
+    });
+
+    // Slide 4: one paragraph becomes three link-back bullets.
+    w8bullets('link-back-to-weeks-57', 'Week 5 treated scarce', [
+      'Week 5 treated scarce <strong>site</strong> slots.',
+      'Week 7 showed that advanced operations need Cap. <strong>448G</strong> permission and that Sandbox evidence is not a commercial franchise.',
+      'Week 8 treats scarce <strong>airspace</strong> access as a related allocation problem: even with permission and a pad, the corridor–time pair may still bind.'
+    ]);
+
+    // Slide 5: opening prose paragraph becomes four bullets.
+    w8bullets('the-airspace-bottleneck', 'Airspace capacity is', [
+      'Airspace capacity is <strong>not</strong> simply a fixed number of drones per minute.',
+      'Safe capacity depends on route geometry, separation, aircraft performance, surveillance, communications, weather, contingency routes, human oversight, and interactions with other airspace users.',
+      'Vertiport capacity, charging, passenger processing, and available stands may bind <strong>before</strong> the corridor itself.',
+      'Demand above reliable capacity creates delay, displacement, cancellation, or the need for another route or time.'
+    ]);
+
+    // Slide 13: the "200" is the total delay value from the table on Slide 14; show the sum.
+    w8each('worked-delay-screen', root => {
+      w8els(root, 'p').forEach(p => {
+        if (!/External delay cost/.test(p.textContent || '')) return;
+        if (p.querySelector('.w8-delay-sum')) return;
+        const span = document.createElement('span');
+        span.className = 'w8-delay-sum';
+        span.innerHTML = '<br>HK$200/min = HK$100 + HK$60 + HK$40 per minute across the three delayed flights (table on Slide 14).';
+        p.appendChild(span);
+      });
+    });
+
+    // Slide 17: FCFS expanded (table on Slide 18: first-come-first-served); reading-page §2 is Slide 8.
+    w8svg('mechanism-design-and-slot-allocation-visual-1', {
+      'Schedule · rotation · FCFS': t => { t.textContent = 'Schedule · rotation · first-come-first-served (FCFS)'; t.setAttribute('font-size', '11'); },
+      'No linked slot → reject / reschedule — not an unsafe flight. Diagnose the bind first (Week 8 §2).': t => {
+        t.textContent = 'No linked slot → reject / reschedule — not an unsafe flight. Diagnose the bind first (Slide 8).';
+      }
+    });
+
+    // Slide 20: OPEX expanded (Week 3 / glossary: operating expenditure).
+    w8replace('what-a-bidder-can-afford', [['total company revenue and OPEX.', 'total company revenue and OPEX (operating expenditure).']]);
+
+    // Slide 21: the activity paragraph becomes scannable steps; the worked-answer ledger is hidden.
+    w8each('what-a-bidder-can-afford-activity-1', (root, f) => {
+      w8els(root, 'p').forEach(p => {
+        if (!(p.textContent || '').trim().startsWith('Slide exercise')) return;
+        if (p.dataset.w8done) return;
+        p.dataset.w8done = '1';
+        const ledgerStart = [...p.childNodes].find(n => /Exercise ledger/.test(n.textContent || ''));
+        const lead = document.createElement('p');
+        lead.innerHTML = '<strong>Slide exercise — allocating a scarce slot:</strong> disruption reduces three planned corridors to one available commercial slot.';
+        const ul = document.createElement('ul');
+        [
+          'Work in four roles: commercial operator, public-service customer, airspace manager, and community.',
+          'Calculate each operator’s maximum affordable payment.',
+          'Choose an allocation rule and its objective; apply any predefined public-service priority.',
+          'Decide what happens to cancelled or displaced flights.',
+          'Assess efficiency, fairness, competition, and daily breakeven.',
+          'Class format: 15 minutes plus 5 minutes of discussion.'
+        ].forEach(h => { const li = document.createElement('li'); li.textContent = h; ul.appendChild(li); });
+        // Hide the worked-answer ledger (cargo HK$300, passenger HK$1,000) so students work it out first;
+        // the worked ledger stays on Slide 23 and on the reading page.
+        p.replaceWith(lead, ul);
+        const i = f.nodes.indexOf(p);
+        if (i >= 0) f.nodes.splice(i, 1, lead, ul);
+      });
+    });
+
+    // Slide 22: show the subtraction behind each maximum affordable payment.
+    w8note('what-a-bidder-can-afford-visual-1', 'Operator A: HK$2,000 − HK$1,200 − HK$300 = <strong>HK$500</strong>. Operator B: HK$2,000 − HK$600 − HK$300 = <strong>HK$1,100</strong>.');
+
+    // Slide 23: ledger arithmetic sits 0.7 px below its box; lift it. Ledger labels name the exercise.
+    w8svg('what-a-bidder-can-afford-visual-2', {
+      '800 − 400 − 100': t => t.setAttribute('y', '276'),
+      '2,000 − 600 − 400': t => t.setAttribute('y', '276'),
+      'Ledger · cargo': t => { t.textContent = 'Exercise ledger · cargo'; },
+      'Ledger · passenger': t => { t.textContent = 'Exercise ledger · passenger'; }
+    });
+
+    // Slide 24: opening prose becomes three bullets.
+    w8bullets('network-effects-and-shared-information', 'A network effect exists', [
+      'A <strong>network effect</strong> exists when participation by additional compatible users increases the value of the network to existing users.',
+      'Common interfaces and timely information may improve route planning, conflict detection, situational awareness, and coordination.',
+      'More participants can also increase congestion, cybersecurity exposure, monitoring needs, and system complexity.'
+    ]);
+
+    // Slide 26: opening prose becomes bullets; drop the instruction-style "do not write" phrasing on the slide.
+    w8bullets('digital-coordination-and-interoperability', 'Week 7 introduced U-space', [
+      'Week 7 introduced <strong>U-space</strong> (EU framework) and <strong>UTM</strong> as broader traffic-management labels.',
+      '<strong>U-space is not Hong Kong law</strong> (Glossary · U-space).',
+      'Hong Kong’s traffic-management system remains a technical study / development topic on official pages.',
+      'Sandbox X UTM demonstration modules are selected batches on Key numbers, not a published city-wide capacity.'
+    ]);
+
+    // Slide 29: show the daily and monthly steps (1,000 operations/day, 30 operating days/month, Slide 28).
+    w8note('what-to-count-visual-1', 'Steps, at 1,000 operations/day and 30 operating days/month: less-integrated HK$30 × 1,000 = HK$30,000/day; × 30 = <strong>HK$900,000</strong>/month. Interoperable HK$12,000 + HK$3 × 1,000 = HK$15,000/day; × 30 = <strong>HK$450,000</strong>/month.');
+
+    // Slide 30: UAS expanded (glossary: Unmanned Aircraft System); "(absolute facts)" is internal wording.
+    w8replace('spectrum-and-cross-boundary-access-absolute-facts', [['available for UAS under', 'available for UAS (unmanned aircraft systems) under']]);
+
+    // Slide 35: show how each present value is discounted at the 10% rate from Slide 34.
+    w8note('reading-the-roadmap-npv-visual-1', 'Present value = net cash flow ÷ (1 + 10%)<sup>year</sup>: HK$10M ÷ 1.10 ≈ HK$9.1M; HK$40M ÷ 1.10<sup>2</sup> ≈ HK$33.1M; HK$50M ÷ 1.10<sup>3</sup> ≈ HK$37.6M. Roadmap NPV ≈ HK$79.7M − HK$50M ≈ <strong>HK$29.7M</strong>.');
+
+    // Slide 38: diagram title sits 1.1 px above the outer box; move it down. Short labels expanded.
+    w8svg('one-page-tool-map-from-bottleneck-to-roadmap-visual-2', {
+      'From bottleneck to roadmap': t => t.setAttribute('y', '31'),
+      '7 · Interop': t => { t.textContent = '7 · Interoperability'; t.setAttribute('font-size', '9'); },
+      '3 · Peak charge': t => { t.textContent = '3 · Peak-charge screen'; t.setAttribute('font-size', '9'); }
+    });
+  }
+
   // Present-only closing application exercises (Weeks 3, 8, 11, 12). Reading pages unchanged.
   // Setup only: students do the work; no worked answers on the slide.
   const closingExercises = {
@@ -2752,7 +2932,8 @@
         '<li>Work out each operator’s maximum affordable slot payment, and say what happens to displaced flights.</li>' +
         '<li>Would shared, interoperable coordination cut daily coordination cost?</li>' +
         '<li>Place the next expansion on the three-stage roadmap and name its gate.</li>' +
-        '</ul>'
+        '</ul>' +
+        '<p>Starting figures (classroom): delay as on Slides 13–15; operator payments as on Slide 22; coordination cost as on Slide 29.</p>'
     },
     '11': {
       id: 'week-11-closing-exercise',
