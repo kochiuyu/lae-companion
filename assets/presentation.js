@@ -2338,6 +2338,187 @@
     }
   }
 
+  if (week?.[1] === '6') {
+    // First-time learner pass (Week 6, Present only). Reading page and Notes keep the full text.
+    // Every added phrase comes from the Week 6 reading page, earlier weeks, or the site glossary.
+    // Week 6 keeps its full deck in source order (no appendix route).
+    const w6find = id => frames.find(item => item.id === id);
+    const w6each = (id, fn) => {
+      const f = w6find(id);
+      if (!f) return;
+      f.nodes.forEach(n => fn(n, f));
+    };
+    const w6replace = (id, pairs) => w6each(id, root => {
+      const walk = node => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          let v = node.nodeValue;
+          pairs.forEach(([a, b]) => { if (v.includes(a)) v = v.split(a).join(b); });
+          node.nodeValue = v;
+          return;
+        }
+        [...node.childNodes].forEach(walk);
+      };
+      walk(root);
+    });
+    const w6svg = (id, map) => w6each(id, n => {
+      if (!n.querySelectorAll) return;
+      const texts = [...(n.matches && n.matches('svg text') ? [n] : []), ...n.querySelectorAll('svg text')];
+      texts.forEach(t => {
+        const v = (t.textContent || '').trim();
+        if (Object.prototype.hasOwnProperty.call(map, v)) map[v](t);
+      });
+    });
+    const w6cells = (id, fn) => w6each(id, n => {
+      if (!n.querySelectorAll) return;
+      const rows = [...(n.matches && n.matches('tr') ? [n] : []), ...n.querySelectorAll('tr')];
+      rows.forEach(tr => fn([...tr.children], tr));
+    });
+    const w6lines = (t, lines, size) => {
+      // Replace an SVG text with stacked <tspan> lines, keeping it centred on its x.
+      const ns = 'http://www.w3.org/2000/svg';
+      t.textContent = '';
+      if (size) t.setAttribute('font-size', String(size));
+      lines.forEach(([txt, dy]) => {
+        const sp = document.createElementNS(ns, 'tspan');
+        sp.setAttribute('x', t.getAttribute('x'));
+        sp.setAttribute('dy', dy);
+        sp.textContent = txt;
+        t.appendChild(sp);
+      });
+    };
+
+    // Slide 4: CAPEX / OPEX first used in Week 6 here (Week 3 wording).
+    w6replace('link-back-to-weeks-35', [['separated CAPEX, fixed OPEX, and variable cost', 'separated CAPEX (capital expenditure, money spent up front on assets), fixed OPEX (operating expenditure, money spent to keep running), and variable cost']]);
+
+    // Slide 10: show the subtraction behind economic profit (revenue HK$1M, slide 9).
+    w6cells('worked-illustration-three-archetypes-visual-1', cells => {
+      if (cells.length !== 4 || (cells[0].textContent || '').trim() !== 'Economic profit') return;
+      cells[1].innerHTML = '1M − 200k − 333k − 0 = <strong>HK$467k</strong>';
+      cells[2].innerHTML = '1M − 100k − 0 − 800k = <strong>HK$100k</strong>';
+      cells[3].innerHTML = '1M − 150k − 33k − 700k = <strong>HK$117k</strong>';
+    });
+
+    // Slide 15: p is not defined in the symbol list ("usage revenue is price times quantity").
+    w6each('usage-vs-availability-payments', n => {
+      const lists = [...(n.matches && n.matches('ul') ? [n] : []), ...(n.querySelectorAll ? n.querySelectorAll('ul') : [])];
+      lists.forEach(ul => {
+        const first = ul.querySelector('li');
+        if (first && /^A\s*—\s*availability payment/.test((first.textContent || '').trim()) && !ul.querySelector('.w6-p-def')) {
+          const li = document.createElement('li');
+          li.className = 'w6-p-def';
+          li.innerHTML = '<em>p</em> — price';
+          ul.insertBefore(li, first);
+        }
+      });
+    });
+
+    // Slide 17: SPV (reading page caption: special-purpose vehicle).
+    w6svg('usage-vs-availability-payments-visual-1', {
+      'Operator / SPV bears': t => { t.textContent = 'Operator / SPV (special-purpose vehicle) bears'; t.setAttribute('font-size', '11'); }
+    });
+
+    // Slide 19: show revenue and result arithmetic.
+    w6cells('worked-illustration-payment-design-and-risk-visual-1', cells => {
+      if (cells.length !== 3) return;
+      const label = (cells[0].textContent || '').trim();
+      if (label === 'Revenue') {
+        cells[1].textContent = '300 × 1,000 = HK$300k';
+        cells[2].textContent = '650k + 300 × 200 = 650k + 60k = HK$710k';
+      } else if (label === 'Operating result') {
+        cells[1].innerHTML = '300k − 560k = <strong>Loss HK$260k</strong>';
+        cells[2].innerHTML = '710k − 560k = <strong>Profit HK$150k</strong> (before deductions)';
+      }
+    });
+
+    // Slide 20: F and VC abbreviations.
+    w6svg('worked-illustration-payment-design-and-risk-visual-2', {
+      'F=500k · VC=200/mission · 300 missions (classroom)': t => { t.textContent = 'Fixed cost 500k · variable cost 200/mission · 300 missions (classroom)'; }
+    });
+
+    // Slide 22: NPV (Week 1: net present value).
+    w6replace('decision-tree-screen', [['Ordinary NPV can', 'Ordinary NPV (net present value) can']]);
+
+    // Slide 23: show where the net payoffs come from (HK$100M if favourable, otherwise zero; HK$50M commitment; HK$5M to wait).
+    w6cells('worked-illustration-value-of-staging-visual-1', cells => {
+      if (cells.length !== 3) return;
+      const label = (cells[0].textContent || '').trim();
+      if (label === 'Favourable net') {
+        cells[1].textContent = '100M − 50M = HK$50M';
+        cells[2].textContent = 'Invest later → 100M − 50M − 5M = HK$45M';
+      } else if (label === 'Unfavourable net') {
+        cells[1].textContent = '0 − 50M = −HK$50M';
+        cells[2].textContent = 'Do not invest → −HK$5M';
+      }
+    });
+
+    // Slide 24: show the expected-value arithmetic from the slide 23 table.
+    w6svg('worked-illustration-value-of-staging-visual-2', {
+      '+50 / −50 · each 50%': t => { t.textContent = '0.5 × 50M + 0.5 × (−50M) = 0'; },
+      'Decide after information': t => { t.textContent = '0.5 × 45M + 0.5 × (−5M) = 20M'; }
+    });
+
+    // Slide 27: show the fixed-cost division (HK$40,000/day, slide 26) and the ~44% drop.
+    w6cells('facility-cost-per-movement-visual-1', cells => {
+      if (cells.length !== 3) return;
+      const label = (cells[0].textContent || '').trim();
+      if (label === 'Fixed per movement') {
+        cells[1].textContent = '40,000 / 50 = HK$800';
+        cells[2].textContent = '40,000 / 100 = HK$400';
+      }
+    });
+    w6replace('facility-cost-per-movement-visual-1', [['(~44% lower)', '((900 − 500) / 900 ≈ 44% lower)']]);
+
+    // Slide 28: same division on the diagram.
+    w6svg('facility-cost-per-movement-visual-2', {
+      'Fixed HK$800 + var HK$100': t => { t.textContent = 'Fixed 40,000 / 50 = HK$800 + var HK$100'; },
+      'Fixed HK$400 + var HK$100': t => { t.textContent = 'Fixed 40,000 / 100 = HK$400 + var HK$100'; },
+      'Fixed/M + variable · facility cost ≠ operator ticket': t => { t.textContent = 'Fixed per movement + variable · facility cost ≠ operator ticket'; }
+    });
+
+    // Slide 31: EMS / XB abbreviations (slide 30 table: emergency response, cross-boundary procedures).
+    w6svg('institutional-approaches-comparators-visual-2', {
+      'Infra · EMS · XB': t => { w6lines(t, [['Infra · emergency', '0'], ['response · cross-boundary', '1.2em']], 9); t.setAttribute('y', String(parseFloat(t.getAttribute('y')) - 5)); },
+      'Professional svc': t => { t.textContent = 'Professional services'; }
+    });
+
+    // Slide 32: term sheet (glossary: short outline of the proposed commercial deal before full contract drafting).
+    w6replace('term-sheet-thinking-risk-to-the-best-party', [['Principle:', 'Term sheet: a short outline of the proposed commercial deal before full contract drafting. Principle:']]);
+
+    // Approved quick calls: plain-English glosses on first use.
+    w6replace('three-business-model-archetypes', [['two-sided liquidity, trusted data', 'two-sided liquidity (enough active buyers and operators on both sides to match reliably), trusted data']]);
+    w6replace('who-bears-which-risk', [['Vague force-majeure language', 'Vague force-majeure language (force majeure: extraordinary events outside either party’s control, such as severe weather)']]);
+    w6cells('term-sheet-thinking-risk-to-the-best-party-visual-1', cells => {
+      cells.forEach(c => {
+        if ((c.textContent || '').trim() === 'Bankable, predictable cash flow' && !c.querySelector('.w6-bankable')) {
+          c.innerHTML = 'Bankable<span class="w6-bankable"> (credible enough for lenders or investors to fund)</span>, predictable cash flow';
+        }
+      });
+    });
+
+    // Slide 32: approved classroom assumptions for the bridge-inspection term-sheet exercise.
+    w6each('term-sheet-thinking-risk-to-the-best-party', n => {
+      if (!n.querySelectorAll) return;
+      const ps = [...(n.matches && n.matches('p') ? [n] : []), ...n.querySelectorAll('p')];
+      ps.forEach(p => {
+        if (/^Slide exercise:/.test((p.textContent || '').trim()) && !p.querySelector('.w6-exercise-assumptions')) {
+          const a = document.createElement('span');
+          a.className = 'w6-exercise-assumptions';
+          a.style.display = 'block';
+          a.style.marginTop = '0.6em';
+          a.innerHTML = '<strong>Classroom assumptions:</strong> 2-year term; availability HK$650k/month + usage HK$200/mission (as on Slide 19); KPI deductions up to HK$200k/month.';
+          p.appendChild(a);
+        }
+      });
+    });
+
+    // Slide 36: "W4 demand · W5 capacity" overflows its box; spell out and split onto two lines. AP = availability payment.
+    w6svg('one-page-tool-map-from-architecture-to-term-sheet-visual-2', {
+      'W4 demand · W5 capacity': t => { w6lines(t, [['Week 4 demand ·', '0'], ['Week 5 capacity', '1.15em']], 10); t.setAttribute('y', String(parseFloat(t.getAttribute('y')) - 6)); },
+      'Usage / AP': t => { t.textContent = 'Usage / availability'; t.setAttribute('font-size', '10'); },
+      '7 · Co-opete': t => { t.textContent = '7 · Co-opetition'; }
+    });
+  }
+
   // Present-only closing application exercises (Weeks 3, 8, 11, 12). Reading pages unchanged.
   // Setup only: students do the work; no worked answers on the slide.
   const closingExercises = {
