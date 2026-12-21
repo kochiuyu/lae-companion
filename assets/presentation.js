@@ -533,6 +533,157 @@
         });
       }
 
+      // Present-only first-time-learner clarity pass (Week 1). Wording only; reading page and Notes unchanged.
+      {
+        const byId = id => core.find(item => item.id === id);
+        const mk = (tag, cls, html) => { const el = document.createElement(tag); if (cls) el.className = cls; el.innerHTML = html; return el; };
+        const replaceTalking = (id, html) => { const f = byId(id); const box = f && f.nodes.find(n => n.matches && n.matches('.lae-talking-points')); if (box) box.innerHTML = html; };
+        const swap = (root, from, to) => rewriteText(root, [[from, to]]);
+
+        // Slide 2: spell out LAE on its first appearance in the deck.
+        { const f = byId('learning-objectives'); if (f) f.nodes.forEach(n => swap(n, 'LAE; distinguish it', 'LAE (low-altitude economy); distinguish it')); }
+
+        // Slide 4: explain SUA, AGL and CAD the first time they appear.
+        { const f = byId('policy-band-vs-flying-limits-visual-1');
+          if (f && !f.nodes.some(n => (n.textContent || '').includes('SUA = small unmanned aircraft'))) {
+            const key = mk('p', 'lae-slide-context lae-learner-key',
+              '<strong>SUA</strong> = small unmanned aircraft · <strong>AGL</strong> = above ground level · <strong>CAD</strong> = Civil Aviation Department');
+            key.style.fontSize = '0.78em';
+            f.nodes.push(key);
+          } }
+
+        // Slide 6: plain column headings; name the vertiport and load factor; explain the funding contrast.
+        { const f = byId('how-to-read-each-family-economically-visual-1');
+          if (f) f.nodes.forEach(n => {
+            const ths = n.querySelectorAll ? [...n.querySelectorAll('th')] : [];
+            ths.forEach(th => {
+              const t = th.textContent.trim();
+              if (t === 'Family') th.textContent = 'Service';
+              if (t.startsWith('Typical binding constraints')) th.textContent = 'Typical limits';
+            });
+            swap(n, 'Vertiport access, load factor', 'Vertiport (take-off and landing site) access, load factor (share of seats filled)');
+            swap(n, 'funding (availability vs usage)', 'funding (paid to be available vs paid per use)');
+          }); }
+
+        // Slide 7: define ΔT.
+        replaceTalking('value-of-time-vot',
+          '<ul>' +
+          '<li><strong>VOT:</strong> what a customer will pay to save time.</li>' +
+          '<li>It varies by customer and by purpose.</li>' +
+          '<li>Value of time saved = <strong>VOT × ΔT</strong>, where <strong>ΔT</strong> = time saved compared with the best alternative.</li>' +
+          '</ul>');
+
+        // Slide 8: restore step 3 so the "three-step" screen shows three steps; say what NPV asks.
+        { const f = byId('a-three-step-viability-screen');
+          if (f && !f.nodes.some(n => (n.textContent || '').includes('justify the initial investment'))) {
+            const ol = f.nodes.map(n => n.matches && n.matches('ol') ? n : (n.querySelector ? n.querySelector('ol') : null)).find(Boolean);
+            if (ol) {
+              // The profit equation (step 2) follows the list, so step 3 goes after the equation.
+              const eq = [...f.nodes].find(n => n.querySelector && n.querySelector('.math.display'));
+              const step3 = mk(eq ? 'p' : 'li', eq ? 'lae-learner-step3' : '',
+                '<strong>3. Does the project justify the initial investment?</strong> (NPV, net present value: is the future profit enough to justify that investment?)');
+              if (eq) { step3.style.marginTop = '0.2em'; f.nodes.splice(f.nodes.indexOf(eq) + 1, 0, step3); }
+              else { step3.value = 3; ol.append(step3); }
+            }
+          } }
+
+        // Slide 9: plain-English generalized cost; fix the dangling "Also" bullet and the clipped last bullet.
+        replaceTalking('generalized-cost-and-mode-choice',
+          '<ul>' +
+          '<li><strong>Generalized cost (GC)</strong> puts money and time on one scale, so travellers can compare modes (ways of travelling).</li>' +
+          '<li>Money cost: the fare. Time cost: travel, waiting, boarding, transfers.</li>' +
+          '<li><strong>GC = ticket price + VOT × travel time</strong>.</li>' +
+          '<li>Travellers also weigh reliability, convenience, comfort, and perceived safety.</li>' +
+          '<li>All else equal, the traveller prefers the <strong>lower</strong> GC.</li>' +
+          '<li>A faster mode can charge more, but only up to the value of the time it saves on the full journey.</li>' +
+          '</ul>');
+
+        // Slide 10: plain case label and the takeaway.
+        { const f = byId('door-to-door-friction-destroys-value-visual-1');
+          if (f) {
+            f.nodes.forEach(n => swap(n, 'Case B: friction shock', 'Case B: long waits'));
+            if (!f.nodes.some(n => (n.textContent || '').includes('fast aircraft does not guarantee')))
+              f.nodes.push(mk('p', 'lae-slide-takeaway', 'A fast aircraft does not guarantee a valuable service: waiting can sharply reduce the value of the time saved.'));
+          } }
+
+        // Slide 11: complete the scenario sentence; say what GC_AE is.
+        { const f = byId('finding-a-maximum-ticket-price-against-airport-express');
+          if (f) {
+            f.nodes.forEach(n => { if (n.matches && n.matches('p')) swap(n, '<strong>Scenario:</strong> the most', '<strong>Scenario:</strong> what is the most'); });
+            f.nodes.forEach(n => { if (n.matches && n.matches('p') && n.innerHTML.includes('<strong>Scenario:</strong> the most')) n.innerHTML = n.innerHTML.replace('<strong>Scenario:</strong> the most', '<strong>Scenario:</strong> what is the most'); });
+            if (!f.nodes.some(n => (n.textContent || '').includes('generalized cost of the Airport Express trip')))
+              f.nodes.push(mk('p', 'lae-slide-context', '<strong>GC</strong> with subscript <strong>AE</strong> = the generalized cost of the Airport Express trip: its fare plus the value of its travel time.'));
+          } }
+
+        // Slide 11: the scenario is a question, so end it with a question mark.
+        { const f = byId('finding-a-maximum-ticket-price-against-airport-express');
+          if (f) f.nodes.forEach(n => swap(n, 'rather than the Airport Express. ', 'rather than the Airport Express? ')); }
+
+        // Slide 12: define P and say what the result means.
+        { const f = byId('finding-a-maximum-ticket-price-against-airport-express-equation-1');
+          if (f) {
+            f.nodes.forEach(n => { if (n.matches && n.matches('p')) swap(n, 'journey 8 minutes. Match the same generalized cost:', 'journey 8 minutes. P = the air-taxi fare. Set the air taxi’s generalized cost equal to the Airport Express’s:'); });
+            if (!f.nodes.some(n => (n.textContent || '').includes('fare ceiling:')))
+              f.nodes.push(mk('p', 'lae-slide-takeaway', '<strong>HK$275 is the fare ceiling:</strong> the highest air-taxi fare at which the traveller is still as well off as on the Airport Express.'));
+          } }
+
+        // Slide 13: restore the setup and say what to compute, without answers.
+        { const f = byId('hong-kongmacao-exercise-compare-price-ceilings-visual-1');
+          if (f) {
+            const lead = f.nodes.find(n => n.matches && n.matches('p') && (n.textContent || '').includes('VOT = HK$10 per minute'));
+            if (lead) lead.textContent = 'A proposed air option between Hong Kong and Macao takes 20 minutes, with an unknown fare P*. Compare it with the helicopter, bus, and ferry. VOT = HK$10 per minute.';
+            f.nodes.forEach(n => { if (n.matches && n.matches('p')) swap(n, 'Compute and compare price ceilings for different substitutes.', 'For each substitute, find the highest air fare P* that gives the same generalized cost as that substitute. Then compare the three ceilings.'); });
+          } }
+
+        // Slide 14: name vertiport and UTM; fit the full table on one screen.
+        { const f = byId('illustrative-unit-economics-not-market-data-visual-1');
+          if (f) {
+            const lead = f.nodes.find(n => n.matches && n.matches('p') && (n.textContent || '').includes('Who keeps the HK$300'));
+            if (lead) { lead.textContent = 'Who keeps the HK$300? Vertiport = take-off and landing site; UTM = unmanned aircraft system traffic management.'; lead.style.fontSize = '0.85em'; }
+            f.nodes.forEach(n => {
+              const t = n.matches && n.matches('table') ? n : (n.querySelector ? n.querySelector('table.fare-split') : null);
+              if (t) t.querySelectorAll('th,td').forEach(c => { c.style.paddingTop = '0.22em'; c.style.paddingBottom = '0.22em'; });
+            });
+          } }
+
+        // Slide 15: define the sandbox before listing what it aims to do.
+        { const f = byId('regulatory-sandboxes-in-hong-kong');
+          const box = f && f.nodes.find(n => n.matches && n.matches('.lae-talking-points'));
+          if (box && !box.textContent.includes('A regulatory sandbox lets')) {
+            const p = mk('p', '', 'A <strong>regulatory sandbox</strong> lets companies and public agencies test selected LAE applications under controlled conditions. It aims to:');
+            box.prepend(p);
+            const first = box.querySelector('li');
+            if (first && first.textContent.includes('Test selected applications')) first.innerHTML = 'Test safely on approved routes and operating conditions.';
+          } }
+
+        // Slide 16: say why seats are empty-seat problem; define eVTOL; restore the core lesson.
+        { const f = byId('the-empty-seat-problem-and-unit-cost');
+          if (f && !f.nodes.some(n => (n.textContent || '').includes('handful of seats'))) {
+            const lead = mk('p', 'lae-slide-context',
+              'Many <strong>eVTOL</strong> (electric vertical take-off and landing) concepts have only a handful of seats, often <strong>four</strong>. The fixed cost is then spread over few passengers.');
+            lead.style.fontSize = '0.85em';
+            f.nodes.unshift(lead);
+          }
+          if (f) { const lesson = f.nodes.find(n => (n.textContent || '').includes('Need both frequent flights'));
+            if (lesson) lesson.textContent = 'Operators need both frequent flights and filled seats.'; }
+        }
+
+        // Slide 17: show how variable cost per passenger is worked out.
+        { const f = byId('illustrative-comparison-visual-1');
+          if (f && !f.nodes.some(n => (n.textContent || '').includes('paying passengers on that flight')))
+            f.nodes.push(mk('p', 'lae-slide-takeaway', 'Variable cost per passenger = HK$100 per flight ÷ paying passengers per flight. Case A: 4 × 0.5 = 2, so 100 ÷ 2 = HK$50. Case B: 4 × 0.8 = 3.2, so 100 ÷ 3.2 = HK$31.25.'));
+        }
+
+        // Slide 18: restore the full prompts so each step is self-explanatory.
+        { const f = byId('in-class-exercise-map-the-money');
+          if (f) f.nodes.forEach(n => rewriteText(n, [
+            ['An air link between Hong Kong International Airport and Shenzhen airport.', 'Classroom exercise: an air link between Hong Kong International Airport and Shenzhen airport. Work through the four steps in order, using the methods on slides 11–14 and 16–17.'],
+            ['Maximum fare vs the existing trip? Use VOT and generalized cost.', 'What is the most a traveller would pay for this air link, compared with the existing way of making the trip? Use VOT and generalized cost.'],
+            ['Use the HK$300 fare split: who gets paid, and what is left for the operator?', 'Use the HK$300 fare split (slide 14). Who along the value chain is paid, and what is left for the operator?'],
+            ['Does the traveller’s fare cover the cost per passenger? Effect of a lower load factor?', 'Does the fare a traveller will pay cover the cost per passenger? What does a lower load factor change?']
+          ])); }
+      }
+
       const appendix = frames.filter(frame => !coreSet.has(frame.id));
       if (mapMoneyAppendix) appendix.unshift(mapMoneyAppendix);
       appendix.forEach(frame => { frame.appendix = true; });
