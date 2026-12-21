@@ -1123,6 +1123,115 @@
         });
       }
 
+      // First-time learner pass (Week 2, Present only). Reading page and Notes keep the full text.
+      w2replace('learning-objectives', [
+        ['how utilization and route density can reduce average cost.',
+         'how utilization and route density (more flights on the same corridor or pad) can reduce average cost.'],
+        ['define the market → HHI →', 'define the market → HHI (concentration score) →'],
+        ['the wider GBA may', 'the wider Greater Bay Area (GBA) may']
+      ]);
+      w2replace('what-economists-mean-by-market-structure-visual-1', [
+        ['One provider.', 'One provider serves the defined market.'],
+        ['Week 1 assumption: price, then viability.', 'Week 1 assumed one provider: set the price, then check viability.'],
+        ['Many small sellers; homogeneous product.', 'Many small sellers of a homogeneous product (customers see the offers as the same).'],
+        ['Price nears cost plus a markup;', 'Price falls toward cost plus a markup;'],
+        ['inspection and EMS can compete differently.', 'inspection and emergency medical services (EMS) can compete differently.']
+      ]);
+      {
+        const f = core.find(item => item.id === 'what-economists-mean-by-market-structure-visual-1');
+        if (f) f.nodes.forEach(node => {
+          if (!node.querySelectorAll) return;
+          node.querySelectorAll('p').forEach(pEl => {
+            if ((pEl.textContent || '').trim() === 'What moves a market from one to the next? Entry barriers.')
+              pEl.innerHTML = 'What moves a market from one to the next? <strong>Entry barriers</strong> — what makes it hard for new firms to enter.';
+          });
+        });
+      }
+      w2replace('four-segments-four-competitive-logics', [
+        ['time is the product.', 'time is the product: customers pay for minutes saved.']
+      ]);
+      w2replace('herfindahlhirschman-index-hhi', [
+        ['Square each firm’s share (in percent)', 'Square each firm’s market share (in percent)']
+      ]);
+      {
+        const f = core.find(item => item.id === 'herfindahlhirschman-index-hhi');
+        if (f) {
+          const key = document.createElement('p');
+          key.className = 'lae-slide-takeaway';
+          key.innerHTML = '<em>s</em><sub>i</sub> = firm <em>i</em>’s market share in percent · <em>N</em> = number of firms';
+          const at = f.nodes.findIndex(n => n.querySelector && n.querySelector('.katex-display, .math.display'));
+          if (at >= 0) f.nodes.splice(at + 1, 0, key); else f.nodes.unshift(key);
+        }
+      }
+      {
+        const f = core.find(item => item.id === 'fixed-cost-marginal-cost-and-average-cost-per-flight');
+        if (f) {
+          const key = document.createElement('p');
+          key.className = 'lae-slide-takeaway';
+          key.innerHTML = 'ATC = average total cost per flight. More flights spread the fixed cost.';
+          f.nodes.push(key);
+        }
+      }
+      w2replace('entry-barriers-a-nasa-style-checklist', [
+        ['NASA’s UAM market work (2018)', 'NASA’s urban air mobility (UAM) market work (2018)']
+      ]);
+      w2replace('limit-pricing', [
+        ['Entrant: must still pay the sunk cost. Incumbent: already paid it.',
+         'Entrant (a new firm): must still pay the sunk cost. Incumbent (the firm already in the market): already paid it.'],
+        ['Compare with the Week 1 maximum price customers will pay.',
+         'Compare this limit price with the Week 1 maximum price customers will pay.']
+      ]);
+      {
+        const f = core.find(item => item.id === 'limit-pricing');
+        if (f) {
+          const key = document.createElement('p');
+          key.className = 'lae-slide-takeaway';
+          key.innerHTML = '<em>P</em><sub>Limit</sub> = limit price · <em>AC</em> = average cost · <em>MC</em> = marginal cost · <em>Q</em> = expected flights';
+          f.nodes.push(key);
+        }
+      }
+      {
+        const f = core.find(item => item.id === 'worked-illustration-limit-price-and-shared-pads-visual-1');
+        if (f) f.nodes.forEach(node => {
+          if (!node.querySelectorAll) return;
+          node.querySelectorAll('td').forEach(c => {
+            const src = c.querySelector('.math');
+            if (src && (src.textContent || '').replace(/\s+/g, '') === 'AC_{\\text{Entrant}}' && c.querySelectorAll('.math').length === 1)
+              c.innerHTML = '<em>AC</em><sub>Entrant</sub> = sunk entry cost ÷ 10,000 + <em>MC</em>';
+          });
+        });
+      }
+      w2replace('hong-kong-experimentation-and-gba-scale', [
+        ['GBA:', 'Greater Bay Area (GBA):']
+      ]);
+      {
+        const f = core.find(item => item.id === 'bertrand-intuition');
+        if (f) f.title = 'Bertrand intuition: price competition';
+      }
+      w2replace('bertrand-intuition', [
+        ['Two operators, same service, unconstrained capacity:', 'Two operators, same service (a homogeneous product: customers see the offers as the same), unconstrained capacity:']
+      ]);
+      w2replace('co-opetition-compete-on-service-share-the-roof', [
+        ['share lounges or codeshares.', 'share lounges or codeshares (sell seats on each other’s flights).']
+      ]);
+      w2replace('five-forces-as-a-closing-organiser', [
+        ['Drone makers (OEMs);', 'Drone makers (OEMs, original equipment manufacturers);']
+      ]);
+      {
+        const f = core.find(item => item.id === 'in-class-exercise-one-corridor-one-chain-visual-1');
+        if (f) f.nodes.forEach(node => {
+          if (!node.querySelectorAll) return;
+          node.querySelectorAll('td').forEach(td => {
+            const t = (td.textContent || '').trim();
+            if (t === 'Product + geography + customer + layer')
+              td.textContent = 'Name the product, geography, customer and layer (e.g. operator or site owner) for this corridor.';
+            else if (t === 'HHI, density and cost, entry and limit price, price and capacity, sharing')
+              td.textContent = 'Walk the Week 2 chain: screen HHI; trace site costs and density; test entry and limit price; examine price and capacity; ask whether sharing reduces cost.';
+            else if (t === 'Rivalry, entry, suppliers, buyers, substitutes')
+              td.textContent = 'Sort the same evidence under rivalry, entry, suppliers, buyers and substitutes.';
+          });
+        });
+      }
       const appendix = frames.filter(frame => !coreSet.has(frame.id));
       appendix.forEach(frame => { frame.appendix = true; });
       // Present-only: appendix HHI slide states what HHI tells you. Reading page keeps the original section.
