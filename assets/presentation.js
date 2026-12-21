@@ -2906,6 +2906,170 @@
     });
   }
 
+  if (week?.[1] === '9') {
+    // First-time learner pass (Week 9, Present only). Reading page and Notes keep the full text.
+    // Every added phrase comes from the Week 9 reading page, earlier weeks, or the site glossary.
+    const w9find = id => frames.find(item => item.id === id);
+    const w9each = (id, fn) => {
+      const f = w9find(id);
+      if (!f) return;
+      f.nodes.forEach(n => fn(n, f));
+    };
+    const w9walk = (root, fn) => {
+      const walk = node => {
+        if (node.nodeType === Node.TEXT_NODE) { fn(node); return; }
+        [...node.childNodes].forEach(walk);
+      };
+      walk(root);
+    };
+    const w9replace = (id, pairs) => w9each(id, root => w9walk(root, node => {
+      let v = node.nodeValue;
+      pairs.forEach(([a, b]) => { if (v.includes(a)) v = v.split(a).join(b); });
+      node.nodeValue = v;
+    }));
+    const w9els = (root, sel) => [...(root.matches && root.matches(sel) ? [root] : []), ...(root.querySelectorAll ? root.querySelectorAll(sel) : [])];
+    const w9svg = (id, map) => w9each(id, n => {
+      w9els(n, 'svg text').forEach(t => {
+        const v = (t.textContent || '').trim();
+        if (Object.prototype.hasOwnProperty.call(map, v)) map[v](t);
+      });
+    });
+    const w9bullets = (id, startsWith, items, lead) => w9each(id, root => {
+      w9els(root, 'p').forEach(p => {
+        if (!(p.textContent || '').trim().startsWith(startsWith)) return;
+        const ul = document.createElement('ul');
+        ul.className = 'w9-bullets';
+        items.forEach(html => { const li = document.createElement('li'); li.innerHTML = html; ul.appendChild(li); });
+        if (lead) { const lp = document.createElement('p'); lp.textContent = lead; lp.style.marginBottom = '0.3em'; p.replaceChildren(lp, ul); }
+        else p.replaceChildren(ul);
+        p.style.margin = '0';
+      });
+    });
+    const w9note = (id, html) => {
+      const f = w9find(id);
+      if (!f) return;
+      const p = document.createElement('p');
+      p.className = 'w9-note';
+      p.innerHTML = html;
+      p.style.marginTop = '0.8em';
+      f.nodes.push(p);
+    };
+
+    // Slide 3: the opening paragraph and the long link-back bullet become scannable bullets.
+    w9bullets('from-commercial-value-to-social-value', 'Imagine several LAE services', [
+      'Imagine several LAE services operating across Hong Kong.',
+      'Users may benefit from faster delivery, inspection, emergency response, or passenger travel.',
+      'Nearby communities may experience noise, privacy concerns, visual effects, or unequal access to benefits.'
+    ]);
+    w9each('from-commercial-value-to-social-value', root => {
+      w9els(root, 'li').forEach(li => {
+        if (!(li.textContent || '').trim().startsWith('Link back to Weeks 4')) return;
+        if (li.querySelector('ul')) return;
+        li.innerHTML = '<strong>Link back to Weeks 4–8.</strong><ul>' +
+          '<li>Week 4 gave choice behaviour and willingness to pay.</li>' +
+          '<li>Weeks 5–6 gave site and facility costs.</li>' +
+          '<li>Week 7 gave the permission envelope (Cap. 448G; Sandbox ≠ Sandbox X).</li>' +
+          '<li>Week 8 gave scarce airspace allocation.</li>' +
+          '<li>Week 9 asks whether the commercial case that survived those screens also improves outcomes for users, neighbours, workers, and taxpayers — and how to size that case without inventing corridor data.</li></ul>';
+      });
+    });
+
+    // Slide 5: "F" is fixed cost (Slide 4: "variable cost (then fixed cost)").
+    w9svg('three-lenses-keep-them-separate-visual-1', {
+      'variable cost (then F)?': t => { t.textContent = 'variable cost (then fixed cost)?'; }
+    });
+
+    // Slide 10: closing prose becomes three bullets.
+    w9bullets('revenue-and-contribution', 'Use passenger-trips', [
+      'Use passenger-trips, parcels, inspections, or missions <strong>consistently</strong>.',
+      'Revenue is not cash flow or profit and does not by itself justify infrastructure investment.',
+      'Compare contribution and longer-term cash flows with fixed operating cost and investment cost (Week 6 facility logic; Week 8 roadmap NPV with <em>CF</em><sub>t</sub>).'
+    ]);
+
+    // Slide 12: show the subtraction and the × 330 annual steps.
+    w9note('daily-and-annual-contribution-visual-1', 'Steps: daily contribution HK$102,400 − HK$30,720 = <strong>HK$71,680</strong>. Annual: HK$102,400 × 330 ≈ HK$33.8M; HK$30,720 × 330 ≈ HK$10.1M; HK$71,680 × 330 ≈ <strong>HK$23.7M</strong>.');
+
+    // Slide 19: reading-page §2 is the worked illustration on Slide 11.
+    w9svg('acceptance-scenario-with-a-capacity-cap-visual-2', {
+      'from §2 table': t => { t.textContent = 'from Slide 11 table'; }
+    });
+
+    // Slide 24: show the weighted profit sum and where each profit comes from (revenue − HK$5M cost).
+    w9each('three-scenario-example-visual-1', root => {
+      w9els(root, 'p').forEach(p => {
+        if (!/Expected profit/.test(p.textContent || '')) return;
+        if (p.querySelector('.w9-profit-sum')) return;
+        const span = document.createElement('span');
+        span.className = 'w9-profit-sum';
+        span.innerHTML = '<br>Profit = revenue − HK$5M cost: HK$10M → HK$5M; HK$8M → HK$3M; HK$4M → −HK$1M. Expected profit = 0.2(5) + 0.5(3) + 0.3(−1) = <strong>HK$2.2M</strong>.';
+        p.appendChild(span);
+      });
+    });
+
+    // Slide 25: the Base scenario is labelled "Modal case"; use "Central case" as on Slides 22–23.
+    w9svg('three-scenario-example-visual-2', {
+      'Modal case': t => { t.textContent = 'Central case'; }
+    });
+
+    // Slide 30: show how the multipliers combine the noise and access percentages.
+    w9note('classroom-scenarios-visual-1', 'Multipliers: 0.96 = 1 − 4% + 0%, and 1.02 = 1 − 1% + 3%. HK$8M × 0.96 = <strong>HK$7.68M</strong>; HK$8M × 1.02 = <strong>HK$8.16M</strong>.');
+
+    // Slide 34: AP is the availability payment named in the Slide 32 table.
+    w9svg('measurable-outcomes-not-labels-visual-1', {
+      'Subsidies · AP': t => {
+        const ns = 'http://www.w3.org/2000/svg';
+        t.textContent = '';
+        [['Subsidies ·', '0'], ['availability payments', '13']].forEach(([txt, dy]) => {
+          const sp = document.createElementNS(ns, 'tspan');
+          sp.setAttribute('x', t.getAttribute('x'));
+          sp.setAttribute('dy', dy);
+          sp.textContent = txt;
+          t.appendChild(sp);
+        });
+      }
+    });
+
+    // Slide 35: the exercise paragraph becomes steps; reading-page § refs become Present slide numbers;
+    // the five headings are on Slide 36.
+    w9each('integrated-dashboard-classroom', (root, f) => {
+      w9els(root, 'p').forEach(p => {
+        if (!(p.textContent || '').trim().startsWith('Slide exercise')) return;
+        if (p.dataset.w9done) return;
+        p.dataset.w9done = '1';
+        const lead = document.createElement('p');
+        lead.innerHTML = '<strong>Slide exercise — market, risk, and social impact:</strong> in a group, work from the tables named below — no spreadsheet is needed.';
+        const ul = document.createElement('ul');
+        [
+          'Start from the worked funnel and contribution tables on Slides 11–12 (20,000 trips/day, 10% eligible, 15% choice share, reliable capacity 256, fare HK$400, variable cost HK$120, 330 days).',
+          'Change at least three inputs — for example eligibility, choice share, and reliable capacity — and recalculate served demand, revenue, variable cost, and contribution.',
+          'Use the three-scenario table on Slide 24 (annual cost HK$5M) to report expected profit and the probability of loss.',
+          'Using the social equity table on Slide 32, name one benefit and one cost for each major stakeholder group, then test a mitigation and say who pays.',
+          'Record your answers under the five headings on Slide 36.',
+          'Class format: 15 minutes plus 5 minutes of discussion.'
+        ].forEach(h => { const li = document.createElement('li'); li.textContent = h; ul.appendChild(li); });
+        p.replaceWith(lead, ul);
+        const i = f.nodes.indexOf(p);
+        if (i >= 0) f.nodes.splice(i, 1, lead, ul);
+      });
+    });
+
+    // Slide 37: "corr." abbreviated.
+    w9svg('integrated-dashboard-classroom-visual-2', {
+      'Ranges · corr.': t => { t.textContent = 'Ranges · correlations'; }
+    });
+
+    // Slide 39: the opening chain of short sentences becomes bullets.
+    w9bullets('putting-week-9-together', 'Pull the thread', [
+      'Separate commercial from social value.',
+      'Size the funnel with capacity.',
+      'Map one channel per barrier.',
+      'Use expected value.',
+      'Attribute OHKF correctly.',
+      'Apply hedonics and equity with care.',
+      'Then refuse HK$350bn as your SAM.'
+    ], 'Pull the thread:');
+  }
+
   // Present-only closing application exercises (Weeks 3, 8, 11, 12). Reading pages unchanged.
   // Setup only: students do the work; no worked answers on the slide.
   const closingExercises = {
