@@ -2045,6 +2045,65 @@
       w4svgText('one-page-tool-map-from-trips-to-cash-visual-2', {
         '2 · OD / corridor': t => { t.textContent = '2 · OD (origin–destination) / corridor'; }
       });
+
+      // Week 4 follow-up (Present only): closing-exercise assumptions, cannibalization gloss, plain words for "haircut", slide 12 box fit.
+      {
+        // Slides 30–31: compact classroom assumptions for Step 3, with the starting volumes from slides 16/17 and 19.
+        const w4assumption = 'Classroom assumptions for the steps: discount example (100 trips at HK$500, capacity cap 120 trips) or two-product example (uniform HK$500 fare: flexible-business 4,000, advance 2,000; capacity cap 7,000 trips); incremental cost = HK$100/trip.';
+        const w4exercise = id => {
+          const f = w4L(id);
+          if (!f || f.nodes.some(n => (n.textContent || '').includes('capacity cap = 120'))) return;
+          const p = document.createElement('p');
+          p.className = 'lae-slide-context';
+          p.textContent = w4assumption;
+          f.nodes.push(p);
+        };
+        w4exercise('in-class-exercise-the-pricing-sweet-spot');
+        w4exercise('in-class-exercise-the-pricing-sweet-spot-visual-1');
+
+        // Slide 19: plain-English gloss for cannibalization.
+        w4svgText('worked-illustration-uniform-vs-two-products-visual-2', {
+          'Still check cost · capacity · cannibalization · fairness': t => {
+            t.textContent = 'Still check cost · capacity · cannibalization (higher-fare buyers switching to the cheaper offer) · fairness';
+          }
+        });
+
+        // Slide 19: widen the check banner so the longer gloss fits inside it (cannibalization banner).
+        {
+          const f = w4L('worked-illustration-uniform-vs-two-products-visual-2');
+          if (f) f.nodes.forEach(n => {
+            if (!n.querySelectorAll) return;
+            n.querySelectorAll('svg rect').forEach(rect => {
+              if (rect.getAttribute('x') === '60' && rect.getAttribute('y') === '238' && rect.getAttribute('width') === '600') {
+                rect.setAttribute('x', '40');
+                rect.setAttribute('width', '640');
+              }
+            });
+          });
+        }
+
+        // Slides 11 and 22: replace "haircut" with plain English.
+        w4replace('managerial-demand-funnel', [
+          ['not an arbitrary demand haircut.', 'not an arbitrary cut to demand.']
+        ]);
+        w4svgText('transparent-acceptance-adjustment-visual-2', {
+          'Defend the factor · no hidden haircuts': t => { t.textContent = 'Defend the factor · no hidden markdowns'; }
+        });
+
+        // Slide 12: the white subtitle is wider than the dark blue "Served activity" box. Widen the box to fit it.
+        {
+          const f = w4L('worked-illustration-demand-vs-capacity-visual-2');
+          if (f) f.nodes.forEach(n => {
+            if (!n.querySelectorAll) return;
+            n.querySelectorAll('svg rect').forEach(rect => {
+              if (rect.getAttribute('x') === '220' && rect.getAttribute('y') === '292' && rect.getAttribute('width') === '280') {
+                rect.setAttribute('x', '190');
+                rect.setAttribute('width', '340');
+              }
+            });
+          });
+        }
+      }
     } else console.warn('Week 4 presentation route has a missing frame; showing the complete deck in source order.');
   }
 
