@@ -2519,6 +2519,213 @@
     });
   }
 
+  if (week?.[1] === '7') {
+    // First-time learner pass (Week 7, Present only). Reading page and Notes keep the full text.
+    // Every added phrase comes from the Week 7 reading page, earlier weeks, or the site glossary.
+    // Week 7 keeps its full deck in source order (no appendix route).
+    const w7find = id => frames.find(item => item.id === id);
+    const w7each = (id, fn) => {
+      const f = w7find(id);
+      if (!f) return;
+      f.nodes.forEach(n => fn(n, f));
+    };
+    const w7replace = (id, pairs) => w7each(id, root => {
+      const walk = node => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          let v = node.nodeValue;
+          pairs.forEach(([a, b]) => { if (v.includes(a)) v = v.split(a).join(b); });
+          node.nodeValue = v;
+          return;
+        }
+        [...node.childNodes].forEach(walk);
+      };
+      walk(root);
+    });
+    const w7svg = (id, map) => w7each(id, n => {
+      if (!n.querySelectorAll) return;
+      const texts = [...(n.matches && n.matches('svg text') ? [n] : []), ...n.querySelectorAll('svg text')];
+      texts.forEach(t => {
+        const v = (t.textContent || '').trim();
+        if (Object.prototype.hasOwnProperty.call(map, v)) map[v](t);
+      });
+    });
+    const w7cells = (id, fn) => w7each(id, n => {
+      if (!n.querySelectorAll) return;
+      const rows = [...(n.matches && n.matches('tr') ? [n] : []), ...n.querySelectorAll('tr')];
+      rows.forEach(tr => fn([...tr.children], tr));
+    });
+
+    const w7lines = (t, lines, size) => {
+      const ns = 'http://www.w3.org/2000/svg';
+      t.textContent = '';
+      if (size) t.setAttribute('font-size', String(size));
+      lines.forEach(([txt, dy]) => {
+        const sp = document.createElementNS(ns, 'tspan');
+        sp.setAttribute('x', t.getAttribute('x'));
+        sp.setAttribute('dy', dy);
+        sp.textContent = txt;
+        t.appendChild(sp);
+      });
+    };
+
+    // Slide 4: KPI and PPP first used in Week 7 here (Week 6 wording).
+    w7replace('link-back-to-week-6', [
+      ['availability payments, KPIs, and', 'availability payments, KPIs (key performance indicators), and'],
+      ['A neat PPP term sheet', 'A neat PPP (public–private partnership) term sheet']
+    ]);
+
+    // Slides 5 and 11: "issuer" is unclear; say what the pointer is.
+    w7replace('regulation-and-competitive-readiness', [['; Week 6 Readings issuer)', '; source listed in Week 6 Readings)']]);
+    w7replace('hong-kongs-risk-based-sua-frame-and-sandbox-x-visual-2', [['issuer on Week 6 Readings / Official status', 'source listed in Week 6 Readings / Official status']]);
+
+    // Slide 6: contribution (Week 3 / glossary: revenue minus variable cost) and "lead".
+    w7replace('value-of-earlier-market-readiness', [
+      ['Use contribution (not revenue alone).', 'Use contribution (not revenue alone): revenue minus variable cost, before fixed cost.']
+    ]);
+
+    // Slide 9: the colon points to a table that is on Slide 11 (diagram on Slide 10 comes first).
+    w7replace('hong-kongs-risk-based-sua-frame-and-sandbox-x', [['Keep two trial programmes distinct', 'Keep two trial programmes distinct — diagram on Slide 10, table on Slide 11']]);
+
+    // Slide 9: approved quick call — drop the stray trailing colon after "(Who decides what?)".
+    w7each('hong-kongs-risk-based-sua-frame-and-sandbox-x', root => {
+      const walk = node => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          if (/^\)\s*:\s*$/.test(node.nodeValue) && node.previousSibling && /Who decides what\?/.test(node.previousSibling.textContent || '')) {
+            const holder = node.parentNode;
+            if (holder && /Keep two trial programmes distinct/.test(holder.textContent || '')) node.nodeValue = ')';
+          }
+          return;
+        }
+        [...node.childNodes].forEach(walk);
+      };
+      walk(root);
+    });
+
+    // Slide 14: show the subtraction behind the net avoided cost.
+    w7cells('value-of-a-controlled-trial-visual-1', cells => {
+      if (cells.length !== 3) return;
+      if ((cells[0].textContent || '').trim() !== 'Expected redesign / net') return;
+      const strong = cells[2].querySelector('strong');
+      if (strong && /illustrative net avoided cost HK\$3M/.test(strong.textContent)) strong.textContent = 'illustrative net avoided cost 8M − 5M = HK$3M';
+    });
+
+    // Slide 17: SRD (glossary: Safety Requirements Document).
+    w7svg('bvlos-and-advanced-operations-visual-1', {
+      'SRD': t => { w7lines(t, [['SRD', '0'], ['(Safety Requirements', '1.15em'], ['Document)', '1.15em']], 11); t.setAttribute('y', String(parseFloat(t.getAttribute('y')) - 12)); }
+    });
+
+    // Slide 19: TC (reading page §6: type certificate).
+    w7svg('approval-permission-and-certification-do-not-conflate-visual-2', {
+      'Not the same as aircraft TC': t => { t.textContent = 'Not the same as aircraft type certificate (TC)'; }
+    });
+
+    // Slide 20: "table below" is on Slide 22; "peel off" is informal.
+    w7replace('compliance-investment-appraisal', [
+      ['then peel off compliance cost and delay cost', 'then subtract compliance cost and delay cost'],
+      ['English labels in the table below', 'English labels in the table on Slide 22']
+    ]);
+
+    // Slide 22: show the subtraction.
+    w7cells('reading-the-compliance-screen-visual-1', cells => {
+      if (cells.length !== 3) return;
+      if ((cells[0].textContent || '').trim() !== 'Expected value before delay cost') return;
+      const set = (c, txt) => { const s = c.querySelector('strong'); if (s) s.textContent = txt; else c.textContent = txt; };
+      set(cells[1], '21M − 15M = HK$6M');
+      set(cells[2], '12M − 15M = −HK$3M');
+    });
+
+    // Slide 23: spell out the symbols and EV.
+    w7svg('reading-the-compliance-screen-visual-2', {
+      'Compliance HK$15M · 70% EV +HK$6M / 40% −HK$3M': t => { t.textContent = 'Compliance HK$15M · 70% expected value +HK$6M / 40% −HK$3M'; },
+      'C_comp=HK$15M · V_proj if approved=HK$30M (classroom)': t => { t.textContent = 'Compliance cost HK$15M · project value if approved HK$30M (classroom)'; },
+      'EV before delay': t => { t.textContent = 'Expected value before delay'; }
+    });
+
+    // Slide 26: show the three-year arithmetic (annual expected loss HK$2M → HK$0.5M, Slide 25).
+    w7cells('the-safety-case-and-risk-cost-visual-1', cells => {
+      if (cells.length !== 3) return;
+      const label = (cells[0].textContent || '').trim();
+      if (label === 'Three-year expected loss') {
+        cells[1].textContent = '3 × 2M = HK$6M';
+        cells[2].textContent = '3 × 0.5M = HK$1.5M';
+      } else if (label === 'Total / comparison') {
+        const s = cells[2].querySelector('strong');
+        cells[2].textContent = '1.5M + 3M = HK$4.5M → ';
+        const b = document.createElement('strong');
+        b.textContent = 'illustrative expected saving 6M − 4.5M = HK$1.5M';
+        cells[2].appendChild(b);
+      }
+    });
+
+    // Slide 27: EL = expected loss.
+    w7svg('the-safety-case-and-risk-cost-visual-2', {
+      'Risk cost = prevention + insurance + retained EL': t => { t.textContent = 'Risk cost = prevention + insurance + retained expected loss (EL)'; },
+      'EL = Σ Pr × consequence · classroom control appraisal': t => { t.textContent = 'Expected loss = Σ Pr × consequence · classroom control appraisal'; },
+      'Retained EL': t => { t.textContent = 'Retained expected loss'; },
+      '3y EL HK$6M': t => { t.textContent = '3-year expected loss: 3 × 2M = HK$6M'; },
+      '3y EL HK$1.5M · + control': t => { t.textContent = '3-year expected loss: 3 × 0.5M = HK$1.5M · + control'; }
+    });
+
+    // Slide 30: LATMS (glossary: Smart Low-altitude Traffic Management System).
+    w7svg('u-space-utm-and-coordination-cost-visual-1', {
+      'Smart LATMS = planned / trial': t => { w7lines(t, [['Smart LATMS (low-altitude', '0'], ['traffic management) = planned / trial', '1.15em']], 11); t.setAttribute('y', String(parseFloat(t.getAttribute('y')) - 7)); }
+    });
+
+    // Slide 31: monthly = daily × 30 operating days (Slide 29).
+    w7cells('u-space-utm-and-coordination-cost-visual-2', cells => {
+      if (cells.length !== 3) return;
+      if ((cells[0].textContent || '').trim() !== 'Monthly cost') return;
+      const set = (c, txt) => { const s = c.querySelector('strong'); if (s) s.textContent = txt; else c.textContent = txt; };
+      set(cells[1], '30 × 30,000 = HK$900,000');
+      set(cells[2], '30 × 15,000 = HK$450,000');
+    });
+
+    // Slide 32: name the two comparators (glossary).
+    w7replace('comparing-regulatory-pathways-without-false-rankings', [['国令761 and EASA SC-VTOL on', '国令761 (Mainland State Council UAS flight management ordinance) and EASA SC-VTOL (special condition for small VTOL aircraft) on']]);
+
+    // Slide 38: "below" → slide numbers; split the exercise into steps.
+    w7each('phased-regulatory-roadmap', n => {
+      if (!n.querySelectorAll) return;
+      const ps = [...(n.matches && n.matches('p') ? [n] : []), ...n.querySelectorAll('p')];
+      ps.forEach(p => {
+        const txt = (p.textContent || '').trim();
+        if (!/^Slide exercise:/.test(txt) || p.dataset.w7split) return;
+        p.dataset.w7split = '1';
+        const ul = document.createElement('ul');
+        ul.className = 'w7-exercise-steps';
+        const items = [
+          '<strong>Slide exercise:</strong> an operator proposes a drone-delivery route near a residential area in Sha Tin.',
+          'Take the operator, regulator, public-agency customer, or community role.',
+          'Define the service value and affected people; identify operating and community risks.',
+          'Propose initial route, time, payload, weather, monitoring, and contingency conditions.',
+          'State the evidence needed before expansion; agree a pause, review, and incident-response rule.',
+          'Record the gates using the three-phase roadmap on Slides 39–40. Class format: 15 minutes plus 5 minutes of discussion.'
+        ];
+        items.forEach(h => { const li = document.createElement('li'); li.innerHTML = h; ul.appendChild(li); });
+        // Frame nodes can be detached here, so keep the <p> and restyle it as a list.
+        // Approved quick call: Phase 1 example line under the exercise steps.
+        const ex = document.createElement('li');
+        ex.className = 'w7-phase1-example';
+        ex.innerHTML = '<strong>Example Phase 1 starting gate:</strong> 1 route, daytime only, payload up to 5 kg, expanding to Phase 2 after 50 clean flights.';
+        ul.appendChild(ex);
+        p.replaceChildren(ul);
+        p.style.margin = '0';
+      });
+    });
+
+    // Slide 40: abbreviations.
+    w7svg('phased-regulatory-roadmap-visual-2', {
+      'Phased reg · test → trial → scale': t => { t.textContent = 'Phased roadmap · test → trial → scale'; },
+      'Evidence: C2 · nav · weather': t => { t.textContent = 'Evidence: C2 link · navigation · weather'; }
+    });
+
+    // Slide 42: terse labels.
+    w7svg('one-page-tool-map-from-cap.-448g-to-roadmap-visual-2', {
+      '5 · E[value]': t => { t.textContent = '5 · Expected value'; t.setAttribute('font-size', '11'); },
+      'Defined op': t => { t.textContent = 'Defined operation'; }
+    });
+  }
+
   // Present-only closing application exercises (Weeks 3, 8, 11, 12). Reading pages unchanged.
   // Setup only: students do the work; no worked answers on the slide.
   const closingExercises = {
