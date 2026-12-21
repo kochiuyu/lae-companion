@@ -1459,6 +1459,195 @@
         ['If step 6’s required activity exceeds step 4’s physical capacity, the model is inconsistent — fix price, cost, capacity, or the product before defending the case.',
          'If step 6’s required activity exceeds step 4’s capacity, fix price, cost, capacity, or the product.']
       ]);
+      // First-time learner pass (Week 3, Present only). Reading page and Notes keep the full text.
+      // Every added phrase comes from the Week 3 reading page or the site glossary.
+      const w3frame = id => core.find(item => item.id === id);
+      const w3note = (id, html, where = 'end') => {
+        const f = w3frame(id);
+        if (!f) return;
+        const p = document.createElement('p');
+        p.className = where === 'start' ? 'lae-slide-context' : 'lae-slide-takeaway';
+        p.innerHTML = html;
+        if (where === 'start') f.nodes.unshift(p);
+        else if (where === 'after-table') {
+          const at = f.nodes.findIndex(n => (n.matches && n.matches('table')) || (n.querySelector && n.querySelector('table')));
+          if (at >= 0) f.nodes.splice(at + 1, 0, p); else f.nodes.push(p);
+        } else f.nodes.push(p);
+      };
+
+      // Slide 2: acronyms appear here before any definition.
+      w3set('learning-objectives',
+        '<p>By the end of Week 3 you should be able to:</p><ol>' +
+        '<li><strong>Distinguish</strong> CAPEX (capital expenditure, money spent up front on assets) from OPEX (operating expenditure, money spent to keep running), and fixed OPEX from variable cost.</li>' +
+        '<li><strong>Calculate</strong> CASK (cost per available seat-kilometre) and cost per mission-kilometre.</li>' +
+        '<li><strong>Estimate</strong> breakeven volume; explain how price, load factor, and utilization affect viability.</li>' +
+        '<li><strong>Compare</strong> pay-per-use, subscription, availability-based, and complementary revenue models.</li>' +
+        '<li><strong>Evaluate</strong> how weather downtime and Hong Kong–Greater Bay Area (GBA) cost differences affect strategy.</li>' +
+        '</ol>');
+
+      // Slide 3: the reading page spells out the opening line and the two reviews.
+      w3set('why-cost-and-revenue-structure-come-next',
+        '<ul>' +
+        '<li><strong>Feasible is not viable.</strong> A technically feasible LAE service is not automatically commercially viable. Connect asset cost, daily operations, capacity, demand, pricing, and risk.</li>' +
+        '<li><strong>Two reviews, one case.</strong> Imagine two reviews of the same business case:<ul>' +
+        '<li>How do charging, maintenance, and turnaround cap daily missions?</li>' +
+        '<li>Could subscriptions or availability contracts make revenue more predictable?</li>' +
+        '</ul></li>' +
+        '</ul>');
+
+      // Slide 4: the CAPEX/OPEX definition line pushes the diagram past the slide height.
+      {
+        const f = w3frame('capex-vs-opex-visual-2');
+        if (f) f.nodes.forEach(n => {
+          const svg = n.matches && n.matches('svg') ? n : (n.querySelector ? n.querySelector('svg') : null);
+          if (svg) svg.style.setProperty('max-height', 'calc(100dvh - 14rem - 4.5vw)', 'important');
+        });
+      }
+
+      // Slide 5: define residual value (glossary wording) and give the reading page's "in words" line.
+      w3note('a-simple-daily-economic-cost-approximation',
+        'In words: take net asset cost (asset cost minus expected residual value), spread it over useful operating days, then add that day’s operating spend.<br>Residual value = the value an asset is expected to retain at the end of a project or lease.',
+        'after-table');
+      {
+        const f = w3frame('a-simple-daily-economic-cost-approximation');
+        if (f) {
+          const at = f.nodes.findIndex(n => n.querySelector && n.querySelector('.katex-display, .math.display'));
+          const key = f.nodes[f.nodes.length - 1];
+          if (at >= 0 && key && key.classList && key.classList.contains('lae-slide-takeaway')) {
+            f.nodes.pop();
+            f.nodes.splice(at + 1, 0, key);
+          }
+        }
+      }
+
+      // Slide 6: show the division behind cost per mission.
+      {
+        const f = w3frame('worked-illustration-investment-level-and-unit-cost-visual-1');
+        if (f) f.nodes.forEach(n => {
+          if (!n.querySelectorAll) return;
+          n.querySelectorAll('tr').forEach(tr => {
+            const cells = [...tr.children];
+            if (cells.length === 3 && (cells[0].textContent || '').trim() === 'Cost per mission') {
+              cells[1].innerHTML = '13,479 ÷ 50 ≈ <strong>HK$270</strong>';
+              cells[2].innerHTML = '11,288 ÷ 50 ≈ <strong>HK$226</strong>';
+            }
+          });
+        });
+      }
+
+      // Slide 7: expand MRO and spell out the diagram subtitle.
+      {
+        const f = w3frame('from-cost-stack-to-unit-economics-tool-chain-visual-1');
+        if (f) f.nodes.forEach(n => {
+          if (!n.querySelectorAll) return;
+          n.querySelectorAll('svg text').forEach(t => {
+            const v = (t.textContent || '').trim();
+            if (v === 'Crew · energy · MRO · fees') t.textContent = 'Crew · energy · maintenance (MRO) · fees';
+            else if (v === 'Lock the stack before polishing a CASK') t.textContent = 'Build the cost stack first, then calculate CASK';
+          });
+        });
+      }
+
+      // Slide 8: define seat-km and mission-km.
+      w3replace('unit-economics-cask-and-mission-kilometres', [
+        ['per flight, seat-km, or paying passenger-trip.', 'per flight, seat-km (one seat flown one kilometre), or paying passenger-trip.'],
+        ['per mission, mission-km, or kg delivered.', 'per mission, mission-km (one mission flown one kilometre), or kg delivered.']
+      ]);
+
+      // Slide 12: restore the reading page assumptions, which the Present table dropped.
+      {
+        const f = w3frame('cost-per-mission-kilometre-visual-1');
+        if (f && !f.nodes.some(n => (n.textContent || '').includes('average mission'))) {
+          const p = document.createElement('p');
+          p.innerHTML = '<strong>Assumptions (illustrative):</strong> daily operating cost HK$12,000; average mission <strong>8 km</strong>.';
+          f.nodes.unshift(p);
+        }
+        if (f) f.nodes.forEach(n => {
+          if (!n.querySelectorAll) return;
+          n.querySelectorAll('tr').forEach(tr => {
+            const cells = [...tr.children];
+            if (cells.length !== 3) return;
+            const label = (cells[0].textContent || '').trim();
+            if (label === 'Mission-km') {
+              cells[1].textContent = '20 × 8 = 160';
+              cells[2].textContent = '100 × 8 = 800';
+            } else if (label === 'Cost per mission-km') {
+              cells[1].textContent = '12,000 ÷ 160 = HK$75';
+              cells[2].textContent = '12,000 ÷ 800 = HK$15';
+            } else if (label === 'Allocated cost per mission') {
+              cells[1].innerHTML = '75 × 8 = <strong>HK$600</strong>';
+              cells[2].innerHTML = '15 × 8 = <strong>HK$120</strong>';
+            }
+          });
+        });
+      }
+
+      // Slide 13: say what "usage risk" means, in the reading page's words.
+      w3note('revenue-models-more-than-one-transaction-type-visual-1',
+        'Usage risk = the risk of empty seats or grounded days, when usage revenue does not arrive but fixed OPEX continues.', 'start');
+
+      // Slide 16: say what breakeven volume is (glossary wording).
+      w3replace('breakeven-volume', [
+        ['For one consistent service unit (flight, passenger, delivery, or mission):',
+         'Breakeven volume: how many flights, passengers, or missions you need to cover fixed cost. Use one consistent service unit:']
+      ]);
+
+      // Slide 18: show where each column comes from.
+      {
+        const f = w3frame('worked-illustration-load-factor-and-breakeven-flights-visual-1');
+        if (f) f.nodes.forEach(n => {
+          if (!n.querySelectorAll) return;
+          n.querySelectorAll('tr').forEach(tr => {
+            const cells = [...tr.children];
+            if (cells.length !== 5) return;
+            const lf = (cells[0].textContent || '').trim();
+            if (lf === '40%') {
+              cells[1].textContent = '4 × 40% = 1.6';
+              cells[2].textContent = '1.6 × 500 = HK$800';
+              cells[3].textContent = '800 − 100 = HK$700';
+              cells[4].innerHTML = '20,000 ÷ 700 ≈ <strong>29</strong>';
+            } else if (lf === '90%') {
+              cells[1].textContent = '4 × 90% = 3.6';
+              cells[2].textContent = '3.6 × 500 = HK$1,800';
+              cells[3].textContent = '1,800 − 100 = HK$1,700';
+              cells[4].innerHTML = '20,000 ÷ 1,700 ≈ <strong>12</strong>';
+            }
+          });
+        });
+      }
+
+      // Slide 22: show the multiplications behind the revenue and variable-cost rows.
+      {
+        const f = w3frame('worked-illustration-five-grounded-days-visual-1');
+        if (f) f.nodes.forEach(n => {
+          if (!n.querySelectorAll) return;
+          n.querySelectorAll('tr').forEach(tr => {
+            const cells = [...tr.children];
+            if (cells.length !== 3) return;
+            const label = (cells[0].textContent || '').trim();
+            if (label === 'Usage / contract revenue') cells[1].textContent = '1,250 × 500 = HK$625,000';
+            else if (label === 'Variable cost') {
+              cells[1].textContent = '1,250 × 100 = HK$125,000';
+              cells[2].textContent = '1,250 × 100 = HK$125,000';
+            }
+          });
+        });
+      }
+
+      // Slide 23: spell out the short output cells.
+      {
+        const f = w3frame('one-page-tool-map-from-investment-to-cash-visual-1');
+        if (f) f.nodes.forEach(n => {
+          if (!n.querySelectorAll) return;
+          n.querySelectorAll('td').forEach(td => {
+            const t = (td.textContent || '').trim();
+            if (t === 'Fare × load (or mission price − variable)')
+              td.textContent = 'Fare × load factor (or mission price − variable cost)';
+            else if (t === 'Mixed-revenue profit + hedge costs')
+              td.textContent = 'Mixed-revenue profit + cost of risk protection (hedge)';
+          });
+        });
+      }
     } else console.warn('Week 3 presentation route has a missing frame; showing the complete deck in source order.');
   } else if (week?.[1] === '4') {
     // Present-only Week 4 class route. Reading page unchanged.
