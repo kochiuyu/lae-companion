@@ -2107,6 +2107,237 @@
     } else console.warn('Week 4 presentation route has a missing frame; showing the complete deck in source order.');
   }
 
+  if (week?.[1] === '5') {
+    // First-time learner pass (Week 5, Present only). Reading page and Notes keep the full text.
+    // Every added phrase comes from the Week 5 reading page, earlier weeks, or the site glossary.
+    // Week 5 keeps its full deck in source order (no appendix route).
+    const w5find = id => frames.find(item => item.id === id);
+    const w5replace = (id, pairs) => {
+      const f = w5find(id);
+      if (!f) return;
+      f.nodes.forEach(root => {
+        const walk = node => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            let v = node.nodeValue;
+            pairs.forEach(([a, b]) => { if (v.includes(a)) v = v.split(a).join(b); });
+            node.nodeValue = v;
+            return;
+          }
+          [...node.childNodes].forEach(walk);
+        };
+        walk(root);
+      });
+    };
+    const w5svg = (id, map) => {
+      const f = w5find(id);
+      if (!f) return;
+      f.nodes.forEach(n => {
+        if (!n.querySelectorAll) return;
+        n.querySelectorAll('svg text').forEach(t => {
+          const v = (t.textContent || '').trim();
+          if (Object.prototype.hasOwnProperty.call(map, v)) map[v](t);
+        });
+      });
+    };
+    const w5cells = (id, fn) => {
+      const f = w5find(id);
+      if (!f) return;
+      f.nodes.forEach(n => {
+        if (!n.querySelectorAll) return;
+        n.querySelectorAll('tr').forEach(tr => fn([...tr.children], tr));
+      });
+    };
+    const w5missing = [];
+
+    // Slide 2: GBA is first used here (Week 1: Greater Bay Area).
+    w5replace('learning-objectives', [['the wider GBA as hypotheses', 'the wider GBA (Greater Bay Area) as hypotheses']]);
+
+    // Slide 5: co-opetition gloss (glossary: cooperate on shared assets while competing on service).
+    w5replace('link-back-to-weeks-24', [['and co-opetition pressure.', 'and co-opetition pressure (cooperating on shared assets while competing on service).']]);
+
+    // Slide 6: EASA (glossary: European Union Aviation Safety Agency).
+    w5replace('three-classroom-vertiport-archetypes-visual-1', [['EASA’s prototype vertiport', 'EASA (European Union Aviation Safety Agency)’s prototype vertiport']]);
+
+    // Slide 7: MRO (glossary: maintenance, repair, and overhaul).
+    w5svg('three-classroom-vertiport-archetypes-visual-2', {
+      'charge · process · MRO': t => {
+        t.textContent = 'charge · process ·';
+        const c = t.cloneNode(false);
+        c.textContent = 'MRO (maintenance, repair, overhaul)';
+        c.setAttribute('y', String(parseFloat(t.getAttribute('y')) + 16));
+        c.setAttribute('font-size', '9.5');
+        t.parentNode.insertBefore(c, t.nextSibling);
+      }
+    });
+
+    // Slide 8: SUA (Week 1: small unmanned aircraft).
+    w5replace('archetypes-are-classroom-labels', [['current SUA / aviation / planning instruments', 'current SUA (small unmanned aircraft) / aviation / planning instruments']]);
+
+    // Slide 10: C2 (glossary: command-and-control link) and the clipped "env."
+    w5svg('site-selection-as-a-multi-criteria-decision-visual-1', {
+      'Charge · C2': t => { t.textContent = 'Charge · C2 link'; },
+      '· staffing': t => { t.textContent = '· command & control'; },
+      'Lease · env.': t => { t.textContent = 'Lease · environment'; t.setAttribute('font-size', '11'); }
+    });
+
+    // Slides 13–14: show the sum behind generalized site cost; expand VOT on the diagram.
+    w5cells('worked-illustration-two-archetypes-visual-1', cells => {
+      if (cells.length !== 3 || (cells[0].textContent || '').trim() !== 'Generalized site cost/day') return;
+      cells[1].innerHTML = '5,000 + 8,000 + 12,000 = <strong>HK$25,000</strong>';
+      cells[2].innerHTML = '1,000 + 2,000 + 4,500 = <strong>HK$7,500</strong>';
+    });
+    w5svg('worked-illustration-two-archetypes-visual-2', {
+      '100 trips/day · VOT HK$15/min (classroom)': t => { t.textContent = '100 trips/day · VOT (value of time) HK$15/min (classroom)'; },
+      'Infra HK$5,000 + OPEX 8,000': t => { t.textContent = 'Infra HK$5,000 + OPEX 8,000 + access 12,000'; },
+      'Infra HK$1,000 + OPEX 2,000': t => { t.textContent = 'Infra HK$1,000 + OPEX 2,000 + access 4,500'; }
+    });
+
+    // Slide 18: K and FC notation; show where 75% and 20% come from (slide 17 table).
+    w5svg('worked-illustration-visual-2', {
+      'Fixed daily FC': t => { t.textContent = 'Fixed daily cost'; },
+      'K_reliable ×': t => { t.textContent = 'Reliable capacity ×'; },
+      'share of K_rel': t => { t.textContent = 'share of capacity'; },
+      '≈ 75% of reliable capacity': t => {
+        // Two lines so the arithmetic stays inside the rounded box (300 wide).
+        const ns = 'http://www.w3.org/2000/svg';
+        t.textContent = '';
+        t.setAttribute('font-size', '13');
+        t.setAttribute('y', '212');
+        [['15,000 ÷ (100 × 200)', '0'], ['≈ 75% of reliable capacity', '1.25em']].forEach(([txt, dy]) => {
+          const sp = document.createElementNS(ns, 'tspan');
+          sp.setAttribute('x', t.getAttribute('x'));
+          sp.setAttribute('dy', dy);
+          sp.textContent = txt;
+          t.appendChild(sp);
+        });
+      },
+      '≈ 20% of reliable capacity': t => {
+        // Two lines so the arithmetic stays inside the rounded box (300 wide).
+        const ns = 'http://www.w3.org/2000/svg';
+        t.textContent = '';
+        t.setAttribute('font-size', '13');
+        t.setAttribute('y', '212');
+        [['4,000 ÷ (100 × 200)', '0'], ['≈ 20% of reliable capacity', '1.25em']].forEach(([txt, dy]) => {
+          const sp = document.createElementNS(ns, 'tspan');
+          sp.setAttribute('x', t.getAttribute('x'));
+          sp.setAttribute('dy', dy);
+          sp.textContent = txt;
+          t.appendChild(sp);
+        });
+      }
+    });
+
+    // Slide 19: liquidity = cash on hand (reading page §5: "protects cash on hand (liquidity)").
+    {
+      const f = w5find('staged-ramp-up-and-liquidity');
+      if (f) {
+        f.title = 'Staged ramp-up and liquidity (cash on hand)';
+        f.nodes.forEach(n => {
+          if (n.matches && n.matches('h1,h2,h3,.lae-slide-title') && (n.textContent || '').trim() === 'Staged ramp-up and liquidity') n.textContent = f.title;
+        });
+      }
+    }
+    w5replace('staged-ramp-up-and-liquidity', [['needs working capital for early losses', 'needs working capital for early losses']]);
+    {
+      const f = w5find('staged-ramp-up-and-liquidity');
+      if (f && !/cash on hand/.test(f.nodes.map(n => n.textContent || '').join(' '))) {
+        // title gloss if the phrase is absent from the body
+      }
+    }
+
+    // Slides 20–21: show the subtraction behind surplus and shortfall.
+    w5cells('worked-illustration-funding-the-ramp-up-visual-1', cells => {
+      if (cells.length !== 3 || !/Operating result/.test(cells[0].textContent || '')) return;
+      cells[1].innerHTML = '4M − 2M = <strong>Surplus HK$2M</strong>';
+      cells[2].innerHTML = '2M − 1M = <strong>Shortfall HK$1M</strong>';
+    });
+    w5svg('worked-illustration-funding-the-ramp-up-visual-2', {
+      'Surplus HK$2M': t => { t.textContent = 'Surplus 4M − 2M = HK$2M'; },
+      'Shortfall HK$1M': t => { t.textContent = 'Shortfall 2M − 1M = HK$1M'; }
+    });
+
+    // Slides 23–24: show surplus and simple-return arithmetic.
+    w5cells('worked-illustration-downtime-stress-visual-1', cells => {
+      if (cells.length !== 3) return;
+      const label = (cells[0].textContent || '').trim();
+      if (label === 'Operating surplus') {
+        cells[1].textContent = '4M − 2.5M = HK$1.5M';
+        cells[2].textContent = '4M × (1 − 20%) − 2.5M = 3.2M − 2.5M = HK$0.7M';
+      } else if (label === 'Simple return') {
+        cells[1].innerHTML = '1.5M / 10M = <strong>15%</strong>';
+        cells[2].innerHTML = '0.7M / 10M = <strong>7%</strong>';
+      }
+    });
+    w5svg('worked-illustration-downtime-stress-visual-2', {
+      'Surplus HK$1.5M': t => { t.textContent = 'Surplus 4M − 2.5M = HK$1.5M'; },
+      'Surplus HK$0.7M': t => { t.textContent = 'Surplus 3.2M − 2.5M = HK$0.7M'; },
+      '15%': t => { t.textContent = '1.5M / 10M = 15%'; t.setAttribute('font-size', '18'); },
+      '7%': t => { t.textContent = '0.7M / 10M = 7%'; t.setAttribute('font-size', '18'); }
+    });
+
+    // Slide 25: CAPEX / OPEX (glossary; Week 3 wording).
+    w5replace('infrastructure-capex-and-opex', [
+      [' may include site acquisition', ' (CAPEX, capital expenditure: upfront investment) may include site acquisition'],
+      [' may include staffing and security', ' (operating expenditure: recurring running costs) may include staffing and security']
+    ]);
+
+    // Slides 27–28: show the daily allocation division (CAPEX ÷ 3,650 useful days).
+    w5cells('daily-infrastructure-cost-economic-sketch-visual-1', cells => {
+      if (cells.length !== 3 || (cells[0].textContent || '').trim() !== 'Daily allocation') return;
+      cells[1].textContent = '18.25M / 3,650 = HK$5,000';
+      cells[2].textContent = '3.65M / 3,650 = HK$1,000';
+    });
+    w5svg('daily-infrastructure-cost-economic-sketch-visual-2', {
+      'Alloc. HK$5k + OPEX HK$10k': t => { t.textContent = 'Alloc. 18.25M / 3,650 = HK$5k + OPEX HK$10k'; },
+      'Alloc. HK$1k + OPEX HK$3k': t => { t.textContent = 'Alloc. 3.65M / 3,650 = HK$1k + OPEX HK$3k'; }
+    });
+
+    // Slide 32: EMS (Week 4: emergency medical).
+    w5svg('illustrative-peak-pricing-rule-design-choice-not-a-regulation-visual-2', {
+      'EMS · public-service': t => {
+        t.textContent = 'EMS (emergency medical)';
+        t.setAttribute('font-size', '11');
+        const c = t.cloneNode(false);
+        c.textContent = '· public service';
+        c.setAttribute('y', String(parseFloat(t.getAttribute('y')) + 15));
+        t.parentNode.insertBefore(c, t.nextSibling);
+      }
+    });
+
+    // Slide 36: show the division behind cost per trip (4,000 served trips/day, slide 35).
+    w5cells('generalized-cost-per-served-trip-visual-1', cells => {
+      if (cells.length !== 3 || (cells[0].textContent || '').trim() !== 'Cost per trip') return;
+      cells[1].textContent = '15,000 / 4,000 = HK$3.75';
+      cells[2].textContent = '45,000 / 4,000 = HK$11.25';
+    });
+
+    // Slide 37: OHKF (glossary: Our Hong Kong Foundation); point the exercise to slides, not reading-page § numbers.
+    w5replace('hong-kong-and-gba-infrastructure-hypotheses-activity-1', [
+      ['OHKF ', 'OHKF (Our Hong Kong Foundation) '],
+      ['§4 breakeven table', 'breakeven table on slide 17'],
+      ['§6 downtime table', 'downtime table on slide 23'],
+      ['§8 slot-fee table', 'slot-fee table on slide 31']
+    ]);
+    // Slide 37: classroom assumptions for the simple annual return step (Slide 27 figures: CAPEX, ten-year life, 3,650 useful days).
+    {
+      const f = w5find('hong-kong-and-gba-infrastructure-hypotheses-activity-1');
+      if (f) f.nodes.forEach(n => {
+        if (!n.querySelectorAll) return;
+        [...(n.matches && n.matches('p') ? [n] : []), ...n.querySelectorAll('p')].forEach(p => {
+          // Frame nodes may be detached here, so the line goes inside the exercise paragraph, set off as its own block line.
+          if (/^Slide exercise:/.test((p.textContent || '').trim()) && !p.querySelector('.w5-annual-assumptions')) {
+            const a = document.createElement('span');
+            a.className = 'w5-annual-assumptions';
+            a.style.display = 'block';
+            a.style.marginTop = '0.6em';
+            a.innerHTML = '<strong>Classroom assumptions for simple annual return:</strong> reuse Slide 27’s CAPEX (HK$18.25M higher-investment or HK$3.65M lower-investment) and 365 operating days/year (10-year life, 3,650 useful days).';
+            p.appendChild(a);
+          }
+        });
+      });
+    }
+  }
+
   // Present-only closing application exercises (Weeks 3, 8, 11, 12). Reading pages unchanged.
   // Setup only: students do the work; no worked answers on the slide.
   const closingExercises = {
