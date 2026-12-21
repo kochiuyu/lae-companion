@@ -3279,6 +3279,193 @@
 
   }
 
+  if (week?.[1] === '11') {
+    // First-time learner pass (Week 11, Present only). Reading page and Notes keep the full text.
+    // Every added phrase comes from the Week 11 reading page, earlier weeks, or the site glossary.
+    const w1find = id => frames.find(item => item.id === id);
+    const w1each = (id, fn) => {
+      const f = w1find(id);
+      if (!f) return;
+      f.nodes.forEach(n => fn(n, f));
+    };
+    const w1els = (root, sel) => [...(root.matches && root.matches(sel) ? [root] : []), ...(root.querySelectorAll ? root.querySelectorAll(sel) : [])];
+    const w1svg = (id, map) => w1each(id, n => {
+      w1els(n, 'svg text').forEach(t => {
+        const v = (t.textContent || '').trim();
+        if (Object.prototype.hasOwnProperty.call(map, v)) map[v](t);
+      });
+    });
+    const w1list = (items, tag) => {
+      const ul = document.createElement(tag || 'ul');
+      items.forEach(html => { const li = document.createElement('li'); li.innerHTML = html; ul.appendChild(li); });
+      return ul;
+    };
+    // Split a list item into several items at the given sentence starts (wording unchanged).
+    const w1splitLi = (id, startsWith, cuts) => w1each(id, root => {
+      w1els(root, 'li').forEach(li => {
+        if (li.dataset.w11split) return;
+        if (!(li.textContent || '').trim().startsWith(startsWith)) return;
+        li.dataset.w11split = '1';
+        cuts.forEach(start => {
+          const walker = document.createTreeWalker(li, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            const i = node.nodeValue.indexOf(start);
+            if (i < 0) continue;
+            const tail = node.splitText(i);
+            const li2 = document.createElement('li');
+            let cur = tail;
+            while (cur) { const nx = cur.nextSibling; li2.appendChild(cur); cur = nx; }
+            let up = tail.parentNode;
+            while (up && up !== li) {
+              let sib = up.nextSibling;
+              while (sib) { const nx = sib.nextSibling; li2.appendChild(sib); sib = nx; }
+              up = up.parentNode;
+            }
+            li.after(li2);
+            node.nodeValue = node.nodeValue.replace(/\s+$/, '');
+            li2.normalize();
+            break;
+          }
+        });
+      });
+    });
+
+    // Slide 3: two bullets each hold two sentences; give each sentence its own bullet.
+    w1splitLi('seeing-the-whole-system', 'Synthesis means tracing', ['Ask which assumption']);
+
+    // Slide 4: the opening prose paragraph becomes bullets (wording unchanged);
+    // the four examples that follow it become its sub-bullets.
+    {
+      const f = w1find('the-integration-challenge');
+      if (f) {
+        const i = f.nodes.findIndex(n => n.nodeType === 1 && n.tagName === 'P' && (n.textContent || '').trim().startsWith('Integration means the pieces'));
+        const j = f.nodes.findIndex((n, k) => k > i && i >= 0 && n.nodeType === 1 && /^(UL|OL)$/.test(n.tagName));
+        if (i >= 0 && j > i) {
+          const p = f.nodes[i];
+          const html = p.innerHTML;
+          const cuts = [' Do not keep', ' Business-model components'];
+          const idx = cuts.map(c => html.indexOf(c));
+          if (idx.every(x => x >= 0)) {
+            const parts = [html.slice(0, idx[0]), html.slice(idx[0], idx[1]), html.slice(idx[1]).replace(/:\s*$/, ':')];
+            const ul = w1list(parts.map(s => s.trim()));
+            ul.lastElementChild.appendChild(f.nodes[j]);
+            p.replaceChildren(ul);
+            p.style.margin = '0';
+            f.nodes.splice(j, 1);
+          }
+        }
+      }
+    }
+    // Slide 12: "Ops / infra" abbreviated (Slide 11: "Infrastructure and operations").
+    w1svg('integrated-strategy-template-visual-1', {
+      '4 Ops / infra': t => { t.textContent = '4 Ops / infrastructure'; }
+    });
+
+    // Slide 13: AAM = advanced air mobility (glossary; Week 11 readings).
+    w1each('airport-corridor-screening-illustrative-chain-visual-1', root => {
+      w1els(root, 'p').forEach(p => {
+        const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          if (node.nodeValue.includes('FAA AAM Implementation Plan')) {
+            node.nodeValue = node.nodeValue.replace('FAA AAM Implementation Plan', 'FAA Advanced Air Mobility (AAM) Implementation Plan');
+            break;
+          }
+        }
+      });
+    });
+
+    // Slide 19: short labels expanded from the Slide 18 table.
+    w1svg('the-decision-makers-lens-visual-2', {
+      'contrib, cash,': t => { t.textContent = 'contribution, cash,'; },
+      'A/C + ops?': t => { t.textContent = 'aircraft and'; },
+      'alts, revise': t => { t.textContent = 'alternatives, revise'; }
+    });
+    w1each('the-decision-makers-lens-visual-2', n => {
+      w1els(n, 'svg text').forEach(t => {
+        if ((t.textContent || '').trim() !== 'aircraft and') return;
+        const next = t.nextElementSibling;
+        if (next && (next.textContent || '').trim() === 'operation?') return;
+        const y = parseFloat(t.getAttribute('y') || '0');
+        const dy = next ? parseFloat(next.getAttribute('y') || '0') - y : 16;
+        const line = t.cloneNode(false);
+        line.textContent = 'operation?';
+        line.setAttribute('y', String(y + (dy > 0 ? dy : 16)));
+        t.after(line);
+      });
+    });
+
+    // Slide 22: "alt" abbreviated (Slide 21 table: "competing alternative").
+    w1svg('weak-vs-strong-evidence-visual-2', {
+      'Define market + competing alt': t => { t.textContent = 'Define market + competing alternative'; },
+      'E[Π] without downside': t => { t.textContent = 'Expected profit (E[Π]) without downside'; }
+    });
+
+    // Slide 23: short labels expanded from the Slide 20 table.
+    w1svg('weak-vs-strong-evidence-visual-3', {
+      'Contrib': t => { t.textContent = 'Contribution'; },
+      'Quant case': t => { t.textContent = 'Quantitative case'; }
+    });
+
+    // Slide 15: KPI = key performance indicator (Week 6 and Week 10; glossary).
+    w1each('risk-register-and-decision-gated-roadmap-visual-1', root => {
+      w1els(root, 'td').forEach(td => {
+        if ((td.textContent || '').trim() === 'Exposure and complaint KPI') td.textContent = 'Exposure and complaint key performance indicator (KPI)';
+      });
+    });
+
+    // Slide 17: the closing "Connecting idea" paragraph becomes two bullets (wording unchanged).
+    {
+      const f = w1find('permission-timing-and-gates');
+      if (f) {
+        const i = f.nodes.findIndex(n => n.nodeType === 1 && n.tagName === 'P' && (n.textContent || '').trim().startsWith('Connecting idea.') && !(n.dataset && n.dataset.w11done));
+        if (i >= 0) {
+          const p = f.nodes[i];
+          const html = p.innerHTML;
+          const cut = html.indexOf(' Each material risk');
+          if (cut > 0) {
+            p.dataset.w11done = '1';
+            p.replaceChildren(w1list([html.slice(0, cut).trim(), html.slice(cut).trim()]));
+            p.style.margin = '0';
+          }
+        }
+      }
+    }
+
+    // Slide 32: TAM = total addressable market (Week 9: "TAM / SAM / SOM (total addressable ...)").
+    w1each('study-checklist-points-7', root => {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue.includes('(TAM-as-forecast')) { node.nodeValue = node.nodeValue.replace('(TAM-as-forecast', '(TAM = total addressable market, used as a forecast'); }
+        else if (node.nodeValue.trim() === 'TAM' && (node.nextSibling || (node.parentNode && node.parentNode.nextSibling))) {
+          const nx = node.nextSibling || node.parentNode.nextSibling;
+          if ((nx.textContent || '').startsWith('-as-forecast')) {
+            node.nodeValue = node.nodeValue.replace('TAM', 'TAM = total addressable market');
+            nx.textContent = (nx.textContent || '').replace('-as-forecast', ', used as a forecast');
+          }
+        }
+      }
+    });
+
+    // Slide 28: the opening chain of short sentences becomes bullets (wording unchanged).
+    w1each('putting-week-11-together', root => {
+      w1els(root, 'p').forEach(p => {
+        if (!(p.textContent || '').trim().startsWith('Pull the thread.')) return;
+        const text = p.textContent.trim().replace(/^Pull the thread\.\s*/, '');
+        const items = text.split(/(?<=\.)\s+/).filter(Boolean);
+        const lead = document.createElement('p');
+        lead.textContent = 'Pull the thread:';
+        lead.style.marginBottom = '0.3em';
+        const ul = document.createElement('ul');
+        items.forEach(s => { const li = document.createElement('li'); li.textContent = s; ul.appendChild(li); });
+        p.replaceChildren(lead, ul);
+        p.style.margin = '0';
+      });
+    });
+  }
+
   // Present-only closing application exercises (Weeks 3, 8, 11, 12). Reading pages unchanged.
   // Setup only: students do the work; no worked answers on the slide.
   const closingExercises = {
@@ -3319,7 +3506,8 @@
         '<li>Name the binding limit, and the breakeven served activity.</li>' +
         '<li>Add one risk-register row: model channel, response, decision trigger.</li>' +
         '<li>Recommend proceed, stage, redesign, relocate, or reject, and the condition that would change it.</li>' +
-        '</ul>'
+        '</ul>' +
+        '<p>Breakeven served activity = F / (p − v) (Slide 31).</p>'
     },
     '12': {
       id: 'week-12-closing-exercise',
