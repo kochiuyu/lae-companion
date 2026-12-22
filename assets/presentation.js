@@ -3466,6 +3466,216 @@
     });
   }
 
+  if (week?.[1] === '12') {
+    // First-time learner pass (Week 12, Present only). Reading page and Notes keep the full text.
+    // Every added phrase comes from the Week 12 reading page, earlier weeks, the Formulas page, or the site glossary.
+    const w2find = id => frames.find(item => item.id === id);
+    const w2each = (id, fn) => {
+      const f = w2find(id);
+      if (!f) return;
+      f.nodes.forEach(n => fn(n, f));
+    };
+    const w2els = (root, sel) => [...(root.matches && root.matches(sel) ? [root] : []), ...(root.querySelectorAll ? root.querySelectorAll(sel) : [])];
+    const w2svg = (id, map) => w2each(id, n => {
+      w2els(n, 'svg text').forEach(t => {
+        const v = (t.textContent || '').trim();
+        if (Object.prototype.hasOwnProperty.call(map, v)) map[v](t);
+      });
+    });
+    // Replace plain text inside a frame, keeping inline markup (links, bold, math) intact.
+    const w2text = (id, from, to) => w2each(id, root => {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue.includes(from)) { node.nodeValue = node.nodeValue.replace(from, to); return; }
+      }
+    });
+    const w2list = items => {
+      const ul = document.createElement('ul');
+      items.forEach(html => { const li = document.createElement('li'); li.innerHTML = html; ul.appendChild(li); });
+      return ul;
+    };
+    // Turn a prose paragraph into bullets, cutting before each given sentence start (wording unchanged).
+    const w2para = (id, startsWith, cuts, asItems) => {
+      const f = w2find(id);
+      if (!f) return;
+      const p = f.nodes.find(n => n.nodeType === 1 && n.tagName === 'P' && (n.textContent || '').trim().startsWith(startsWith) && !(n.dataset && n.dataset.w12done));
+      if (!p) return;
+      let html = p.innerHTML.trim();
+      const idx = cuts.map(c => html.indexOf(c));
+      if (idx.some(i => i <= 0)) return;
+      p.dataset.w12done = '1';
+      const bounds = [0, ...idx, html.length];
+      const parts = [];
+      for (let k = 0; k < bounds.length - 1; k++) parts.push(html.slice(bounds[k], bounds[k + 1]).trim());
+      if (asItems) {
+        const lead = document.createElement('p');
+        lead.innerHTML = parts.shift();
+        lead.style.marginBottom = '0.3em';
+        p.replaceChildren(lead, w2list(parts));
+      } else {
+        p.replaceChildren(w2list(parts));
+      }
+      p.style.margin = '0';
+    };
+    // Split a list item into several items at the given sentence starts (wording unchanged).
+    const w2splitLi = (id, startsWith, cuts) => w2each(id, root => {
+      w2els(root, 'li').forEach(li => {
+        if (li.dataset.w12split) return;
+        if (!(li.textContent || '').trim().startsWith(startsWith)) return;
+        li.dataset.w12split = '1';
+        cuts.forEach(start => {
+          const walker = document.createTreeWalker(li, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            const i = node.nodeValue.indexOf(start);
+            if (i < 0) continue;
+            const tail = node.splitText(i);
+            const li2 = document.createElement('li');
+            let cur = tail;
+            while (cur) { const nx = cur.nextSibling; li2.appendChild(cur); cur = nx; }
+            let up = tail.parentNode;
+            while (up && up !== li) {
+              let sib = up.nextSibling;
+              while (sib) { const nx = sib.nextSibling; li2.appendChild(sib); sib = nx; }
+              up = up.parentNode;
+            }
+            li.after(li2);
+            node.nodeValue = node.nodeValue.replace(/\s+$/, '');
+            li2.normalize();
+            break;
+          }
+        });
+      });
+    });
+
+    // Slide 3: the opening three-sentence paragraph becomes three bullets (wording unchanged).
+    w2para('the-next-horizon', 'The final week asks', [' A larger network', ' Growth should follow']);
+
+    // Slide 4: the opening paragraph becomes two bullets (wording unchanged).
+    w2para('from-corridors-to-networks', 'A corridor is one link.', [' Adding nodes raises']);
+
+    // Slide 6: site-internal label "Named identity on the hub" becomes a plain pointer to the Formulas page.
+    w2text('counting-possible-connections', 'Named identity on the hub:', 'Formula reference:');
+
+    // Slide 8: FAA document names spelled out (Week 12 Readings: "Urban Air Mobility (UAM) Concept of Operations";
+    // Week 11 Present: "FAA Advanced Air Mobility (AAM) Implementation Plan"). Closing paragraph becomes a bullet.
+    w2text('possibilities-not-routes', 'FAA UAM ConOps and AAM Implementation Plan', 'FAA Urban Air Mobility (UAM) Concept of Operations (ConOps) and Advanced Air Mobility (AAM) Implementation Plan');
+    {
+      const f = w2find('possibilities-not-routes');
+      if (f) {
+        const i = f.nodes.findIndex(n => n.nodeType === 1 && n.tagName === 'P' && (n.textContent || '').trim().startsWith('Networks need coordination.'));
+        const j = f.nodes.findIndex((n, k) => k < i && n.nodeType === 1 && /^(UL|OL)$/.test(n.tagName));
+        if (i >= 0 && j >= 0) {
+          const li = document.createElement('li');
+          li.innerHTML = f.nodes[i].innerHTML;
+          f.nodes[j].appendChild(li);
+          f.nodes[i].remove();
+          f.nodes.splice(i, 1);
+        }
+      }
+    }
+
+    // Slide 11: the dense paragraph under the formula becomes bullets (wording unchanged).
+    w2para('digital-coordination-business-case', 'Include software, communications', [' Savings depend on', ' Marginal digital cost', ' The preferred design', ' This is the same spirit']);
+
+    // Slide 12: "cyber" abbreviated (Slide 11: "cybersecurity").
+    w2svg('digital-coordination-business-case-visual-1', {
+      'Include oversight · cyber · exceptions · U-space ≠ HK law': t => { t.textContent = 'Include oversight · cybersecurity · exceptions · U-space ≠ HK law'; }
+    });
+
+    // Slide 14: "CF" = cash flow, "Y1" = year 1 (Slide 13 table: "first-year saving").
+    w2svg('value-of-better-risk-evidence-illustrative-visual-2', {
+      'Risk evidence · put $ in the same CF path': t => { t.textContent = 'Risk evidence · put $ in the same cash-flow (CF) path'; },
+      'Total Y1': t => { t.textContent = 'Total year 1'; },
+      'First-year save HK$0.5M · evidence cost + premium in same CF': t => { t.textContent = 'First-year save HK$0.5M · evidence cost + premium in same cash flow (CF)'; }
+    });
+
+    // Slide 16: SOM = serviceable obtainable market (glossary).
+    w2svg('possible-hong-kong-service-roles-visual-1', {
+      'OHKF HK$350bn = value-added projection only · ≠ SOM / GDP / gov target': t => { t.textContent = 'OHKF HK$350bn = value-added projection only · ≠ SOM (serviceable obtainable market) / GDP / gov target'; }
+    });
+
+    // Slide 17: the closing paragraph becomes three bullets (wording unchanged).
+    w2para('leasing-appraisal-risk-does-not-disappear', 'Depreciation is an accounting allocation', [' The lessor retains', ' Lease receipts are contractual']);
+
+    // Slide 20: "CF" = cash flow (Slide 19 table: "Cash flow HK$150k before credit loss").
+    w2svg('monthly-lease-scenario-visual-2', {
+      'CF before credit loss': t => { t.textContent = 'Cash flow before credit loss'; }
+    });
+
+    // Slide 22: the closing transition paragraph becomes two bullets (wording unchanged).
+    {
+      const f = w2find('rules-and-comparators');
+      const p = f && f.nodes.find(n => n.nodeType === 1 && n.tagName === 'P' && (n.textContent || '').trim().startsWith('Roles and networks feed the exam.'));
+      if (p && !p.dataset.w12done) {
+        const html = p.innerHTML;
+        const cut = html.indexOf(' The <strong>five-step exam method</strong>');
+        if (cut > 0) {
+          p.dataset.w12done = '1';
+          p.replaceChildren(w2list([html.slice(0, cut).trim(), html.slice(cut).trim()]));
+          p.style.margin = '0';
+        }
+      }
+    }
+
+    // Slide 20: "asset-mgmt" abbreviated (Slide 19 table: "financing/asset-management").
+    w2svg('monthly-lease-scenario-visual-2', {
+      'Financing / asset-mgmt HK$150k': t => { t.textContent = 'Financing / asset-management HK$150k'; }
+    });
+
+    // Slide 22: EASA = European Union Aviation Safety Agency (glossary).
+    w2text('rules-and-comparators', 'EASA SC-VTOL', 'EASA (European Union Aviation Safety Agency) SC-VTOL');
+
+    // Slide 26: P_PS = public-service payment (Week 10).
+    w2each('adding-charges-and-shocks', root => {
+      w2els(root, 'li').forEach(li => {
+        if (li.dataset.w12pps) return;
+        const m = [...li.querySelectorAll('.math, .katex')].find(k => k.classList.contains('math') && ((k.textContent || '').includes('P_{\\mathrm{PS}}') || /P\s*PS/.test(k.textContent || '')));
+        if (!m) return;
+        li.dataset.w12pps = '1';
+        (m.closest('.math') || m).after(document.createTextNode(' (public-service payment)'));
+      });
+    });
+
+    // Slide 27: KPIs = key performance indicators (Week 6, Week 10).
+    w2each('quantitative-toolkit-recap-visual-1', root => {
+      w2els(root, 'td').forEach(td => {
+        if ((td.textContent || '').trim().endsWith(', KPIs')) td.textContent = td.textContent.trim().replace(/, KPIs$/, ', key performance indicators (KPIs)');
+      });
+    });
+
+    // Slide 29: the closing transition paragraph becomes a bullet.
+    {
+      const f = w2find('reading-the-exam-shock');
+      if (f) {
+        const i = f.nodes.findIndex(n => n.nodeType === 1 && n.tagName === 'P' && (n.textContent || '').trim().startsWith('Method without judgment fails.'));
+        const j = f.nodes.findIndex((n, k) => k < i && n.nodeType === 1 && /^(UL|OL)$/.test(n.tagName));
+        if (i >= 0 && j >= 0) {
+          const li = document.createElement('li');
+          li.innerHTML = f.nodes[i].innerHTML;
+          f.nodes[j].appendChild(li);
+          f.nodes[i].remove();
+          f.nodes.splice(i, 1);
+        }
+      }
+    }
+
+    // Slide 34: the opening chain of short sentences becomes bullets (wording unchanged).
+    w2each('putting-week-12-together', root => {
+      if (root.nodeType !== 1 || root.tagName !== 'P' || root.dataset.w12done) return;
+      if (!(root.textContent || '').trim().startsWith('Pull the thread.')) return;
+      root.dataset.w12done = '1';
+      const text = root.textContent.trim().replace(/^Pull the thread\.\s*/, '');
+      const items = text.split(/(?<=\.)\s+/).filter(Boolean);
+      const lead = document.createElement('p');
+      lead.textContent = 'Pull the thread:';
+      lead.style.marginBottom = '0.3em';
+      root.replaceChildren(lead, w2list(items.map(s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'))));
+      root.style.margin = '0';
+    });
+  }
+
   // Present-only closing application exercises (Weeks 3, 8, 11, 12). Reading pages unchanged.
   // Setup only: students do the work; no worked answers on the slide.
   const closingExercises = {
