@@ -3774,6 +3774,246 @@
     }
   }
 
+  // Appendix learner pass (Weeks 1–4 Present appendices only). Only frames marked appendix are touched;
+  // class slides, reading pages, and weeks without an appendix are unchanged.
+  // Added wording comes from the same week's reading page, class slides, earlier weeks, the Formulas page, or the glossary.
+  if (['1', '2', '3', '4'].includes(week?.[1]) && frames.some(frame => frame.appendix)) {
+    const apFind = id => frames.find(item => item.id === id && item.appendix && !item.appendixDivider);
+    const apEach = (id, fn) => {
+      const f = apFind(id);
+      if (!f) return;
+      f.nodes.forEach(n => fn(n, f));
+    };
+    const apEls = (root, sel) => [...(root.matches && root.matches(sel) ? [root] : []), ...(root.querySelectorAll ? root.querySelectorAll(sel) : [])];
+    // Replace plain text inside an appendix frame, keeping inline markup (links, bold, math) intact.
+    const apText = (id, from, to) => {
+      let done = false;
+      apEach(id, root => {
+        if (done) return;
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          if (node.nodeValue.includes(from)) { node.nodeValue = node.nodeValue.replace(from, to); done = true; return; }
+        }
+      });
+    };
+    const apSvg = (id, map) => apEach(id, n => {
+      apEls(n, 'svg text').forEach(t => {
+        const v = (t.textContent || '').trim();
+        if (Object.prototype.hasOwnProperty.call(map, v)) map[v](t);
+      });
+    });
+    // Replace the visible text of a section-reference link (§n) inside an appendix frame.
+    const apLink = (id, refText, to) => apEach(id, root => {
+      apEls(root, 'a').forEach(a => {
+        if ((a.textContent || '').trim() === refText && !a.dataset.aplink) { a.dataset.aplink = '1'; a.textContent = to; }
+      });
+    });
+    // Replace a parenthetical citation such as "(Key numbers; Readings)" whose text spans links.
+    const apDropCite = (id, labels) => apEach(id, root => {
+      apEls(root, 'p, li').forEach(el => {
+        const links = [...el.querySelectorAll('a')];
+        for (let i = 0; i < links.length; i++) {
+          const group = links.slice(i, i + labels.length);
+          if (group.length < labels.length) break;
+          if (!group.every((a, k) => (a.textContent || '').trim() === labels[k])) continue;
+          // must be directly preceded by "(" and followed by ")"
+          const before = group[0].previousSibling, after = group[group.length - 1].nextSibling;
+          if (!before || before.nodeType !== 3 || !/\(\s*$/.test(before.nodeValue)) continue;
+          if (!after || after.nodeType !== 3 || !/^\s*\)/.test(after.nodeValue)) continue;
+          before.nodeValue = before.nodeValue.replace(/\s*\(\s*$/, '');
+          after.nodeValue = after.nodeValue.replace(/^\s*\)\s*/, after.nodeValue.match(/^\s*\)(\s*)/)[1] ? ' ' : '');
+          let n = group[0];
+          const stop = after;
+          while (n && n !== stop) { const nx = n.nextSibling; n.remove(); n = nx; }
+          return;
+        }
+      });
+    });
+    // Relabel section-reference links (§n) by their target anchor.
+    const apHref = (id, targets) => apEach(id, root => {
+      apEls(root, 'a').forEach(a => {
+        const h = a.getAttribute('href');
+        if (targets[h] && /§/.test(a.textContent || '')) a.textContent = targets[h];
+      });
+    });
+    const apList = items => {
+      const ul = document.createElement('ul');
+      items.forEach(html => { const li = document.createElement('li'); li.innerHTML = html; ul.appendChild(li); });
+      return ul;
+    };
+    // Turn a prose paragraph into bullets, cutting before each given sentence start (wording unchanged apart from listed edits).
+    const apPara = (id, startsWith, cuts) => {
+      const f = apFind(id);
+      if (!f) return;
+      const p = f.nodes.find(n => n.nodeType === 1 && n.tagName === 'P' && (n.textContent || '').trim().startsWith(startsWith) && !(n.dataset && n.dataset.apdone));
+      if (!p) return;
+      const html = p.innerHTML.trim();
+      const idx = cuts.map(c => html.indexOf(c));
+      if (idx.some(i => i <= 0)) return;
+      p.dataset.apdone = '1';
+      const bounds = [0, ...idx, html.length];
+      const parts = [];
+      for (let k = 0; k < bounds.length - 1; k++) parts.push(html.slice(bounds[k], bounds[k + 1]).trim());
+      p.replaceChildren(apList(parts));
+      p.style.margin = '0';
+    };
+
+    if (week[1] === '1') {
+      // A3: site-internal "Issuers on this site" and page pointers; the paragraph becomes bullets.
+      apText('policy-band-vs-flying-limits', 'Issuers on this site include', 'Sources include');
+      apDropCite('policy-band-vs-flying-limits', ['Key numbers', 'Readings']);
+      apPara('policy-band-vs-flying-limits', 'In Hong Kong policy language', [' Sources include', ' That ', ' It is ']);
+
+      // A5: the dense opening paragraph becomes three bullets.
+      apPara('scope-labels-keep-them-distinct-visual-1', 'Hong Kong law', [' Weight classes run', ' Everyday']);
+
+      // A7: reading-page § numbers become Present slide pointers.
+      {
+        const f = apFind('what-different-cost-structure-means-in-practice');
+        const targets = { '#the-empty-seat-problem-and-unit-cost': 'class slide 16', '#the-lae-value-chain-who-creates-value-and-who-gets-paid': 'class slide 14', '#operating-restrictions-raise-unit-cost': 'Appendix A29' };
+        if (f) f.nodes.forEach(n => apEls(n, 'a').forEach(a => {
+          const h = a.getAttribute('href');
+          if (targets[h] && /^§/.test((a.textContent || '').trim())) a.textContent = targets[h];
+        }));
+      }
+
+      // A10: §12 is the Greater Bay Area section, Appendix A34.
+      apHref('why-the-nesting-matters-for-analysis', { '#working-with-the-greater-bay-area': 'Appendix A34' });
+
+      // A19: §8.1, §9 and §11 become Present slide pointers.
+      apHref('connecting-the-three-steps-worked-intuition', { '#door-to-door-friction-destroys-value': 'class slide 10', '#illustrative-unit-economics-not-market-data': 'class slide 14', '#regulatory-sandboxes-in-hong-kong': 'class slide 15' });
+
+      // A25: reading-page wording "This section asks".
+      apEach('roles-visual-1', root => {
+        apEls(root, 'p').forEach(p => {
+          if ((p.textContent || '').trim() !== 'Concepts and tools are in place. This section asks who makes what along the chain.' || p.dataset.apdone) return;
+          p.dataset.apdone = '1';
+          p.innerHTML = p.innerHTML.replace('Concepts and tools are in place. This section asks ', '');
+          const st = p.querySelector('strong');
+          if (st && st.textContent.startsWith('who')) st.textContent = 'Who' + st.textContent.slice(3);
+          p.innerHTML = p.innerHTML.replace(/\.\s*$/, '') + ':';
+        });
+      });
+
+      // A27: M&L = maintenance and labour (class slide 14 table: "Maintenance and labour HK$50").
+      apSvg('illustrative-unit-economics-not-market-data-visual-2', {
+        'After energy 20 + M&L 50': t => { t.textContent = 'After energy 20 + maintenance & labour 50'; }
+      });
+
+      // A31: site-internal wording.
+      apEach('keep-two-hong-kong-programmes-separate-visual-1', root => {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          if (node.nodeValue.includes('On this site you must ')) { node.nodeValue = node.nodeValue.replace('On this site you must ', 'You must '); break; }
+        }
+      });
+    }
+
+    if (week[1] === '2') {
+      // A1: Week 1 §2 is Week 1 class slide 5.
+      apHref('why-market-structure-matters-in-lae', { './week-01.html#how-lae-differs-from-traditional-aviation': 'Week 1, class slide 5' });
+
+      // A2: §§7–10 are class slides 10–12 and 15–18.
+      apText('link-back-to-week-1', '§§7–10 (entry barriers, scarce pads, co-opetition)', 'Class slides 10–12 and 15–18 (entry barriers, scarce pads, co-opetition)');
+
+      // A3: OD = origin–destination (Week 4 tool map).
+      apSvg('what-economists-mean-by-market-structure-visual-2', {
+        'Same OD /': t => { t.textContent = 'Same origin–destination'; },
+        'same mission?': t => { t.textContent = '(OD) / same mission?'; }
+      });
+
+      // A17: site-internal column header.
+      apEach('absolute-programme-facts-do-not-invent-shares-visual-1', root => {
+        apEls(root, 'th').forEach(th => {
+          if ((th.textContent || '').trim() === 'Issuer-backed reading on this site') th.textContent = 'Issuer-backed reading';
+        });
+      });
+
+      // A19 (quick call approved 22 Dec): contents-style list gets a lead-in.
+      {
+        const f = apFind('price-competition-when-capacity-is-scarce');
+        if (f && !f.nodes.some(n => n.dataset && n.dataset.aplead)) {
+          const at = f.nodes.findIndex(n => n.nodeType === 1 && (n.matches('ul') || n.querySelector('ul')));
+          if (at >= 0) {
+            const lead = document.createElement('p');
+            lead.dataset.aplead = '1';
+            lead.textContent = 'In this part of the appendix:';
+            const target = f.nodes[at];
+            if (target.matches('ul')) f.nodes.splice(at, 0, lead);
+            else target.querySelector('ul').before(lead);
+          }
+        }
+      }
+
+      // A22: §5 is class slide 9 (ATC HK$1,717); §10 is class slide 17 (co-opetition).
+      apHref('connecting-idea-bertrand-atc-and-hhi', { '#worked-illustration-rooftop-rent': 'class slide 9', '#co-opetition-compete-on-service-share-the-roof': 'class slide 17' });
+    }
+
+    if (week[1] === '3') {
+      // A12: LF = load factor (diagram box already says "Load factor"); Rev = revenue.
+      apSvg('revenue-management-not-fill-every-seat-visual-1', {
+        'Seats × LF × fare — fill ≠ contribution': t => { t.textContent = 'Seats × load factor (LF) × fare — fill ≠ contribution'; },
+        'High LF + wrecked fares → fail': t => { t.textContent = 'High LF (load factor) + wrecked fares → fail'; }
+      });
+
+      // A16: LF = load factor; VC = variable cost; CM = contribution margin.
+      apSvg('worked-illustration-load-factor-and-breakeven-flights-visual-2', {
+        'LF → breakeven · 40% ≈29 / 90% ≈12 flights': t => { t.textContent = 'Load factor (LF) → breakeven · 40% ≈29 / 90% ≈12 flights'; },
+        '4 seats · fare HK$500 · F=HK$20k/day · VC HK$100/flight': t => { t.textContent = '4 seats · fare HK$500 · F=HK$20k/day · VC (variable cost) HK$100/flight'; },
+        'Higher LF cuts required flights if fare & costs hold — fractional pax are averages': t => { t.textContent = 'Higher load factor (LF) cuts required flights if fare & costs hold — fractional pax are averages'; }
+      });
+
+      // A2 (quick call approved 22 Dec): contents-style list gets a lead-in.
+      {
+        const f = apFind('capex-opex-and-a-daily-economic-cost-sketch');
+        if (f && !f.nodes.some(n => n.dataset && n.dataset.aplead)) {
+          const at = f.nodes.findIndex(n => n.nodeType === 1 && (n.matches('ul') || n.querySelector('ul')));
+          if (at >= 0) {
+            const lead = document.createElement('p');
+            lead.dataset.aplead = '1';
+            lead.textContent = 'In this part of the appendix:';
+            const target = f.nodes[at];
+            if (target.matches('ul')) f.nodes.splice(at, 0, lead);
+            else target.querySelector('ul').before(lead);
+          }
+        }
+      }
+
+      // A18 (quick call approved 22 Dec): "the base-case table above" is not in the Present deck;
+      // class slide 24 starts from the Week 3 load-factor case on class slide 18.
+      apText('sensitivity-habit-classroom-method-activity-1', 'using the base-case table above', 'using the Week 3 load-factor case (class slide 18: four seats, average fare HK$500, fixed cost HK$20,000/day, variable cost HK$100/flight)');
+
+      // A24: abbreviations in the tool map.
+      apSvg('one-page-tool-map-from-investment-to-cash-visual-2', {
+        'At real util.': t => { t.textContent = 'At real utilization'; },
+        'Rev − VC / unit': t => { t.textContent = 'Revenue − VC / unit'; }
+      });
+    }
+
+    if (week[1] === '4') {
+      // A7: the table omits the base demand; class slide 21 states it.
+      {
+        const f = apFind('transparent-acceptance-adjustment-visual-1');
+        if (f) {
+          const table = f.nodes.map(n => n.nodeType === 1 ? (n.matches('table') ? n : n.querySelector('table')) : null).find(Boolean);
+          const hasBase = f.nodes.some(n => /4,200/.test(n.textContent || ''));
+          if (table && !hasBase) {
+            const p = document.createElement('p');
+            p.textContent = 'Base (illustrative): 4,200 potential trips/day before adjustment (class slide 21).';
+            const top = f.nodes.includes(table) ? table : f.nodes.find(n => n.nodeType === 1 && n.contains(table));
+            if (top === table) {
+              f.nodes.splice(f.nodes.indexOf(table), 0, p);
+            } else if (top) {
+              table.before(p);
+            }
+          }
+        }
+      }
+    }
+  }
+
   let classSlideCount = 0;
   frames.slice(0, coreCount).forEach(frame => {
     if (!frame.breakDivider) frame.classNumber = ++classSlideCount;
