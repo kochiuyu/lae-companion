@@ -3674,6 +3674,26 @@
       root.replaceChildren(lead, w2list(items.map(s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'))));
       root.style.margin = '0';
     });
+
+    // Slide 17 (approved follow-up): define L_t on first use, reusing the Slide 18 symbol line verbatim.
+    {
+      const f = w2find('leasing-appraisal-risk-does-not-disappear');
+      const g = w2find('leasing-appraisal-risk-does-not-disappear-points-6');
+      if (f && g) {
+        const isLt = li => /^\s*\$?L_\{?t\}?\$?\s*—\s*expected credit \(and related\) loss accrual for the period\s*$/.test(li.textContent || '');
+        let src = null;
+        g.nodes.forEach(n => w2els(n, 'li').forEach(li => { if (!src && isLt(li)) src = li; }));
+        f.nodes.forEach(n => w2els(n, 'ul').forEach(ul => {
+          const lis = [...ul.children].filter(c => c.tagName === 'LI');
+          const last = lis[lis.length - 1];
+          if (!src || !last || ul.dataset.w12lt) return;
+          if (!/—\s*insurance\s*$/.test(last.textContent || '')) return;
+          if (lis.some(li => { const a = li.querySelector('annotation'); return a && a.textContent.trim() === 'L_{t}'; })) return;
+          ul.dataset.w12lt = '1';
+          ul.appendChild(src.cloneNode(true));
+        }));
+      }
+    }
   }
 
   // Present-only closing application exercises (Weeks 3, 8, 11, 12). Reading pages unchanged.
@@ -3729,7 +3749,8 @@
         '<li>Leasing: lessor cash flow and NPV. Which risks stay with the lessor?</li>' +
         '<li>Apply the five-step exam method with one shock, such as capacity plus a noise charge.</li>' +
         '<li>Recommend proceed, pause, redesign, or stop, and the evidence that would change the call.</li>' +
-        '</ul>'
+        '</ul>' +
+        '<p>Starting figures (classroom): five nodes as on Slide 7; risk-evidence figures as on Slide 13; lease scenario as on Slide 19.</p>'
     }
   };
   const closing = week && closingExercises[week[1]];
