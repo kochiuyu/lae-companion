@@ -25,7 +25,7 @@
         const value = item.getAttribute(name);
         if (value) item.setAttribute(name, value.split(/\s+/).map(id => ids.get(id) || id).join(' '));
       }
-      for (const name of ['href', 'xlink:href', 'clip-path', 'fill', 'stroke', 'filter', 'style']) {
+      for (const name of ['href', 'xlink:href', 'clip-path', 'fill', 'stroke', 'filter', 'style', 'marker-start', 'marker-mid', 'marker-end']) {
         const value = item.getAttribute(name);
         if (value) item.setAttribute(name, value.replace(/url\(#([^)]*)\)|^#(.+)$/g, (match, urlId, hrefId) => {
           const id = urlId || hrefId;
@@ -43,7 +43,20 @@
     const title = section.querySelector(':scope > h2, :scope > h3')?.textContent.trim() || 'Lesson';
     return title.replace(/^\d+\.(?:\d+\.?)*\s*/, '');
   };
-  const contentChildren = section => direct(section, ':not(h2):not(h3):not(section):not(script):not(style)');
+  const contentChildren = section => direct(section, ':not(h2):not(h3):not(section):not(script):not(style)')
+    .flatMap(node => {
+      if (!node.matches('.lesson-exercise')) return [node];
+      if (node.matches('.exercise-closing')) return [];
+      if (node.matches('.exercise-inline')) {
+        // Keep the original placement of a short task inside a longer section.
+        const intro = node.querySelector('.exercise-prompt > p')?.cloneNode(true);
+        if (!intro) return [];
+        intro.classList.add('exercise-opening');
+        if (node.dataset.slideId.includes('-activity-')) intro.classList.add('exercise-activity');
+        return [intro];
+      }
+      return [...node.querySelectorAll('.exercise-prompt > *, .exercise-followup > *')];
+    });
   const visual = node => node.matches('figure,table,.table-responsive,.cell,.quarto-figure,.wdiag,.wtable');
   const linkOnly = node => node.matches('p') && node.children.length === 1 && node.firstElementChild.matches('a') &&
     node.textContent.trim() === node.firstElementChild.textContent.trim();
@@ -122,7 +135,7 @@
         source: section, nodes, notes});
     });
     let activity = 0;
-    for (const node of children.filter(child => child.matches('p') &&
+    for (const node of children.filter(child => child.matches('.exercise-activity') || child.matches('p') &&
       /^\s*(slide exercise|exercise ledger|class exercise)\s*[:—-]/i.test(child.textContent))) {
       if (node === firstParagraph) continue;
       activity++;
@@ -177,7 +190,7 @@
     const lead = frames[index];
     const next = frames[index + 1];
     const shortProse = lead.nodes.length > 0 && lead.nodes.every(node =>
-      node.matches('p') && !node.querySelector('.math.display')) &&
+      node.matches('p:not(.exercise-opening)') && !node.querySelector('.math.display')) &&
       lead.nodes.reduce((length, node) => length + node.textContent.trim().length, 0) <= 450;
     if (shortProse && (lead.source === next.source || lead.source.contains(next.source))) {
       next.nodes.unshift(...lead.nodes);
@@ -265,10 +278,6 @@
         def.innerHTML = '<strong>LAE</strong> is economic activity in low-altitude airspace, plus everything needed to complete a mission.';
         missionVisual.nodes.unshift(def);
       }
-      // Present-only: keep the diagram on one screen under the definition line.
-      if (missionVisual) missionVisual.nodes.forEach(node => {
-        if (node.querySelectorAll) node.querySelectorAll('svg').forEach(svg => { svg.style.setProperty('max-width', '44rem', 'important'); });
-      });
       // Present-only: the discussion question from "Four ways to create value" (now appendix) closes the four-services table.
       if (!familyTable.nodes.some(node => (node.textContent || '').includes('Which of these creates enough value'))) {
         const q = document.createElement('p');
@@ -439,18 +448,6 @@
           nodes: mapMoney.nodes.map(node => node.cloneNode(true)),
           appendix: true
         };
-        const box = document.createElement('div');
-        box.className = 'lae-talking-points';
-        box.innerHTML =
-          '<p>An air link between Hong Kong International Airport and Shenzhen airport.</p>' +
-          '<table><thead><tr><th>Step</th><th>Prompt</th></tr></thead><tbody>' +
-          '<tr><td>1. Fare ceiling</td><td>What is the most a traveller would pay for this air link, compared with the existing way of making the trip? Use VOT and generalized cost.</td></tr>' +
-          '<tr><td>2. Who gets paid</td><td>Use the HK$300 fare split. Who along the value chain is paid, and what is left for the operator?</td></tr>' +
-          '<tr><td>3. Cost per passenger</td><td>What is the cost per passenger? Use flights per day, seats, and load factor.</td></tr>' +
-          '<tr><td>4. Meet in the middle</td><td>Does the fare a traveller will pay cover the cost per passenger? What does a lower load factor change?</td></tr>' +
-          '</tbody></table>' +
-          '<p class="lae-slide-takeaway lae-exercise-prompt"><strong>Apply the Week 1 tools: ceiling, who gets paid, then cost per passenger.</strong></p>';
-        mapMoney.nodes = [box];
       }
 
       const rewriteText = (root, pairs) => {
@@ -674,33 +671,8 @@
             f.nodes.push(mk('p', 'lae-slide-takeaway', 'Variable cost per passenger = HK$100 per flight ÷ paying passengers per flight. Case A: 4 × 0.5 = 2, so 100 ÷ 2 = HK$50. Case B: 4 × 0.8 = 3.2, so 100 ÷ 3.2 = HK$31.25.'));
         }
 
-        // Slide 18: restore the full prompts so each step is self-explanatory.
-        { const f = byId('in-class-exercise-map-the-money');
-          if (f) f.nodes.forEach(n => rewriteText(n, [
-            ['An air link between Hong Kong International Airport and Shenzhen airport.', 'Classroom exercise: an air link between Hong Kong International Airport and Shenzhen airport. Work through the four steps in order, using the methods on slides 11–14 and 16–17.'],
-            ['Maximum fare vs the existing trip? Use VOT and generalized cost.', 'What is the most a traveller would pay for this air link, compared with the existing way of making the trip? Use VOT and generalized cost.'],
-            ['Use the HK$300 fare split: who gets paid, and what is left for the operator?', 'Use the HK$300 fare split (slide 14). Who along the value chain is paid, and what is left for the operator?'],
-            ['Does the traveller’s fare cover the cost per passenger? Effect of a lower load factor?', 'Does the fare a traveller will pay cover the cost per passenger? What does a lower load factor change?']
-          ])); }
       }
 
-      // Present-only: classroom assumptions for the Week 1 closing exercise (slide 18). Setup only; no worked answers.
-      {
-        const f = core.find(item => item.id === 'in-class-exercise-map-the-money');
-        const box = f && f.nodes.find(n => n.matches && n.matches('.lae-talking-points'));
-        if (box && !box.querySelector('.lae-exercise-assumptions')) {
-          const a = document.createElement('div');
-          a.className = 'lae-exercise-assumptions';
-          a.style.cssText = 'display:grid;grid-template-columns:auto 1fr;gap:.25em .9em;align-items:baseline;margin:.2em 0 .6em;padding:.5em .9em;border:1px solid #ddd3e8;border-left:.35em solid #c5a572;border-radius:.45rem;background:#faf9fc;font-size:.82em;line-height:1.35;';
-          a.innerHTML =
-            '<strong style="grid-column:1 / -1;color:#4b2675;">Classroom assumptions</strong>' +
-            '<strong>Existing trip</strong><span>HK$150 fare, 60 min door-to-door.</span>' +
-            '<strong>Air link</strong><span>30 min door-to-door. VOT = HK$5 per minute.</span>' +
-            '<strong>Operations</strong><span>4 seats, 10 flights per day, fixed cost HK$6,000 per day, variable cost HK$100 per flight. Test 80% vs 50% load factor.</span>';
-          const table = box.querySelector('table');
-          if (table) table.before(a); else box.append(a);
-        }
-      }
 
       const appendix = frames.filter(frame => !coreSet.has(frame.id));
       if (mapMoneyAppendix) appendix.unshift(mapMoneyAppendix);
@@ -762,22 +734,6 @@
         'four-segments-four-competitive-logics': 'Four segments, four ways to compete'
       };
 
-      // Present-only: Week 2 exercise slide carries setup + task under the prompt table.
-      const w2Exercise = core.find(frame => frame.id === 'in-class-exercise-one-corridor-one-chain-visual-1');
-      if (w2Exercise) {
-        const w2Setup = [...w2Exercise.source.children].find(node =>
-          node.matches('p') && node.textContent.includes('Classroom exercise'));
-        if (w2Setup && !w2Exercise.nodes.some(node => node.textContent.includes('Classroom exercise'))) {
-          w2Exercise.nodes.unshift(brief(w2Setup, 'lae-slide-context'));
-        }
-        const w2Task = [...w2Exercise.source.children].find(node =>
-          node.matches('p') && node.textContent.trim().startsWith('Apply the Week 2 chain'));
-        if (w2Task && !w2Exercise.nodes.some(node => node.textContent.includes('Apply the Week 2 chain'))) {
-          const prompt = brief(w2Task, 'lae-slide-takeaway');
-          prompt.classList.add('lae-exercise-prompt');
-          w2Exercise.nodes.push(prompt);
-        }
-      }
 
       const breaks = {
         'four-segments-four-competitive-logics': {
@@ -891,7 +847,7 @@
             });
           });
           const tail = document.createElement('ul');
-          tail.innerHTML = '<li>Higher HHI = more concentrated = less competitive.</li><li>Governments also use HHI, for example when firms merge.</li>';
+          tail.innerHTML = '<li>A higher HHI means market shares are more concentrated. How do alternatives and entry barriers affect competition here?</li><li>Governments also use HHI, for example when firms merge.</li>';
           f.nodes.push(tail);
         }
       }
@@ -1000,18 +956,6 @@
         '<li><strong>Threat of substitutes.</strong> Week 1: helicopter, bus or ferry on Hong Kong–Macao.</li>' +
         '</ul>');
 
-      w2talking('in-class-exercise-one-corridor-one-chain-visual-1',
-        '<p><strong>Group exercise over the break.</strong> Northern Metropolis delivery, one scarce landing pad. Pick the market: food, medicine, survey, or another.</p>' +
-        '<table><thead><tr><th>Step</th><th>Prompt</th></tr></thead><tbody>' +
-        '<tr><td>1. Define the market</td><td>Product + geography + customer + layer</td></tr>' +
-        '<tr><td>2. Use the Week 2 tools</td><td>HHI, density and cost, entry and limit price, price and capacity, sharing</td></tr>' +
-        '<tr><td>3. Organise with five forces</td><td>Rivalry, entry, suppliers, buyers, substitutes</td></tr>' +
-        '</tbody></table>' +
-        '<ul>' +
-        '<li>Group slides: about one per member. Present next class, about one minute per member.</li>' +
-        '<li>Pick one point to go deeper on.</li>' +
-        '<li>Individual comment afterwards: at most half a page.</li>' +
-        '</ul>');
 
       w2talking('summary',
         '<ul>' +
@@ -1094,17 +1038,6 @@
          'Airlines compete for passengers but share lounges or codeshares. Early LAE operators may do the same:']
       ]);
 
-      {
-        const f = core.find(item => item.id === 'in-class-exercise-one-corridor-one-chain-visual-1');
-        if (f) f.nodes.forEach(node => {
-          const ps = node.matches && node.matches('p') ? [node] : [...(node.querySelectorAll ? node.querySelectorAll('p') : [])];
-          ps.forEach(pEl => {
-            if ((pEl.textContent || '').includes('Group exercise over the break')) {
-              pEl.innerHTML = '<strong>Group exercise over the break</strong> · Northern Metropolis delivery · one scarce landing pad<br>Pick a market: food, medicine, survey, or another.';
-            }
-          });
-        });
-      }
       // Caveat lines inside Week 2 diagrams (Present only; the SVG on the reading page is unchanged).
       {
         const f = core.find(item => item.id === 'economies-of-density-not-bigger-vehicles-visual-1');
@@ -1217,21 +1150,6 @@
       w2replace('five-forces-as-a-closing-organiser', [
         ['Drone makers (OEMs);', 'Drone makers (OEMs, original equipment manufacturers);']
       ]);
-      {
-        const f = core.find(item => item.id === 'in-class-exercise-one-corridor-one-chain-visual-1');
-        if (f) f.nodes.forEach(node => {
-          if (!node.querySelectorAll) return;
-          node.querySelectorAll('td').forEach(td => {
-            const t = (td.textContent || '').trim();
-            if (t === 'Product + geography + customer + layer')
-              td.textContent = 'Name the product, geography, customer and layer (e.g. operator or site owner) for this corridor.';
-            else if (t === 'HHI, density and cost, entry and limit price, price and capacity, sharing')
-              td.textContent = 'Walk the Week 2 chain: screen HHI; trace site costs and density; test entry and limit price; examine price and capacity; ask whether sharing reduces cost.';
-            else if (t === 'Rivalry, entry, suppliers, buyers, substitutes')
-              td.textContent = 'Sort the same evidence under rivalry, entry, suppliers, buyers and substitutes.';
-          });
-        });
-      }
       const appendix = frames.filter(frame => !coreSet.has(frame.id));
       appendix.forEach(frame => { frame.appendix = true; });
       // Present-only: appendix HHI slide states what HHI tells you. Reading page keeps the original section.
@@ -1244,8 +1162,8 @@
           box.innerHTML =
             '<ul>' +
             '<li>HHI is a concentration score, built from each firm’s market share.</li>' +
-            '<li>A higher HHI means shares are more uneven: more concentrated, and less competitive.</li>' +
-            '<li>HHI describes shares. Cost structure explains why those shares might stick: when <strong>fixed cost</strong> is large relative to marginal cost, average cost falls with volume and scale / density start to look like a moat.</li>' +
+            '<li>A higher HHI means market shares are more concentrated. To assess competition, also check buyers’ alternatives, entry barriers and how firms behave.</li>' +
+            '<li>Why might those shares persist? A busy operator can spread <strong>fixed cost</strong> across many flights. Can a new entrant reach a similar cost per flight?</li>' +
             '</ul>';
           f.nodes = [box];
         }
@@ -1494,15 +1412,6 @@
         '<li>Could subscriptions or availability contracts make revenue more predictable?</li>' +
         '</ul></li>' +
         '</ul>');
-
-      // Slide 4: the CAPEX/OPEX definition line pushes the diagram past the slide height.
-      {
-        const f = w3frame('capex-vs-opex-visual-2');
-        if (f) f.nodes.forEach(n => {
-          const svg = n.matches && n.matches('svg') ? n : (n.querySelector ? n.querySelector('svg') : null);
-          if (svg) svg.style.setProperty('max-height', 'calc(100dvh - 14rem - 4.5vw)', 'important');
-        });
-      }
 
       // Slide 5: define residual value (glossary wording) and give the reading page's "in words" line.
       w3note('a-simple-daily-economic-cost-approximation',
@@ -1835,41 +1744,6 @@
         ['Hypotheses need a sequence. The', 'The']
       ]);
 
-      // Present-only: the closing exercise should use ideas still on the class route.
-      // The §6 and §7 tables are in the appendix. Their diagrams stay in class.
-      const w4exercise = find('in-class-exercise-the-pricing-sweet-spot');
-      if (w4exercise) {
-        const box = document.createElement('div');
-        box.className = 'lae-talking-points';
-        box.innerHTML =
-          '<p>Hypothetical Hong Kong airport shuttle. Groups of four or five: 15 minutes, then 5 minutes of discussion. Classroom assumptions, not observed Hong Kong demand.</p>' +
-          '<p>Use the class slides:</p>' +
-          '<ul>' +
-          '<li><strong>Discount and revenue:</strong> HK$500, 100 trips, a 20% cut, elasticity 0.5 and 2.0.</li>' +
-          '<li><strong>Uniform vs two products:</strong> one fare, or a flexible offer and a restricted offer.</li>' +
-          '</ul>' +
-          '<ol>' +
-          '<li>Set a base price, and a separate offer for each product.</li>' +
-          '<li>State an elasticity for each offer, and calculate how it changes volume.</li>' +
-          '<li>Compare total revenue, then apply capacity and incremental cost before recommending a price.</li>' +
-          '<li>Which assumption would most change the decision?</li>' +
-          '</ol>';
-        w4exercise.nodes = [box];
-      }
-      w4replace('in-class-exercise-the-pricing-sweet-spot-visual-1', [
-        ['business and tourist offers', 'flexible and restricted offers']
-      ]);
-      w4edit('in-class-exercise-the-pricing-sweet-spot-visual-1', root => {
-        const nodes = root.matches && root.matches('p') ? [root] : [];
-        if (root.querySelectorAll) root.querySelectorAll('p').forEach(el => nodes.push(el));
-        nodes.forEach(el => {
-          if ((el.textContent || '').includes('worked discount example')) {
-            el.textContent = 'An inelastic segment need not receive a discount merely because the model permits one. Check the result against the discount-and-revenue slide and Week 3’s breakeven test.';
-          }
-        });
-      });
-
-
       // First-time learner pass (Week 4, Present only). Reading page and Notes keep the full text.
       // Every added phrase comes from the Week 4 reading page, Week 1, or the site glossary.
       const w4L = id => core.find(item => item.id === id);
@@ -1891,14 +1765,6 @@
         if (size) { c.setAttribute('font-size', size); c.setAttribute('font-weight', '400'); }
         t.parentNode.insertBefore(c, t.nextSibling);
         return c;
-      };
-      const w4shrink = (id, maxH) => {
-        const f = w4L(id);
-        if (!f) return;
-        f.nodes.forEach(n => {
-          const svg = n.matches && n.matches('svg') ? n : (n.querySelector ? n.querySelector('svg') : null);
-          if (svg) svg.style.setProperty('max-height', maxH, 'important');
-        });
       };
       const w4words = (id, html) => {
         const f = w4L(id);
@@ -1946,8 +1812,6 @@
         'In words: start from relevant trips, keep only the share on your corridor, then keep only the share that chooses your mode — that product is <strong>potential</strong> passenger-trips. Served trips cannot exceed available capacity.');
 
       // Slide 12: the capacity line sits below the fold (scroll hint). Shrink the diagram so it is visible.
-      w4shrink('worked-illustration-demand-vs-capacity-visual-2', 'calc(100dvh - 14rem - 4.5vw)');
-
       // Slide 13: expand VOT (reading page: "value of time (VOT)").
       w4html('generalized-cost-and-door-to-door-comparison', [
         ['</span> converts time to money.', '</span> (value of time) converts time to money.']
@@ -2046,21 +1910,8 @@
         '2 · OD / corridor': t => { t.textContent = '2 · OD (origin–destination) / corridor'; }
       });
 
-      // Week 4 follow-up (Present only): closing-exercise assumptions, cannibalization gloss, plain words for "haircut", slide 12 box fit.
+      // Week 4 follow-up (Present only): cannibalization gloss, plain words for "haircut", slide 12 box fit.
       {
-        // Slides 30–31: compact classroom assumptions for Step 3, with the starting volumes from slides 16/17 and 19.
-        const w4assumption = 'Classroom assumptions for the steps: discount example (100 trips at HK$500, capacity cap 120 trips) or two-product example (uniform HK$500 fare: flexible-business 4,000, advance 2,000; capacity cap 7,000 trips); incremental cost = HK$100/trip.';
-        const w4exercise = id => {
-          const f = w4L(id);
-          if (!f || f.nodes.some(n => (n.textContent || '').includes('capacity cap = 120'))) return;
-          const p = document.createElement('p');
-          p.className = 'lae-slide-context';
-          p.textContent = w4assumption;
-          f.nodes.push(p);
-        };
-        w4exercise('in-class-exercise-the-pricing-sweet-spot');
-        w4exercise('in-class-exercise-the-pricing-sweet-spot-visual-1');
-
         // Slide 19: plain-English gloss for cannibalization.
         w4svgText('worked-illustration-uniform-vs-two-products-visual-2', {
           'Still check cost · capacity · cannibalization · fairness': t => {
@@ -2110,7 +1961,6 @@
   if (week?.[1] === '5') {
     // First-time learner pass (Week 5, Present only). Reading page and Notes keep the full text.
     // Every added phrase comes from the Week 5 reading page, earlier weeks, or the site glossary.
-    // Week 5 keeps its full deck in source order (no appendix route).
     const w5find = id => frames.find(item => item.id === id);
     const w5replace = (id, pairs) => {
       const f = w5find(id);
@@ -2311,37 +2161,11 @@
       cells[2].textContent = '45,000 / 4,000 = HK$11.25';
     });
 
-    // Slide 37: OHKF (glossary: Our Hong Kong Foundation); point the exercise to slides, not reading-page § numbers.
-    w5replace('hong-kong-and-gba-infrastructure-hypotheses-activity-1', [
-      ['OHKF ', 'OHKF (Our Hong Kong Foundation) '],
-      ['§4 breakeven table', 'breakeven table on slide 17'],
-      ['§6 downtime table', 'downtime table on slide 23'],
-      ['§8 slot-fee table', 'slot-fee table on slide 31']
-    ]);
-    // Slide 37: classroom assumptions for the simple annual return step (Slide 27 figures: CAPEX, ten-year life, 3,650 useful days).
-    {
-      const f = w5find('hong-kong-and-gba-infrastructure-hypotheses-activity-1');
-      if (f) f.nodes.forEach(n => {
-        if (!n.querySelectorAll) return;
-        [...(n.matches && n.matches('p') ? [n] : []), ...n.querySelectorAll('p')].forEach(p => {
-          // Frame nodes may be detached here, so the line goes inside the exercise paragraph, set off as its own block line.
-          if (/^Slide exercise:/.test((p.textContent || '').trim()) && !p.querySelector('.w5-annual-assumptions')) {
-            const a = document.createElement('span');
-            a.className = 'w5-annual-assumptions';
-            a.style.display = 'block';
-            a.style.marginTop = '0.6em';
-            a.innerHTML = '<strong>Classroom assumptions for simple annual return:</strong> reuse Slide 27’s CAPEX (HK$18.25M higher-investment or HK$3.65M lower-investment) and 365 operating days/year (10-year life, 3,650 useful days).';
-            p.appendChild(a);
-          }
-        });
-      });
-    }
   }
 
   if (week?.[1] === '6') {
     // First-time learner pass (Week 6, Present only). Reading page and Notes keep the full text.
     // Every added phrase comes from the Week 6 reading page, earlier weeks, or the site glossary.
-    // Week 6 keeps its full deck in source order (no appendix route).
     const w6find = id => frames.find(item => item.id === id);
     const w6each = (id, fn) => {
       const f = w6find(id);
@@ -2495,21 +2319,6 @@
       });
     });
 
-    // Slide 32: approved classroom assumptions for the bridge-inspection term-sheet exercise.
-    w6each('term-sheet-thinking-risk-to-the-best-party', n => {
-      if (!n.querySelectorAll) return;
-      const ps = [...(n.matches && n.matches('p') ? [n] : []), ...n.querySelectorAll('p')];
-      ps.forEach(p => {
-        if (/^Slide exercise:/.test((p.textContent || '').trim()) && !p.querySelector('.w6-exercise-assumptions')) {
-          const a = document.createElement('span');
-          a.className = 'w6-exercise-assumptions';
-          a.style.display = 'block';
-          a.style.marginTop = '0.6em';
-          a.innerHTML = '<strong>Classroom assumptions:</strong> 2-year term; availability HK$650k/month + usage HK$200/mission (as on Slide 19); KPI deductions up to HK$200k/month.';
-          p.appendChild(a);
-        }
-      });
-    });
 
     // Slide 36: "W4 demand · W5 capacity" overflows its box; spell out and split onto two lines. AP = availability payment.
     w6svg('one-page-tool-map-from-architecture-to-term-sheet-visual-2', {
@@ -2522,7 +2331,6 @@
   if (week?.[1] === '7') {
     // First-time learner pass (Week 7, Present only). Reading page and Notes keep the full text.
     // Every added phrase comes from the Week 7 reading page, earlier weeks, or the site glossary.
-    // Week 7 keeps its full deck in source order (no appendix route).
     const w7find = id => frames.find(item => item.id === id);
     const w7each = (id, fn) => {
       const f = w7find(id);
@@ -2584,7 +2392,7 @@
     ]);
 
     // Slide 9: the colon points to a table that is on Slide 11 (diagram on Slide 10 comes first).
-    w7replace('hong-kongs-risk-based-sua-frame-and-sandbox-x', [['Keep two trial programmes distinct', 'Keep two trial programmes distinct — diagram on Slide 10, table on Slide 11']]);
+    w7replace('hong-kongs-risk-based-sua-frame-and-sandbox-x', [['Keep two trial programmes distinct', 'Keep two trial programmes distinct — diagram on slide [[hong-kongs-risk-based-sua-frame-and-sandbox-x-visual-1]], table on slide [[hong-kongs-risk-based-sua-frame-and-sandbox-x-visual-2]]']]);
 
     // Slide 9: approved quick call — drop the stray trailing colon after "(Who decides what?)".
     w7each('hong-kongs-risk-based-sua-frame-and-sandbox-x', root => {
@@ -2622,7 +2430,7 @@
     // Slide 20: "table below" is on Slide 22; "peel off" is informal.
     w7replace('compliance-investment-appraisal', [
       ['then peel off compliance cost and delay cost', 'then subtract compliance cost and delay cost'],
-      ['English labels in the table below', 'English labels in the table on Slide 22']
+      ['English labels in the table below', 'English labels in the table on slide [[reading-the-compliance-screen-visual-1]]']
     ]);
 
     // Slide 22: show the subtraction.
@@ -2683,35 +2491,6 @@
     // Slide 32: name the two comparators (glossary).
     w7replace('comparing-regulatory-pathways-without-false-rankings', [['国令761 and EASA SC-VTOL on', '国令761 (Mainland State Council UAS flight management ordinance) and EASA SC-VTOL (special condition for small VTOL aircraft) on']]);
 
-    // Slide 38: "below" → slide numbers; split the exercise into steps.
-    w7each('phased-regulatory-roadmap', n => {
-      if (!n.querySelectorAll) return;
-      const ps = [...(n.matches && n.matches('p') ? [n] : []), ...n.querySelectorAll('p')];
-      ps.forEach(p => {
-        const txt = (p.textContent || '').trim();
-        if (!/^Slide exercise:/.test(txt) || p.dataset.w7split) return;
-        p.dataset.w7split = '1';
-        const ul = document.createElement('ul');
-        ul.className = 'w7-exercise-steps';
-        const items = [
-          '<strong>Slide exercise:</strong> an operator proposes a drone-delivery route near a residential area in Sha Tin.',
-          'Take the operator, regulator, public-agency customer, or community role.',
-          'Define the service value and affected people; identify operating and community risks.',
-          'Propose initial route, time, payload, weather, monitoring, and contingency conditions.',
-          'State the evidence needed before expansion; agree a pause, review, and incident-response rule.',
-          'Record the gates using the three-phase roadmap on Slides 39–40. Class format: 15 minutes plus 5 minutes of discussion.'
-        ];
-        items.forEach(h => { const li = document.createElement('li'); li.innerHTML = h; ul.appendChild(li); });
-        // Frame nodes can be detached here, so keep the <p> and restyle it as a list.
-        // Approved quick call: Phase 1 example line under the exercise steps.
-        const ex = document.createElement('li');
-        ex.className = 'w7-phase1-example';
-        ex.innerHTML = '<strong>Example Phase 1 starting gate:</strong> 1 route, daytime only, payload up to 5 kg, expanding to Phase 2 after 50 clean flights.';
-        ul.appendChild(ex);
-        p.replaceChildren(ul);
-        p.style.margin = '0';
-      });
-    });
 
     // Slide 40: abbreviations.
     w7svg('phased-regulatory-roadmap-visual-2', {
@@ -2821,7 +2600,7 @@
         if (p.querySelector('.w8-delay-sum')) return;
         const span = document.createElement('span');
         span.className = 'w8-delay-sum';
-        span.innerHTML = '<br>HK$200/min = HK$100 + HK$60 + HK$40 per minute across the three delayed flights (table on Slide 14).';
+        span.innerHTML = '<br>HK$200/min = HK$100 + HK$60 + HK$40 per minute across the three delayed flights (table on slide [[worked-delay-screen-visual-1]]).';
         p.appendChild(span);
       });
     });
@@ -2830,38 +2609,13 @@
     w8svg('mechanism-design-and-slot-allocation-visual-1', {
       'Schedule · rotation · FCFS': t => { t.textContent = 'Schedule · rotation · first-come-first-served (FCFS)'; t.setAttribute('font-size', '11'); },
       'No linked slot → reject / reschedule — not an unsafe flight. Diagnose the bind first (Week 8 §2).': t => {
-        t.textContent = 'No linked slot → reject / reschedule — not an unsafe flight. Diagnose the bind first (Slide 8).';
+        t.textContent = 'No linked slot → reject / reschedule — not an unsafe flight. Check the constraint first (slide [[diagnose-before-you-allocate]]).';
       }
     });
 
     // Slide 20: OPEX expanded (Week 3 / glossary: operating expenditure).
     w8replace('what-a-bidder-can-afford', [['total company revenue and OPEX.', 'total company revenue and OPEX (operating expenditure).']]);
 
-    // Slide 21: the activity paragraph becomes scannable steps; the worked-answer ledger is hidden.
-    w8each('what-a-bidder-can-afford-activity-1', (root, f) => {
-      w8els(root, 'p').forEach(p => {
-        if (!(p.textContent || '').trim().startsWith('Slide exercise')) return;
-        if (p.dataset.w8done) return;
-        p.dataset.w8done = '1';
-        const ledgerStart = [...p.childNodes].find(n => /Exercise ledger/.test(n.textContent || ''));
-        const lead = document.createElement('p');
-        lead.innerHTML = '<strong>Slide exercise — allocating a scarce slot:</strong> disruption reduces three planned corridors to one available commercial slot.';
-        const ul = document.createElement('ul');
-        [
-          'Work in four roles: commercial operator, public-service customer, airspace manager, and community.',
-          'Calculate each operator’s maximum affordable payment.',
-          'Choose an allocation rule and its objective; apply any predefined public-service priority.',
-          'Decide what happens to cancelled or displaced flights.',
-          'Assess efficiency, fairness, competition, and daily breakeven.',
-          'Class format: 15 minutes plus 5 minutes of discussion.'
-        ].forEach(h => { const li = document.createElement('li'); li.textContent = h; ul.appendChild(li); });
-        // Hide the worked-answer ledger (cargo HK$300, passenger HK$1,000) so students work it out first;
-        // the worked ledger stays on Slide 23 and on the reading page.
-        p.replaceWith(lead, ul);
-        const i = f.nodes.indexOf(p);
-        if (i >= 0) f.nodes.splice(i, 1, lead, ul);
-      });
-    });
 
     // Slide 22: show the subtraction behind each maximum affordable payment.
     w8note('what-a-bidder-can-afford-visual-1', 'Operator A: HK$2,000 − HK$1,200 − HK$300 = <strong>HK$500</strong>. Operator B: HK$2,000 − HK$600 − HK$300 = <strong>HK$1,100</strong>.');
@@ -2991,7 +2745,7 @@
 
     // Slide 19: reading-page §2 is the worked illustration on Slide 11.
     w9svg('acceptance-scenario-with-a-capacity-cap-visual-2', {
-      'from §2 table': t => { t.textContent = 'from Slide 11 table'; }
+      'from §2 table': t => { t.textContent = 'from slide [[worked-illustration-funnel-contribution-visual-1]] table'; }
     });
 
     // Slide 24: show the weighted profit sum and where each profit comes from (revenue − HK$5M cost).
@@ -3029,29 +2783,6 @@
       }
     });
 
-    // Slide 35: the exercise paragraph becomes steps; reading-page § refs become Present slide numbers;
-    // the five headings are on Slide 36.
-    w9each('integrated-dashboard-classroom', (root, f) => {
-      w9els(root, 'p').forEach(p => {
-        if (!(p.textContent || '').trim().startsWith('Slide exercise')) return;
-        if (p.dataset.w9done) return;
-        p.dataset.w9done = '1';
-        const lead = document.createElement('p');
-        lead.innerHTML = '<strong>Slide exercise — market, risk, and social impact:</strong> in a group, work from the tables named below — no spreadsheet is needed.';
-        const ul = document.createElement('ul');
-        [
-          'Start from the worked funnel and contribution tables on Slides 11–12 (20,000 trips/day, 10% eligible, 15% choice share, reliable capacity 256, fare HK$400, variable cost HK$120, 330 days).',
-          'Change at least three inputs — for example eligibility, choice share, and reliable capacity — and recalculate served demand, revenue, variable cost, and contribution.',
-          'Use the three-scenario table on Slide 24 (annual cost HK$5M) to report expected profit and the probability of loss.',
-          'Using the social equity table on Slide 32, name one benefit and one cost for each major stakeholder group, then test a mitigation and say who pays.',
-          'Record your answers under the five headings on Slide 36.',
-          'Class format: 15 minutes plus 5 minutes of discussion.'
-        ].forEach(h => { const li = document.createElement('li'); li.textContent = h; ul.appendChild(li); });
-        p.replaceWith(lead, ul);
-        const i = f.nodes.indexOf(p);
-        if (i >= 0) f.nodes.splice(i, 1, lead, ul);
-      });
-    });
 
     // Slide 37: "corr." abbreviated.
     w9svg('integrated-dashboard-classroom-visual-2', {
@@ -3167,7 +2898,7 @@
 
     // Slide 17: "on page" is a reading-page reference; the classroom example is on Slides 15–16.
     w0svg('carbon-cost-scenarios-appraisal-aid-not-a-claimed-cad-tax-visual-3', {
-      'Classroom example on page': t => { t.textContent = 'Classroom example on Slides 15–16'; }
+      'Classroom example on page': t => { t.textContent = 'Classroom example on slides [[carbon-cost-scenarios-appraisal-aid-not-a-claimed-cad-tax-visual-1]]–[[carbon-cost-scenarios-appraisal-aid-not-a-claimed-cad-tax-visual-2]]'; }
     });
 
     // Slide 19: MRO = maintenance, repair, and overhaul (glossary).
@@ -3263,14 +2994,6 @@
       });
     });
 
-    // Slide 35: reading-page wording "The slide scenario" becomes a slide label (user-approved).
-    w0each('in-class-exercise-sustainability-agreement', root => {
-      w0walk(root, node => {
-        if (node.nodeValue.includes('The slide scenario is a')) {
-          node.nodeValue = node.nodeValue.replace('The slide scenario is a', 'Scenario: a');
-        }
-      });
-    });
 
     // Slide 37: spell out ESG (Week 9: "ESG (environmental, social and governance) reporting").
     w0svg('mitigation-scorecard-visual-2', {
@@ -3696,83 +3419,32 @@
     }
   }
 
-  // Present-only closing application exercises (Weeks 3, 8, 11, 12). Reading pages unchanged.
-  // Setup only: students do the work; no worked answers on the slide.
-  const closingExercises = {
-    '3': {
-      id: 'week-3-closing-exercise',
-      title: 'In-class exercise: does the operation cover its costs?',
-      html: '<p><strong>Group exercise.</strong> Start from the Week 3 load-factor case: four seats, average fare HK$500, fixed cost HK$20,000/day, variable cost HK$100/flight.</p>' +
-        '<ul>' +
-        '<li>Base case: revenue per flight, contribution, and breakeven flights at 40% and 90% load factor.</li>' +
-        '<li>Shock one driver: cut the fare, or lose operating days to typhoons.</li>' +
-        '<li>Recompute daily profit, breakeven flights, and CASK.</li>' +
-        '<li>Which fare or utilization restores viability? Does it fit capacity and demand?</li>' +
-        '<li>Would a subscription or availability contract change who bears the downtime?</li>' +
-        '</ul>'
-    },
-    '8': {
-      id: 'week-8-closing-exercise',
-      title: 'In-class exercise: one scarce window, from bottleneck to roadmap',
-      html: '<p><strong>Group exercise.</strong> Return to the 8:00 AM conflict: a public-service delivery and a commercial operation want the same corridor and time window.</p>' +
-        '<ul>' +
-        '<li>Diagnose what binds: corridor, pad, charging, or communications.</li>' +
-        '<li>Estimate the delay the extra operation imposes on others.</li>' +
-        '<li>Choose an allocation rule and its objective; apply any public-service priority.</li>' +
-        '<li>Work out each operator’s maximum affordable slot payment, and say what happens to displaced flights.</li>' +
-        '<li>Would shared, interoperable coordination cut daily coordination cost?</li>' +
-        '<li>Place the next expansion on the three-stage roadmap and name its gate.</li>' +
-        '</ul>' +
-        '<p>Starting figures (classroom): delay as on Slides 13–15; operator payments as on Slide 22; coordination cost as on Slide 29.</p>'
-    },
-    '11': {
-      id: 'week-11-closing-exercise',
-      title: 'In-class exercise: one cascade, one recommendation',
-      html: '<p><strong>Group exercise.</strong> Take the Week 11 capacity-shock case: demand 100 flights/day, price HK$600, variable cost HK$100/flight, fixed cost HK$40,000/day.</p>' +
-        '<ul>' +
-        '<li>Base case: served activity and operating profit.</li>' +
-        '<li>Pick one shock: reliable capacity falls, a curfew cuts hours, or mitigation raises fixed cost.</li>' +
-        '<li>Trace the cascade: demand → capacity → served activity → cost → profit.</li>' +
-        '<li>Name the binding limit, and the breakeven served activity.</li>' +
-        '<li>Add one risk-register row: model channel, response, decision trigger.</li>' +
-        '<li>Recommend proceed, stage, redesign, relocate, or reject, and the condition that would change it.</li>' +
-        '</ul>' +
-        '<p>Breakeven served activity = F / (p − v) (Slide 31).</p>'
-    },
-    '12': {
-      id: 'week-12-closing-exercise',
-      title: 'In-class exercise: from network option to exam recommendation',
-      html: '<p><strong>Group exercise.</strong> A five-node network; one operator considers leasing its aircraft.</p>' +
-        '<ul>' +
-        '<li>Count the possible links. Which links pass demand, reliable capacity, permission, and cost or acceptance?</li>' +
-        '<li>Digital coordination: net saving after recurring and transition cost. Are safety and oversight still met?</li>' +
-        '<li>Leasing: lessor cash flow and NPV. Which risks stay with the lessor?</li>' +
-        '<li>Apply the five-step exam method with one shock, such as capacity plus a noise charge.</li>' +
-        '<li>Recommend proceed, pause, redesign, or stop, and the evidence that would change the call.</li>' +
-        '</ul>' +
-        '<p>Starting figures (classroom): five nodes as on Slide 7; risk-evidence figures as on Slide 13; lease scenario as on Slide 19.</p>'
-    }
-  };
-  const closing = week && closingExercises[week[1]];
-  if (closing) {
-    const summaryIndex = frames.findIndex((frame, index) =>
-      frame.id === 'summary' && (!coreCount || index < coreCount));
-    if (summaryIndex >= 0 && !frames.some(frame => frame.id === closing.id)) {
-      const holder = document.createElement('div');
-      holder.innerHTML = closing.html;
-      frames.splice(summaryIndex, 0, {
-        id: closing.id, title: closing.title, source: frames[summaryIndex].source,
-        nodes: [...holder.children], notes: []
-      });
-      if (coreCount) {
-        coreCount += 1;
-        const breaks = frames.slice(0, coreCount).filter(frame => frame.breakDivider).length;
-        const dividerText = frames.find(frame => frame.appendixDivider)
-          ?.nodes[0]?.querySelector('.lae-cover-subtitle');
-        if (dividerText) dividerText.textContent = dividerText.textContent.replace(/\b\d+-slide class route/, (coreCount - breaks) + '-slide class route');
-      }
-    }
+  // Every exercise has one prompt and one debrief in the lesson. Reading links keep
+  // their anchors, including the old Week 1 bookmark for the fare exercise.
+  for (const task of page.querySelectorAll('.lesson-exercise[data-slide-id]')) {
+    const prompt = task.querySelector('.exercise-prompt');
+    const answer = task.querySelector('.exercise-debrief');
+    const second = task.querySelector('.exercise-followup');
+    if (!prompt || !answer) continue;
+    const heading = task.querySelector('.exercise-heading')?.textContent.trim();
+    const notes = [prompt, ...(second ? [second] : []), answer];
+    const bind = (id, body, title) => {
+      const existing = frames.find(frame => frame.id === id);
+      const frame = {id, title: title || existing?.title || 'Group exercise',
+        source: task, nodes: [...body.children], notes};
+      if (existing) {
+        Object.assign(existing, frame);
+      } else if (task.classList.contains('exercise-closing')) {
+        const at = frames.findIndex(f => f.id === 'summary');
+        if (at < 0) return;
+        frames.splice(at, 0, frame);
+        if (coreCount) ++coreCount;
+      } else console.warn('Unmatched exercise in the reading page', id);
+    };
+    bind(task.dataset.slideId, prompt, heading);
+    if (second) bind(second.dataset.slideId, second, 'Defend your recommendation');
   }
+
 
   // Appendix learner pass (Weeks 1–4 Present appendices only). Only frames marked appendix are touched;
   // class slides, reading pages, and weeks without an appendix are unchanged.
@@ -3871,7 +3543,7 @@
       // A7: reading-page § numbers become Present slide pointers.
       {
         const f = apFind('what-different-cost-structure-means-in-practice');
-        const targets = { '#the-empty-seat-problem-and-unit-cost': 'class slide 16', '#the-lae-value-chain-who-creates-value-and-who-gets-paid': 'class slide 14', '#operating-restrictions-raise-unit-cost': 'Appendix A29' };
+        const targets = { '#the-empty-seat-problem-and-unit-cost': 'class slide [[the-empty-seat-problem-and-unit-cost]]', '#the-lae-value-chain-who-creates-value-and-who-gets-paid': 'class slide [[illustrative-unit-economics-not-market-data-visual-1]]', '#operating-restrictions-raise-unit-cost': 'Appendix [[operating-restrictions-raise-unit-cost-visual-1]]' };
         if (f) f.nodes.forEach(n => apEls(n, 'a').forEach(a => {
           const h = a.getAttribute('href');
           if (targets[h] && /^§/.test((a.textContent || '').trim())) a.textContent = targets[h];
@@ -3879,10 +3551,10 @@
       }
 
       // A10: §12 is the Greater Bay Area section, Appendix A34.
-      apHref('why-the-nesting-matters-for-analysis', { '#working-with-the-greater-bay-area': 'Appendix A34' });
+      apHref('why-the-nesting-matters-for-analysis', { '#working-with-the-greater-bay-area': 'Appendix [[working-with-the-greater-bay-area]]' });
 
       // A19: §8.1, §9 and §11 become Present slide pointers.
-      apHref('connecting-the-three-steps-worked-intuition', { '#door-to-door-friction-destroys-value': 'class slide 10', '#illustrative-unit-economics-not-market-data': 'class slide 14', '#regulatory-sandboxes-in-hong-kong': 'class slide 15' });
+      apHref('connecting-the-three-steps-worked-intuition', { '#door-to-door-friction-destroys-value': 'class slide [[door-to-door-friction-destroys-value-visual-1]]', '#illustrative-unit-economics-not-market-data': 'class slide [[illustrative-unit-economics-not-market-data-visual-1]]', '#regulatory-sandboxes-in-hong-kong': 'class slide [[regulatory-sandboxes-in-hong-kong]]' });
 
       // A25: reading-page wording "This section asks".
       apEach('roles-visual-1', root => {
@@ -3913,10 +3585,10 @@
 
     if (week[1] === '2') {
       // A1: Week 1 §2 is Week 1 class slide 5.
-      apHref('why-market-structure-matters-in-lae', { './week-01.html#how-lae-differs-from-traditional-aviation': 'Week 1, class slide 5' });
+      apHref('why-market-structure-matters-in-lae', { './week-01.html#how-lae-differs-from-traditional-aviation': 'Week 1’s comparison with traditional aviation' });
 
       // A2: §§7–10 are class slides 10–12 and 15–18.
-      apText('link-back-to-week-1', '§§7–10 (entry barriers, scarce pads, co-opetition)', 'Class slides 10–12 and 15–18 (entry barriers, scarce pads, co-opetition)');
+      apText('link-back-to-week-1', '§§7–10 (entry barriers, scarce pads, co-opetition)', 'Class slides [[entry-barriers-a-nasa-style-checklist]]–[[limit-pricing]] and [[bertrand-intuition]]–[[worked-illustration-shared-rooftop-visual-1]] (entry barriers, scarce pads, co-opetition)');
 
       // A3: OD = origin–destination (Week 4 tool map).
       apSvg('what-economists-mean-by-market-structure-visual-2', {
@@ -3948,7 +3620,7 @@
       }
 
       // A22: §5 is class slide 9 (ATC HK$1,717); §10 is class slide 17 (co-opetition).
-      apHref('connecting-idea-bertrand-atc-and-hhi', { '#worked-illustration-rooftop-rent': 'class slide 9', '#co-opetition-compete-on-service-share-the-roof': 'class slide 17' });
+      apHref('connecting-idea-bertrand-atc-and-hhi', { '#worked-illustration-rooftop-rent': 'class slide [[worked-illustration-rooftop-rent-visual-1]]', '#co-opetition-compete-on-service-share-the-roof': 'class slide [[co-opetition-compete-on-service-share-the-roof]]' });
     }
 
     if (week[1] === '3') {
@@ -3983,7 +3655,7 @@
 
       // A18 (quick call approved 22 Dec): "the base-case table above" is not in the Present deck;
       // class slide 24 starts from the Week 3 load-factor case on class slide 18.
-      apText('sensitivity-habit-classroom-method-activity-1', 'using the base-case table above', 'using the Week 3 load-factor case (class slide 18: four seats, average fare HK$500, fixed cost HK$20,000/day, variable cost HK$100/flight)');
+      apText('sensitivity-habit-classroom-method-activity-1', 'using the base-case table above', 'using the Week 3 load-factor case (class slide [[worked-illustration-load-factor-and-breakeven-flights-visual-1]] with four seats, average fare HK$500, fixed cost HK$20,000/day, variable cost HK$100/flight)');
 
       // A24: abbreviations in the tool map.
       apSvg('one-page-tool-map-from-investment-to-cash-visual-2', {
@@ -4001,7 +3673,7 @@
           const hasBase = f.nodes.some(n => /4,200/.test(n.textContent || ''));
           if (table && !hasBase) {
             const p = document.createElement('p');
-            p.textContent = 'Base (illustrative): 4,200 potential trips/day before adjustment (class slide 21).';
+            p.textContent = 'The example starts with 4,200 potential trips per day before adjustment (class slide [[transparent-acceptance-adjustment]]).';
             const top = f.nodes.includes(table) ? table : f.nodes.find(n => n.nodeType === 1 && n.contains(table));
             if (top === table) {
               f.nodes.splice(f.nodes.indexOf(table), 0, p);
@@ -4011,6 +3683,48 @@
           }
         }
       }
+    }
+  }
+
+  // Apply the teaching order only after the lesson examples have been prepared.
+  const route = window.laeClassRoutes?.[week?.[1]];
+  if (route) {
+    const available = frames.filter(f => !f.appendixDivider && !f.breakDivider);
+    const byId = new Map(available.map(f => [f.id, f]));
+    const order = route.flatMap(slot => slot.slides);
+    const chosen = new Set(order);
+    if (order.every(id => byId.has(id)) && chosen.size === order.length &&
+        chosen.size < available.length && byId.size === available.length) {
+      const core = [];
+      route.forEach(({topic, timing, slides}, i) => {
+        const start = byId.get(slides[0]);
+        if (i > 0) {
+          const pause = breakFrame(`slot-${i + 1}`, week[1], i + 1, topic, start.source);
+          const time = document.createElement('p');
+          time.className = 'lae-slot-timing';
+          time.textContent = timing;
+          pause.nodes[0].append(time);
+          core.push(pause);
+        }
+        const note = document.createElement('p');
+        note.className = 'lae-teaching-time';
+        note.textContent = `Slot ${i + 1} · ${topic} ${timing}`;
+        start.notes = [note, ...start.notes];
+        slides.forEach(id => core.push(byId.get(id)));
+      });
+      const extra = available.filter(f => !chosen.has(f.id));
+      available.forEach(f => { f.appendix = !chosen.has(f.id); });
+      const divider = document.createElement('div');
+      divider.className = 'lae-cover';
+      divider.innerHTML = `<p class="lae-cover-label">LAE Course · Week ${week[1]}</p>
+        <h2 class="lae-cover-heading">Appendix</h2><p class="lae-cover-subtitle">${extra.length} optional slides for questions and review.</p>`;
+      coreCount = core.length;
+      frames.splice(0, frames.length, ...core, {
+        id: 'appendix', title: 'Appendix · optional material', cover: true,
+        source: sections[0], nodes: [divider], notes: [], appendixDivider: true
+      }, ...extra);
+    } else {
+      console.warn('Lesson order changed. Keeping all slides.', order.filter(id => !byId.has(id)));
     }
   }
 
@@ -4024,12 +3738,14 @@
   launch.className = 'lae-present-launch';
   launch.textContent = isOrient ? 'Present Orient' : 'Present lesson';
   const pdf = [...page.querySelectorAll('a[href$=".pdf"]')].find(a => a.getAttribute('href').startsWith('slides/'));
-  (page.querySelector('.lae-present-here') || pdf?.closest('p') || page.querySelector('h1') || page).insertAdjacentElement('afterend', launch);
+  const actions = page.querySelector('.lesson-actions > p') || page.querySelector('.lesson-actions');
+  if (actions) actions.prepend(launch);
+  else (page.querySelector('.lae-present-here') || pdf?.closest('p') || page.querySelector('h1') || page).insertAdjacentElement('afterend', launch);
 
   const dialog = document.createElement('dialog');
   dialog.className = 'lae-presentation';
   dialog.setAttribute('aria-label', 'Lesson presentation');
-  dialog.innerHTML = `<div class="lae-present-toolbar"><label for="lae-slide-choice">Slide</label><select id="lae-slide-choice" aria-label="Choose slide"></select><span class="lae-slide-counter" aria-live="polite"></span><button type="button" data-close>Exit</button></div><div class="lae-present-layout"><section class="lae-slide" tabindex="-1"><h2 class="lae-slide-title"></h2><div class="lae-slide-body"></div><span class="lae-slide-hint" hidden>Scroll within this slide for more.</span></section><aside class="lae-present-notes" aria-label="Teaching notes" hidden><h3>Notes</h3><div class="lae-notes-body"></div></aside></div><div class="lae-present-controls"><div><button type="button" data-prev>← Previous</button><button type="button" data-next>Next →</button></div><div><button type="button" data-notes aria-pressed="false">Notes</button><button type="button" data-read>Read this section</button><button type="button" data-print>Print slides</button><button type="button" data-fullscreen>Full screen</button></div></div>`;
+  dialog.innerHTML = `<div class="lae-present-toolbar"><label for="lae-slide-choice">Slide</label><select id="lae-slide-choice" aria-label="Choose slide"></select><span class="lae-slide-hint" title="Scroll down for more" hidden>↓<span> Scroll for more</span></span><span class="lae-slide-counter" aria-live="polite"></span><button type="button" data-close>Exit</button></div><div class="lae-present-layout"><section class="lae-slide" tabindex="-1"><h2 class="lae-slide-title"></h2><div class="lae-slide-body"></div></section><aside class="lae-present-notes" aria-label="Teaching notes" hidden><h3>Notes</h3><div class="lae-notes-body"></div></aside></div><div class="lae-present-controls"><div><button type="button" data-prev>← Previous</button><button type="button" data-next>Next →</button></div><div><button type="button" data-zoom aria-label="Enlarge diagram" hidden>Enlarge<span class="lae-long"> diagram</span></button><button type="button" data-notes aria-pressed="false">Notes</button><button type="button" data-read aria-label="Read this section">Read<span class="lae-long"> this section</span></button><button type="button" data-print aria-label="Print slides">Print<span class="lae-long"> slides</span></button><button type="button" data-fullscreen aria-pressed="false">Full screen</button></div><span class="lae-screen-message" role="status" hidden></span></div>`;
   document.body.append(dialog);
   const printDeck = document.createElement('div');
   printDeck.className = 'lae-print-deck';
@@ -4051,6 +3767,7 @@
   frames.forEach((frame, index) => {
     const option = document.createElement('option');
     option.value = String(index);
+    option.dataset.slide = frame.id;
     option.textContent = !coreCount ? `${index + 1}. ${frame.title}` :
       frame.appendixDivider ? 'Appendix · optional material' :
       frame.appendix ? `A${index - coreCount}. ${frame.title}` :
@@ -4064,26 +3781,158 @@
     const url = new URL(location.href);
     if (index === null) { url.searchParams.delete('present'); url.searchParams.delete('slide'); }
     else { url.searchParams.set('present', '1'); url.searchParams.set('slide', frames[index].id); }
+    if (index !== null) url.hash = '';
     return url;
   };
-  // Shrink text a little (never below 80%) when a slide would otherwise need scrolling.
+  const indexById = new Map(frames.map((frame, i) => [frame.id, i]));
+  const displayNumber = i => frames[i].appendix ? `A${i - coreCount}` : frames[i].classNumber || i + 1;
+  // Diagram labels and short cross-references use the same identifiers as the route.
+  for (const frame of frames) {
+    for (const node of frame.nodes) {
+      if (!node.textContent.includes('[[')) continue;
+      const pointers = node.matches?.('a') ? [node] : node.querySelectorAll?.('a') || [];
+      for (const a of pointers) {
+        const pointer = a.textContent.match(/\[\[([a-z0-9.-]+)\]\]/);
+        if (pointer && indexById.has(pointer[1])) {
+          a.dataset.slideRef = pointer[1];
+          a.dataset.numbered = '1';
+        }
+      }
+      const walk = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+      while (walk.nextNode()) {
+        const t = walk.currentNode;
+        t.data = t.data.replace(/\[\[([a-z0-9.-]+)\]\]/g, (token, id) =>
+          indexById.has(id) ? displayNumber(indexById.get(id)) : token);
+      }
+    }
+  }
+  const numberLinks = root => {
+    for (const link of root.querySelectorAll('a[data-slide-ref]')) {
+      const i = indexById.get(link.dataset.slideRef);
+      if (i === undefined) continue;
+      link.href = urlFor(i);
+      if (!link.dataset.numbered) link.append(` (slide ${displayNumber(i)})`);
+    }
+  };
+  // Source paragraphs keep their reading links. Only the projected and printed
+  // copies get the slide numbers for this order.
+  let returnIndex = null;
+  const backToTask = document.createElement('button');
+  backToTask.type = 'button';
+  backToTask.hidden = true;
+  backToTask.textContent = 'Back to exercise';
+  get('[data-next]').after(backToTask);
+  const leaveReference = () => {
+    returnIndex = null;
+    backToTask.hidden = true;
+  };
+  backToTask.addEventListener('click', () => {
+    if (returnIndex !== null) show(returnIndex);
+  });
+  dialog.addEventListener('click', event => {
+    const link = event.target.closest('a[data-slide-ref]');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const i = indexById.get(link.dataset.slideRef);
+    if (i === undefined) return;
+    event.preventDefault();
+    const origin = returnIndex ?? current;
+    show(i);
+    if (i !== origin) {
+      returnIndex = origin;
+      backToTask.textContent = frames[origin].source.classList.contains('lesson-exercise')
+        ? 'Back to exercise' : 'Back to previous slide';
+      backToTask.hidden = false;
+      fit();
+    }
+  });
+
+  // Keep table semantics, using the column names as inline labels on small screens.
+  function prepareTables(root) {
+    for (const table of root.querySelectorAll('table')) {
+      const heads = table.tHead?.rows;
+      if (heads?.length !== 1 || table.querySelector('[colspan], [rowspan]')) continue;
+      const labels = [...heads[0].cells].map(th => {
+        const name = th.cloneNode(true);
+        for (const m of name.querySelectorAll('.katex-mathml')) m.remove();
+        return name.textContent.trim();
+      });
+      if (labels.length < 2 || !labels.some(Boolean)) continue;
+      table.classList.add('lae-labelled');
+      for (const group of table.tBodies) {
+        for (const row of group.rows) {
+          [...row.cells].forEach((cell, i) => {
+            if (!labels[i]) return;
+            const label = document.createElement('span');
+            label.className = 'lae-cell-heading';
+            label.setAttribute('aria-hidden', 'true');
+            label.textContent = labels[i];
+            cell.prepend(label);
+          });
+        }
+      }
+    }
+  }
+
+  // Make more vertical room for tall drawings if the height limit shrinks their labels.
+  function sizeFigures(body) {
+    const small = body.clientWidth < 680;
+    for (const svg of body.querySelectorAll('.wdiag svg')) {
+      svg.style.removeProperty('--diagram-height');
+      if (small) continue;
+      const scale = svg.getScreenCTM()?.d;
+      if (!scale) continue;
+      const sizes = [...svg.querySelectorAll('text')].map(t => parseFloat(getComputedStyle(t).fontSize))
+        .filter(Number.isFinite).sort((a, b) => a - b);
+      const median = sizes[Math.floor(sizes.length / 2)];
+      if (median * scale < 17 && svg.viewBox.baseVal.height) {
+        const target = Math.max(svg.clientHeight, Math.ceil(svg.viewBox.baseVal.height * 17 / median));
+        svg.style.setProperty('--diagram-height', target + 'px');
+      }
+    }
+  }
+  // Show the cue outside the slide so it never covers the last row or answer.
+  const updateCue = () => {
+    const slide = get('.lae-slide');
+    get('.lae-slide-hint').hidden = slide.scrollHeight - slide.scrollTop <= slide.clientHeight + 5;
+  };
+  get('.lae-slide').addEventListener('scroll', updateCue, {passive: true});
+  // Narrow screens can scroll vertically without sacrificing the normal text size.
   const fit = () => {
     const slide = get('.lae-slide');
     const body = get('.lae-slide-body');
     body.style.fontSize = '';
-    for (let scale = 0.95; scale >= 0.8 && slide.scrollHeight > slide.clientHeight + 5; scale -= 0.05) {
-      body.style.fontSize = `${scale.toFixed(2)}em`;
+    requestAnimationFrame(updateCue);
+    window.laeFitEquations?.(body);
+    if (notesOpen) window.laeFitEquations?.(get('.lae-notes-body'));
+    sizeFigures(body);
+    if (slide.clientWidth < 680 || body.querySelector('.wdiag svg')) return;
+    for (let percent = 95; percent >= 80 && slide.scrollHeight > slide.clientHeight + 5; percent -= 5) {
+      body.style.fontSize = percent + '%';
     }
   };
   const show = index => {
+    clearTimeout(pendingScreen);
+    leaveReference();
     current = Math.max(0, Math.min(frames.length - 1, index));
     const frame = frames[current];
     get('.lae-slide').classList.toggle('is-cover', !!frame.cover);
     get('.lae-slide-title').textContent = frame.cover ? '' : frame.title;
     get('.lae-slide-body').replaceChildren(...frame.nodes.map(clean));
+    dialog.classList.toggle('is-break', !!frame.breakDivider);
     get('.lae-notes-body').replaceChildren(...frame.notes.map(clean));
+    numberLinks(get('.lae-slide-body'));
+    numberLinks(get('.lae-notes-body'));
     typesetMath(get('.lae-slide-body'));
     typesetMath(get('.lae-notes-body'));
+    prepareTables(get('.lae-slide-body'));
+    prepareTables(get('.lae-notes-body'));
+    get('[data-zoom]').hidden = !get('.lae-slide-body .wdiag svg');
+    get('[data-notes]').disabled = !frame.notes.length;
+    get('[data-read]').disabled = !!(frame.breakDivider || frame.appendixDivider);
+    get('.lae-screen-message').hidden = true;
+    dialog.classList.toggle('show-notes', notesOpen && !!frame.notes.length);
+    get('.lae-present-notes').hidden = !notesOpen || !frame.notes.length;
+    get('[data-notes]').setAttribute('aria-pressed', String(notesOpen && !!frame.notes.length));
     fit();
     get('.lae-slide-counter').textContent = !coreCount ? `${current + 1} / ${frames.length}` :
       current < coreCount ? (frame.breakDivider ? frame.title :
@@ -4094,24 +3943,61 @@
     get('[data-prev]').disabled = current === 0;
     get('[data-next]').disabled = current === frames.length - 1;
     get('.lae-slide').scrollTop = 0;
+    get('.lae-slide').scrollLeft = 0;
     get('.lae-present-notes').scrollTop = 0;
     history.replaceState(null, '', urlFor(current));
     get('.lae-slide').focus({preventScroll: true});
-    requestAnimationFrame(() => { get('.lae-slide-hint').hidden = get('.lae-slide').scrollHeight <= get('.lae-slide').clientHeight + 5; });
   };
+  window.addEventListener('load', () => document.fonts.ready.then(() => { if (dialog.open) fit(); }), {once: true});
   window.addEventListener('resize', () => {
-    if (dialog.open) { fit(); get('.lae-slide-hint').hidden = get('.lae-slide').scrollHeight <= get('.lae-slide').clientHeight + 5; }
+    if (dialog.open) fit();
   });
   const open = index => { if (!dialog.open) dialog.showModal(); show(index); };
+  const screen = get('[data-fullscreen]');
+  const screenMessage = get('.lae-screen-message');
+  let pendingScreen = 0;
+  const screenUnavailable = () => {
+    if (!dialog.open || document.fullscreenElement) return;
+    screenMessage.textContent = 'Full screen is unavailable here. Continue in this window or use the browser’s full-screen command.';
+    screenMessage.hidden = false;
+    get('.lae-slide').focus({preventScroll: true});
+    fit();
+  };
+  const onScreenChange = () => {
+    clearTimeout(pendingScreen);
+    screenMessage.hidden = true;
+    if (!document.fullscreenElement) ownsFullscreen = false;
+    screen.setAttribute('aria-pressed', String(!!document.fullscreenElement));
+    screen.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+    if (dialog.open) {
+      get('.lae-slide').focus({preventScroll: true});
+      fit();
+    }
+  };
+  document.addEventListener('fullscreenchange', onScreenChange);
   const close = (read = false) => {
+    clearTimeout(pendingScreen);
     const source = frames[current].source;
-    if (ownsFullscreen && document.fullscreenElement === dialog) document.exitFullscreen();
+    const url = urlFor(null);
+    if (ownsFullscreen && document.fullscreenElement === document.documentElement) {
+      document.exitFullscreen().catch(() => {});
+    }
     ownsFullscreen = false;
     dialog.close();
-    history.replaceState(null, '', urlFor(null));
-    if (read) source.scrollIntoView({block: 'start'});
-    else launch.focus({preventScroll: true});
+    if (read && source.id) url.hash = source.id;
+    history.replaceState(null, '', url);
+    if (read) {
+      if (!source.hasAttribute('tabindex')) source.tabIndex = -1;
+      source.focus({preventScroll: true});
+      source.scrollIntoView({block: 'start'});
+    } else launch.focus({preventScroll: true});
   };
+  get('.lae-slide-body').addEventListener('click', event => {
+    if (event.target.closest('.wdiag') && !event.target.closest('a,button')) get('[data-zoom]').click();
+  });
+  get('[data-zoom]').addEventListener('click', () => {
+    get('.lae-slide-body .wdiag')?.dispatchEvent(new CustomEvent('lae:enlarge', {bubbles: true}));
+  });
   launch.addEventListener('click', () => open(0));
   get('[data-close]').addEventListener('click', () => close());
   get('[data-read]').addEventListener('click', () => close(true));
@@ -4124,11 +4010,26 @@
     get('[data-notes]').setAttribute('aria-pressed', String(notesOpen));
     dialog.classList.toggle('show-notes', notesOpen);
     fit();
-    get('.lae-slide-hint').hidden = get('.lae-slide').scrollHeight <= get('.lae-slide').clientHeight + 5;
   });
-  get('[data-fullscreen]').addEventListener('click', async () => {
-    if (document.fullscreenElement === dialog) { await document.exitFullscreen(); ownsFullscreen = false; }
-    else if (dialog.requestFullscreen) { await dialog.requestFullscreen(); ownsFullscreen = true; }
+  screen.addEventListener('click', async () => {
+    screenMessage.hidden = true;
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else {
+        // Dialogs cannot request full screen. Keep the modal on top of the document.
+        // Some embedded browsers leave the promise pending without sending an error.
+        clearTimeout(pendingScreen);
+        pendingScreen = setTimeout(screenUnavailable, 2000);
+        await document.documentElement.requestFullscreen();
+        ownsFullscreen = true;
+        if (!dialog.open) await document.exitFullscreen();
+      }
+      onScreenChange();
+    } catch {
+      clearTimeout(pendingScreen);
+      screenUnavailable();
+    }
   });
   get('[data-print]').addEventListener('click', () => {
     printDeck.replaceChildren(...frames.map((frame, index) => {
@@ -4142,6 +4043,7 @@
       }
       return page;
     }));
+    numberLinks(printDeck);
     typesetMath(printDeck);
     document.body.classList.add('lae-printing');
     window.print();
@@ -4149,7 +4051,7 @@
   window.addEventListener('afterprint', () => { document.body.classList.remove('lae-printing'); printDeck.replaceChildren(); });
   dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
   dialog.addEventListener('keydown', event => {
-    if (event.target.closest('select,input,textarea')) return;
+    if (event.target.closest('select,input,textarea,summary')) return;
     if (['ArrowRight', 'PageDown'].includes(event.key) || (event.key === ' ' && !event.target.closest('button,a'))) { event.preventDefault(); show(current + 1); }
     if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); show(current - 1); }
     if (event.key === 'Home') { event.preventDefault(); show(0); }
@@ -4157,7 +4059,8 @@
   });
   const params = new URLSearchParams(location.search);
   if (params.get('present') === '1') {
-    const requested = params.get('slide')?.replace(/-part-[2-9]\d*$/, '');
+    const rawId = params.get('slide');
+    const requested = frames.some(frame => frame.id === rawId) ? rawId : rawId?.replace(/-part-[2-9]\d*$/, '');
     const index = frames.findIndex(frame => frame.id === requested);
     const initial = index < 0 ? 0 : index;
     if (document.readyState === 'complete') open(initial);

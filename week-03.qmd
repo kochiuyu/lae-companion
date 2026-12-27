@@ -15,21 +15,12 @@ format:
 
 [← Week 2](week-02.qmd) · [Week 4 →](week-04.qmd)
 
-::: {.lae-present-here}
-**Class slides:** this page is also the class slide deck — use **Present lesson** below to teach or review it as slides.
+::: {.lesson-actions .lae-present-here}
+[Worked example](#worked-illustration-load-factor-and-breakeven-flights)
+[Self-check](#self-check)
 :::
 
 **This week:** turn Week 2's density and scarce-site questions into a cost and revenue model. Start with [§1](#why-cost-and-revenue-structure-come-next); use the [summary](#summary) and [self-check](#self-check) after reading.
-
-## Learning objectives
-
-By the end of Week 3 you should be able to:
-
-1. **Distinguish** CAPEX from OPEX in an LAE business model, and separate recurring fixed OPEX from activity-related variable cost.  
-2. **Calculate** simple unit-cost measures, including [CASK](glossary.qmd#business-and-economics) and cost per mission-kilometre.  
-3. **Estimate** breakeven volume and explain how price, load factor, and utilization affect viability.  
-4. **Compare** pay-per-use, subscription, availability-based, and complementary revenue models.  
-5. **Evaluate** how weather downtime and cost differences across Hong Kong and the GBA affect strategy — without treating any hedge as free or guaranteed.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
@@ -43,6 +34,8 @@ By the end of Week 3 you should be able to:
 | Risk & place | §§8–9 | Weather, mixed-revenue profit, and HK–GBA hypotheses |
 | Closing | §§10–11 | Tool map, synthesis, and study checklist |
 
+[Class exercise](#week-3-closing-exercise)
+
 **Suggested paths** (same-page anchors)
 
 - **Core:** [Cost stack (§1)](#why-cost-and-revenue-structure-come-next) → [CASK / units (§4)](#unit-economics-cask-and-mission-kilometres) → [Putting together (§11)](#putting-week-3-together) → [Self-check](#self-check)
@@ -52,6 +45,16 @@ By the end of Week 3 you should be able to:
 **Refreshers:** [Glossary · CASK / CAPEX / OPEX](glossary.qmd#business-and-economics) · [How does LAE work?](business-overview.qmd) · [Week 2](week-02.qmd).
 
 :::
+
+## Learning objectives
+
+By the end of Week 3 you should be able to:
+
+1. **Distinguish** CAPEX from OPEX in an LAE business model, and separate recurring fixed OPEX from activity-related variable cost.  
+2. **Calculate** simple unit-cost measures, including [CASK](glossary.qmd#business-and-economics) and cost per mission-kilometre.  
+3. **Estimate** breakeven volume and explain how price, load factor, and utilization affect viability.  
+4. **Compare** pay-per-use, subscription, availability-based, and complementary revenue models.  
+5. **Evaluate** how weather downtime and cost differences across Hong Kong and the GBA affect strategy — without treating any hedge as free or guaranteed.
 
 ---
 
@@ -923,6 +926,42 @@ Pull the thread. Build the cost stack. Choose unit metrics. Design revenue. Appl
 - Separate **CAPEX**, recurring **fixed OPEX**, and **variable** cost before any unit metric. Use **CASK** for passenger capacity offered and **mission-based** measures for cargo / public service.
 - Breakeven needs a **consistent unit**, contribution margin, and a check against capacity and demand. Revenue management maximises **contribution**, not empty-seat guilt.
 - Subscriptions, availability contracts, insurance, and liquidity **reshape** risk — none is a free guarantee. Sandbox learning and compliance lines are real in cash, not substitutes for unit economics.
+
+---
+
+:::: {#week-3-closing-exercise .lesson-exercise .exercise-closing data-slide-id="week-3-closing-exercise"}
+
+<h3 class="exercise-heading">Does the operation cover its costs?</h3>
+
+::: {.exercise-prompt}
+
+Use the [load-factor example](#worked-illustration-load-factor-and-breakeven-flights){data-slide-ref="worked-illustration-load-factor-and-breakeven-flights-visual-1"}. A four-seat aircraft flies **30 flights a day, 20 km each**. Fixed cost is HK\$20,000 a day plus HK\$100 per flight. Compare 40% and 90% occupancy.
+
+1. At HK\$500 per passenger, find revenue and contribution per flight, daily profit and the minimum whole flights needed to break even.
+2. Cut the fare to HK\$450. Keep occupancy and schedule fixed. Which results change? Compute cost per available seat-km (CASK) in both cases.
+3. At 40% occupancy, could more flights restore viability if the daily limit is 30? What fare would cover cost?
+
+:::
+
+<details class="exercise-debrief">
+<summary>Debrief and discussion</summary>
+
+The schedule supplies 30 × 4 × 20 = **2,400 available seat-km**. Cost is HK\$23,000 a day, so CASK stays at **HK\$9.58**. The passenger counts per flight are averages.
+
+| Load | Fare | Revenue per flight | Contribution per flight | Breakeven flights per day | Daily profit |
+|---|---|---|---|---|---|
+| 40% | HK\$500 | HK\$800 | HK\$700 | 29 | HK\$1,000 |
+| 40% | HK\$450 | HK\$720 | HK\$620 | 33 | −HK\$1,400 |
+| 90% | HK\$500 | HK\$1,800 | HK\$1,700 | 12 | HK\$31,000 |
+| 90% | HK\$450 | HK\$1,620 | HK\$1,520 | 14 | HK\$25,600 |
+
+Divide HK\$20,000 by contribution per flight and round up. At the lower fare, 33 flights exceed the 30-flight limit. With 48 passengers the minimum fare is HK\$23,000 ÷ 48, about **HK\$479.17**.
+
+**Discuss.** Why might occupancy change when the fare falls? If weather cancels flights, which costs remain and who would bear them under an availability contract?
+
+</details>
+
+::::
 
 ---
 

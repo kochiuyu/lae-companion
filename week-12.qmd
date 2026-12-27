@@ -15,21 +15,12 @@ format:
 
 [← Week 11](week-11.qmd)
 
-::: {.lae-present-here}
-**Class slides:** this page is also the class slide deck — use **Present lesson** below to teach or review it as slides.
+::: {.lesson-actions .lae-present-here}
+[Worked example](#worked-illustration-capacity-and-cost-shock)
+[Self-check](#self-check)
 :::
 
 **This week:** screen which network links could become viable services, assess digital coordination and Hong Kong service roles, then practise a conditional decision. Start with [§1](#the-next-horizon); for revision, use the [five-step exam method](#final-review-five-step-exam-method) and its [worked shock](#worked-illustration-capacity-and-cost-shock). Review the [summary](#summary) and [self-check](#self-check) afterward. Worked numbers are classroom examples, not current Hong Kong market data.
-
-## Learning objectives
-
-By the end of Week 12 you should be able to:
-
-1. **Explain** how adding nodes increases possible connections without guaranteeing demand or value.  
-2. **Evaluate** digital coordination using total system cost, reliability, oversight, and governance.  
-3. **Assess** possible Hong Kong roles in financing, leasing, insurance, professional services, and data-enabled assurance.  
-4. **Apply** the course viability test to integrated quantitative scenarios.  
-5. **Develop** recommendations that remain consistent with operational, regulatory, financial, and social constraints.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
@@ -42,6 +33,8 @@ By the end of Week 12 you should be able to:
 | Exam method & judgment | §§5–6 | Five-step method; viability reapplied; toolkit; consistent judgment |
 | Close | §7 | Synthesis; study checklist |
 
+[Class exercise](#week-12-closing-exercise)
+
 **Suggested paths** (same-page anchors)
 
 - **Core:** [Horizon & networks (§1)](#the-next-horizon) → [Exam method (§5)](#final-review-five-step-exam-method) → [Putting together (§7)](#putting-week-12-together) → [Self-check](#self-check)
@@ -51,6 +44,16 @@ By the end of Week 12 you should be able to:
 **Refreshers:** [Course overview](overview.qmd) · [Week 11](week-11.qmd) · [Key numbers](key-figures.qmd).
 
 :::
+
+## Learning objectives
+
+By the end of Week 12 you should be able to:
+
+1. **Explain** how adding nodes increases possible connections without guaranteeing demand or value.  
+2. **Evaluate** digital coordination using total system cost, reliability, oversight, and governance.  
+3. **Assess** possible Hong Kong roles in financing, leasing, insurance, professional services, and data-enabled assurance.  
+4. **Apply** the course viability test to integrated quantitative scenarios.  
+5. **Develop** recommendations that remain consistent with operational, regulatory, financial, and social constraints.
 
 ---
 
@@ -208,7 +211,7 @@ Include software, communications, cybersecurity, certification, human oversight,
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w12-digital-svg" aria-labelledby="w12-digital-svg-title">
-<p class="wdiag-cap" id="w12-digital-svg-title"><strong>Digital coordination is socio-technical</strong> — evaluate the complete system, not simply algorithm cost. $S_{\mathrm{net}}=C_{\mathrm{legacy}}-C_{\mathrm{dig}}-C_{\mathrm{trans}}$. Include software, communications, cybersecurity, certification, <strong>human oversight</strong>, maintenance, provider fees, and exceptions. <strong>U-space ≠ Hong Kong law</strong></p>
+<p class="wdiag-cap" id="w12-digital-svg-title"><strong>Net savings from digital coordination.</strong> Subtract digital operating costs and transition costs from the cost of the existing system. Include software, communications, cybersecurity, certification, <strong>human oversight</strong>, maintenance, provider fees and exceptions. The U-space example is an international comparison only.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="m4-title m4-desc">
   <title id="m4-title">Digital coordination is socio-technical</title>
   <desc id="m4-desc">Evaluate the complete socio-technical system, not simply the cost of an algorithm. Net saving equals legacy process cost minus digital recurring cost minus transition cost. Include software, communications, cybersecurity, certification, human oversight, maintenance, service-provider fees and exception handling. U-space is not Hong Kong law. Sandbox is not Sandbox X.</desc>
@@ -619,6 +622,40 @@ Pull the thread. Set the horizon. Screen the network. Keep digital NPV disciplin
 - Adding nodes raises possible connections — it does not guarantee viable demand or value. Judge digital coordination by total system cost, reliability, oversight, and governance.
 - Hong Kong roles in services and assurance still carry risk; leasing and similar plays do not make risk disappear. Reapply the viability test before recommending a path.
 - Keep absolute facts with issuers; keep **Sandbox ≠ Sandbox X**.
+
+---
+
+:::: {#week-12-closing-exercise .lesson-exercise .exercise-closing data-slide-id="week-12-closing-exercise"}
+
+<h3 class="exercise-heading">Which network investment would you recommend?</h3>
+
+::: {.exercise-prompt}
+
+**Work through four separate classroom cases.** Give a recommendation and one piece of evidence that could reverse it.
+
+1. Count the links among [five nodes](#counting-possible-connections){data-slide-ref="counting-possible-connections-visual-1"}, counting each pair once. What else makes a link viable?
+2. Year one costs HK\$900,000 under the old process. A [digital alternative](#digital-coordination-business-case){data-slide-ref="digital-coordination-business-case"} costs HK\$450,000 to run plus HK\$120,000 to switch. Find the saving. Separately check the [insurance case](#value-of-better-risk-evidence-illustrative){data-slide-ref="value-of-better-risk-evidence-illustrative-visual-1"}.
+3. In the [monthly lease](#monthly-lease-scenario){data-slide-ref="monthly-lease-scenario-visual-1"}, the operator takes HK\$250,000, pays HK\$300,000 and the lessor incurs HK\$150,000. Find each balance and list missing inputs for net present value.
+4. Apply the five-step exam method to the [capacity and noise shock](#worked-illustration-capacity-and-cost-shock){data-slide-ref="worked-illustration-capacity-and-cost-shock-visual-1"}. What remains after the charge?
+
+:::
+
+<details class="exercise-debrief">
+<summary>Debrief and discussion</summary>
+
+**Network.** Five nodes give 5 × 4 ÷ 2 = **10** possible undirected links. Evaluate demand, reliable capacity, permission, cost and community impacts before selecting any of them.
+
+**Digital case.** First-year saving is HK\$900,000 − HK\$450,000 − HK\$120,000 = **HK\$330,000**, assuming equivalent service and oversight. The separate insurance case saves HK\$12.5M − HK\$9M − HK\$3M = **HK\$0.5M**. Check for overlapping costs before combining benefits.
+
+**Lease.** The operator has a **HK\$50,000 shortfall** before other costs. If paid in full, the lessor retains **HK\$150,000** before credit losses. To estimate investment NPV, specify purchase price, term, payment timing, discount rate, expected default and recovery, other costs and residual value. Use a consistent treatment of financing.
+
+**Exam case.** Cap 200 wanted flights at 160. Contribution per flight is HK\$500 − HK\$100 − HK\$50 = HK\$350. Profit is 160 × HK\$350 − HK\$40,000 = **HK\$16,000 per day**. The screen needs at least 115 whole flights to cover daily fixed cost.
+
+**Discuss.** Which risks could turn an apparently viable day into an unattractive investment? Name a condition for staging the project.
+
+</details>
+
+::::
 
 ---
 

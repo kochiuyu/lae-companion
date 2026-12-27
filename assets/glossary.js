@@ -8,12 +8,17 @@
   const status = finder.querySelector('#glossary-status');
   const browse = finder.querySelector('#glossary-all');
   const count = finder.querySelector('#glossary-count');
-  const normalize = value => value.normalize('NFKD').toLocaleLowerCase().trim();
+  // Apply the same equivalence to linked terms and to the query.
+  const normalize = value => value.normalize('NFKD').toLocaleLowerCase().trim()
+    .replace(/\bgeneralised\b/g, 'generalized');
   const used = new Set([...document.querySelectorAll('[id]')].map(node => node.id));
-  const isTerm = p => p.tagName === 'P' && p.children.length === 1 &&
-    p.firstElementChild.tagName === 'STRONG' && p.textContent.trim() === p.firstElementChild.textContent.trim();
+  // A spelling alias may have its own empty anchor next to the label.
+  const isTerm = p => p.tagName === 'P' && !!p.querySelector(':scope > strong') &&
+    [...p.children].every(n => n.matches('strong, span[id]:empty')) &&
+    p.textContent.trim() === p.querySelector(':scope > strong').textContent.trim();
   const terms = [...root.querySelectorAll('section.level2 > p')].filter(isTerm).map(p => {
     const label = p.textContent.trim();
+    const aliases = [...p.querySelectorAll('span[id]:empty')].map(span => span.id.replace(/-/g, ' '));
     let id = p.querySelector('[id]')?.id;
     if (!id) {
       const base = `term-${label.normalize('NFKD').toLocaleLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'entry'}`;
@@ -27,7 +32,7 @@
     const category = section.querySelector(':scope > h2')?.textContent.trim() || '';
     const context = [];
     for (let next = p.nextElementSibling; next && context.length < 2 && next.tagName === 'P' && !isTerm(next); next = next.nextElementSibling) context.push(next.textContent);
-    return {id, label, category, search: normalize(`${label} ${category} ${context.join(' ')}`)};
+    return {id, label, aliases, category, search: normalize(`${label} ${aliases.join(' ')} ${category} ${context.join(' ')}`)};
   }).sort((a, b) => a.label.localeCompare(b.label, 'en', {sensitivity: 'base'}));
   const link = term => {
     const li = document.createElement('li');
@@ -64,7 +69,9 @@
     if (!query) { status.textContent = `${terms.length} terms. Type to search or browse all A–Z.`; return; }
     const rank = term => {
       const name = normalize(term.label);
-      return name === query ? 0 : name.startsWith(query) ? 1 : name.includes(query) ? 2 : 3;
+      const names = [name, ...term.aliases.map(normalize)];
+      return names.includes(query) ? 0 : names.some(n => n.startsWith(query)) ? 1 :
+        names.some(n => n.includes(query)) ? 2 : 3;
     };
     const matches = terms.filter(term => term.search.includes(query)).sort((a, b) => rank(a) - rank(b));
     results.append(...matches.slice(0, 30).map(link));

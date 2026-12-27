@@ -15,21 +15,12 @@ format:
 
 [← Week 8](week-08.qmd) · [Week 10 →](week-10.qmd)
 
-::: {.lae-present-here}
-**Class slides:** this page is also the class slide deck — use **Present lesson** below to teach or review it as slides.
+::: {.lesson-actions .lae-present-here}
+[Worked example](#worked-illustration-funnel-contribution)
+[Self-check](#self-check)
 :::
 
 **This week:** size a defined LAE market through reliable capacity, test uncertainty, then ask who gains and who bears the social costs. Start with [§1](#from-commercial-value-to-social-value); use the [summary](#summary) and [self-check](#self-check) after reading. Worked numbers are classroom examples, not current Hong Kong market data.
-
-## Learning objectives
-
-By the end of Week 9 you should be able to:
-
-1. **Build** a transparent market-size estimate for a defined Hong Kong LAE use case.  
-2. **Distinguish** potential demand, serviceable demand, capacity, revenue, and value added.  
-3. **Stress-test** a business case using scenarios, sensitivity analysis, and simple probability models.  
-4. **Identify** who receives the benefits and who bears the costs of an LAE project.  
-5. **Explain** how [**hedonic valuation**](glossary.qmd#hedonic-valuation) (how attributes such as noise show up in prices) and benefit-cost analysis may inform noise, access, and equity decisions.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
@@ -44,6 +35,8 @@ By the end of Week 9 you should be able to:
 | Value added & equity | §§5–7 | OHKF HK\$350bn attribution; hedonic tool; distribution |
 | Close | §§8–9 | Integrated dashboard; synthesis; study checklist |
 
+[Class exercise](#market-dashboard)
+
 **Suggested paths** (same-page anchors)
 
 - **Core:** [Commercial vs social (§1)](#from-commercial-value-to-social-value) → [Market funnel (§2)](#market-sizing) → [Putting together (§9)](#putting-week-9-together) → [Self-check](#self-check)
@@ -53,6 +46,16 @@ By the end of Week 9 you should be able to:
 **Refreshers:** [Week 4](week-04.qmd) · [Key numbers](key-figures.qmd) · [Official status](tracker.qmd).
 
 :::
+
+## Learning objectives
+
+By the end of Week 9 you should be able to:
+
+1. **Build** a transparent market-size estimate for a defined Hong Kong LAE use case.  
+2. **Distinguish** potential demand, serviceable demand, capacity, revenue, and value added.  
+3. **Stress-test** a business case using scenarios, sensitivity analysis, and simple probability models.  
+4. **Identify** who receives the benefits and who bears the costs of an LAE project.  
+5. **Explain** how [**hedonic valuation**](glossary.qmd#hedonic-valuation) (how attributes such as noise show up in prices) and benefit-cost analysis may inform noise, access, and equity decisions.
 
 ---
 
@@ -460,7 +463,7 @@ $$
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-uncertainty-svg" aria-labelledby="w09-uncertainty-svg-title">
-<p class="wdiag-cap" id="w09-uncertainty-svg-title"><strong>Uncertainty — scenarios and expected value</strong> — use base, downside, and upside (plus sensitivity / ranges where justified). $E[\Pi]=\sum_s \Pr(s)\,\Pi_s$. Monte Carlo shows a <strong>distribution of outcomes</strong> — it does <strong>not</strong> make weak assumptions accurate; it makes their implications visible. Also check probability of loss and downside cash needs. Classroom numbers illustrative.</p>
+<p class="wdiag-cap" id="w09-uncertainty-svg-title"><strong>Uncertainty and expected value.</strong> Multiply each scenario’s profit by its probability and add the results. Compare the base, downside and upside cases. A Monte Carlo simulation reveals how assumptions affect the range of outcomes. Check the chance of a loss and how much cash the downside requires. All figures are illustrative.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="j5-title j5-desc">
   <title id="j5-title">Uncertainty — scenarios and expected value</title>
   <desc id="j5-desc">Use a base case, downside and upside scenarios, sensitivity analysis, and probability ranges where justified. Monte Carlo simulation samples uncertain inputs and recalculates the model to show a distribution of outcomes. Simulation does not make weak assumptions accurate; it makes their implications visible. Expected profit equals the sum over scenarios of probability times profit. Also look at probability of loss and downside cash needs.</desc>
@@ -752,7 +755,35 @@ Pieces need one screen. The **integrated dashboard** and tool map walk definitio
 
 ## 8. Integrated dashboard (classroom)
 
-**Slide exercise — market, risk, and social impact:** in a group, work from the tables on this page — no spreadsheet is needed. Start from the §2 worked funnel and contribution tables (20,000 trips/day, 10% eligible, 15% choice share, reliable capacity 256, fare HK\$400, variable cost HK\$120, 330 days). Change at least three inputs — for example eligibility, choice share, and reliable capacity — and recalculate served demand, revenue, variable cost, and contribution. Use the §4 three-scenario table (annual cost HK\$5M) to report expected profit and the probability of loss. Using the §7 table, name one benefit and one cost for each major stakeholder group, then test a mitigation and say who pays. Record your answers under the five headings below. The class format is 15 minutes plus 5 minutes of discussion.
+:::: {#market-dashboard .lesson-exercise .exercise-inline data-slide-id="integrated-dashboard-classroom"}
+
+<h3 class="exercise-heading">Would you expand this service?</h3>
+
+::: {.exercise-prompt}
+
+**Build a group dashboard.** Use 15 minutes to prepare and 5 minutes to discuss. Follow the [five headings](#integrated-dashboard-classroom){data-slide-ref="integrated-dashboard-classroom-visual-1"}.
+
+1. Start with [20,000 trips a day](#worked-illustration-funnel-contribution){data-slide-ref="worked-illustration-funnel-contribution-visual-1"}, 10% eligible, 15% choosing the service and reliable capacity of 256. Use the [contribution table](#daily-and-annual-contribution){data-slide-ref="daily-and-annual-contribution-visual-1"} at HK\$400 fare, HK\$120 variable cost and 330 days.
+2. Now test 8% eligible, 12.5% choosing it and capacity of 180. Recalculate trips served, revenue, variable cost and contribution.
+3. In the separate [three scenarios](#three-scenario-example){data-slide-ref="three-scenario-example-visual-1"} with HK\$5M annual cost, find expected profit and the probability of loss.
+4. Use the [equity table](#social-equity-and-distributional-analysis){data-slide-ref="social-equity-and-distributional-analysis-visual-1"} to identify who benefits, who pays and one mitigation. Recommend a decision.
+
+:::
+
+<details class="exercise-debrief">
+<summary>Debrief and discussion</summary>
+
+**Operating case.** Initially 300 trips are wanted and 256 served. Daily revenue is HK\$102,400 and variable cost HK\$30,720. Contribution is HK\$71,680 a day, or HK\$23,654,400 over 330 days.
+
+**Stress case.** Demand is 20,000 × 8% × 12.5% = 200. Only 180 are served. HK\$72,000 revenue less HK\$21,600 variable cost gives **HK\$50,400 a day**, or HK\$16,632,000 over 330 days. Fixed costs still need to be covered.
+
+**Separate uncertainty case.** Expected annual profit is 20% × HK\$5M + 50% × HK\$3M − 30% × HK\$1M = **HK\$2.2M**. The weak scenario has a **30%** probability. Keep its annual cost separate from the operating case.
+
+**Discuss.** Riders may save time while nearby households bear noise. Who would fund a quieter schedule, and what would it do to reliable capacity and contribution?
+
+</details>
+
+::::
 
 | Section | Inputs and outputs |
 |---------|-------------------|

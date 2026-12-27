@@ -1,39 +1,51 @@
-<!-- Mobile "On this page": Quarto hides the right TOC below ~768px.
-     Clone #TOC into a collapsed <details> at the top of main content. -->
+<!-- Use ordinary links. The desktop TOC owns the collapse state and ids. -->
 <script>
-(function () {
-  function placeMobileToc() {
-    if (window.matchMedia("(min-width: 768px)").matches) return;
-    var main = document.getElementById("quarto-document-content");
-    var src = document.getElementById("TOC");
-    if (!main || !src) return;
-    if (document.getElementById("mobile-on-this-page")) return;
-    var list = src.querySelector("ul");
-    if (!list) return;
-    var details = document.createElement("details");
-    details.id = "mobile-on-this-page";
-    details.className = "mobile-toc";
-    var summary = document.createElement("summary");
-    summary.textContent = "On this page";
-    details.appendChild(summary);
-    var clone = list.cloneNode(true);
-    clone.removeAttribute("id");
-    details.appendChild(clone);
-    details.addEventListener("click", function (e) {
-      var a = e.target.closest("a");
-      if (a && details.open) details.open = false;
-    });
-    var titleBlock = main.querySelector(".quarto-title, header, h1");
-    if (titleBlock && titleBlock.parentElement === main) {
-      titleBlock.insertAdjacentElement("afterend", details);
-    } else {
-      main.insertBefore(details, main.firstChild);
+(() => {
+  const mobile = window.matchMedia('(max-width: 991.98px)');
+  function outline(list) {
+    const ul = document.createElement('ul');
+    for (const child of list.children) {
+      const original = child.querySelector(':scope > a');
+      const hash = original?.hash;
+      const nested = child.querySelector(':scope > ul');
+      if (!hash && !nested) continue;
+      const li = document.createElement('li');
+      if (hash) {
+        const a = document.createElement('a');
+        a.href = hash;
+        a.textContent = original.textContent.trim();
+        li.append(a);
+      }
+      if (nested) li.append(outline(nested));
+      ul.append(li);
     }
+    return ul;
   }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", placeMobileToc);
-  } else {
-    placeMobileToc();
+  function install() {
+    if (!mobile.matches || document.getElementById('mobile-on-this-page')) return;
+    const main = document.getElementById('quarto-document-content');
+    const list = document.querySelector('#TOC > ul');
+    if (!main || !list) return;
+    const details = document.createElement('details');
+    details.id = 'mobile-on-this-page';
+    details.className = 'mobile-toc';
+    const summary = document.createElement('summary');
+    summary.textContent = 'On this page';
+    details.append(summary, outline(list));
+    details.addEventListener('click', event => {
+      const a = event.target.closest('a');
+      if (!a || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const target = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+      if (!target) return;
+      details.open = false;
+      if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+      target.focus({preventScroll: true});
+    });
+    const title = main.querySelector(':scope > #title-block-header, :scope > header, :scope > h1');
+    if (title) title.after(details);
+    else main.prepend(details);
   }
+  document.addEventListener('DOMContentLoaded', install, {once: true});
+  mobile.addEventListener('change', install);
 })();
 </script>

@@ -652,10 +652,96 @@ Open in [Week 1 notes](week-01.qmd#w01-empty-seat-svg).
 
 ## Week 2 — Market structure and competition {#week-02}
 
-Full notes: [Week 2](week-02.qmd) · 12 figures.
+Full notes: [Week 2](week-02.qmd) · 13 figures.
 
 <details class="fig-week-details">
-<summary class="fig-week-sum">Show Week 2 figures (12)</summary>
+<summary class="fig-week-sum">Show Week 2 figures (13)</summary>
+
+<p class="fig-title" id="f02-concept-map">From traditional aviation markets to the Week 2 map</p>
+Open in [Week 2 notes](week-02.qmd#w02-concept-map-svg).
+
+```{=html}
+<figure class="wdiag wdiag-svg" id="w02-concept-map-svg" aria-labelledby="w02-concept-map-svg-title">
+<p class="wdiag-cap" id="w02-concept-map-svg-title"><strong>From traditional aviation markets to the Week 2 map</strong> — Start from airline / airport economics students may already know (large aircraft, centralized airports, long high-altitude flights). LAE is not a mini-airline: short-distance, high-frequency; an entire ecosystem; different cost structures. Trace the Week 2 decision chain along the value-chain layers (aircraft · sites · operator · digital · supporting). Scarce pads sit on the sites layer and drive density → average cost → entry / limit price → price rivalry or sharing. Structural map only — no invented Hong Kong firm shares.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="w02-map-title w02-map-desc">
+  <title id="w02-map-title">From traditional aviation markets to the Week 2 map</title>
+  <desc id="w02-map-desc">Traditional aviation baseline: large expensive aircraft, large centralized airports, long high-altitude flights, airline network. LAE is not a mini-airline: short-distance high-frequency; whole ecosystem; different cost structures. Value-chain layers: aircraft, sites, operator, digital, supporting. Week 2 chain: define the market, screen with HHI, trace site costs and density, test entry barriers, examine price and capacity, decide whether sharing reduces cost. Scarce pads on the sites layer connect density to average cost, entry, and rivalry or co-opetition. Structural map only.</desc>
+  <rect x="12" y="12" width="696" height="406" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
+
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">From traditional aviation markets to the Week 2 map</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Start from airline economics · then follow scarce sites through the LAE value chain</text>
+
+  <!-- Traditional baseline -->
+  <rect x="28" y="66" width="320" height="100" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
+  <text x="188" y="88" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Traditional aviation market</text>
+  <text x="188" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Large aircraft · centralized airports</text>
+  <text x="188" y="126" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Long high-altitude flights · airline network</text>
+  <text x="188" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Many seats amortise aircraft cost</text>
+
+  <!-- LAE contrast -->
+  <rect x="372" y="66" width="320" height="100" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="2"/>
+  <text x="532" y="88" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">LAE is not a mini-airline</text>
+  <text x="532" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Short-distance · high-frequency</text>
+  <text x="532" y="126" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Whole ecosystem · different cost structure</text>
+  <text x="532" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Sites, charging, digital can claim a large fare slice</text>
+
+  <!-- Value-chain layers -->
+  <text x="360" y="192" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Value-chain layers (who creates value / who gets paid)</text>
+  <rect x="28" y="202" width="120" height="44" rx="6" fill="#ffffff" stroke="#d9d4c7"/>
+  <text x="88" y="228" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Aircraft</text>
+  <rect x="158" y="202" width="120" height="44" rx="6" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
+  <text x="218" y="220" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Sites</text>
+  <text x="218" y="236" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="9" fill="#6b6558">scarce pads</text>
+  <rect x="288" y="202" width="120" height="44" rx="6" fill="#ffffff" stroke="#d9d4c7"/>
+  <text x="348" y="228" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Operator</text>
+  <rect x="418" y="202" width="120" height="44" rx="6" fill="#ffffff" stroke="#d9d4c7"/>
+  <text x="478" y="228" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Digital</text>
+  <rect x="548" y="202" width="144" height="44" rx="6" fill="#ffffff" stroke="#d9d4c7"/>
+  <text x="620" y="228" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Supporting</text>
+
+  <!-- Decision chain -->
+  <text x="360" y="274" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Week 2 decision chain — one argument, in order</text>
+
+  <rect x="28" y="286" width="100" height="52" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
+  <text x="78" y="308" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">1. Define</text>
+  <text x="78" y="324" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">the market</text>
+
+  <text x="134" y="316" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#C5A572">→</text>
+
+  <rect x="148" y="286" width="100" height="52" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
+  <text x="198" y="308" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">2. Screen</text>
+  <text x="198" y="324" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">HHI</text>
+
+  <text x="254" y="316" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#C5A572">→</text>
+
+  <rect x="268" y="286" width="100" height="52" rx="6" fill="#F7F6F3" stroke="#C5A572" stroke-width="2"/>
+  <text x="318" y="308" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">3. Sites &amp;</text>
+  <text x="318" y="324" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">density → ATC</text>
+
+  <text x="374" y="316" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#C5A572">→</text>
+
+  <rect x="388" y="286" width="100" height="52" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
+  <text x="438" y="308" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">4. Entry /</text>
+  <text x="438" y="324" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">limit price</text>
+
+  <text x="494" y="316" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#C5A572">→</text>
+
+  <rect x="508" y="286" width="90" height="52" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
+  <text x="553" y="308" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">5. Price &amp;</text>
+  <text x="553" y="324" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">capacity</text>
+
+  <text x="604" y="316" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#C5A572">→</text>
+
+  <rect x="618" y="286" width="74" height="52" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
+  <text x="655" y="308" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">6. Share</text>
+  <text x="655" y="324" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">the roof?</text>
+
+  <rect x="28" y="356" width="664" height="48" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
+  <text x="360" y="376" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Big picture: who has bargaining power in this corridor — and why?</text>
+  <text x="360" y="394" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Scarce pads → density → ATC → entry / limit price → Bertrand or co-opetition · define the layer before HHI</text>
+</svg>
+</figure>
+```
 
 <p class="fig-title" id="f02-compete">Who might compete — name the market first</p>
 Open in [Week 2 notes](week-02.qmd#w02-compete-svg).
@@ -4021,9 +4107,9 @@ Open in [Week 9 notes](week-09.qmd#w09-accept-k-svg).
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-accept-k-svg" aria-labelledby="w09-accept-k-svg-title">
 <p class="wdiag-cap" id="w09-accept-k-svg-title"><strong>Accept 90% → 270 but K=256 binds → HK$33.8M</strong> — Classroom: <em>D</em><sub>pot</sub>=300; acceptance 90% → adjusted demand <strong>270</strong>; reliable <em>K</em>=<strong>256</strong> (§2 worked table) → served min{270,256}=<strong>256</strong>. Fare HK$400; 330 days → annual revenue <strong>HK$33.8M</strong>. Acceptance haircut does <strong>not</strong> raise served trips when <em>K</em> binds.</p>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="b3-title b3-desc">
-  <title id="b3-title">Acceptance ninety percent yields two hundred seventy demand but capacity two hundred fifty-six binds; annual revenue thirty-three point eight million</title>
-  <desc id="b3-desc">Classroom constraint treatment. Potential demand three hundred passenger-trips per day. Acceptance scenario ninety percent of potential yields adjusted demand two hundred seventy. Reliable capacity K equals two hundred fifty-six trips per day from the section 2 worked table. Served trips equal min of two hundred seventy and two hundred fifty-six equals two hundred fifty-six. Annual revenue two hundred fifty-six times four hundred Hong Kong dollars times three hundred thirty days equals thirty-three point eight million. Acceptance haircut does not raise served trips when capacity binds.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="w09-b3-title w09-b3-desc">
+  <title id="w09-b3-title">Acceptance ninety percent yields two hundred seventy demand but capacity two hundred fifty-six binds; annual revenue thirty-three point eight million</title>
+  <desc id="w09-b3-desc">Classroom constraint treatment. Potential demand three hundred passenger-trips per day. Acceptance scenario ninety percent of potential yields adjusted demand two hundred seventy. Reliable capacity K equals two hundred fifty-six trips per day from the section 2 worked table. Served trips equal min of two hundred seventy and two hundred fifty-six equals two hundred fifty-six. Annual revenue two hundred fifty-six times four hundred Hong Kong dollars times three hundred thirty days equals thirty-three point eight million. Acceptance haircut does not raise served trips when capacity binds.</desc>
   <rect x="12" y="12" width="696" height="376" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Accept 90% → 270 but K=256 binds → HK$33.8M</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Classroom · D_pot=300 · fare HK$400 · 330 serviceable days</text>
@@ -4066,7 +4152,7 @@ Open in [Week 9 notes](week-09.qmd#w09-uncertainty-svg).
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-uncertainty-svg" aria-labelledby="w09-uncertainty-svg-title">
-<p class="wdiag-cap" id="w09-uncertainty-svg-title"><strong>Uncertainty — scenarios and expected value</strong> — use base, downside, and upside (plus sensitivity / ranges where justified). $E[\Pi]=\sum_s \Pr(s)\,\Pi_s$. Monte Carlo shows a <strong>distribution of outcomes</strong> — it does <strong>not</strong> make weak assumptions accurate; it makes their implications visible. Also check probability of loss and downside cash needs. Classroom numbers illustrative.</p>
+<p class="wdiag-cap" id="w09-uncertainty-svg-title"><strong>Uncertainty and expected value.</strong> Multiply each scenario’s profit by its probability and add the results. Compare the base, downside and upside cases. A Monte Carlo simulation reveals how assumptions affect the range of outcomes. Check the chance of a loss and how much cash the downside requires. All figures are illustrative.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="j5-title j5-desc">
   <title id="j5-title">Uncertainty — scenarios and expected value</title>
   <desc id="j5-desc">Use a base case, downside and upside scenarios, sensitivity analysis, and probability ranges where justified. Monte Carlo simulation samples uncertain inputs and recalculates the model to show a distribution of outcomes. Simulation does not make weak assumptions accurate; it makes their implications visible. Expected profit equals the sum over scenarios of probability times profit. Also look at probability of loss and downside cash needs.</desc>
@@ -4406,7 +4492,7 @@ Open in [Week 10 notes](week-10.qmd#w10-privacy-svg).
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w10-privacy-svg" aria-labelledby="w10-privacy-svg-title">
-<p class="wdiag-cap" id="w10-privacy-svg-title"><strong>Purpose → minimize → privacy-control cost</strong> — define a lawful specific purpose, minimize collection (field of view, retention, identifiers), then compute $C_{\mathrm{priv}} = F_{\mathrm{gov}} + q\cdot v + A$. Classroom: lower-variable design ≈ <strong>HK$800k/year</strong>; higher-assurance ≈ <strong>HK$1.4M</strong> (50,000 ops; A=0). Not a compliance quotation — verify current PCPD / regulator materials.</p>
+<p class="wdiag-cap" id="w10-privacy-svg-title"><strong>Purpose, data minimisation and privacy costs.</strong> Specify why the data is needed, then limit the field of view, retention period and identifiers. Add annual governance costs, the cost per operation multiplied by volume, and audit and incident costs. At 50,000 operations with zero audit and incident costs, the two classroom designs cost about <strong>HK$800,000</strong> and <strong>HK$1.4 million</strong> a year. Check current regulator guidance separately.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 340" role="img" aria-labelledby="n3-title n3-desc">
   <title id="n3-title">Purpose → minimize → privacy-control cost</title>
   <desc id="n3-desc">Privacy governance for onboard cameras: define lawful purpose, minimize collection, then compute annual privacy-control cost as fixed governance plus operations times variable cost plus audit. Classroom: lower-variable design about HK dollar 800 thousand per year versus higher-assurance about HK dollar 1.4 million. Not a compliance quotation. Verify current PCPD materials.</desc>
@@ -4445,9 +4531,9 @@ Open in [Week 10 notes](week-10.qmd#w10-carbon-cost-svg).
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w10-carbon-cost-svg" aria-labelledby="w10-carbon-cost-svg-title">
 <p class="wdiag-cap" id="w10-carbon-cost-svg-title"><strong>Carbon cost · 40 kg → HK$2M / 10 kg → HK$0.5M</strong> — Classroom: <strong>50,000</strong> ops/year × HK$1/kg CO₂e. Higher intensity <strong>40 kg</strong>/op → 2,000,000 kg → annual cost <strong>HK$2M</strong>. Lower intensity <strong>10 kg</strong>/op → 500,000 kg → <strong>HK$0.5M</strong>. Appraisal dial only. <strong>Not</strong> a claimed CAD tax. Source factors and boundaries.</p>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="b1-title b1-desc">
-  <title id="b1-title">Carbon cost scenarios: forty kilograms yields two million dollars; ten kilograms yields half a million</title>
-  <desc id="b1-desc">Classroom carbon appraisal at fifty thousand operations per year and one Hong Kong dollar per kilogram of CO2e. Higher intensity forty kilograms per operation yields two million kilograms and annual carbon cost Hong Kong dollars two million. Lower intensity ten kilograms per operation yields five hundred thousand kilograms and annual carbon cost Hong Kong dollars zero point five million. This is an appraisal dial, not a claimed CAD carbon tax. Source emissions factors and boundaries.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="w10-b1-title w10-b1-desc">
+  <title id="w10-b1-title">Carbon cost scenarios: forty kilograms yields two million dollars; ten kilograms yields half a million</title>
+  <desc id="w10-b1-desc">Classroom carbon appraisal at fifty thousand operations per year and one Hong Kong dollar per kilogram of CO2e. Higher intensity forty kilograms per operation yields two million kilograms and annual carbon cost Hong Kong dollars two million. Lower intensity ten kilograms per operation yields five hundred thousand kilograms and annual carbon cost Hong Kong dollars zero point five million. This is an appraisal dial, not a claimed CAD carbon tax. Source emissions factors and boundaries.</desc>
   <rect x="12" y="12" width="696" height="376" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Carbon cost · 40 kg → HK$2M / 10 kg → HK$0.5M</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">50,000 ops/yr × HK$1/kg CO₂e (classroom appraisal dial)</text>
@@ -4510,9 +4596,9 @@ Open in [Week 10 notes](week-10.qmd#w10-grid-eop-svg).
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w10-grid-eop-svg" aria-labelledby="w10-grid-eop-svg-title">
 <p class="wdiag-cap" id="w10-grid-eop-svg-title"><strong>Grid → e_op · 50 kWh × 0.8/0.2 → 40 / 10 kg</strong> — Classroom: <em>E</em><sub>kWh</sub>=<strong>50</strong>; <em>e</em><sub>op</sub>=<em>E</em>×<em>f</em><sub>grid</sub>. <em>f</em>=0.8 kg/kWh → <strong>40 kg</strong> CO₂e/op; <em>f</em>=0.2 → <strong>10 kg</strong>/op. Electricity source matters — not a mode comparison claim alone. Classroom kWh factors illustrative; source factors for real inventories.</p>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="b2-title b2-desc">
-  <title id="b2-title">Grid factor to operational emissions: fifty kilowatt-hours times zero point eight yields forty kilograms; times zero point two yields ten</title>
-  <desc id="b2-desc">Classroom electricity-related operational emissions. Energy per operation equals fifty kilowatt-hours. With grid factor zero point eight kilograms per kilowatt-hour, e_op equals forty kilograms CO2e per operation. With grid factor zero point two, e_op equals ten kilograms per operation. Electricity source matters; these figures alone do not establish whether the service outperforms another mode. Classroom kilowatt-hour factors are illustrative.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="w10-b2-title w10-b2-desc">
+  <title id="w10-b2-title">Grid factor to operational emissions: fifty kilowatt-hours times zero point eight yields forty kilograms; times zero point two yields ten</title>
+  <desc id="w10-b2-desc">Classroom electricity-related operational emissions. Energy per operation equals fifty kilowatt-hours. With grid factor zero point eight kilograms per kilowatt-hour, e_op equals forty kilograms CO2e per operation. With grid factor zero point two, e_op equals ten kilograms per operation. Electricity source matters; these figures alone do not establish whether the service outperforms another mode. Classroom kilowatt-hour factors are illustrative.</desc>
   <rect x="12" y="12" width="696" height="376" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Grid → e_op · 50 kWh × 0.8/0.2 → 40 / 10 kg</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">e_op = E_kWh × f_grid · classroom E = 50 kWh/op</text>
@@ -5298,7 +5384,7 @@ Open in [Week 12 notes](week-12.qmd#w12-digital-svg).
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w12-digital-svg" aria-labelledby="w12-digital-svg-title">
-<p class="wdiag-cap" id="w12-digital-svg-title"><strong>Digital coordination is socio-technical</strong> — evaluate the complete system, not simply algorithm cost. $S_{\mathrm{net}}=C_{\mathrm{legacy}}-C_{\mathrm{dig}}-C_{\mathrm{trans}}$. Include software, communications, cybersecurity, certification, <strong>human oversight</strong>, maintenance, provider fees, and exceptions. <strong>U-space ≠ Hong Kong law</strong></p>
+<p class="wdiag-cap" id="w12-digital-svg-title"><strong>Net savings from digital coordination.</strong> Subtract digital operating costs and transition costs from the cost of the existing system. Include software, communications, cybersecurity, certification, <strong>human oversight</strong>, maintenance, provider fees and exceptions. The U-space example is an international comparison only.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="m4-title m4-desc">
   <title id="m4-title">Digital coordination is socio-technical</title>
   <desc id="m4-desc">Evaluate the complete socio-technical system, not simply the cost of an algorithm. Net saving equals legacy process cost minus digital recurring cost minus transition cost. Include software, communications, cybersecurity, certification, human oversight, maintenance, service-provider fees and exception handling. U-space is not Hong Kong law. Sandbox is not Sandbox X.</desc>

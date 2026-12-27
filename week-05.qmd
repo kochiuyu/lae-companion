@@ -15,21 +15,12 @@ format:
 
 [← Week 4](week-04.qmd) · [Week 6 →](week-06.qmd)
 
-::: {.lae-present-here}
-**Class slides:** this page is also the class slide deck — use **Present lesson** below to teach or review it as slides.
+::: {.lesson-actions .lae-present-here}
+[Worked example](#worked-illustration)
+[Self-check](#self-check)
 :::
 
 **This week:** test whether sites and reliable capacity can serve the demand estimated in Week 4, then decide how to allocate scarce slots. Start with [§1](#the-infrastructure-bottleneck); use the [summary](#summary) and [self-check](#self-check) after reading.
-
-## Learning objectives
-
-By the end of Week 5 you should be able to:
-
-1. **Compare** vertiport archetypes and identify main site-selection trade-offs.  
-2. **Estimate** how throughput, reliability, access time, and operating cost affect infrastructure viability.  
-3. **Calculate** breakeven activity and evaluate staged ramp-up under uncertain demand.  
-4. **Assess** methods for allocating scarce slots while protecting priority services.  
-5. **Evaluate** hub, distributed, and hybrid network designs for Hong Kong and the wider GBA as hypotheses, not predetermined templates.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
@@ -42,6 +33,8 @@ By the end of Week 5 you should be able to:
 | Allocation & network | §§8–9 | Scarce slots; hub / distributed / hybrid; HK–GBA hypotheses |
 | Closing | §§10–11 | Tool map; synthesis; study checklist |
 
+[Class exercise](#two-pad-exercise)
+
 **Suggested paths** (same-page anchors)
 
 - **Core:** [Bottleneck & sites (§1)](#the-infrastructure-bottleneck) → [Capacity & cash (§4)](#throughput-reliability-and-breakeven-capacity-use) → [Putting together (§11)](#putting-week-5-together) → [Self-check](#self-check)
@@ -51,6 +44,16 @@ By the end of Week 5 you should be able to:
 **Refreshers:** [Glossary · vertiport / infrastructure](glossary.qmd#infrastructure) · [Week 3](week-03.qmd) · [Week 4](week-04.qmd) · [Companies & sectors](landscape.qmd).
 
 :::
+
+## Learning objectives
+
+By the end of Week 5 you should be able to:
+
+1. **Compare** vertiport archetypes and identify main site-selection trade-offs.  
+2. **Estimate** how throughput, reliability, access time, and operating cost affect infrastructure viability.  
+3. **Calculate** breakeven activity and evaluate staged ramp-up under uncertain demand.  
+4. **Assess** methods for allocating scarce slots while protecting priority services.  
+5. **Evaluate** hub, distributed, and hybrid network designs for Hong Kong and the wider GBA as hypotheses, not predetermined templates.
 
 ---
 
@@ -763,7 +766,32 @@ Distributed wins under these assumed volumes and access times. (4,000 refers to 
 
 Route-specific analysis beats predetermined templates. OHKF *Taking Flight* (infra / supporting-services segment structure) is a **think-tank** framing on [Readings](#readings) — not an HKSAR government figure ([Key numbers](key-figures.qmd)). Do not treat OHKF’s ~HK$350bn 2050 value-added projection as a vertiport CAPEX budget or as GDP.
 
-**Slide exercise:** stress-test a hypothetical **two-pad facility** using the tables above: the [§4 breakeven table](#throughput-reliability-and-breakeven-capacity-use) (reliable capacity 100 movements/day, fee HK$200/movement), the [§6 downtime table](#reliability-scenarios-simple-return-screen) and the [§8 slot-fee table](#allocating-scarce-slots). Estimate reliable daily capacity, contribution per movement, breakeven capacity use, and a simple annual return. Then reduce serviceable capacity for weather or maintenance and reserve **five daily slots** for priority public service. Recommend a fee, availability payment, subsidy, or cost reduction that keeps the project viable while respecting capacity and priority rules.
+:::: {#two-pad-exercise .lesson-exercise .exercise-inline data-slide-id="hong-kong-and-gba-infrastructure-hypotheses-activity-1"}
+
+<h3 class="exercise-heading">Can two pads cover their costs?</h3>
+
+::: {.exercise-prompt}
+
+**Slide exercise.** Test a two-pad site with 100 reliable movements per day in total. Assume sufficient demand, HK\$200 per paid movement and no variable cost. Allow 15 minutes in groups and 5 minutes for discussion.
+
+1. Use the [breakeven table](#worked-illustration){data-slide-ref="worked-illustration-visual-1"} and [site costs](#daily-infrastructure-cost-economic-sketch){data-slide-ref="daily-infrastructure-cost-economic-sketch-visual-1"}. Investment is HK\$18.25M, allocated over 3,650 days. Daily operating cost is HK\$10,000. How many paid movements cover both costs?
+2. Use the method in the [downtime example](#worked-illustration-downtime-stress){data-slide-ref="worked-illustration-downtime-stress-visual-1"} but keep this site’s investment. Capacity falls to 80. Reserve five unpaid slots per day for public service.
+3. At the remaining paid volume, compute annual operating surplus before capital allocation and simple return over 365 days. If one more paid slot is lost each day, who pays? Compare a service payment with [peak pricing](#illustrative-peak-pricing-rule-design-choice-not-a-regulation){data-slide-ref="illustrative-peak-pricing-rule-design-choice-not-a-regulation-visual-1"}.
+
+:::
+
+<details class="exercise-debrief">
+<summary>Debrief and discussion</summary>
+
+**Breakeven.** Daily capital allocation is HK\$18.25M ÷ 3,650 = HK\$5,000. Economic cost is HK\$15,000 a day. At HK\$200 contribution per movement the site needs **75 paid movements**, or 75% of its initial reliable capacity.
+
+**After the shock.** All 75 commercial slots must sell. That uses 93.75% of the 80 available movements for paying traffic and leaves five for priority use. Daily operating surplus before capital allocation is HK\$15,000 − HK\$10,000 = HK\$5,000. At the same volume every day, HK\$1.825M a year ÷ HK\$18.25M gives a **10% simple return**. The surplus exactly covers the allocation. The separate HK\$10M downtime case supplies only the method.
+
+**Discuss.** With 74 paid movements, the daily gap is HK\$200. A public-service payment of HK\$200 a day would close it. A uniform fee would need to rise to at least HK\$202.71 per paid movement. Who would bear each cost, and how could demand respond?
+
+</details>
+
+::::
 
 ---
 

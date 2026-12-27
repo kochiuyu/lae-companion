@@ -557,7 +557,7 @@ a.quarto-color-scheme {
   display: none;
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 991.98px) {
   .mobile-toc {
     display: block;
     margin: 0.75rem 0 1.1rem;
@@ -601,6 +601,9 @@ a.quarto-color-scheme {
   }
 
   .mobile-toc a {
+    display: block;
+    padding: .32rem .1rem;
+    overflow-wrap: anywhere;
     color: #003366;
   }
 }
@@ -1604,4 +1607,50 @@ body.page-prose p.fig-title {
   background: #003366;
   color: #ffffff;
   font-weight: 700;
+}
+
+/* Student tasks and their worked debriefs also supply presentation mode. */
+.lesson-exercise {
+  border-left: .27rem solid #4b2675;
+  padding: .95rem 1.15rem;
+  margin: 1.15rem 0 1.65rem;
+  background: #f9f7fc;
+  border-radius: 0 .55rem .55rem 0;
+  scroll-margin-top: 6rem;
+}
+.lesson-exercise .exercise-heading { color: #402662; font-size: 1.25rem; margin: 0 0 .75rem; }
+.exercise-prompt > :last-child, .exercise-followup > :last-child { margin-bottom: .55rem; }
+.exercise-followup { margin-top: .9rem; }
+.exercise-debrief { border-top: 1px solid #d6cbe4; margin-top: 1rem; padding: .55rem 0 .2rem; }
+.exercise-debrief > summary { padding: .3rem 0; font-weight: 700; color: #482775; cursor: pointer; }
+.exercise-debrief[open] > summary { margin-bottom: .5rem; }
+.exercise-debrief :last-child { margin-bottom: 0; }
+.lae-cover .lae-slot-timing { margin-top: 1.2rem; font-size: 1em; color: #f1dfb9; }
+.lae-teaching-time { padding: .75rem; background: #f1ebf9; color: #3a1f5b; font-weight: 600; }
+@media(max-width: 600px) {
+  .lesson-exercise { padding: .8rem .7rem; }
+  .lesson-exercise :is(ol,ul) { padding-left: 1.3rem; }
+}
+
+/* The home page uses the existing Teach list as its week finder. */
+#find-your-week { scroll-margin-top: 6rem; }
+#find-your-week:target { border-top-color: #966824; box-shadow: 0 0 0 2px #c5a572; }
+.home-actions > p, .lesson-actions > p {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1rem;
+  font-family: var(--bs-font-sans-serif); margin: 0;
+}
+.home-actions a, .lesson-actions a {
+  display: inline-flex; align-items: center; min-height: 2.65rem;
+  font-weight: 600; text-underline-offset: .2em; color: #003366;
+}
+.lesson-actions { margin: .5rem 0 1.15rem; }
+.lesson-actions .lae-present-launch { margin: 0; }
+.lesson-actions a:focus-visible, .home-actions a:focus-visible, .exercise-debrief summary:focus-visible {
+  outline: 3px solid #966824; outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .page-home .start-here { margin: .65rem 0 1rem; padding: .75rem .9rem; }
+  .home-actions > p, .lesson-actions > p { gap: .25rem .9rem; }
+  .home-actions .start-cta, .lesson-actions .lae-present-launch { width: 100%; justify-content: center; }
+  .lesson-actions:not(.orient-actions) > p { justify-content: space-between; }
 }

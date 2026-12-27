@@ -15,21 +15,12 @@ format:
 
 [← Week 9](week-09.qmd) · [Week 11 →](week-11.qmd)
 
-::: {.lae-present-here}
-**Class slides:** this page is also the class slide deck — use **Present lesson** below to teach or review it as slides.
+::: {.lesson-actions .lae-present-here}
+[Worked example](#worked-illustration-quieter-technology)
+[Self-check](#self-check)
 :::
 
 **This week:** measure and manage noise, privacy, greenhouse-gas emissions, and equity impacts with clear boundaries and measurable KPIs. Start with [§1](#can-an-lae-service-be-sustainable-and-viable); use the [summary](#summary) and [self-check](#self-check) after reading. Worked numbers are classroom examples, not current Hong Kong market data.
-
-## Learning objectives
-
-By the end of Week 10 you should be able to:
-
-1. **Identify** major environmental and social externalities associated with urban air operations.  
-2. **Compare** pricing, operating restrictions, standards, mitigation, and compensation as policy responses.  
-3. **Calculate** simple operational and life-cycle greenhouse-gas indicators using transparent boundaries.  
-4. **Evaluate** privacy and public-acceptance measures using necessity, proportionality, and stakeholder evidence.  
-5. **Design** measurable sustainability KPIs and assess who benefits, who pays, and who bears residual impacts.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
@@ -43,6 +34,8 @@ By the end of Week 10 you should be able to:
 | Acceptance & equity | §§6–7 | AiRMOUR / use-case acceptance; social licence; public-service funding |
 | Close | §§8–9 | KPI design; synthesis; study checklist |
 
+[Class exercise](#sustainability-agreement)
+
 **Suggested paths** (same-page anchors)
 
 - **Core:** [Viability & externalities (§1)](#can-an-lae-service-be-sustainable-and-viable) → [Privacy & carbon (§3)](#privacy-governance-for-onboard-cameras) → [Putting together (§9)](#putting-week-10-together) → [Self-check](#self-check)
@@ -52,6 +45,16 @@ By the end of Week 10 you should be able to:
 **Refreshers:** [Week 9](week-09.qmd) · [Glossary](glossary.qmd) · [Who decides what?](regulators.qmd).
 
 :::
+
+## Learning objectives
+
+By the end of Week 10 you should be able to:
+
+1. **Identify** major environmental and social externalities associated with urban air operations.  
+2. **Compare** pricing, operating restrictions, standards, mitigation, and compensation as policy responses.  
+3. **Calculate** simple operational and life-cycle greenhouse-gas indicators using transparent boundaries.  
+4. **Evaluate** privacy and public-acceptance measures using necessity, proportionality, and stakeholder evidence.  
+5. **Design** measurable sustainability KPIs and assess who benefits, who pays, and who bears residual impacts.
 
 ---
 
@@ -239,7 +242,7 @@ The more expensive design is justified only if additional controls materially im
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w10-privacy-svg" aria-labelledby="w10-privacy-svg-title">
-<p class="wdiag-cap" id="w10-privacy-svg-title"><strong>Purpose → minimize → privacy-control cost</strong> — define a lawful specific purpose, minimize collection (field of view, retention, identifiers), then compute $C_{\mathrm{priv}} = F_{\mathrm{gov}} + q\cdot v + A$. Classroom: lower-variable design ≈ <strong>HK$800k/year</strong>; higher-assurance ≈ <strong>HK$1.4M</strong> (50,000 ops; A=0). Not a compliance quotation — verify current PCPD / regulator materials.</p>
+<p class="wdiag-cap" id="w10-privacy-svg-title"><strong>Purpose, data minimisation and privacy costs.</strong> Specify why the data is needed, then limit the field of view, retention period and identifiers. Add annual governance costs, the cost per operation multiplied by volume, and audit and incident costs. At 50,000 operations with zero audit and incident costs, the two classroom designs cost about <strong>HK$800,000</strong> and <strong>HK$1.4 million</strong> a year. Check current regulator guidance separately.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 340" role="img" aria-labelledby="n3-title n3-desc">
   <title id="n3-title">Purpose → minimize → privacy-control cost</title>
   <desc id="n3-desc">Privacy governance for onboard cameras: define lawful purpose, minimize collection, then compute annual privacy-control cost as fixed governance plus operations times variable cost plus audit. Classroom: lower-variable design about HK dollar 800 thousand per year versus higher-assurance about HK dollar 1.4 million. Not a compliance quotation. Verify current PCPD materials.</desc>
@@ -677,13 +680,39 @@ For each key performance indicator (KPI), define baseline, target, measurement m
 
 ### In-class exercise: sustainability agreement
 
-The slide scenario is a **high-volume corridor near a residential area**. In a group, take the roles of operator, community representatives, regulator, public-service customer, and data-protection adviser. Allow 15 minutes, then 5 minutes for discussion.
+:::: {#sustainability-agreement .lesson-exercise .exercise-section data-slide-id="in-class-exercise-sustainability-agreement"}
 
-1. Identify the noise, privacy, climate, access, and distributional impacts.
-2. Propose one prevention or mitigation measure for each material impact.
-3. For each measure, estimate cost and effectiveness; name its beneficiary, payer, and residual impact.
-4. Define five measurable KPIs and review triggers.
-5. Agree how complaints, incidents, pauses, and corrective actions will work.
+::: {.exercise-prompt}
+
+**Negotiate a high-volume corridor near homes.** Represent the operator, residents, regulator, public customer and data-protection adviser. Take 15 minutes to agree terms and 5 minutes to defend them.
+
+1. Address noise, privacy, climate, access and distribution. Who benefits, who pays and what impact remains?
+2. Estimate cost and effectiveness. Start with the [quieter technology](#worked-illustration-quieter-technology){data-slide-ref="worked-illustration-quieter-technology-visual-1"}, [privacy options](#two-privacy-designs){data-slide-ref="two-privacy-designs-visual-1"} or [priority slots](#twenty-priority-slots){data-slide-ref="twenty-priority-slots-visual-1"} examples. Keep each case’s assumptions separate.
+3. Use the [indicator table](#sustainability-kpi-design){data-slide-ref="sustainability-kpi-design-visual-1"} and [scorecard](#mitigation-scorecard){data-slide-ref="mitigation-scorecard-visual-1"}. Agree five measurable indicators. For each, name the owner, review frequency, trigger and response.
+4. Decide how complaints are recorded, who can pause the service and how corrective action is verified.
+
+:::
+
+<details class="exercise-debrief">
+<summary>Debrief and discussion</summary>
+
+**One possible agreement.** In the classroom priority case, 20 reserved flights displace HK\$8,000 of commercial contribution and add HK\$2,000 in public-service costs. Funding HK\$10,000 per day restores the previous contribution before fixed cost if all displaced slots would have sold. Name the payer and test whether a smaller reserve meets the need.
+
+Proposal for the group to amend:
+
+| Indicator | Owner and review | Example trigger and response |
+|---|---|---|
+| Population-weighted noise exposure by route | Operator, monthly | Above the agreed baseline, review route and time with residents. |
+| Unresolved privacy incidents | Data lead, each incident | An unresolved incident triggers escalation and a review of affected data use. |
+| Life-cycle kg CO2e per passenger-trip | Analyst, quarterly | If intensity rises, examine occupancy and electricity mix. |
+| Eligible priority requests served | Public customer, monthly | Below the agreed share, reassess the reservation and funding. |
+| Outstanding complaints by neighbourhood | Community liaison, monthly | Repeated concentrations trigger a joint review and published response. |
+
+**Discuss.** Which measure might look better after moving the burden to another neighbourhood? Add a check that would reveal the shift.
+
+</details>
+
+::::
 
 ### Mitigation scorecard
 

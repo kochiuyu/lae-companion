@@ -15,21 +15,12 @@ format:
 
 [← Week 3](week-03.qmd) · [Week 5 →](week-05.qmd)
 
-::: {.lae-present-here}
-**Class slides:** this page is also the class slide deck — use **Present lesson** below to teach or review it as slides.
+::: {.lesson-actions .lae-present-here}
+[Worked example](#worked-illustration-discount-and-revenue)
+[Self-check](#self-check)
 :::
 
 **This week:** test whether enough customers would choose an LAE service at a viable price. Start with [§1](#would-customers-actually-choose-it); use the [summary](#summary) and [self-check](#self-check) after reading.
-
-## Learning objectives
-
-By the end of Week 4 you should be able to:
-
-1. **Build** a simple demand forecast from potential trips, corridor share, mode share, and operating constraints.  
-2. **Estimate** willingness to pay using generalized cost and interpret a simple demand curve.  
-3. **Explain** how own-price elasticity and customer heterogeneity affect pricing decisions.  
-4. **Incorporate** public acceptance as a transparent scenario assumption rather than a fixed universal multiplier.  
-5. **Stress-test** demand and revenue under weather, capacity, and policy scenarios.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
@@ -43,6 +34,8 @@ By the end of Week 4 you should be able to:
 | Acceptance & shocks | §§8–10 | AiRMOUR lens; scenario shocks; HK–GBA demand hypotheses |
 | Closing | §§11–12 | Tool map; synthesis; study checklist |
 
+[Class exercise](#pricing-decision)
+
 **Suggested paths** (same-page anchors)
 
 - **Core:** [Choice & WTP (§1)](#would-customers-actually-choose-it) → [Funnel & GC (§4)](#a-four-step-travel-demand-frame-and-a-simple-funnel) → [Putting together (§12)](#putting-week-4-together) → [Self-check](#self-check)
@@ -52,6 +45,16 @@ By the end of Week 4 you should be able to:
 **Refreshers:** [Week 1 · generalized cost](week-01.qmd#generalized-cost-and-mode-choice) · [Week 3](week-03.qmd) · [Glossary · business and economics](glossary.qmd#business-and-economics).
 
 :::
+
+## Learning objectives
+
+By the end of Week 4 you should be able to:
+
+1. **Build** a simple demand forecast from potential trips, corridor share, mode share, and operating constraints.  
+2. **Estimate** willingness to pay using generalized cost and interpret a simple demand curve.  
+3. **Explain** how own-price elasticity and customer heterogeneity affect pricing decisions.  
+4. **Incorporate** public acceptance as a transparent scenario assumption rather than a fixed universal multiplier.  
+5. **Stress-test** demand and revenue under weather, capacity, and policy scenarios.
 
 ---
 
@@ -693,23 +696,51 @@ Pull the thread. Start from WTP. Keep modelling limits honest. Use the funnel an
 
 ### In-class exercise: The Pricing Sweet Spot
 
-Hypothetical Hong Kong airport shuttle. Groups of four or five: 15 minutes, then 5 minutes of discussion. Classroom assumptions, not observed Hong Kong demand.
+:::: {#pricing-decision .lesson-exercise .exercise-section data-slide-id="in-class-exercise-the-pricing-sweet-spot"}
 
-Use the worked illustrations:
+::: {.exercise-prompt}
 
-- [Discount and revenue](#worked-illustration-discount-and-revenue): HK$500, 100 trips, a 20% cut, elasticity 0.5 and 2.0.
-- [Uniform vs two products](#worked-illustration-uniform-vs-two-products): one fare, or a flexible offer and a restricted offer.
+**Airport shuttle scenario.** In groups of four or five, allow **15 minutes** to decide and **5 minutes** to discuss. These figures are classroom assumptions.
 
-1. Set a base price, and a separate offer for each product.
-2. State an elasticity for each offer, and calculate how it changes volume.
-3. Compare total revenue, then apply capacity and incremental cost before recommending a price.
-4. Which assumption would most change the decision?
+1. Start with 100 trips at HK\$500 each. Capacity is 120 trips and incremental cost is HK\$100 per trip.
+2. Test a 20% fare cut using elasticity magnitudes 0.5 and 2.0. Use the [discount example](#worked-illustration-discount-and-revenue){data-slide-ref="worked-illustration-discount-and-revenue-visual-2"} to estimate the percentage increase in demand.
+3. For each case, calculate trips requested and served, revenue and contribution. Would you cut the fare?
+4. If the fare differs by customer group, who might switch to the cheaper offer?
 
-| Inputs | Outputs |
-|-----------------|------------------|
-| Base price; flexible and restricted offers; segment response assumptions | Segment volumes; total revenue; capacity-limited served demand; contribution after incremental cost |
+:::
 
-An inelastic segment need not receive a discount merely because the model permits one. Check the result against the [discount-and-revenue illustration](#worked-illustration-discount-and-revenue) and Week 3's breakeven test.
+::: {.exercise-followup data-slide-id="in-class-exercise-the-pricing-sweet-spot-visual-1"}
+
+| Check your recommendation | What to report |
+|---|---|
+| Demand | Compare the two responses to the 20% fare cut. |
+| Capacity | Explain how the 120-trip limit changes sales. |
+| Contribution | Subtract HK\$100 for each trip served. Compare the result with 100 trips at HK\$500. |
+| Decision | Name one assumption that could reverse your recommendation. |
+
+**Extension.** In the separate [two-product case](#worked-illustration-uniform-vs-two-products){data-slide-ref="worked-illustration-uniform-vs-two-products-visual-2"}, protect flexible bookings first and cap sales at 7,000 trips. Compare contribution with a single fare, then test what happens if customers switch offers.
+
+:::
+
+<details class="exercise-debrief">
+<summary>Debrief and discussion</summary>
+
+**Base.** Revenue is HK\$50,000. Contribution is (HK\$500 − HK\$100) × 100 = **HK\$40,000**.
+
+| Fare | Elasticity magnitude | Requested | Served | Revenue | Contribution |
+|---|---|---|---|---|---|
+| HK\$400 | 0.5 | 110 | 110 | HK\$44,000 | HK\$33,000 |
+| HK\$400 | 2.0 | 140 | 120 | HK\$48,000 | HK\$36,000 |
+
+For this approximation, the percentage gain in trips is elasticity magnitude × 20%. The larger response suggests HK\$56,000 of revenue before the capacity limit. Selling only 120 tickets changes the decision. The lower fare needs 134 served trips to beat the original contribution.
+
+**Extension.** The separate product example starts with 4,000 flexible and 2,000 advance tickets at HK\$500. With a capacity of 7,000 and demand for 3,800 flexible tickets at HK\$800 plus 3,500 restricted tickets at HK\$300, serving flexible customers first leaves 3,200 places. Revenue is HK\$4.00M. At HK\$100 incremental cost per trip, contribution is HK\$3.30M, compared with HK\$2.40M initially.
+
+**Discuss.** Would the result hold if flexible travellers could switch to restricted tickets? Which restriction could you defend to customers?
+
+</details>
+
+::::
 
 ---
 

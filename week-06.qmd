@@ -15,21 +15,12 @@ format:
 
 [← Week 5](week-05.qmd) · [Week 7 →](week-07.qmd)
 
-::: {.lae-present-here}
-**Class slides:** this page is also the class slide deck — use **Present lesson** below to teach or review it as slides.
+::: {.lesson-actions .lae-present-here}
+[Worked example](#worked-illustration-payment-design-and-risk)
+[Self-check](#self-check)
 :::
 
 **This week:** choose who owns, integrates, or coordinates an LAE service, then design payments and risk sharing for the partnership. Start with [§1](#choosing-the-commercial-architecture); use the [summary](#summary) and [self-check](#self-check) after reading. The worked numbers are classroom examples, not current Hong Kong market data.
-
-## Learning objectives
-
-By the end of Week 6 you should be able to:
-
-1. **Compare** asset-intensive, service-based, and platform-oriented LAE business models.  
-2. **Explain** when a public–private partnership may be appropriate — and what it does not solve.  
-3. **Design** payment mechanisms and key performance indicators (KPIs) that align service quality, affordability, and commercial viability.  
-4. **Allocate** demand, weather, operational, regulatory, and financing risks to the parties best able to manage them.  
-5. **Evaluate** phased investment and contractual flexibility under uncertain market development.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
@@ -43,6 +34,8 @@ By the end of Week 6 you should be able to:
 | Institutions & close | §§7–10 | Comparators; term-sheet principle; tool map; synthesis |
 | Checklist | — | Study checklist |
 
+[Class exercise](#bridge-inspection-contract)
+
 **Suggested paths** (same-page anchors)
 
 - **Core:** [Architecture (§1)](#choosing-the-commercial-architecture) → [PPP / payments (§3)](#publicprivate-partnerships-ppp) → [Putting together (§10)](#putting-week-6-together) → [Self-check](#self-check)
@@ -52,6 +45,16 @@ By the end of Week 6 you should be able to:
 **Refreshers:** [How does LAE work?](business-overview.qmd) · [Week 5](week-05.qmd) · [Glossary · PPP](glossary.qmd#business-and-economics) · [Key numbers](key-figures.qmd).
 
 :::
+
+## Learning objectives
+
+By the end of Week 6 you should be able to:
+
+1. **Compare** asset-intensive, service-based, and platform-oriented LAE business models.  
+2. **Explain** when a public–private partnership may be appropriate — and what it does not solve.  
+3. **Design** payment mechanisms and key performance indicators (KPIs) that align service quality, affordability, and commercial viability.  
+4. **Allocate** demand, weather, operational, regulatory, and financing risks to the parties best able to manage them.  
+5. **Evaluate** phased investment and contractual flexibility under uncertain market development.
 
 ---
 
@@ -610,7 +613,34 @@ Comparators inform judgment. **Term-sheet thinking** assigns each risk to the pa
 - **Principle:** allocate each risk to the party best able to **control, absorb, mitigate, or insure** it — and price the transfer. Do not dump all risk on government or on the operator by default.
 - A practical risk map for LAE term sheets often includes: demand / volume; weather and downtime; site access and slots; safety and liability; regulatory / change-in-law; charging and energy; data and cybersecurity; financing and foreign exchange (FX). For each row, name the owner, the KPI or relief trigger, and the price of the transfer.
 
-**Slide exercise:** a public authority wants a drone service for municipal bridge inspections. In government and operator teams, draft five term-sheet points: scope and service period; usage, availability, or hybrid payment; two measurable KPIs with deductions or incentives; weather, demand, regulatory, and performance risk owners; and one phased-expansion, change, or termination provision. The class format is 15 minutes of negotiation and 5 minutes of discussion. Use the matrix below to test whether each side could accept the deal.
+:::: {#bridge-inspection-contract .lesson-exercise .exercise-inline data-slide-id="term-sheet-thinking-risk-to-the-best-party"}
+
+<h3 class="exercise-heading">Who bears the risk in a bridge inspection contract?</h3>
+
+::: {.exercise-prompt}
+
+**Negotiate a two-year drone inspection service.** Work in authority and operator teams for 15 minutes, then defend your terms in 5 minutes.
+
+Use the [payment comparison](#worked-illustration-payment-design-and-risk){data-slide-ref="worked-illustration-payment-design-and-risk-visual-1"}. Monthly fixed cost is HK\$500,000, plus HK\$200 per mission. Expect 300 missions a month. Compare HK\$1,000 per mission with HK\$650,000 a month for readiness plus HK\$200 per mission. Deductions can reach HK\$200,000 a month.
+
+1. Specify the scope, payment and result before and after the maximum deduction.
+2. Agree two measurable performance indicators. Who records them, and what happens if the operator falls short?
+3. Assign demand, weather, performance and approval risks. Use the [negotiating positions](#term-sheet-thinking-risk-to-the-best-party){data-slide-ref="term-sheet-thinking-risk-to-the-best-party-visual-1"} to set one condition for expansion or exit.
+
+:::
+
+<details class="exercise-debrief">
+<summary>Debrief and discussion</summary>
+
+**Check the payment.** At 300 missions the monthly cost is HK\$560,000. Usage alone brings in HK\$300,000, a loss of HK\$260,000. The hybrid brings in HK\$710,000 before deductions, a surplus of HK\$150,000. A full deduction turns it into a **HK\$50,000 loss**.
+
+**Possible terms.** The authority can bear volume risk through a readiness fee. The operator can be accountable for the share of agreed hours it was ready and the share of reports accepted on time. Define the denominator, reporting log, independent review and deduction for each. Separate agreed weather relief from controllable failures. Require any necessary approval before expanding the scope.
+
+**Discuss.** A deduction of HK\$150,000 absorbs all the monthly surplus. Which failures justify a larger deduction, and how would the contract avoid rewarding an unsafe decision?
+
+</details>
+
+::::
 
 When negotiating (classroom exercise style), map at least:
 

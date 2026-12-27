@@ -34,8 +34,8 @@
 .lae-slide-body figure, .lae-slide-body svg, .lae-slide-body img { max-width: 100%; height: auto; }
 .lae-slide-body .wdiag { width: 100%; max-width: none; margin-inline: auto; }
 .lae-slide-body .wdiag svg { display: block !important; width: 100% !important; max-width: none !important; height: auto !important; margin-inline: auto !important; }
-/* Fit diagrams to the projector height (16:9) instead of forcing a scroll; the SVG letterboxes inside its box. */
-.lae-slide-body .wdiag svg { max-height: calc(100dvh - 11.5rem - 4.5vw) !important; }
+/* Use the projector height unless the diagram needs more space for legible labels. */
+.lae-slide-body .wdiag svg { max-height: var(--diagram-height, max(16rem, calc(100dvh - 11.5rem - 4.5vw))) !important; }
 .lae-slide-altitude { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
 .lae-altitude-card { min-width: 0; padding: 1.4rem; border: 2px solid #ddd3e8; border-top-width: .6rem; border-radius: .6rem; background: #faf9fc; }
 .lae-altitude-policy { border-top-color: #b28a48; }
@@ -55,7 +55,14 @@
 .lae-slide-body table colgroup col, .lae-print-slide table colgroup col { width: auto !important; }
 .lae-slide-body pre, .lae-slide-body .table-responsive, .lae-slide-body table { max-width: 100%; overflow-x: auto; }
 .lae-slide-body .callout { font-size: 1em; }
-.lae-slide-hint { position: sticky; bottom: -.1rem; display: block; width: max-content; max-width: 100%; margin: 1rem auto -.8rem; padding: .2rem .65rem; border-radius: 1rem; background: #4b2675; color: #fff; font-size: .72rem; }
+.lae-slide-hint {
+  padding: .18rem .6rem; border-radius: 1rem; background: #eee7f5; color: #45236b;
+  font-size: .84rem; font-weight: 600; white-space: nowrap;
+}
+@media (max-width: 920px) {
+  .lae-slide-hint { padding: .05rem .33rem; }
+  .lae-slide-hint span { display: none; }
+}
 .lae-slide-hint[hidden] { display: none; }
 .lae-present-notes { min-width: 0; min-height: 0; overflow: auto; padding: 1.3rem; border-left: 1px solid #ddd3e8; background: #fdfcff; font-size: 1rem; line-height: 1.5; }
 .lae-present-notes[hidden] { display: none; }
@@ -139,4 +146,105 @@
   border-radius: 8px;
   background: #F7F6F3;
   color: #003366;
+}
+
+/* Small screens and the narrower area beside teaching notes. */
+.lae-slide.is-cover { grid-template-columns: minmax(0, 1fr); }
+.lae-slide, .lae-present-notes { container-type: inline-size; }
+.lae-slide-body, .lae-notes-body, .lae-slide-title { min-width: 0; overflow-wrap: anywhere; }
+.lae-cover-heading { overflow-wrap: anywhere; }
+.lae-present-controls > div { min-width: 0; }
+.lae-present-controls [hidden], .lae-cell-heading { display: none !important; }
+.lae-screen-message { flex-basis: 100%; font-size: .91rem; color: #49305d; }
+.lae-slide-body :is(th,td), .lae-notes-body :is(th,td) { overflow-wrap: anywhere; }
+.lae-slide-body .wdiag { cursor: zoom-in; }
+.lae-notes-body .wdiag svg { width: 100% !important; max-width: 100%; height: auto !important; }
+.lae-slide, .lae-present-notes { overscroll-behavior: contain; }
+.lae-slide-body .katex-display, .lae-notes-body .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: .15em 0; }
+.lae-presentation .lae-slide-body .katex-display > .katex,
+.lae-presentation .lae-notes-body .katex-display > .katex { white-space: normal; }
+.lae-slide-body > :last-child { margin-bottom: 0; }
+.lae-slide-body .lae-cell-heading, .lae-notes-body .lae-cell-heading { color: #4b2675; }
+
+@container (max-width: 680px) {
+  .lae-cover-heading { font-size: clamp(1.95rem, 10cqi, 2.65rem); }
+  .lae-cover-subtitle { font-size: 1.13rem; }
+  .lae-slide-body .lae-empty-drivers,
+  .lae-slide-body .lae-slide-altitude,
+  .lae-slide-body .lae-corridor-grid { grid-template-columns: 1fr; }
+  .lae-slide-body .wdiag svg { max-height: none !important; }
+  .lae-slide-body > p:has(.math.display) .math.display { font-size: 1em; }
+  .lae-slide-body .katex, .lae-notes-body .katex { font-size: 1em; }
+  .lae-slide-body :is(ul,ol), .lae-notes-body :is(ul,ol) { padding-left: 1.35em; }
+  .lae-presentation .lae-labelled,
+  .lae-presentation .lae-labelled :is(tbody,tr,th,td) {
+    display: block; width: 100% !important; min-width: 0 !important; max-width: 100%;
+    text-align: left !important; white-space: normal !important;
+    border: 0; background: transparent; box-shadow: none;
+  }
+  .lae-presentation .lae-labelled colgroup { display: none; }
+  .lae-presentation .lae-labelled thead {
+    position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  .lae-presentation .lae-labelled tbody tr {
+    margin: .4em 0 .85em; border: 1px solid #d7cde0; border-radius: .45rem; overflow: hidden;
+  }
+  .lae-presentation .lae-labelled tbody :is(td,th) { padding: .38em .62em; }
+  .lae-presentation .lae-labelled tbody :is(td,th):first-child { background: #f4eff9; font-weight: 700; }
+  .lae-presentation .lae-labelled tbody :is(td,th) + :is(td,th) { border-top: 1px solid #e7e1eb; }
+  .lae-presentation .lae-labelled .lae-cell-heading {
+    display: block !important; font-size: .83em; font-weight: 700; line-height: 1.3;
+  }
+}
+@media (max-width: 600px) {
+  .lae-present-controls, .lae-present-toolbar { padding: .35rem .45rem; gap: .35rem; }
+  .lae-present-controls > div { flex: 1 1 100%; gap: .28rem; justify-content: center; }
+  .lae-present-controls > div:first-child > button { flex: 1; }
+  .lae-present-controls > div > button { padding: .3rem .38rem; font-size: .8rem; min-height: 2.1rem; }
+  .lae-present-toolbar button { padding: .3rem .5rem; }
+  .lae-present-toolbar select { font-size: .93rem; }
+  .lae-slide-counter { font-size: .83rem; }
+  .lae-slide { margin: .32rem; padding: .85rem; }
+  .lae-present-notes { padding: .75rem; }
+}
+@media (max-height: 520px) {
+  .lae-present-controls > div { flex: 0 1 auto; gap: .22rem; }
+  .lae-present-controls button { font-size: .76rem; padding: .23rem .34rem; }
+}
+
+html:has(.lae-presentation[open]) { overflow: hidden; }
+@media (max-width: 600px) {
+  .lae-present-controls .lae-long { display: none; }
+  .lae-present-controls > div > button { flex: 1 0 auto; min-height: 2.35rem; padding: .32rem .33rem; }
+  .lae-presentation.is-break .lae-slide-counter { display: none; }
+  .lae-present-controls .lae-screen-message { font-size: .8rem; }
+}
+
+
+/* Reflow wide equations without changing the source, MathML or print view. */
+.lae-equation-lines { display: none; }
+@media screen {
+  .math.display .katex-display[style*="--math-scale"] { font-size: calc(1em * var(--math-scale)); }
+  .lae-flowing > .katex > .katex-html { display: none; }
+  .lae-flowing > .lae-equation-lines {
+    display: grid; grid-template-columns: minmax(0,1fr); gap: .4em;
+    padding-inline: 2px; line-height: 1.4; white-space: normal; text-align: center;
+  }
+  .lae-equation-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: .28em .34em; max-width: 100%; min-width: 0;
+  }
+  .lae-term { display: inline-flex; max-width: 100%; gap: .34em; align-items: center; }
+  .lae-atom, .lae-fraction { min-width: 0; max-width: 100%; }
+  .lae-term > .lae-atom:first-child:not(:only-child) { flex-shrink: 0; }
+  .lae-equation-lines .lae-atom .katex { font-size: 1.07em; }
+  .lae-term, .lae-atom, .lae-fraction { overflow-wrap: normal; }
+  .lae-atom .katex .katex-base, .lae-atom .katex .base, .lae-atom .katex .text, .lae-atom .katex .text .mord {
+    white-space: normal; width: auto; max-width: 100%; line-height: 1.32;
+  }
+  .lae-fraction { display: inline-grid; grid-template-columns: minmax(0,1fr); font-size: .97em; }
+  .lae-term > .lae-fraction + .lae-atom { flex-shrink: 0; margin-inline-start: -.2em; }
+  .lae-fraction > .lae-equation-row { padding: .15em .2em; }
+  .lae-fraction > .lae-equation-row:first-child { border-bottom: .065em solid currentColor; }
 }

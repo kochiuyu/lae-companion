@@ -1,0 +1,10 @@
+<!-- Keep each equation in one text node before KaTeX reads it. -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  for (const mark of document.querySelectorAll('main .math mark, main svg mark')) {
+    const container = mark.parentNode;
+    mark.replaceWith(document.createTextNode(mark.textContent));
+    container.normalize();
+  }
+}, {once: true});
+</script>

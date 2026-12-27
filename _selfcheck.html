@@ -168,6 +168,9 @@
     q.dataset.selfcheckBound = "1";
     if (!q.getAttribute("role")) q.setAttribute("role", "group");
     q.querySelectorAll(".selfcheck-options label").forEach(wrapOptionText);
+    q.addEventListener('change', function (event) {
+      if (event.target.matches('.selfcheck-options input[type="radio"]')) clearState(q);
+    });
     var actions = ensureActions(q);
     var checkBtn = actions.querySelector(".selfcheck-check");
     var resetBtn = actions.querySelector(".selfcheck-reset");

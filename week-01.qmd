@@ -15,21 +15,12 @@ format:
 
 [Week 2 →](week-02.qmd)
 
-::: {.lae-present-here}
-**Class slides:** this page is also the class slide deck — use **Present lesson** below to teach or review it as slides.
+::: {.lesson-actions .lae-present-here}
+[Worked example](#illustrative-unit-economics-not-market-data)
+[Self-check](#self-check)
 :::
 
 **This week:** define LAE, see where a service creates value, follow the money through its value chain, and use simple calculations to judge viability. Hong Kong's sandbox shows how a service can be tested. Start with [§1](#what-is-the-low-altitude-economy); use the [summary](#summary) and [self-check](#self-check) after reading.
-
-## Learning objectives
-
-By the end of Week 1 you should be able to:
-
-1. **Define** LAE in plain English and distinguish it from traditional aviation.
-2. **Identify** the main business opportunities within LAE.
-3. **Map** who creates value and who gets paid in its ecosystem.
-4. **Explain** how Hong Kong's regulatory sandbox supports market development without waiving safety requirements.
-5. **Use** simple calculations to assess whether a service might be commercially viable.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
@@ -42,6 +33,8 @@ By the end of Week 1 you should be able to:
 | Industry & rules | §§9–12 | Value chain; entry barriers; sandboxes; GBA caveat |
 | Closing | §§13–15 | Empty-seat unit cost; technology; synthesis; exam-style checklist |
 
+[Class exercise](#fare-coverage)
+
 **Suggested paths** (same-page anchors)
 
 - **Core:** [Concepts (§1)](#what-is-the-low-altitude-economy) → [Tools (§6)](#value-of-time-and-net-present-value) → [Putting together (§15)](#putting-week-1-together) → [Self-check](#self-check)
@@ -49,6 +42,16 @@ By the end of Week 1 you should be able to:
 - **Exam close:** [Study checklist](#study-checklist) → [Self-check](#self-check) → [Summary](#summary)
 
 :::
+
+## Learning objectives
+
+By the end of Week 1 you should be able to:
+
+1. **Define** LAE in plain English and distinguish it from traditional aviation.
+2. **Identify** the main business opportunities within LAE.
+3. **Map** who creates value and who gets paid in its ecosystem.
+4. **Explain** how Hong Kong's regulatory sandbox supports market development without waiving safety requirements.
+5. **Use** simple calculations to assess whether a service might be commercially viable.
 
 ---
 
@@ -1219,7 +1222,7 @@ Pull the thread. Define the system. Trace value. State Hong Kong scale with corr
 
 ### In-class exercise: Map the Money
 
-In groups of four or five, choose a **hypothetical Hong Kong airport shuttle** or **hospital medical-delivery** service. Spend 10 minutes drawing its value and money flows, then allow 5 minutes to share one important conflict or assumption. The class slide asks:
+In groups of four or five, choose a **hypothetical Hong Kong airport shuttle** or **hospital medical-delivery** service. Spend 10 minutes drawing its value and money flows, then allow 5 minutes to share one important conflict or assumption. Use these questions for the optional mapping exercise.
 
 1. Who are the key players in this service's value chain?
 2. How does money move from the customer or sponsor to each player?
@@ -1227,6 +1230,38 @@ In groups of four or five, choose a **hypothetical Hong Kong airport shuttle** o
 4. How could a controlled sandbox trial help the service learn, without removing safety duties?
 
 Keep the route and payments hypothetical; the exercise does not establish that either service operates commercially in Hong Kong.
+
+---
+
+:::: {#fare-coverage .lesson-exercise .exercise-closing data-slide-id="in-class-exercise-map-the-money"}
+
+<h3 class="exercise-heading">Does the fare cover the cost?</h3>
+
+::: {.exercise-prompt}
+
+Consider a hypothetical link between Hong Kong and Shenzhen airports. The current trip costs HK\$150 and takes 60 minutes. The air link takes 30 minutes. Travellers value each minute saved at HK\$5.
+
+1. What fare makes the two trips equally attractive if everything else is equal?
+2. In the separate [HK\$300 ticket split](#illustrative-unit-economics-not-market-data){data-slide-ref="illustrative-unit-economics-not-market-data-visual-1"}, what remains after partner payments and after the operator’s own costs?
+3. For the air link, assume 10 flights a day, four seats per flight, HK\$6,000 fixed cost per day and HK\$100 per flight. These costs **include all partner charges**. Find the cost per passenger at 80% and 50% occupancy.
+4. Which load factor covers cost at the fare ceiling? What would change your decision?
+
+:::
+
+<details class="exercise-debrief">
+<summary>Debrief and discussion</summary>
+
+**Fare ceiling.** The 30 minutes saved are worth HK\$150. Adding the current fare gives HK\$300. Both trips then have a generalized cost of HK\$450.
+
+**Where the ticket goes.** The separate example pays partners HK\$200, leaving HK\$100. Energy, maintenance and labour use HK\$70, leaving HK\$30. The daily cost exercise already includes partner charges. Deducting them again would count them twice.
+
+**Occupancy.** Daily cost is HK\$6,000 + 10 × HK\$100 = HK\$7,000. At 80% there are 32 passengers, or HK\$218.75 each. At 50% there are 20 passengers, or HK\$350 each. Charging HK\$300 gives a daily surplus of HK\$2,600 or a loss of HK\$1,000 respectively.
+
+**Discuss.** The ceiling is a maximum willingness to pay. What evidence would establish that at least 24 people a day would actually pay it?
+
+</details>
+
+::::
 
 ---
 

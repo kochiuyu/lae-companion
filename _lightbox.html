@@ -327,6 +327,10 @@
     resetZoom();
   }
 
+  document.addEventListener("lae:enlarge", function (event) {
+    const host = event.target.closest(".lae-presentation[open] .wdiag");
+    if (host && !dialog.open) openFrom(host);
+  });
   closeBtn.addEventListener("click", close);
   dialog.addEventListener("click", function (e) {
     if (e.target === dialog) close();
@@ -409,7 +413,7 @@
     var list = [];
     var seen = new Set();
     function add(el) {
-      if (!el || seen.has(el)) return;
+      if (!el || seen.has(el) || el.closest(".lae-presentation, .lae-print-deck, #fig-lightbox")) return;
       seen.add(el);
       list.push(el);
     }

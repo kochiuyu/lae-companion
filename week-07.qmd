@@ -15,21 +15,12 @@ format:
 
 [← Week 6](week-06.qmd) · [Week 8 →](week-08.qmd)
 
-::: {.lae-present-here}
-**Class slides:** this page is also the class slide deck — use **Present lesson** below to teach or review it as slides.
+::: {.lesson-actions .lae-present-here}
+[Worked example](#value-of-a-controlled-trial)
+[Self-check](#self-check)
 :::
 
 **This week:** trace how a proposed operation moves from regulatory readiness to permission, safety evidence, and a phased route to scale. Start with [§1](#the-regulatory-strategy-meeting); use the [summary](#summary) and [self-check](#self-check) after reading. Worked numbers are classroom examples, not current Hong Kong market data.
-
-## Learning objectives
-
-By the end of Week 7 you should be able to:
-
-1. **Explain** Hong Kong’s risk-based framework for small unmanned aircraft and the role of Sandbox X.  
-2. **Identify** the evidence and permissions required for advanced operations, including [**BVLOS**](glossary.qmd#bvlos) (beyond visual line of sight) testing.  
-3. **Evaluate** how safety assurance affects approval, liability, reliability, and insurability.  
-4. **Explain** how digital traffic-management services may support safe and scalable operations.  
-5. **Design** a phased regulatory roadmap that links operating privileges to evidence and performance.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
@@ -43,6 +34,8 @@ By the end of Week 7 you should be able to:
 | Scale & pathways | §§7–9 | U-space/UTM; scorecard; harmonisation; phased roadmap |
 | Closing | §§10–11 | Tool map; synthesis; study checklist |
 
+[Class exercise](#sha-tin-trial)
+
 **Suggested paths** (same-page anchors)
 
 - **Core:** [Strategy & readiness (§1)](#the-regulatory-strategy-meeting) → [HK frame & BVLOS (§3)](#hong-kongs-risk-based-sua-frame-and-sandbox-x) → [Putting together (§11)](#putting-week-7-together) → [Self-check](#self-check)
@@ -52,6 +45,16 @@ By the end of Week 7 you should be able to:
 **Refreshers:** [Who decides what?](regulators.qmd) · [Key numbers](key-figures.qmd) · [Glossary](glossary.qmd) · [Week 6](week-06.qmd).
 
 :::
+
+## Learning objectives
+
+By the end of Week 7 you should be able to:
+
+1. **Explain** Hong Kong’s risk-based framework for small unmanned aircraft and the role of Sandbox X.  
+2. **Identify** the evidence and permissions required for advanced operations, including [**BVLOS**](glossary.qmd#bvlos) (beyond visual line of sight) testing.  
+3. **Evaluate** how safety assurance affects approval, liability, reliability, and insurability.  
+4. **Explain** how digital traffic-management services may support safe and scalable operations.  
+5. **Design** a phased regulatory roadmap that links operating privileges to evidence and performance.
 
 ---
 
@@ -682,7 +685,32 @@ Comparison needs sequencing. A **phased regulatory roadmap** stages evidence and
 
 ## 9. Phased regulatory roadmap
 
-**Slide exercise:** an operator proposes a drone-delivery route near a residential area in Sha Tin. Take the operator, regulator, public-agency customer, or community role. Define the service value and affected people; identify operating and community risks; propose initial route, time, payload, weather, monitoring, and contingency conditions; state the evidence needed before expansion; and agree a pause, review, and incident-response rule. The class format is 15 minutes plus 5 minutes of discussion. Use the three-phase roadmap below to record the gates.
+:::: {#sha-tin-trial .lesson-exercise .exercise-inline data-slide-id="phased-regulatory-roadmap"}
+
+<h3 class="exercise-heading">What would justify expanding the Sha Tin trial?</h3>
+
+::: {.exercise-prompt}
+
+**Classroom proposal.** A delivery operator wants to serve a residential area in Sha Tin. Represent the operator, regulator, public customer or community. Take 15 minutes to prepare and 5 minutes to discuss.
+
+1. Name the service benefit and the people who could bear risk or disruption.
+2. Use the [three-phase roadmap](#phased-regulatory-roadmap){data-slide-ref="phased-regulatory-roadmap-visual-1"} and [diagram](#phased-regulatory-roadmap){data-slide-ref="phased-regulatory-roadmap-visual-2"} to propose route, time, payload and weather limits for a controlled trial. Who monitors the operation and responds to incidents?
+3. Separate any required permission from the evidence collected in the trial. Define a reason to pause, a review point and evidence needed before expanding.
+
+:::
+
+<details class="exercise-debrief">
+<summary>Debrief and discussion</summary>
+
+**Example for discussion.** Consider one daytime route, a payload cap of 5 kg and a review after 50 flights. These are hypothetical planning inputs. They confer no permission and do not establish that a route is safe.
+
+**Decision.** A review should examine the full operating record, including cancelled missions, exceptions, complaints and the response to each. A loss of monitoring capability would trigger a pause and documented review in this example. Name who can authorise a restart and what must be verified first.
+
+**Discuss.** If the sample contains only fair-weather flights, what could it tell us about a proposed extension to other conditions? Which approval or consultation would still be outstanding?
+
+</details>
+
+::::
 
 | Phase | Operating scope | Evidence collected | Expansion gate |
 |-------|-----------------|--------------------|----------------|

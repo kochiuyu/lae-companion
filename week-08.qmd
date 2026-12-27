@@ -15,21 +15,12 @@ format:
 
 [← Week 7](week-07.qmd) · [Week 9 →](week-09.qmd)
 
-::: {.lae-present-here}
-**Class slides:** this page is also the class slide deck — use **Present lesson** below to teach or review it as slides.
+::: {.lesson-actions .lae-present-here}
+[Worked example](#worked-delay-screen)
+[Self-check](#self-check)
 :::
 
 **This week:** identify which part of the operating system limits safe capacity, then compare ways to allocate scarce slots and coordinate more flights. Start with [§1](#the-800-am-capacity-conflict); use the [summary](#summary) and [self-check](#self-check) after reading. Worked numbers are classroom examples, not published Hong Kong corridor capacities.
-
-## Learning objectives
-
-By the end of Week 8 you should be able to:
-
-1. **Explain** how safe operating capacity and demand create airspace congestion.  
-2. **Compare** queues, reservations, priority rules, peak pricing, and auctions as allocation mechanisms.  
-3. **Estimate** a simple delay externality and an operator’s maximum affordable slot payment.  
-4. **Evaluate** how digital coordination and interoperability affect cost, safety, and scalability.  
-5. **Design** a phased airspace-integration roadmap with explicit evidence and decision gates.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
@@ -42,6 +33,8 @@ By the end of Week 8 you should be able to:
 | Networks & digital | §§5–6 | [Network effects](glossary.qmd#network-effects); [interoperability](glossary.qmd#interoperability); OFCA / AC-017 facts |
 | Roadmap & close | §§7–9 | Phased integration NPV; tool map; synthesis; study checklist |
 
+[Class exercise](#week-8-closing-exercise)
+
 **Suggested paths** (same-page anchors)
 
 - **Core:** [Conflict & capacity (§1)](#the-800-am-capacity-conflict) → [Congestion & mechanisms (§3)](#congestion-externalities) → [Putting together (§9)](#putting-week-8-together) → [Self-check](#self-check)
@@ -51,6 +44,16 @@ By the end of Week 8 you should be able to:
 **Refreshers:** [Week 5](week-05.qmd) · [Week 7](week-07.qmd) · [Who decides what?](regulators.qmd) · [Glossary · airspace](glossary.qmd#airspace-and-traffic).
 
 :::
+
+## Learning objectives
+
+By the end of Week 8 you should be able to:
+
+1. **Explain** how safe operating capacity and demand create airspace congestion.  
+2. **Compare** queues, reservations, priority rules, peak pricing, and auctions as allocation mechanisms.  
+3. **Estimate** a simple delay externality and an operator’s maximum affordable slot payment.  
+4. **Evaluate** how digital coordination and interoperability affect cost, safety, and scalability.  
+5. **Design** a phased airspace-integration roadmap with explicit evidence and decision gates.
 
 ---
 
@@ -399,7 +402,33 @@ $$
 
 Operator B can afford a higher bid under these assumptions. Actual payment depends on auction design and competing bids — not necessarily “one dollar above A.” Commercial slots remain subject to safety, priority, and competition rules.
 
-**Slide exercise — allocating a scarce slot:** disruption reduces three planned corridors to one available commercial slot. In commercial-operator, public-service customer, airspace-manager, and community roles, calculate each operator’s maximum affordable payment; choose an allocation rule and its objective; apply any predefined public-service priority; decide what happens to cancelled or displaced flights; and assess efficiency, fairness, competition, and daily breakeven. The class format is 15 minutes plus 5 minutes of discussion. **Exercise ledger (classroom):** cargo $B_{\max}$ = revenue − cost − contribution = $800 - 400 - 100$ = **HK$300**; passenger = $2000 - 600 - 400$ = **HK$1,000**. If priority public service is triggered, record who bears displacement cost and whether compensation, rescheduling, or reserved capacity applies.
+:::: {#commercial-bid-exercise .lesson-exercise .exercise-inline data-slide-id="what-a-bidder-can-afford-activity-1"}
+
+<h3 class="exercise-heading">How much can each operator bid?</h3>
+
+::: {.exercise-prompt}
+
+**Commercial bidding practice.** Disruption leaves one commercial slot. Assume public-service obligations have already been met. Allow 15 minutes in roles and 5 minutes to discuss.
+
+- Cargo earns HK\$800, incurs HK\$400 in extra cost and needs HK\$100 of contribution.
+- The passenger service earns HK\$2,000, incurs HK\$600 in extra cost and needs HK\$400 of contribution.
+
+Calculate each maximum bid. Recommend an allocation rule and explain how you would treat the displaced flight. Would a high bid by itself establish a public benefit or daily breakeven?
+
+:::
+
+<details class="exercise-debrief">
+<summary>Debrief and discussion</summary>
+
+**Maximum bids.** Subtract extra cost and the required contribution. Cargo can pay HK\$800 − HK\$400 − HK\$100 = **HK\$300**. The passenger service can pay HK\$2,000 − HK\$600 − HK\$400 = **HK\$1,000**.
+
+These are ceilings. The auction rule determines the actual charge. A reserve price above HK\$1,000 would exclude both operators. The separate operator A and B example uses different costs and contribution requirements.
+
+**Discuss.** Name a rule for rebooking, compensation or reserved capacity. For daily breakeven, what else would you need to know about fixed costs and the rest of the schedule?
+
+</details>
+
+::::
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-bmax-svg" aria-labelledby="w08-bmax-svg-title">
@@ -743,6 +772,38 @@ Pull the thread. Start from the capacity conflict. Find the system bottleneck. P
 - Keep **Sandbox ≠ Sandbox X**; **U-space ≠ Hong Kong law**; keep **OFCA Sandbox spectrum** separate from **AC-017 Sandbox X** cross-boundary permission.
 
 Short checklist: [Summary](#summary).
+
+---
+
+:::: {#week-8-closing-exercise .lesson-exercise .exercise-closing data-slide-id="week-8-closing-exercise"}
+
+<h3 class="exercise-heading">Who gets the 8 am window?</h3>
+
+::: {.exercise-prompt}
+
+**Decision exercise.** A priority public delivery and a commercial flight both need the same corridor at 8 am. One window is available. In this scenario the priority condition is met.
+
+1. What binds? Use the [operator A and B comparison](#what-a-bidder-can-afford){data-slide-ref="what-a-bidder-can-afford-visual-1"} only if the window is released for commercial use. Who bears the cost of rescheduling?
+2. If admitting an extra operation delays three flights by five minutes each, use the [delay values](#worked-delay-screen){data-slide-ref="worked-delay-screen-visual-1"} of HK\$100, HK\$60 and HK\$40 per minute to find the external cost.
+3. At 1,000 operations a day, compare HK\$30 each with HK\$12,000 a day plus HK\$3 each. Use the [coordination table](#what-to-count){data-slide-ref="what-to-count-visual-1"}. Does a saving create another slot?
+4. Give a decision and an evidence requirement for the next [expansion stage](#airspace-integration-roadmap){data-slide-ref="airspace-integration-roadmap-visual-1"}.
+
+:::
+
+<details class="exercise-debrief">
+<summary>Debrief and discussion</summary>
+
+**Allocation.** Reserve the window for the qualifying public mission. Rebook or cancel the displaced operation under the stated rules. If the window were released, operators A and B could afford HK\$500 and HK\$1,100 respectively. Their bids cannot override a binding priority rule.
+
+**Delay.** The extra operation would impose 5 × (100 + 60 + 40) = **HK\$1,000** on others. This is a hypothetical delay cost. Do not add it again to a charge that already reflects it.
+
+**Coordination.** Daily cost falls from HK\$30,000 to HK\$15,000. The HK\$15,000 saving is conditional on equivalent service and oversight. A cheaper system supplies no evidence of extra physical capacity.
+
+**Discuss.** Before extending the trial, what records of reliability, displacement and complaints would support a decision? Who should fund the priority obligation?
+
+</details>
+
+::::
 
 ---
 
