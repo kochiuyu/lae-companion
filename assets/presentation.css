@@ -1,7 +1,7 @@
 .lae-present-launch { margin: .5rem 0 1.4rem; padding: .55rem 1rem; border: 1px solid #4b2675; border-radius: .35rem; background: #4b2675; color: #fff; font-weight: 700; cursor: pointer; }
 .lae-present-launch:hover, .lae-present-launch:focus-visible { background: #351851; color: #fff; }
 /* Presentation mode. One narrow toolbar keeps the canvas available to the class. */
-html:has(.lae-presentation[open]) { overflow: hidden; }
+html:has(.lae-presentation[open]) { overflow: hidden; scrollbar-gutter: auto; }
 .lae-presentation {
   --ink: #201935; --violet: #472566; --teal: #006858; --line: #dbd7e1;
   --accent: #ad5224; --sand: #f6dfaa; --paper: #fff;
