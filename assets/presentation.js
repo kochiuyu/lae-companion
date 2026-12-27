@@ -3753,9 +3753,11 @@
   dialog.innerHTML = `
     <div class="lae-present-toolbar">
       <div class="lae-navigation">
+        <button type="button" data-teach aria-pressed="false" aria-keyshortcuts="T"
+          title="Step through diagrams and pause for predictions and answers with the arrow keys or a clicker (T)">Teach</button>
         <button type="button" data-prev aria-label="Previous slide" title="Previous slide (Left arrow)">←</button>
         <select id="lae-slide-choice" aria-label="Choose slide"></select>
-        <button type="button" data-next aria-label="Next slide" title="Next slide (Right arrow)">→</button>
+        <button type="button" data-next aria-label="Next slide" title="Next slide (Right arrow)"><span class="lae-next-label"></span>→</button>
       </div>
       <span class="lae-slide-counter" aria-live="polite"></span>
       <div class="lae-present-controls">
@@ -3814,6 +3816,14 @@
       frame.breakDivider ? frame.title : `${frame.classNumber}. ${slideTitle(frame)}`;
     chooser.append(option);
   });
+  const teaching = get('[data-teach]');
+  const guided = () => dialog.classList.contains('is-teaching');
+  function setMode(active) {
+    dialog.classList.toggle('is-teaching',!!active);
+    teaching.setAttribute('aria-pressed',String(!!active));
+    teaching.title = active ? 'Use normal slide navigation (T)' :
+      'Use the clicker to step through diagrams and pause for predictions and answers (T)';
+  }
   let current = 0;
   let notesOpen = false;
   let ownsFullscreen = false;
@@ -3821,6 +3831,8 @@
     const url = new URL(location.href);
     if (index === null) { url.searchParams.delete('present'); url.searchParams.delete('slide'); }
     else { url.searchParams.set('present', '1'); url.searchParams.set('slide', frames[index].id); }
+    if (index !== null && guided()) url.searchParams.set('teach','1');
+    else url.searchParams.delete('teach');
     if (index !== null) url.hash = '';
     return url;
   };
@@ -3914,16 +3926,34 @@
   }
 
   const projection = window.laeProjector?.attach(dialog, prepareTables);
+  teaching.hidden = !projection;
+  function syncNavigation() {
+    const next = get('[data-next]'), prev = get('[data-prev]');
+    const forward = projection?.action(1)?.label;
+    const back = projection?.action(-1)?.label;
+    next.disabled = !forward && current===frames.length-1;
+    prev.disabled = !back && !current;
+    get('.lae-next-label').textContent = forward || (guided() ? 'Slide' : '');
+    const moves = {Step:'Next step',Answer:'Show answer',Reveal:'Show result',Part:'Next part'};
+    const backMoves = {Step:'Previous step',Question:'Return to question',Result:'End comparison',Part:'Previous part'};
+    const nextName=moves[forward] || 'Next slide', prevName=backMoves[back] || 'Previous slide';
+    next.setAttribute('aria-label',nextName);
+    prev.setAttribute('aria-label',prevName);
+    next.title=nextName+' (Right arrow)';
+    prev.title=prevName+' (Left arrow)';
+  }
+  dialog.addEventListener('lae:steps',syncNavigation);
   const fit = () => {
     if (!dialog.open) return;
     const notes = get('.lae-notes-body');
     if (!get('.lae-present-notes').hidden) window.laeFitEquations?.(notes);
     if (projection) projection.fit();
     else window.laeFitEquations?.(get('.lae-slide-body'));
+    syncNavigation();
   };
-  const show = index => {
+  const show = (index, reverse = false, keepReference = false) => {
     clearTimeout(pendingScreen);
-    leaveReference();
+    if (!keepReference) leaveReference();
     current = Math.max(0, Math.min(frames.length - 1, index));
     const frame = frames[current];
     get('.lae-slide').classList.toggle('is-cover', !!frame.cover);
@@ -3951,15 +3981,26 @@
       current === coreCount ? 'Appendix · optional material' :
       `Appendix ${current - coreCount} / ${frames.length - coreCount - 1}`;
     chooser.value = String(current);
-    get('[data-prev]').disabled = current === 0;
-    get('[data-next]').disabled = current === frames.length - 1;
     fit();
+    if (reverse && guided()) {
+      projection?.lastStep();
+      syncNavigation();
+    }
     get('.lae-slide').scrollTop = 0;
     get('.lae-slide').scrollLeft = 0;
     get('.lae-present-notes').scrollTop = 0;
     history.replaceState(null, '', urlFor(current));
     get('.lae-slide').focus({preventScroll: true});
   };
+  const move = delta => {
+    if (projection?.advance(delta)) return;
+    const index=current+delta;
+    if (index>=0 && index<frames.length) show(index,delta<0);
+  };
+  teaching.addEventListener('click',()=>{
+    setMode(!guided());
+    show(current,false,true);
+  });
   window.addEventListener('load', () => document.fonts.ready.then(() => { if (dialog.open) fit(); }), {once: true});
   window.addEventListener('resize', () => {
     if (dialog.open) fit();
@@ -3997,6 +4038,7 @@
     }
     ownsFullscreen = false;
     dialog.close();
+    setMode(false);
     projection?.reset();
     if (read && source.id) url.hash = source.id;
     history.replaceState(null, '', url);
@@ -4015,8 +4057,8 @@
   launch.addEventListener('click', () => open(0));
   get('[data-close]').addEventListener('click', () => close());
   get('[data-read]').addEventListener('click', () => close(true));
-  get('[data-prev]').addEventListener('click', () => show(current - 1));
-  get('[data-next]').addEventListener('click', () => show(current + 1));
+  get('[data-prev]').addEventListener('click', () => move(-1));
+  get('[data-next]').addEventListener('click', () => move(1));
   chooser.addEventListener('change', () => show(Number(chooser.value)));
   get('[data-notes]').addEventListener('click', () => {
     notesOpen = !notesOpen;
@@ -4065,14 +4107,31 @@
   window.addEventListener('afterprint', () => { document.body.classList.remove('lae-printing'); printDeck.replaceChildren(); });
   dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
   dialog.addEventListener('keydown', event => {
-    if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || event.target.closest('select,input,textarea,summary')) return;
-    if (['ArrowRight', 'PageDown'].includes(event.key) || (event.key === ' ' && !event.target.closest('button,a'))) { event.preventDefault(); show(current + 1); }
-    if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); show(current - 1); }
+    if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey) return;
+    const key=event.key;
+    if (event.target.closest('textarea,summary,[contenteditable=true]')) return;
+    // Native arrows and Home/End still adjust a slider. A clicker can
+    // advance without requiring an extra click to move focus off it.
+    if (event.target.closest('input,select') &&
+        !(event.target.matches('input[type=range]') && (key.toLowerCase()==='t' ||
+          (guided() && ['PageDown','PageUp',' '].includes(key))))) return;
+    if (key.toLowerCase()==='t' && !teaching.hidden) {
+      event.preventDefault();
+      if (!event.repeat) teaching.click();
+      return;
+    }
+    const next=['ArrowRight','PageDown'].includes(key) || (key===' ' && !event.target.closest('button,a'));
+    if (next || ['ArrowLeft','PageUp'].includes(key)) {
+      event.preventDefault();
+      if (!guided() || !event.repeat) move(next?1:-1);
+      return;
+    }
     if (event.key === 'Home') { event.preventDefault(); show(0); }
     if (event.key === 'End') { event.preventDefault(); show(frames.length - 1); }
   });
   const params = new URLSearchParams(location.search);
   if (params.get('present') === '1') {
+    setMode(!!projection && params.get('teach')==='1');
     const rawId = params.get('slide');
     const requested = frames.some(frame => frame.id === rawId) ? rawId : rawId?.replace(/-part-[2-9]\d*$/, '');
     const index = frames.findIndex(frame => frame.id === requested);

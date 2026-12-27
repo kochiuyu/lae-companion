@@ -39,7 +39,7 @@
         'Over 30 days the difference is '+money(30*(27*x-12000))+'. Assume the same service quality.',[30*x,12000+3*x])
     },
     monte: {
-      given:'Monte Carlo simulation draws possible years from the same assumptions. Strong 20%, base 50%, weak 30%.',
+      given:'Monte Carlo draws one year at a time. Strong +HK$5m (20%), base +HK$3m (50%), weak −HK$1m (30%).',
       control:'Sample size',options:['10 draws','100 draws','1,000 draws','10,000 draws'],
       bars:['Strong +HK$5m','Base +HK$3m','Weak −HK$1m'],bound:100,scale:pct,
       calc:i=>{
@@ -68,7 +68,7 @@
       ][x]
     },
     stage: {
-      given:'Invest HK$50m for a possible HK$100m receipt. A HK$5m study reveals the outcome before you invest.',
+      given:'Spend HK$50m to receive HK$100m on success or zero on failure. A HK$5m study reveals the outcome first.',
       control:'Chance of success',range:[0,100,5],unit:pct,cases:[50,90,100],
       bars:['Commit now','Study first'],signed:true,bound:50,scale:millions,
       calc:x=>profile(millions(45-x/2),'expected gain over committing now',
@@ -142,13 +142,13 @@
       calc:x=>profile(millions(x*(8000-8*x)/1e6),'revenue',n(8000-8*x)+' trips × '+money(x)+'. Costs still matter for profit.')
     },
     bottleneck: {
-      given:'20,000 trips × 60% eligible × 35% choosing air = 4,200 potential passengers per day.',
+      given:'20,000 × 60% × 35% = 4,200 potential passengers per day. Four seats per flight at 80% load.',
       control:'Flights per day',range:[100,1500,25],unit:count,cases:[300,900,1400],
       curve:x=>Math.min(4200,x*3.2),axis:'Trips served per day',scale:count,
       calc:x=>profile(n(Math.min(x*3.2,4200)),'passengers served daily',n(x)+' flights × 4 seats × 80% = '+n(x*3.2)+' places. '+(x*3.2<4200?'Capacity limits trips.':'Demand limits trips.'),[4200,x*3.2,Math.min(x*3.2,4200)])
     },
     taxi: {
-      given:'Time is worth HK$15/min. Taxi costs HK$350 plus HK$50 in other burdens. Air costs HK$800 plus HK$80.',
+      given:'Time is worth HK$15/min. Taxi takes 45 min and costs HK$350 + HK$50. Air takes 12 min plus waiting and costs HK$800 + HK$80.',
       control:'Extra wait for air',range:[0,10,1],unit:min,cases:[0,1,5],
       bars:['Taxi, 45 min','Air, incl. wait'],bound:1250,scale:money,
       calc:x=>profile(x===1?'Tie':(x<1?'Air':'Taxi'),'lower generalized cost', 'Air takes '+(12+x)+' min. The cost gap is '+money(Math.abs(15*x-15))+'.',[1075,1060+15*x])
@@ -464,7 +464,17 @@
       fill.style.setProperty('--ratio',Math.min(1,Math.abs(fraction))*(model.signed ? .5 : 1));
     });
   }
-  window.laeExperiments = (name,state,el,fit) => {
+  // A comparison keeps the first case fixed. Both plots come from the
+  // same calculator and use the same units and domains as the live view.
+  function makePlot(node, model, el) {
+    if (model.drawing) return drawings[model.drawing](node,el);
+    if (model.network) return network(node);
+    if (model.curve) return curve(node,model,el);
+    if (model.intervals) return cascade(node,model,el);
+    return bars(node,model,el);
+  }
+
+  window.laeExperiments = (name,state,el,fit,prompt,guide,notify) => {
     const model=models[name];
     if (!model) return;
     const root=el('div','lae-experiment');
@@ -477,7 +487,27 @@
     caption.setAttribute('aria-atomic','true');
     caption.append(headline,label,detail);
     main.append(plot,caption);
-    const redraw=model.drawing ? drawings[model.drawing](plot,el) : model.network ? network(plot) : model.curve ? curve(plot,model,el) : model.intervals ? cascade(plot,model,el) : bars(plot,model,el);
+    const redraw=makePlot(plot,model,el);
+
+    // A question is an alternative view of this one slide. Hide both the
+    // plotted answer and its text equivalent until the presenter reveals it.
+    const question=el('div','lae-prediction');
+    const inputSummary=el('strong'), setting=el('span');
+    const conditions=el('div','lae-assumption');
+    conditions.setAttribute('aria-live','polite');
+    conditions.append(setting,inputSummary);
+    // A site map is evidence for a discussion. Show it with the question.
+    const map=model.drawing==='map' ? el('div','lae-plot lae-question-map') : null;
+    const drawMap=map && makePlot(map,model,el);
+    if (map) conditions.append(map);
+    question.append(conditions,el('p','',prompt));
+    const resultSwitch=el('button','lae-reveal');
+    resultSwitch.setAttribute('aria-keyshortcuts','A');
+    resultSwitch.title='Ask the question or reveal the result (A)';
+    const compare=el('button','lae-compare','Compare');
+    compare.setAttribute('aria-keyshortcuts','C');
+    compare.title='Keep this case and try another beside it (C)';
+    const both=el('div','lae-comparison');
     const controls=el('div','lae-lab-controls');
     const switches=el('div','lae-presets');
     switches.setAttribute('role','group');
@@ -486,15 +516,64 @@
     const choices=model.options ? model.options.map((t,i)=>[i,undefined,t]) :
       model.cases.map(c=>Array.isArray(c)?c:[c,undefined,model.unit(c)]);
     const buttons=[];
+    const inputText=(x,f)=>model.options ? model.options[x] : (model.choice ? f+' flights · '+model.unit(x) : model.unit(x));
+    let asking=!!(guide && prompt), pair=null;
+    function comparisonColumn(fixed) {
+      const column=el('div','lae-scenario');
+      const caseName=el('b','lae-case-name');
+      const result=el('strong','lae-case-value'), unit=el('span','lae-case-unit');
+      const picture=el('div','lae-plot');
+      const marks=makePlot(picture,model,el);
+      const header=el('div','lae-case-caption');
+      const tag=el('span','lae-case-tag',fixed?'Start':'Try');
+      tag.setAttribute('aria-hidden','true');
+      header.append(tag,caseName);
+      column.append(header,picture,result,unit);
+      column.setAttribute('role','group');
+      column.setAttribute('aria-label',fixed?'Reference case':'Case you can change');
+      if (!fixed) {
+        column.setAttribute('aria-live','polite');
+        column.setAttribute('aria-atomic','true');
+      }
+      both.append(column);
+      return (x,f,data,animate)=>{
+        caseName.textContent=inputText(x,f);
+        result.textContent=data.value;
+        result.toggleAttribute('data-loss',data.value.startsWith('−'));
+        unit.textContent=data.label;
+        marks(x,data,f,animate);
+      };
+    }
+    function display() {
+      main.hidden=asking || !!pair;
+      question.hidden=!asking;
+      both.hidden=!pair;
+      compare.hidden=asking;
+      resultSwitch.hidden=!prompt || !guide || !!pair;
+      resultSwitch.textContent=asking?'Show result':'Ask again';
+      compare.setAttribute('aria-pressed',String(!!pair));
+      compare.textContent=pair?'Done':'Compare';
+      compare.title=pair?'Return to the current case (C)':'Keep this case and try another beside it (C)';
+      root.toggleAttribute('data-asking',asking);
+      root.toggleAttribute('data-comparing',!!pair);
+    }
     function change(x,f,adjust) {
       state.x=x;
       state.f=f;
       const data=model.calc(x,f);
-      headline.textContent=data.value;
-      headline.toggleAttribute('data-loss',data.value.startsWith('−'));
-      label.textContent=data.label;
-      detail.textContent=data.detail;
-      redraw(x,data,f,adjust);
+      if (asking) {
+        setting.textContent=model.choice ? 'Flights and load' : model.control;
+        inputSummary.textContent=inputText(x,f);
+        if (drawMap) drawMap(x,data,f,false);
+      } else if (pair) {
+        pair.live(x,f,data,adjust);
+      } else {
+        headline.textContent=data.value;
+        headline.toggleAttribute('data-loss',data.value.startsWith('−'));
+        label.textContent=data.label;
+        detail.textContent=data.detail;
+        redraw(x,data,f,adjust);
+      }
       if (input) {
         input.value=x;
         input.setAttribute('aria-valuetext',model.unit(x));
@@ -503,8 +582,31 @@
       if (select) select.value=f;
       buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(choices[i][0]===x&&choices[i][1]===f)));
       if (adjust) fit();
-      else if (root.isConnected && root.offsetHeight >= root.closest('.lae-slide-space').clientHeight) fit();
+      else if (root.isConnected && (root.offsetHeight >= root.closest('.lae-slide-space').clientHeight || root.scrollWidth>root.clientWidth+1)) fit();
     }
+    function refresh() {
+      display();
+      change(state.x,state.f,false);
+      fit();
+      notify();
+    }
+    resultSwitch.addEventListener('click',()=>{
+      asking=!asking;
+      refresh();
+    });
+    compare.addEventListener('click',()=>{
+      if (pair) {
+        pair=null;
+        both.replaceChildren();
+      } else {
+        pair={fixed:comparisonColumn(true),live:comparisonColumn(false)};
+        pair.fixed(state.x,state.f,model.calc(state.x,state.f),false);
+        // Begin with a real contrast, even if the slider was between presets.
+        const pos=choices.findIndex(([x,f])=>state.x===x && state.f===f);
+        [state.x,state.f]=choices[(pos+1)%choices.length];
+      }
+      refresh();
+    });
     if (!model.options) {
       input=el('input');
       input.type='range';
@@ -532,8 +634,12 @@
       switches.append(button);
       buttons.push(button);
     }
+    const modes=el('div','lae-modes');
+    modes.append(resultSwitch,compare);
+    switches.append(modes);
     controls.append(switches);
-    root.append(intro,main,controls);
+    root.append(intro,question,main,both,controls);
+    display();
     change(state.x??choices[0][0],state.f??choices[0][1],false);
     return root;
   };

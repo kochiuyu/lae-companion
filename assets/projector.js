@@ -103,6 +103,51 @@
     let links = [], current, answer, original, page = 0, groups = [];
     const reset = () => settings.clear();
 
+    const notify = () => dialog.dispatchEvent(new Event('lae:steps'));
+    const guided = () => dialog.classList.contains('is-teaching');
+    // A presenter remote sends PageUp/PageDown. Walk a visual, an answer
+    // or a small-screen continuation within its existing slide number.
+    function action(delta) {
+      if (!slide.clientWidth) return null;
+      if (!more.hidden && page+delta>=0 && page+delta<groups.length) {
+        return {label:'Part', run:()=>turn(delta)};
+      }
+      if (!guided()) return null;
+      const forward = delta>0;
+      const stages = [...body.querySelectorAll('.lae-stop')];
+      const active = stages.findIndex(b=>b.getAttribute('aria-pressed')==='true');
+      const step = stages[active+delta];
+      if (step && active>=0) return {label:'Step',run:()=>step.click()};
+      if (!check.hidden && forward === (check.getAttribute('aria-pressed')==='false')) {
+        return {label:forward?'Answer':'Question',run:()=>check.click()};
+      }
+      const reveal = body.querySelector('.lae-reveal:not([hidden])');
+      if (reveal && forward === !!body.querySelector('.lae-experiment[data-asking]')) {
+        return {label:forward?'Reveal':'Question',run:()=>reveal.click()};
+      }
+      if (!forward) {
+        const pair = body.querySelector('.lae-compare[aria-pressed=true]');
+        if (pair) return {label:'Result',run:()=>pair.click()};
+      }
+      return null;
+    }
+    function advance(dir) {
+      const task = action(dir);
+      if (!task) return false;
+      task.run();
+      slide.focus({preventScroll:true});
+      return true;
+    }
+    function lastStep() {
+      if (!guided()) return;
+      // Back across a slide boundary returns to the last visible step first.
+      const last = [...body.querySelectorAll('.lae-stop')].at(-1);
+      if (last) last.click();
+      if (!check.hidden && check.getAttribute('aria-pressed')==='false') check.click();
+      body.querySelector('.lae-experiment[data-asking] .lae-reveal')?.click();
+      if (groups.length>1) {visiblePart(groups.length-1); resizeBody();}
+    }
+
     // Text can emphasise a word, or refer to the nth existing lesson link.
     // Never interpret cue strings as HTML. Anchors retain the live slide number.
     function write(target, text) {
@@ -170,7 +215,7 @@
       }
       return chart;
     }
-    function pathway(stages, state) {
+    function pathway(stages, state, scene) {
       const root = el('div','lae-path'), rail = el('div','lae-stages');
       rail.setAttribute('role','group');
       rail.setAttribute('aria-label','Explore each step');
@@ -179,10 +224,12 @@
       detail.setAttribute('aria-live','polite');
       function select(i) {
         state.stage = i;
+        illustration?.update(i);
         [...rail.children].forEach((b,k) => b.setAttribute('aria-pressed',String(i === k)));
         rail.style.setProperty('--stage', i);
         [...detail.children].forEach((p,k) => p.setAttribute('aria-hidden',String(i !== k)));
       }
+      const illustration = scene && window.laeScene?.(scene, stages, el);
       const icons = stages.map(([label]) => glyphs.get(label));
       const illustrate = icons.every(Boolean) && new Set(icons).size === icons.length;
       stages.forEach(([label, info], i) => {
@@ -192,7 +239,7 @@
         b.setAttribute('aria-keyshortcuts',String(i+1));
         b.title = 'Explore ' + label + ' (' + (i+1) + ')';
         b.append(marker,el('span','',label));
-        b.addEventListener('click', () => select(i));
+        b.addEventListener('click', () => { select(i); notify(); });
         b.addEventListener('keydown', e => {
           const d = {ArrowRight:1,ArrowLeft:-1,ArrowDown:1,ArrowUp:-1}[e.key];
           if (!d) return;
@@ -200,13 +247,19 @@
           e.preventDefault();
           const pos = (i+d+stages.length)%stages.length;
           select(pos);
+          notify();
           rail.children[pos].focus({preventScroll:true});
         });
         rail.append(b);
         detail.append(line('lae-detail',info));
       });
+      if (illustration) {
+        root.classList.add('lae-illustrated');
+        root.dataset.scene = scene;
+        root.append(illustration.node);
+      }
       root.append(rail,detail);
-      select(state.stage || 0);
+      select(guided() ? 0 : state.stage || 0);
       return root;
     }
 
@@ -247,8 +300,11 @@
       if (cue.lead) out.append(line('lae-lead',cue.lead));
       if (cue.numbers) out.append(numbers(cue.numbers));
       if (cue.rows) out.append(list(cue.rows));
-      if (cue.path) out.append(pathway(cue.path,state));
-      if (cue.table) {
+      if (cue.path) out.append(pathway(cue.path,state,cue.scene));
+      if (cue.scene==='pitch' && cue.segments?.length === cue.table?.length-1 && window.laeScene) {
+        const stages=cue.segments.map((name,i)=>[name,cue.table[i+1][1],cue.table[i+1][0]]);
+        out.append(pathway(stages,state,cue.scene));
+      } else if (cue.table) {
         const table = cue.table === true ? body.querySelector('table') : matrix(cue.table);
         if (table) out.append(table);
       }
@@ -262,7 +318,7 @@
       const drawing = body.querySelector('.wdiag');
       if (cue.figure && drawing) out.append(drawing);
       if (cue.lab && window.laeExperiments) {
-        const lab = window.laeExperiments(cue.lab, state, el, fit);
+        const lab = window.laeExperiments(cue.lab, state, el, fit, cue.ask, guided(), notify);
         if (lab) out.append(lab);
       }
       if (cue.close) out.append(line('lae-key',cue.close));
@@ -291,6 +347,7 @@
       body.replaceChildren(...(on ? answer : original));
       page = 0;
       fit();
+      notify();
       slide.focus({preventScroll:true});
     });
 
@@ -305,6 +362,7 @@
       if (groups.length < 2 || page+change < 0 || page+change >= groups.length) return false;
       visiblePart(page+change);
       resizeBody();
+      notify();
       slide.focus({preventScroll:true});
       return true;
     }
@@ -314,18 +372,22 @@
     check.title = 'Toggle the worked answer (A)';
     dialog.addEventListener('keydown', event => {
       if (!event.metaKey && !event.ctrlKey && !event.altKey && !event.defaultPrevented &&
-          !event.target.closest('select,input,textarea,summary,.lae-present-notes') && slide.clientWidth) {
+          !event.target.closest('select,input:not([type=range]),textarea,summary,[contenteditable=true],.lae-present-notes') && slide.clientWidth) {
+        const key = event.key.toLowerCase();
+        const mode = key==='c' ? '.lae-compare' : key==='a' ? '.lae-reveal' : '';
+        const control = mode && body.querySelector(mode+':not([hidden])');
         const item = /^[1-9]$/.test(event.key) &&
           body.querySelectorAll('.lae-stop, .lae-preset')[Number(event.key)-1];
-        if (item || (!check.hidden && event.key.toLowerCase() === 'a')) {
+        if (item || control || (!check.hidden && event.key.toLowerCase() === 'a')) {
           event.preventDefault();
-          if (!event.repeat) (item || check).click();
+          if (!event.repeat) (item || control || check).click();
           return;
         }
       }
-      if (!more.hidden && !event.target.closest('select,input,textarea,summary,.lae-stages,.lae-present-notes') &&
+      if (!more.hidden && !event.target.closest('select,input,textarea,summary,[contenteditable=true],.lae-stages,.lae-present-notes') &&
           !event.metaKey && !event.ctrlKey && !event.altKey && !event.defaultPrevented) {
-        const step = {ArrowDown:1,ArrowUp:-1,ArrowRight:1,ArrowLeft:-1,PageDown:1,PageUp:-1}[event.key];
+        // Horizontal arrows and Page Up/Down use the same action as the toolbar.
+        const step = {ArrowDown:1,ArrowUp:-1}[event.key];
         if (step && turn(step)) event.preventDefault();
       }
     });
@@ -374,7 +436,7 @@
       if (body.querySelector('.lae-experiment')) max = Math.min(w < 700 || portrait ? w*.057 : w*.032,h*.071);
       const svg = body.querySelector('.wdiag svg');
       const math = !!body.querySelector('.math.display');
-      const blocks = body.querySelectorAll('.lae-stop, dt, .lae-bar > span:first-child, .lae-quantity b, .lae-reading strong, .lae-knob');
+      const blocks = body.querySelectorAll('.lae-stop, dt, .lae-bar > span:first-child, .lae-quantity b, .lae-reading strong, .lae-knob, .lae-case-value, .lae-case-name, .lae-assumption strong, .lae-measure, .lae-setting, .lae-case-caption');
       const fits = n => {
         body.style.fontSize = n+'px';
         if (math) window.laeFitEquations?.(body);
@@ -463,7 +525,7 @@
         art.style.height = h+'px';
       }
     }
-    return {draw, fit, reset};
+    return {draw, fit, reset, action, advance, lastStep};
   }
   window.laeProjector = {read, attach};
 })();

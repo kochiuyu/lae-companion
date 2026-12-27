@@ -482,3 +482,160 @@ html:has(.lae-presentation[open]) { overflow: hidden; scrollbar-gutter: auto; }
 @media (max-width: 410px) {
   .lae-presentation:has([data-lesson="appendix"]) .lae-slide-counter { display:none; }
 }
+
+/* The teaching switch changes how a clicker advances, not the slide order. */
+.lae-navigation button[data-teach] {
+  flex: none; color: white; font-weight:660; border-color:#967ead;
+}
+.lae-navigation button[data-teach][aria-pressed=true] {
+  background:#ffe5ac; color:#28173d; border-color:#ffe5ac;
+}
+.lae-navigation button[data-teach][aria-pressed=true]::before { content:'✓ '; }
+.lae-navigation button[data-next] {
+  display:flex; align-items:center; justify-content:center;
+}
+.lae-navigation .lae-next-label:not(:empty) {
+  font: 650 .71em/1 "Segoe UI", Arial, sans-serif; margin-right:.36em;
+}
+.lae-navigation button[data-next]:has(.lae-next-label:not(:empty)) { background:#146d61; border-color:#abd7d0; color:white; }
+.lae-navigation button[data-next]:has(.lae-next-label:not(:empty)):hover { color:#28173d; background:#eefffa; }
+@media(max-width: 1030px) and (min-width: 761px) {
+  .lae-present-toolbar {gap:.45em; font-size:14px; padding:.3em .5em;}
+  .lae-present-controls {gap:.04em}
+  .lae-present-toolbar button {padding-inline:.36em;}
+  .lae-navigation {gap:.3em}
+  .lae-navigation .lae-next-label { display:none; }
+}
+@media(max-width: 540px) {
+  .lae-navigation button[data-teach] { font-size:13px; padding-inline:.38em; }
+  .lae-navigation:has([data-next]+button:not([hidden])) .lae-next-label {display:none;}
+  .lae-navigation:has([data-next]+button:not([hidden])) select {flex-basis:0;}
+}
+@media(max-width: 385px) {
+  .lae-navigation .lae-next-label { display:none; }
+  .lae-navigation:has([data-next]+button:not([hidden])) button[data-teach] { padding-inline:.2em; }
+  .lae-navigation:has([data-next]+button:not([hidden])) button[data-next]+button { max-width:7.4em; white-space:normal; line-height:1.05; padding:.12em;}
+}
+
+/* Students see the assumptions and the selected input before the answer. */
+.lae-prediction {
+  display:grid; grid-template-columns:minmax(0,40fr) minmax(0,60fr);
+  gap:3%; place-items:center; padding-block:.61em;
+}
+.lae-prediction .lae-assumption {
+  text-align:center; min-width:0; max-width:100%;
+  color:var(--teal); font-size:1em; font-weight:640; line-height:1.12;
+}
+.lae-assumption strong {
+  display:block; margin-top:.16em; color:var(--violet); font-size:1.82em;
+  letter-spacing:-.035em; text-wrap:balance; overflow-wrap:normal;
+}
+.lae-prediction p {
+  font-size:1.14em; line-height:1.22; text-wrap:balance;
+  border-left:.13em solid var(--teal); padding:.19em 0 .19em .6em; font-weight:620;
+}
+.lae-modes { display:flex; gap:.34em; align-items:stretch; border-left:1px solid #a297b1; padding-left:.45em; }
+.lae-modes button { color:#005d51; border-color:#087269; }
+.lae-modes .lae-reveal, .lae-modes button:hover, .lae-modes button[aria-pressed=true] { color:white; background:#006858; }
+.lae-modes .lae-reveal:hover {background:#44305d;}
+.lae-experiment[data-asking] .lae-lab-controls {border-color:#82b8b0;}
+.lae-comparison {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5%; position:relative;
+}
+.lae-comparison::before {
+  content:""; position:absolute; inset:0 auto 0 50%; border-left:.045em solid var(--line);
+}
+.lae-scenario {
+  min-width:0; display:grid; grid-template-rows:auto 1fr auto auto; text-align:center;
+  align-items:center; justify-items:stretch; row-gap:.08em;
+}
+.lae-case-caption {
+  display:flex; justify-content:center; align-items:baseline; flex-wrap:wrap;
+  gap:.06em .38em; padding-bottom:.26em; color:var(--violet);
+}
+.lae-case-name { font-size:.89em; font-weight:670; line-height:1.1; text-wrap:balance; }
+.lae-case-tag { font-size:.7em; font-weight:620; color:#51485e; }
+.lae-question-map svg { max-height:20dvh; }
+.lae-question-map .lae-scale { display:none; }
+.lae-prediction .lae-assumption:has(.lae-question-map) {font-size:.76em;}
+.lae-scenario:last-child .lae-case-name { color:var(--teal); }
+.lae-scenario .lae-plot { width:100%; font-size:.91em; }
+.lae-scenario .lae-plot svg { width:100%; max-height:22dvh; }
+.lae-scenario .lae-curve.lae-plot :is(svg,.lae-axis) { width:min(100%,43.5dvh); }
+.lae-scenario .lae-series {gap:.28em;}
+.lae-scenario .lae-measure { text-align:left; gap:.08em .3em;}
+.lae-scenario .lae-track { height:.38em; }
+.lae-case-value {
+  color:var(--ink); font-size:1.36em; letter-spacing:-.035em; line-height:1.08;
+  display:block; margin-top:.22em; white-space:nowrap;
+}
+.lae-case-value[data-loss] { color:#9b381b; }
+.lae-case-unit { font-size:.76em; font-weight:610; line-height:1.08; text-wrap:balance; }
+@container (max-width: 650px) {
+  .lae-prediction { grid-template-columns:minmax(0,1fr); gap:.74em; padding-block:.3em; }
+  .lae-prediction p {border:0; padding:0; text-align:center;}
+  .lae-prediction .lae-assumption strong {font-size:1.75em;}
+  .lae-modes { border:0; padding:0; justify-content:center; }
+  .lae-scenario .lae-case-value {white-space:normal; overflow-wrap:normal; font-size:1.18em;}
+  .lae-scenario .lae-case-unit { font-size:.86em; }
+  .lae-case-tag {font-size:.78em;}
+  .lae-question-map svg {max-height:17dvh;}
+  .lae-scenario .lae-series .lae-measure { grid-template-columns:minmax(0,1fr); gap:.05em; }
+  .lae-scenario .lae-measure .lae-track {grid-area:3/1;}
+  .lae-scenario .lae-plot svg { max-height:15dvh; }
+  .lae-scenario .lae-axis, .lae-scenario .lae-curve .lae-scale {display:none;}
+  .lae-comparison { gap:4%; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .lae-experiment :is(.lae-result,.lae-prediction,.lae-comparison):not([hidden]) {
+    animation:lae-show .19s ease-out both;
+  }
+  @keyframes lae-show { from {opacity:.1; transform:translateY(4px);} }
+}
+
+/* Course illustrations share the existing numbered stage controls. */
+.lae-illustrated { gap:.43em; }
+.lae-scene { min-width:0; text-align:center; }
+.lae-scene svg { width:100%; max-height:min(29dvh,5.4em); display:block; margin:auto; }
+.lae-scene [data-scene-part] { opacity:.43; }
+.lae-scene [data-scene-part].lae-only { opacity:0; }
+.lae-scene [data-scene-part].lae-now { opacity:1; }
+.lae-illustrated .lae-stages::before, .lae-illustrated .lae-stages::after { display:none; }
+.lae-illustrated .lae-stages { gap:.2em; }
+.lae-illustrated .lae-stages button.lae-stop {
+  flex-direction:row; align-items:center; gap:.35em; text-align:center; justify-content:center;
+  border-top:.1em solid #d8d3e2; font-size:.74em; padding:.29em .08em .08em;
+}
+.lae-illustrated .lae-stages button[aria-pressed=true] { border-color:var(--teal); }
+.lae-illustrated .lae-stages button:hover { background:#f4f2f7; }
+.lae-illustrated .lae-stages .lae-dot { flex:none; width:1.42em; height:1.42em; font-size:.88em; line-height:1; }
+.lae-illustrated .lae-dot svg { display:none; }
+.lae-illustrated .lae-stages .lae-index {
+  font:inherit; line-height:1; background:none; color:inherit;
+  border-radius:0; width:auto; height:auto; position:static; border:0;
+}
+.lae-illustrated .lae-explain {min-width:0;}
+.lae-illustrated .lae-detail {font-size:.93em; }
+.lae-scene .lae-time { display:block; color:var(--violet); font-size:1.11em; line-height:1; margin-bottom:.3em;}
+.lae-minutes { display:grid; gap:2px; }
+.lae-minutes div {
+  display:grid; place-items:center; min-width:0; padding:.62em .03em; font-weight:700;
+  font-size:.67em; line-height:1.1; color:#372449; background:#e9e3f2;
+}
+.lae-minutes div.lae-now { color:white; background:var(--teal); }
+.lae-scene .lae-counts { font-size:1.22em; font-weight:620; color:var(--violet); }
+.lae-counts strong { font-size:1.36em; color:var(--teal); }
+.lae-share { width:95%; margin:.22em auto; height:.89em; background:#e4dfee; }
+.lae-share span { display:block; height:100%; background:var(--teal); }
+@container (max-width: 650px) {
+  .lae-illustrated .lae-stages { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.3em; }
+  .lae-illustrated .lae-stages button.lae-stop { justify-content:flex-start; text-align:left; font-size:.84em; }
+  .lae-illustrated .lae-stages button:last-child:nth-child(odd) {grid-column:1/-1;}
+  .lae-illustrated .lae-detail { font-size:1em; }
+  .lae-minutes div {font-size:.76em;}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .lae-scene [data-scene-part] { transition:opacity .24s ease-out; }
+  .lae-minutes div { transition:color .2s, background .2s; }
+  .lae-share span { transition:width .4s ease-out; }
+}
