@@ -3733,6 +3733,10 @@
     if (!frame.breakDivider) frame.classNumber = ++classSlideCount;
   });
 
+  // Projection cues live with their source lesson. Keep the full version for
+  // printing, the reading view and the presenter’s notes.
+  const cues = window.laeProjector?.read() || {};
+  const slideTitle = frame => !frame.cover && cues[frame.id]?.title || frame.title;
   const launch = document.createElement('button');
   launch.type = 'button';
   launch.className = 'lae-present-launch';
@@ -3746,7 +3750,40 @@
   dialog.className = 'lae-presentation';
   dialog.setAttribute('aria-label', 'Lesson presentation');
   // Quarto assigns every aside to its page margin. Keep Notes inside this dialog’s own grid.
-  dialog.innerHTML = `<div class="lae-present-toolbar"><label for="lae-slide-choice">Slide</label><select id="lae-slide-choice" aria-label="Choose slide"></select><span class="lae-slide-hint" title="Scroll down for more" hidden>↓<span> Scroll for more</span></span><span class="lae-slide-counter" aria-live="polite"></span><button type="button" data-close>Exit</button></div><div class="lae-present-layout"><section class="lae-slide" tabindex="-1"><h2 class="lae-slide-title"></h2><div class="lae-slide-body"></div></section><div class="lae-present-notes" role="complementary" aria-label="Teaching notes" hidden><h3>Notes</h3><div class="lae-notes-body"></div></div></div><div class="lae-present-controls"><div><button type="button" data-prev>← Previous</button><button type="button" data-next>Next →</button></div><div><button type="button" data-zoom aria-label="Enlarge diagram" hidden>Enlarge<span class="lae-long"> diagram</span></button><button type="button" data-notes aria-pressed="false">Notes</button><button type="button" data-read aria-label="Read this section">Read<span class="lae-long"> this section</span></button><button type="button" data-print aria-label="Print slides">Print<span class="lae-long"> slides</span></button><button type="button" data-fullscreen aria-pressed="false">Full screen</button></div><span class="lae-screen-message" role="status" hidden></span></div>`;
+  dialog.innerHTML = `
+    <div class="lae-present-toolbar">
+      <div class="lae-navigation">
+        <button type="button" data-prev aria-label="Previous slide" title="Previous slide (Left arrow)">←</button>
+        <select id="lae-slide-choice" aria-label="Choose slide"></select>
+        <button type="button" data-next aria-label="Next slide" title="Next slide (Right arrow)">→</button>
+      </div>
+      <span class="lae-slide-counter" aria-live="polite"></span>
+      <div class="lae-present-controls">
+        <button type="button" data-zoom aria-label="Enlarge original diagram" hidden>Diagram</button>
+        <button type="button" data-notes aria-pressed="false">Notes</button>
+        <button type="button" data-read aria-label="Read this section">Read</button>
+        <button type="button" data-print aria-label="Print slides">Print</button>
+        <button type="button" data-fullscreen aria-pressed="false">Full screen</button>
+        <button type="button" data-close>Exit</button>
+      </div>
+      <span class="lae-screen-message" role="status" hidden></span>
+    </div>
+    <div class="lae-present-layout">
+      <section class="lae-slide" tabindex="-1" aria-labelledby="lae-current-heading">
+        <h2 id="lae-current-heading" class="lae-slide-title"></h2>
+        <div class="lae-slide-space"><div class="lae-slide-body"></div></div>
+        <div class="lae-slide-actions" hidden>
+          <button type="button" data-check aria-pressed="false" hidden>Show answer</button>
+          <div class="lae-part" hidden>
+            <button type="button" data-before aria-label="Previous part">←</button>
+            <span aria-live="polite"></span>
+            <button type="button" data-after aria-label="Next part">→</button>
+          </div>
+        </div>
+      </section>
+      <div class="lae-present-notes" role="complementary" aria-label="Teaching notes" hidden><h3>Notes</h3><div class="lae-notes-body"></div></div>
+    </div>
+    <div class="lae-original" hidden></div>`;
   document.body.append(dialog);
   const printDeck = document.createElement('div');
   printDeck.className = 'lae-print-deck';
@@ -3758,7 +3795,9 @@
     for (const math of element.querySelectorAll('.math')) {
       if (math.querySelector('.katex')) continue;
       const tex = math.textContent.trim();
-      if (tex) window.katex.render(tex, math, {
+      // A shortened example may leave an empty inline math wrapper.
+      if (!tex) { math.remove(); continue; }
+      window.katex.render(tex, math, {
         displayMode: math.classList.contains('display'), throwOnError: false,
         macros: [], fleqn: false
       });
@@ -3769,10 +3808,10 @@
     const option = document.createElement('option');
     option.value = String(index);
     option.dataset.slide = frame.id;
-    option.textContent = !coreCount ? `${index + 1}. ${frame.title}` :
+    option.textContent = !coreCount ? `${index + 1}. ${slideTitle(frame)}` :
       frame.appendixDivider ? 'Appendix · optional material' :
-      frame.appendix ? `A${index - coreCount}. ${frame.title}` :
-      frame.breakDivider ? frame.title : `${frame.classNumber}. ${frame.title}`;
+      frame.appendix ? `A${index - coreCount}. ${slideTitle(frame)}` :
+      frame.breakDivider ? frame.title : `${frame.classNumber}. ${slideTitle(frame)}`;
     chooser.append(option);
   });
   let current = 0;
@@ -3874,42 +3913,13 @@
     }
   }
 
-  // Make more vertical room for tall drawings if the height limit shrinks their labels.
-  function sizeFigures(body) {
-    const small = body.clientWidth < 680;
-    for (const svg of body.querySelectorAll('.wdiag svg')) {
-      svg.style.removeProperty('--diagram-height');
-      if (small) continue;
-      const scale = svg.getScreenCTM()?.d;
-      if (!scale) continue;
-      const sizes = [...svg.querySelectorAll('text')].map(t => parseFloat(getComputedStyle(t).fontSize))
-        .filter(Number.isFinite).sort((a, b) => a - b);
-      const median = sizes[Math.floor(sizes.length / 2)];
-      if (median * scale < 17 && svg.viewBox.baseVal.height) {
-        const target = Math.max(svg.clientHeight, Math.ceil(svg.viewBox.baseVal.height * 17 / median));
-        svg.style.setProperty('--diagram-height', target + 'px');
-      }
-    }
-  }
-  // Show the cue outside the slide so it never covers the last row or answer.
-  const updateCue = () => {
-    const slide = get('.lae-slide');
-    get('.lae-slide-hint').hidden = slide.scrollHeight - slide.scrollTop <= slide.clientHeight + 5;
-  };
-  get('.lae-slide').addEventListener('scroll', updateCue, {passive: true});
-  // Narrow screens can scroll vertically without sacrificing the normal text size.
+  const projection = window.laeProjector?.attach(dialog, prepareTables);
   const fit = () => {
-    const slide = get('.lae-slide');
-    const body = get('.lae-slide-body');
-    body.style.fontSize = '';
-    requestAnimationFrame(updateCue);
-    window.laeFitEquations?.(body);
-    if (notesOpen) window.laeFitEquations?.(get('.lae-notes-body'));
-    sizeFigures(body);
-    if (slide.clientWidth < 680 || body.querySelector('.wdiag svg')) return;
-    for (let percent = 95; percent >= 80 && slide.scrollHeight > slide.clientHeight + 5; percent -= 5) {
-      body.style.fontSize = percent + '%';
-    }
+    if (!dialog.open) return;
+    const notes = get('.lae-notes-body');
+    if (!get('.lae-present-notes').hidden) window.laeFitEquations?.(notes);
+    if (projection) projection.fit();
+    else window.laeFitEquations?.(get('.lae-slide-body'));
   };
   const show = index => {
     clearTimeout(pendingScreen);
@@ -3917,24 +3927,24 @@
     current = Math.max(0, Math.min(frames.length - 1, index));
     const frame = frames[current];
     get('.lae-slide').classList.toggle('is-cover', !!frame.cover);
-    get('.lae-slide-title').textContent = frame.cover ? '' : frame.title;
+    get('.lae-slide-title').textContent = frame.cover ? '' : slideTitle(frame);
     get('.lae-slide-body').replaceChildren(...frame.nodes.map(clean));
     dialog.classList.toggle('is-break', !!frame.breakDivider);
     get('.lae-notes-body').replaceChildren(...frame.notes.map(clean));
     numberLinks(get('.lae-slide-body'));
     numberLinks(get('.lae-notes-body'));
+    projection?.draw(frame, cues[frame.id]);
     typesetMath(get('.lae-slide-body'));
     typesetMath(get('.lae-notes-body'));
     prepareTables(get('.lae-slide-body'));
     prepareTables(get('.lae-notes-body'));
-    get('[data-zoom]').hidden = !get('.lae-slide-body .wdiag svg');
+    get('[data-zoom]').hidden = !get('.lae-slide-body .wdiag svg, .lae-original .wdiag svg');
     get('[data-notes]').disabled = !frame.notes.length;
     get('[data-read]').disabled = !!(frame.breakDivider || frame.appendixDivider);
     get('.lae-screen-message').hidden = true;
     dialog.classList.toggle('show-notes', notesOpen && !!frame.notes.length);
     get('.lae-present-notes').hidden = !notesOpen || !frame.notes.length;
     get('[data-notes]').setAttribute('aria-pressed', String(notesOpen && !!frame.notes.length));
-    fit();
     get('.lae-slide-counter').textContent = !coreCount ? `${current + 1} / ${frames.length}` :
       current < coreCount ? (frame.breakDivider ? frame.title :
         `Class ${frame.classNumber} / ${classSlideCount}`) :
@@ -3943,6 +3953,7 @@
     chooser.value = String(current);
     get('[data-prev]').disabled = current === 0;
     get('[data-next]').disabled = current === frames.length - 1;
+    fit();
     get('.lae-slide').scrollTop = 0;
     get('.lae-slide').scrollLeft = 0;
     get('.lae-present-notes').scrollTop = 0;
@@ -3953,6 +3964,7 @@
   window.addEventListener('resize', () => {
     if (dialog.open) fit();
   });
+  document.fonts?.addEventListener('loadingdone', () => { if (dialog.open) fit(); });
   const open = index => { if (!dialog.open) dialog.showModal(); show(index); };
   const screen = get('[data-fullscreen]');
   const screenMessage = get('.lae-screen-message');
@@ -3985,6 +3997,7 @@
     }
     ownsFullscreen = false;
     dialog.close();
+    projection?.reset();
     if (read && source.id) url.hash = source.id;
     history.replaceState(null, '', url);
     if (read) {
@@ -3997,7 +4010,7 @@
     if (event.target.closest('.wdiag') && !event.target.closest('a,button')) get('[data-zoom]').click();
   });
   get('[data-zoom]').addEventListener('click', () => {
-    get('.lae-slide-body .wdiag')?.dispatchEvent(new CustomEvent('lae:enlarge', {bubbles: true}));
+    get('.lae-slide-body .wdiag, .lae-original .wdiag')?.dispatchEvent(new CustomEvent('lae:enlarge', {bubbles: true}));
   });
   launch.addEventListener('click', () => open(0));
   get('[data-close]').addEventListener('click', () => close());
@@ -4039,7 +4052,7 @@
       if (frame.cover) { page.classList.add('lae-print-cover'); page.append(...frame.nodes.map(clean)); }
       else {
         const heading = document.createElement('h2');
-        heading.textContent = frame.appendix ? `A${index - coreCount}. ${frame.title}` : frame.title;
+        heading.textContent = frame.appendix ? `A${index - coreCount}. ${slideTitle(frame)}` : frame.title;
         page.append(heading, ...frame.nodes.map(clean));
       }
       return page;
@@ -4052,7 +4065,7 @@
   window.addEventListener('afterprint', () => { document.body.classList.remove('lae-printing'); printDeck.replaceChildren(); });
   dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
   dialog.addEventListener('keydown', event => {
-    if (event.target.closest('select,input,textarea,summary')) return;
+    if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || event.target.closest('select,input,textarea,summary')) return;
     if (['ArrowRight', 'PageDown'].includes(event.key) || (event.key === ' ' && !event.target.closest('button,a'))) { event.preventDefault(); show(current + 1); }
     if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); show(current - 1); }
     if (event.key === 'Home') { event.preventDefault(); show(0); }

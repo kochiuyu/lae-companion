@@ -20,14 +20,26 @@ Built with [Quarto](https://quarto.org/) (`quarto preview` to preview, `quarto r
 
 ## Present a weekly lesson
 
-Each weekly page has a **Present lesson** button. The browser builds its slide view from that page's sections, figures, tables and calculations, so the Quarto page is the teaching source. **Notes** shows the corresponding full reading content on the same screen. Use Previous/Next, the slide menu, arrow keys, Page Up/Down or Home/End to move. **Read this section** returns to the source section. Full screen and a landscape Print slides view are available. A URL such as `week-01.html?present=1&slide=one-completed-mission` opens a specific slide.
+Choose **Present lesson** on a weekly page or **Present Orient** on the guide. **Full screen** gives the class the largest available canvas. Text is fitted to the actual space after equations and fonts load. Changing the window size fits it again.
 
-The same controls work for the Orient briefing. The earlier Beamer PDFs are archive copies. The website works as a reading companion without JavaScript.
+- Move with the slide menu, the arrow buttons, Left/Right, Page Up/Down or Home/End. On a small screen, **Part** steps through complete rows within the same slide.
+- Select a stage in a diagram or try a preset using the number keys from 1. A slider also accepts the arrow keys when focused. Moving away from a slide and back keeps the chosen case. Exit the presentation to reset it.
+- Use **Show answer** or press **A** for the debrief. Use the same key to return to the question. A link to an input slide adds a return button.
+- **Notes** opens the reading material alongside the slide, or in its place on a phone. **Diagram** enlarges the source illustration when available. **Read** returns to the section. **Print** produces a detailed static handout.
+- Direct links still work. Try [the Week 1 fare split](https://kochiuyu.github.io/lae-companion/week-01.html?present=1&slide=illustrative-unit-economics-not-market-data-visual-1).
+
+The earlier Beamer PDFs are archive copies. The website remains readable without JavaScript.
 
 ### Updating a class
 
 Edit the lesson in `week-NN.qmd`. The prompt, debrief and any follow-up belong together in `.lesson-exercise`. Keep its `data-slide-id` stable so a saved presentation link still works. Link an input table with a reading anchor and `data-slide-ref` for its slide. The deck adds the current number and provides a way back to the task.
 
+Each lesson, including `howto.qmd`, includes one `lae-projection` JSON block after the front matter. Edit the short projection wording there alongside the reading. Keys are the existing slide IDs. An omitted key falls back to the original material. Keep terms, examples, units and assumptions in sync when changing the reading.
+
+- `title`, `sub`, `lead` and `close` set the headline, cover question, short setup and takeaway. `rows` pairs each short label with its explanation. For emphasis, wrap text in asterisks. A marker such as `[1]` copies the first link in the source slide, including its current slide number.
+- `table` accepts a header row and data rows, or `true` to reuse the lesson table. `equation` takes the lesson’s displayed math with `true` or a short, JSON-escaped TeX string. `numbers` pairs amounts with labels. `bars` takes a label, numerical magnitude and formatted value per row.
+- `path` uses a list of labels and explanations for the selectable stages. `check` gives the answer rows. An optional `solution` table accompanies a worked answer. `lab` names a model in `assets/experiments.js`. Keep the classroom default and presets consistent with any linked exercises.
+- `assets/projector.js` lays out the screen, measures fit, and handles interactions. Leave the full lesson, diagram and print content available. Keep motion optional for people who prefer reduced motion.
 - `_presentation.html` loads `assets/presentation.js`, `assets/presentation.css` and the teaching order in `assets/class-routes.js`. Weeks 1–3 retain their original custom orders. For Weeks 4–12, edit the lists of slide IDs in the route file. Breaks are unnumbered. Material outside the class list follows the appendix divider.
 - The Week 11 route leaves presentations and discussion time flexible. Allow 12 minutes to present and 3 minutes for questions per team, plus changeovers. Adapt the briefing to the team count.
 - A website render uses Python 3 with the standard library for `_search-index.py`. This formats formula snippets in `search.json` without changing the equations in the lessons.
