@@ -1,0 +1,212 @@
+/* Interactive study areas. Keep their controls and text out of the printed
+   handout. The full static calculation and original figures remain in it. */
+@media screen {
+  #quarto-document-content .study-ui :is(button,select,input[type=range]) {cursor:pointer}
+  .study-scene, .example-block, .practice-deck {
+    --pad:clamp(1.06rem,3.8vw,1.48rem);
+    background:white;border:1px solid #d9d3e7;border-radius:1rem;
+    margin:1.56rem 0;min-width:0;padding:var(--pad);
+    font:450 1rem/1.53 var(--sans);box-shadow:0 5px 22px #34195208;
+  }
+  .study-scene {container-type:inline-size;background:linear-gradient(170deg,#f7f5fd 0%,#fff 78%)}
+  .study-scene .lae-scene {margin:.65rem 0 .75rem}
+  .study-scene .lae-scene svg {width:100%;max-height:10.7rem}
+  .study-scene .lae-minute,.study-scene .lae-time {font-variant-numeric:tabular-nums}
+  .study-scene .lae-minutes div {font-size:.91rem;border-radius:.42rem}
+  .study-scene .lae-share {border-radius:1rem;overflow:hidden}
+  .study-scene .lae-counts {font-size:1.45rem}
+  .scene-steps {display:grid;gap:.42rem;grid-template-columns:repeat(var(--total),minmax(0,1fr))}
+  .scene-steps button,.scene-next {
+    display:flex;align-items:center;justify-content:center;gap:.45rem;border:1px solid #c8bfd8;
+    background:white;border-radius:.57rem;padding:.55rem .35rem;min-height:2.66rem;
+    color:var(--violet);font:640 .938rem/1.25 var(--sans);
+  }
+  .scene-steps button span {border-radius:50%;display:grid;place-items:center;width:1.32rem;height:1.32rem;flex-shrink:0;font:680 .8rem/1 var(--sans);background:#f1ecf8}
+  .scene-steps button:hover {border-color:var(--iris);background:var(--soft)}
+  .scene-steps button[aria-pressed=true] {color:white;background:var(--teal);border-color:var(--teal)}
+  .scene-steps button[aria-pressed=true] span {background:#fff;color:var(--teal)}
+  .scene-copy {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.26rem;align-items:center;margin:1rem 0 0}
+  .scene-detail {font:495 1.035rem/1.45 var(--sans);min-height:2.9em;text-wrap:pretty}
+  .scene-next {padding:.46rem .82rem;border-color:var(--violet);color:white;background:var(--violet);min-width:6.31rem}
+  .scene-next:hover {background:var(--plum)}
+  .study-arithmetic {color:var(--teal);font-variant-numeric:tabular-nums;font-weight:680;white-space:nowrap}
+  .example-top {display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;min-height:1.35rem}
+  #quarto-document-content .example-slide {
+    color:var(--violet);font:625 .89rem/1.36 var(--sans);text-decoration:none;
+    display:inline-flex;align-items:center;gap:.48em;white-space:nowrap;min-height:1.5rem;
+  }
+  #quarto-document-content .example-slide:hover {text-decoration:underline}
+  .example-heading {
+    font:720 clamp(1.31rem,1.97vw,1.62rem)/1.2 var(--sans);letter-spacing:-.034em;
+    margin:.46rem 0 .75rem;color:var(--plum);text-wrap:pretty;
+  }
+  .example-lead {color:#494259;margin:0 0 .91rem;text-wrap:pretty}
+  .example-block .example-heading {margin-bottom:.62rem}
+  #quarto-content main .study-lab {font:450 1rem/1.44 var(--sans);min-width:0;container-type:inline-size}
+  .study-lab .lae-experiment {font-size:1.1rem;line-height:1.32;gap:1.02rem;grid-template-columns:minmax(0,1fr)}
+  #quarto-document-content .study-lab p.lae-given {text-align:left;font-size:1rem;line-height:1.47;margin:0;color:#474156;text-wrap:pretty}
+  #quarto-document-content .study-lab .lae-prediction p {margin:0;font-size:1.08rem;line-height:1.43;text-wrap:pretty}
+  .study-lab .lae-prediction {padding-block:1.05rem}
+  .study-lab .lae-plot :is(svg,.lae-axis) {max-height:13rem}
+  .study-lab .lae-result {margin:.25rem 0 .66rem}
+  .study-lab .lae-reading strong {font-size:clamp(1.83rem,5cqi,2.18rem);white-space:normal;overflow-wrap:anywhere;max-width:100%}
+  .study-lab .lae-reading b {font-size:.983rem;margin-top:.31em}
+  .study-lab .lae-reading span {font-size:.955rem;line-height:1.38;color:#484055}
+  .study-lab .lae-reading .lae-live-sum {font:630 1.03rem/1.35 var(--sans);color:#2b3465;margin-top:.45rem;font-variant-numeric:tabular-nums;max-width:100%;text-wrap:balance}
+  .study-lab .lae-comparison {gap:5%;margin:.12rem 0 .33rem}
+  .study-lab .lae-case-name {font-size:1.04rem}
+  .study-lab .lae-case-tag {font-size:.83rem}
+  .study-lab .lae-case-unit {font-size:.96rem;line-height:1.3}
+  .study-lab .lae-case-value {font-size:1.52rem;white-space:normal;overflow-wrap:anywhere;max-width:100%;margin:.6rem 0 .21rem}
+  .study-lab .lae-case-caption {margin-bottom:.5rem;flex-wrap:wrap;}
+  .study-lab .lae-scenario .lae-plot svg {max-height:9.5rem}
+  .study-lab .lae-measure {font-size:.933rem;line-height:1.27}
+  .study-lab .lae-scenario .lae-measure {font-size:.899rem}
+  #quarto-document-content .study-lab .lae-scale,.study-lab .lae-axis {font-size:.858rem;margin:.33rem 0 0}
+  .study-lab .lae-knob {font-size:.969rem;font-weight:635;gap:.8rem}
+  .study-lab .lae-knob input[type=range] {min-height:2.22rem}
+  .study-lab .lae-lab-controls {gap:.63rem;padding-top:.94rem}
+  .study-lab .lae-presets {justify-content:flex-start;gap:.54rem .47rem}
+  .study-lab .lae-presets :is(button,select) {
+    font:610 .92rem/1.23 var(--sans);padding:.59rem .86rem;min-height:2.65rem;
+    border:1px solid #b6a8ce;border-radius:.52rem;max-width:100%;overflow-wrap:anywhere;
+  }
+  .study-lab .lae-presets select {font-size:.947rem}
+  .study-lab .lae-presets button:is(:hover,[aria-pressed=true]) {border-color:var(--violet)}
+  .study-lab .lae-modes {display:flex;gap:.49rem;margin-left:auto;border:0;padding:0;flex-wrap:wrap}
+  .study-lab .lae-modes button {color:var(--teal);border-color:#52a194}
+  .study-lab .lae-modes button:is(:hover,[aria-pressed=true]),.study-lab .lae-modes .lae-reveal {
+    background:var(--teal);border-color:var(--teal);color:white;
+  }
+  .study-lab .lae-modes .lae-reveal:hover {background:var(--plum);border-color:var(--plum)}
+  .study-lab .lab-tip {display:flex;gap:.52rem;justify-content:space-between;align-items:center;color:var(--mute);font-size:.852rem;margin-top:.3rem}
+  .study-lab .case-toggle {text-align:left}
+  .study-lab .case-notes {
+    border-top:1px solid var(--line);padding-top:.86rem;margin-top:.25rem;
+    display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr));
+    font:460 .95rem/1.45 var(--sans);scroll-margin:5rem 0 1.1rem
+  }
+  .study-lab .case-notes > div {
+    display:flex;flex-direction:column;gap:.38rem;color:#484055;
+    border-left:.2rem solid #8772a6;padding:.15rem 0 .15rem .86rem;
+  }
+  .study-lab .case-notes > div + div {border-color:var(--teal)}
+  .study-lab .case-notes strong {font-size:1rem;color:var(--plum)}
+  .study-lab .case-notes > div + div strong {color:var(--teal)}
+  .study-lab .case-notes b {color:var(--ink);font-weight:700}
+  .study-lab .case-math {color:#30396a;font-weight:595;font-variant-numeric:tabular-nums}
+  .study-lab .case-notes :is(strong,span,b) {overflow-wrap:anywhere}
+  @container (max-width:540px) {
+    .study-lab .case-notes {grid-template-columns:1fr}
+    .study-lab .lab-tip .study-small {font-size:.85rem}
+  }
+  #quarto-document-content .lab-reset {text-decoration:none;display:flex;align-items:center;gap:.38rem}
+  #quarto-document-content .lab-reset:hover {text-decoration:underline}
+  .study-lab:has([data-asking]) .lab-tip > span {visibility:hidden}
+  .study-lab .lae-plot svg {overflow:visible}
+  .study-lab .lae-plot .lae-fill {min-width:0}
+  /* Worked examples use ordinary text, local KaTeX and numeric tables. */
+  .practice-case {font:465 1rem/1.49 var(--sans);min-width:0;container-type:inline-size}
+  .practice-math {
+    font-size:1.055rem;line-height:1.34;text-align:center;
+    color:var(--plum);background:#f6f3fb;padding:.9rem .67rem;border-radius:.56rem;margin:.98rem 0;
+  }
+  .practice-math .math.display,.practice-math .katex-display {display:block;margin:0;max-width:100%}
+  .practice-case .practice-rows {
+    display:grid;grid-template-columns:minmax(min-content,27%) minmax(0,1fr);
+    gap:0 1rem;margin:1rem 0;line-height:1.42;
+  }
+  .practice-rows dt,.practice-rows dd {font-size:.97rem;border-top:1px solid var(--line);padding:.64rem 0;margin:0;text-wrap:pretty}
+  .practice-rows dt {color:var(--violet);font-weight:640}
+  .practice-prompt {font:625 1.045rem/1.46 var(--sans);color:var(--plum);text-wrap:pretty;margin:1rem 0}
+  .practice-case .practice-grid {border-radius:.55rem;border:1px solid var(--line);margin:1rem 0;overflow:auto}
+  #quarto-document-content .practice-grid .practice-table {margin:0;color:var(--ink);font-size:.942rem;font-variant-numeric:tabular-nums}
+  #quarto-document-content .practice-grid .practice-table :is(th,td) {padding:.44rem .66rem;line-height:1.32;border-color:var(--line)}
+  #quarto-document-content .practice-table thead :is(th,td) {position:static;background:var(--soft);color:var(--violet)}
+  .practice-table tr:last-child :is(th,td) {border-bottom:0}
+  .practice-answer {
+    background:#edf9f6;border-top:3px solid #088474;color:#1b393b;margin-top:1rem;
+    border-radius:.61rem;padding:1.18rem 1.25rem;line-height:1.52;
+  }
+  .practice-answer .practice-math {background:white;color:#004e48;margin:.78rem 0}
+  .practice-answer .practice-grid {background:white}
+  .practice-answer > :last-child {margin-bottom:0}
+  .practice-bar {display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:.62rem;margin:.46rem 0;font-size:.937rem}
+  .practice-bar b {text-align:right;color:var(--plum)}
+  .practice-bar span:nth-child(2) {display:block;background:#e9e7f0;border-radius:.3rem;height:.82em}
+  .practice-bar i {display:block;height:100%;background:var(--teal);border-radius:inherit}
+  .practice-bar:nth-child(even) i {background:var(--iris)}
+  @container (max-width:655px) {
+    .scene-steps {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .scene-steps > button:last-child:nth-child(odd) {grid-column:1/-1}
+    .scene-steps button {font-size:.919rem}
+    .scene-copy {gap:.8rem}
+    .study-lab .lae-knob {gap:.3rem .8rem}
+    .study-lab .lae-modes {margin-left:0}
+    .study-lab .lae-presets {justify-content:center}
+    .study-lab .lae-plot > svg {max-height:10.5rem}
+    .study-lab .lae-reading {max-width:30rem;margin:auto}
+    .study-lab .lae-presets :is(button,select) {padding:.52rem .74rem;font-size:.91rem}
+    .study-lab .lae-presets select {font-size:1rem}
+    .study-lab .lae-modes {flex:1 1 100%;justify-content:center}
+  }
+  @container (max-width:510px) {
+    .study-scene .lae-scene {margin:.92rem 0}
+    .scene-steps button {text-align:left;justify-content:flex-start;gap:.32rem;padding-inline:.45rem}
+    .scene-copy {grid-template-columns:auto}
+    .scene-detail {font-size:1rem;line-height:1.43}
+    .scene-next {justify-self:end}
+    .study-lab .lae-presets :is(button,select) {padding:.52rem .56rem}
+    .study-lab .lae-series {gap:.49rem}
+    .study-lab .lae-scenario .lae-measure {font-size:.855rem}
+    .study-lab .lae-case-name {font-size:.967rem}
+    .study-lab .lae-scenario .lae-case-unit {font-size:.89rem}
+    .study-lab .lae-case-value {font-size:1.26rem}
+    .practice-case .practice-rows {grid-template-columns:1fr}
+    .practice-rows dt {padding:.48rem 0 .25rem}
+    .practice-rows dd {border:0;padding:0 0 .52rem}
+    .practice-answer {padding:.87rem .91rem}
+    .practice-case .practice-math {font-size:1rem;padding:.72rem .38rem}
+    #quarto-document-content .practice-grid .practice-table :is(th,td) {font-size:.898rem;padding:.52rem .32rem;overflow-wrap:anywhere}
+    .practice-bar {grid-template-columns:minmax(0,1fr) auto;gap:.14rem .36rem}
+    .practice-bar span:nth-child(2) {grid-area:2/1/3/-1}
+  }
+  @container (max-width:330px) {
+    .scene-steps button {font-size:.845rem;justify-content:center;padding-inline:.2rem}
+    .scene-steps button span {display:none}
+    .study-lab .lae-presets button {padding:.54rem .42rem;font-size:.87rem}
+    .study-lab .lae-case-value {font-size:1.12rem}
+    .study-lab .lae-plot .lae-case-unit {font-size:.85rem}
+    .study-lab .lae-scenario .lae-plot svg {max-height:6.5rem}
+  }
+  @container (max-width:298px) {
+    /* A narrow result panel gets one case per row and a readable currency
+       amount. Keep the comparison side by side on all larger panels. */
+    .study-lab .lae-comparison {grid-template-columns:minmax(0,1fr);gap:.88rem}
+    .study-lab .lae-comparison::before {display:none}
+    .study-lab .lae-comparison .lae-scenario + .lae-scenario {border-top:1px solid var(--line);padding-top:.64rem}
+    .study-lab .lae-scenario .lae-case-value {font-size:1.26rem;margin:.33rem 0 .12rem}
+    #quarto-document-content .practice-grid .practice-table,
+    #quarto-document-content .practice-grid .practice-table :is(tbody,tr,th,td) {display:block;width:100%;border:none}
+    #quarto-document-content .practice-grid .practice-table thead {
+      position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;
+    }
+    #quarto-document-content .practice-grid .practice-table tbody th {
+      font-weight:680;padding:.49rem .6rem;background:var(--soft);color:var(--violet)
+    }
+    #quarto-document-content .practice-grid .practice-table td {
+      display:flex;gap:.39rem;flex-wrap:wrap;justify-content:space-between;
+      padding:.45rem .6rem;white-space:normal;line-height:1.35;background:white;color:var(--ink)
+    }
+    #quarto-document-content .practice-grid .practice-table td::before {
+      content:attr(data-column);display:inline-block;font-weight:620;color:var(--teal)
+    }
+  }
+}
+@media screen and (max-width:520px) {
+  .study-scene,.practice-deck,.example-block {--pad:.98rem;margin:1.1rem 0}
+  #quarto-document-content .example-top {gap:.34rem}
+  #quarto-document-content .example-top .eyebrow {font-size:.68rem;letter-spacing:.09em}
+  #quarto-document-content .example-slide {font-size:.84rem}
+  .example-heading {font-size:1.28rem}
+}

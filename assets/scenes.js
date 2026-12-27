@@ -2,7 +2,7 @@
    maps. The stage buttons and the adjacent text convey the same reasoning. */
 (() => {
   'use strict';
-  if (!document.body.matches('.page-week, .page-orient')) return;
+  if (!document.body.matches('.page-week, .page-orient, .lae-formulas')) return;
   const ink='#322048', purple='#634486', sea='#006b60', aqua='#87cdbd', mint='#d9f1e9',
         dark='#214558', sand='#ffcf7b', orange='#a1481d', fog='#e9e5f2', white='#fff';
   const box=(x,y,w,h,fill,rx=0,stroke='none',sw=3)=>

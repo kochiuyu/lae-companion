@@ -1,0 +1,89 @@
+@media screen {
+  .orient-route {background:var(--soft);border-radius:.71rem;margin:0 0 1.15rem}
+  .orient-route > summary {
+    display:flex;gap:1.24rem;align-items:center;padding:.69rem 1rem;
+    list-style:none;cursor:pointer;color:var(--plum);font:550 .91rem/1.32 var(--sans);
+  }
+  .orient-route > summary::-webkit-details-marker {display:none}
+  .orient-route > summary::after {content:"";width:.56em;height:.56em;border:solid var(--violet);border-width:0 2px 2px 0;transform:translate(-33%,-14%) rotate(45deg)}
+  .orient-route[open] > summary::after {transform:translate(-33%,14%) rotate(225deg)}
+  .orient-route > summary b {white-space:nowrap}
+  .orient-dots {display:flex;gap:.25rem;flex:1}
+  .orient-dots i {flex:1;height:.32rem;border-radius:.3rem;background:#dcd5e8}
+  .orient-dots i.here {background:var(--iris)}
+  .orient-dots i.done {background:var(--teal)}
+  .orient-route .route-status {font-size:.86rem;color:var(--violet)}
+  .orient-tasks {
+    display:grid;grid-template-columns:1fr 1fr;gap:.3rem .84rem;
+    padding:.3rem .85rem;margin-inline:auto;
+  }
+  .orient-tasks a {
+    display:flex;align-items:center;gap:.62rem;min-height:2.52rem;
+    text-decoration:none;font:560 .94rem/1.35 var(--sans);color:var(--plum);
+    padding:.47rem .68rem;border-radius:.52rem;border:1px solid transparent;
+  }
+  .orient-tasks a[aria-current="page"] {background:white;border-color:var(--line)}
+  .orient-tasks a:hover {background:white;text-decoration:underline}
+  .orient-tasks span {display:grid;place-items:center;border-radius:50%;height:1.51rem;width:1.51rem;background:#e4ddef;color:var(--plum);font:720 .81rem var(--sans)}
+  .orient-tasks .done span {background:var(--teal);color:white}
+  .orient-local {display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;color:var(--mute);font-size:.885rem;padding:.55rem 1.22rem .85rem}
+  .orient-local span {margin-right:auto}
+  #quarto-document-content .study-prompt {
+    border:1px solid #d9d4e7;border-radius:1rem;margin:1.45rem 0;padding:1.34rem 1.47rem;
+    background:linear-gradient(155deg,#f8f6fd 10%,#f1f7f8 90%);
+  }
+  .study-prompt .orient-question {display:block;font:695 1.39rem/1.22 var(--sans);letter-spacing:-.033em;color:var(--plum);margin:.42rem 0 1.05rem;text-wrap:pretty}
+  .orient-switches {display:flex;flex-wrap:wrap;gap:.47rem}
+  .orient-switches button {
+    font:630 .92rem/1.32 var(--sans);padding:.59rem .89rem;min-height:2.62rem;
+    border-radius:.58rem;border:1px solid #bcb0d4;color:var(--violet);background:white;
+  }
+  .orient-switches button:hover {border-color:var(--violet)}
+  .orient-switches button[aria-pressed="true"] {color:white;background:var(--violet);border-color:var(--violet)}
+  .study-prompt .orient-result {display:block;font-size:1rem;line-height:1.47;color:#413854;margin-top:.95rem;min-height:2.94em;text-wrap:pretty}
+  .orient-result nav {display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:.2rem 1.1rem;margin-top:.75rem}
+  .orient-result nav a {font:635 .91rem/1.56 var(--sans);color:var(--teal);text-underline-offset:.2rem;padding:.25rem 0}
+  main .route-exit {display:flex;align-items:center;flex-wrap:wrap;gap:.62rem;border-top:1px solid var(--line);padding-top:1.6rem;margin:1.6rem 0 1.5rem}
+  .route-exit > a:first-child {display:flex;align-items:center;gap:.38rem;margin-right:auto;color:var(--violet);text-decoration:none;font:630 .93rem var(--sans)}
+  .route-exit > a:first-child:hover {text-decoration:underline}
+  main .route-exit button[aria-pressed=true] {background:var(--aqua);color:var(--teal);border-color:#75beb1}
+  #quarto-document-content #lessons ol {list-style:none;counter-reset:film;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;padding:0}
+  #quarto-document-content #lessons li {
+    position:relative;counter-increment:film;padding:1.12rem 1.14rem .93rem;
+    border-radius:.88rem;border:1px solid var(--line);margin:0;font:445 .971rem/1.5 var(--sans);
+    background:white;color:#51485e;text-wrap:pretty;
+  }
+  #quarto-document-content #lessons li::before {content:"Lesson "counter(film,decimal-leading-zero);display:block;color:var(--teal);margin:.19rem 0 .4rem;font:725 .72rem/1.4 var(--sans);letter-spacing:.11em;text-transform:uppercase}
+  #quarto-document-content #lessons li strong {font:690 1.03rem/1.28 var(--sans);color:var(--plum)}
+  #quarto-document-content #lessons li a {font-weight:605;white-space:nowrap}
+  #quarto-document-content #lessons li:has(input:checked) {background:#f0faf7;border-color:#abd9cc}
+  #quarto-document-content .watched {
+    display:flex;gap:.5rem;align-items:center;color:var(--teal);margin:.47rem 0 0;
+    font:615 .923rem/1.3 var(--sans);cursor:pointer;min-height:2.5rem;
+  }
+  .watched input {accent-color:var(--teal);width:1.11rem;height:1.11rem}
+  .film-progress {display:flex;align-items:center;gap:.65rem;justify-content:space-between;margin-bottom:.8rem;color:var(--teal)}
+  #quarto-document-content .kfig .kfig-grid {gap:.9rem}
+  #quarto-document-content .kfig .kfig-card {background:var(--soft);border-radius:.82rem;border:1px solid var(--line);padding:1.2rem 1.35rem}
+  #quarto-document-content .kfig .kfig-card:nth-child(even) {background:#f0faf8}
+  #quarto-document-content .kfig .kfig-card .num {font:730 1.66rem/1.2 var(--sans);color:var(--violet);letter-spacing:-.03em}
+  #quarto-document-content .kfig .kfig-card .label {font:455 .97rem/1.48 var(--sans);color:var(--ink)}
+  #quarto-document-content .kfig .kfig-card .src {font:470 .87rem/1.46 var(--sans);color:var(--mute)}
+  #quarto-document-content .kfig .kfig-card a {color:var(--teal)}
+}
+@media screen and (max-width:720px) {
+  main.content .route-exit {display:grid;grid-template-columns:auto 1fr;justify-items:start}
+  .route-exit .cta {grid-column:1/-1;width:100%}
+  main.content .route-exit button {justify-self:end;padding-inline:.65rem;font-size:.88rem}
+  #quarto-document-content #lessons ol {grid-template-columns:1fr}
+}
+@media screen and (max-width:570px) {
+  .orient-route > summary {gap:.68rem;padding:.7rem .8rem;font-size:.89rem}
+  .orient-dots {gap:.15rem}
+  .orient-route .route-status {font-size:.81rem}
+  .orient-tasks {grid-template-columns:1fr;padding-inline:.55rem}
+  #quarto-document-content .study-prompt {padding:1.03rem}
+  .study-prompt .orient-question {font-size:1.25rem}
+  .orient-switches button {flex:1 1 auto;padding:.6rem .68rem;font-size:.915rem}
+  .orient-local {padding-top:.87rem}
+}

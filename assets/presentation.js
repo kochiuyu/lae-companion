@@ -4092,6 +4092,22 @@
   });
   document.fonts?.addEventListener('loadingdone', () => { if (dialog.open) fit(); });
   const open = index => { if (!dialog.open) dialog.showModal(); show(index); };
+  // A worked example can open its own slide without reloading the notes.
+  // Keep the live controls, selected answers and reading position intact.
+  let readingOrigin = null;
+  page.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const anchor = event.target.closest('a.example-slide');
+    if (!anchor || anchor.origin !== location.origin || anchor.pathname !== location.pathname) return;
+    const params = new URL(anchor.href).searchParams;
+    const index = indexById.get(params.get('slide'));
+    if (index == null || dialog.open) return;
+    event.preventDefault();
+    readingOrigin = {anchor, hash: location.hash, y: window.scrollY,
+      top: anchor.getBoundingClientRect().top, width: document.documentElement.clientWidth};
+    setMode(!!projection && params.get('teach') === '1');
+    open(index);
+  });
   const screen = get('[data-fullscreen]');
   const screenMessage = get('.lae-screen-message');
   let pendingScreen = 0;
@@ -4126,12 +4142,22 @@
     setMode(false);
     projection?.reset();
     if (read && source.id) url.hash = source.id;
+    else if (readingOrigin) url.hash = readingOrigin.hash;
     history.replaceState(null, '', url);
     if (read) {
       if (!source.hasAttribute('tabindex')) source.tabIndex = -1;
       source.focus({preventScroll: true});
       source.scrollIntoView({block: 'start'});
+    } else if (readingOrigin) {
+      // Opening the dialog can temporarily remove the page scrollbar, which
+      // changes line breaks in the notes. Return to the same line on close.
+      const {anchor, y, top, width} = readingOrigin;
+      anchor.focus({preventScroll: true});
+      const destination = width === document.documentElement.clientWidth ? y :
+        window.scrollY + anchor.getBoundingClientRect().top - Math.min(top, window.innerHeight * .7);
+      window.scrollTo({top: destination, behavior: 'instant'});
     } else launch.focus({preventScroll: true});
+    readingOrigin = null;
   };
   get('.lae-slide-body').addEventListener('click', event => {
     if (event.target.closest('.wdiag') && !event.target.closest('a,button')) get('[data-zoom]').click();

@@ -2,7 +2,7 @@
    the linked lessons. A preset restores the case used by an exercise. */
 (() => {
   'use strict';
-  if (!document.body.matches('.page-week, .page-orient')) return;
+  if (!document.body.matches('.page-week, .page-orient, .lae-formulas')) return;
   const format = new Intl.NumberFormat('en-HK',{maximumFractionDigits:2});
   const n = x => format.format(Math.abs(x) < .000001 ? 0 : x);
   const money = x => (x < -.000001 ? '−' : '') + 'HK$' + n(Math.abs(x));
@@ -738,7 +738,7 @@
     return bars(node,model,el);
   }
 
-  window.laeExperiments = (name,state,el,fit,prompt,guide,notify) => {
+  window.laeExperiments = (name,state,el,fit,prompt,guide,notify,describeCase) => {
     const model=models[name];
     if (!model) return;
     const root=el('div','lae-experiment');
@@ -810,6 +810,9 @@
         result.toggleAttribute('data-loss',data.value.startsWith('−'));
         unit.textContent=data.label;
         marks(x,data,f,animate);
+        // Reading pages can explain each result below the controls. The
+        // projector just needs the two charts and the totals.
+        describeCase?.(fixed,caseName.textContent,data);
       };
     }
     function display() {
@@ -851,8 +854,8 @@
       }
       if (select) select.value=f;
       buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(choices[i][0]===x&&choices[i][1]===f)));
-      if (adjust) fit();
-      else if (root.isConnected && (root.offsetHeight >= root.closest('.lae-slide-space').clientHeight || root.scrollWidth>root.clientWidth+1 || caption.scrollWidth>caption.clientWidth+1)) fit();
+      const space=root.closest('.lae-slide-space');
+      if (adjust || (space && root.isConnected && (root.offsetHeight >= space.clientHeight || root.scrollWidth>root.clientWidth+1 || caption.scrollWidth>caption.clientWidth+1))) fit();
     }
     function refresh() {
       display();

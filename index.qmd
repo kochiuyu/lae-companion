@@ -1,111 +1,140 @@
 ---
 title: "Low Altitude Economics"
-subtitle: "A 12-week course on the economics of low-altitude services"
-as_of: "2026-12-27"
+title-block-style: none
+description: "Learn how low-altitude services work through interactive economics examples, notes and classroom slides. A 12-week course by Chiu Yu Ko."
+as_of: "2026-12-28"
 toc: false
-page-layout: article
+page-layout: full
 format:
   html:
     body-classes: "page-home"
 ---
 
-Who benefits from a flight, who pays for it and when can the service cover its costs?
+```{=html}
+<header class="harbour">
+  <div class="course-width">
+    <div class="skyline">
+      <img src="assets/harbour.svg" width="960" height="540" fetchpriority="high" alt="A drone carries a medical sample across Hong Kong harbour to a landing pad. A van takes it the rest of the way.">
+    </div>
+    <div class="intro">
+      <div class="eyebrow"><span class="fine-line"></span> Hong Kong &nbsp;·&nbsp; 12-week course</div>
+      <h1 id="title-block-header">Low Altitude<br><span>Economics</span></h1>
+      <p>Who benefits from a flight, who pays for it, and when can the service cover its costs?</p>
+      <div class="course-links">
+        <a class="cta solid" id="begin-orient" href="howto.html">Start Orient <span aria-hidden="true">→</span></a>
+        <a class="cta subtle" href="#find-your-week">Find your week <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="intro-tip">Complete all eight <a href="#orient">Orient pages</a> before Week 1.</div>
+    </div>
+  </div>
+</header>
 
-::: {.start-here}
-**Before Week 1**, complete all eight Orient pages, including the ten short videos.
+<div class="course-width home-body">
+  <section class="race" id="delivery" aria-labelledby="race-title">
+    <div class="race-case">
+      <div class="eyebrow"><span class="pulse"></span>Try an example</div>
+      <h2 id="race-title">Which arrives first?</h2>
+      <p>A sample travels from clinic to lab. The drone takes 8 minutes in the air, but someone still has to collect it and drive it to the lab.</p>
+      <a href="howto.html#explore-clinic" class="study-text-link">Explore the full trip <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="race-board">
+      <div class="tracks" role="img" aria-label="Road courier, 25 minutes. Drone service, 5 minutes for collection plus 8 in the air and 15 in the van. Total, 28 minutes.">
+        <div class="route">
+          <strong>Courier</strong>
+          <div class="track road"><span>25 min by road</span></div>
+          <b>25 min</b>
+        </div>
+        <div class="route">
+          <strong>Drone</strong>
+          <div class="track air"><span>5</span><span>8</span><span>15</span></div>
+          <b id="air-time">28 min</b>
+        </div>
+        <div class="race-key"><span>Collection</span><span>Flight</span><span>Van</span></div>
+      </div>
+      <div class="race-control" hidden>
+        <label for="handover">Van journey</label>
+        <input id="handover" type="range" min="4" max="22" step="1" value="15" aria-describedby="race-answer">
+        <output for="handover">15 min</output>
+      </div>
+      <div class="race-foot">
+        <strong id="race-answer" role="status">The courier wins by 3 minutes.</strong>
+        <button class="race-action" type="button" hidden><span aria-hidden="true">▶</span> Race both</button>
+      </div>
+    </div>
+  </section>
 
-::: {.home-actions}
-[Start Orient](howto.qmd){.start-cta}
-[Find your week](#find-your-week)
-[Self-check](quizzes.qmd)
-:::
-:::
+  <section id="find-your-week" class="course-block" tabindex="-1" aria-labelledby="week-title">
+    <div class="home-title"><div class="eyebrow">Teach</div><h2 id="week-title">Find your week</h2></div>
+    <div class="week-browser">
+      <nav class="week-list" aria-label="Choose a week">
+        <a href="week-01.html"><span>01</span>Introduction</a>
+        <a href="week-02.html"><span>02</span>Markets</a>
+        <a href="week-03.html"><span>03</span>Costs</a>
+        <a href="week-04.html"><span>04</span>Demand</a>
+        <a href="week-05.html"><span>05</span>Infrastructure</a>
+        <a href="week-06.html"><span>06</span>Partnerships</a>
+        <a href="week-07.html"><span>07</span>Policy</a>
+        <a href="week-08.html"><span>08</span>Airspace</a>
+        <a href="week-09.html"><span>09</span>Market sizing</a>
+        <a href="week-10.html"><span>10</span>Sustainability</a>
+        <a href="week-11.html"><span>11</span>Capstone</a>
+        <a href="week-12.html"><span>12</span>Frontiers</a>
+      </nav>
+    </div>
+  </section>
 
-::: {.hub-grid}
-::: {.hub-card}
-<h2 class="hub-card-title">Orient</h2>
+  <section id="review" class="course-block" aria-labelledby="study-title">
+    <div class="home-title"><div class="eyebrow">Review</div><h2 id="study-title">Study by topic</h2></div>
+    <nav class="review-links" aria-label="Review the course">
+      <a href="formulas.html" data-icon="formulas"><strong>Formulas</strong><span>Try the calculation</span></a>
+      <a href="tables.html" data-icon="tables"><strong>Tables</strong><span>Compare the inputs</span></a>
+      <a href="figures.html" data-icon="figures"><strong>Figures</strong><span>Explore the diagrams</span></a>
+      <a href="readings.html" data-icon="readings"><strong>Readings</strong><span>Find the sources</span></a>
+      <a href="quizzes.html" data-icon="quizzes"><strong>Self-check</strong><span>Practise privately</span></a>
+    </nav>
+  </section>
 
-![](assets/orient-illustrations/home-orient.svg){.orient-illust fig-alt=""}
-Week map, primers, how the business works, FAQ, key numbers, short videos, and how to use this site.
+  <section id="orient" class="course-block orientation" aria-labelledby="route-title">
+    <div class="start-copy">
+      <div class="eyebrow">Orient</div>
+      <h2 id="route-title">Before Week 1</h2>
+      <p>Read the seven introductions in order. Then watch all ten short videos on page eight.</p>
+      <a class="study-text-link" href="howto.html">Start the route <span aria-hidden="true">→</span></a>
+    </div>
+    <ol class="first-pages">
+      <li><a href="howto.html">How to use this site</a></li>
+      <li><a href="primer.html">What is LAE?</a></li>
+      <li><a href="overview.html">Course overview</a></li>
+      <li><a href="business-overview.html">How does LAE work?</a></li>
+      <li><a href="regulators.html">Who decides what?</a></li>
+      <li><a href="faq.html">Common questions</a></li>
+      <li><a href="key-figures.html">Key numbers</a></li>
+      <li><a href="videos.html">LAE 101 videos</a></li>
+    </ol>
+  </section>
 
-- [How to use this site](howto.qmd)
-- [What is LAE?](primer.qmd)
-- [Course overview](overview.qmd)
-- [How does LAE work?](business-overview.qmd)
-- [Who decides what?](regulators.qmd)
-- [Common questions](faq.qmd)
-- [Key numbers](key-figures.qmd)
-- [LAE 101 videos](videos.qmd)
-:::
-
-::: {#find-your-week .hub-card tabindex="-1"}
-<h2 class="hub-card-title">Teach</h2>
-
-![](assets/orient-illustrations/home-teach.svg){.orient-illust fig-alt=""}
-Weekly lecture material — notes, readings, and a Present lesson slide view. Each week ends with a short Self-check.
-
-- [Week 1: Intro](week-01.qmd)
-- [Week 2: Markets](week-02.qmd)
-- [Week 3: Costs](week-03.qmd)
-- [Week 4: Demand](week-04.qmd)
-- [Week 5: Infrastructure](week-05.qmd)
-- [Week 6: Partnerships](week-06.qmd)
-- [Week 7: Policy](week-07.qmd)
-- [Week 8: Airspace](week-08.qmd)
-- [Week 9: Sizing](week-09.qmd)
-- [Week 10: Sustainability](week-10.qmd)
-- [Week 11: Capstone](week-11.qmd)
-- [Week 12: Frontiers](week-12.qmd)
-:::
-
-::: {.hub-card}
-<h2 class="hub-card-title">Review</h2>
-
-![](assets/orient-illustrations/home-review.svg){.orient-illust fig-alt=""}
-Formulas, tables, figures, readings, and Self-check quizzes collected from the week notes.
-
-- [Formulas](formulas.qmd)
-- [Tables](tables.qmd)
-- [Figures](figures.qmd)
-- [Readings](readings.qmd)
-- [Self-check](quizzes.qmd)
-:::
-
-::: {.hub-card}
-<h2 class="hub-card-title">Official facts</h2>
-
-![](assets/orient-illustrations/home-official.svg){.orient-illust fig-alt=""}
-Terms, checked status, and who is in the market (firms and sectors).
-
-- [Glossary](glossary.qmd)
-- [Official status](tracker.qmd)
-- [Companies & sectors](landscape.qmd)
-:::
-
-::: {.hub-card}
-<h2 class="hub-card-title">Updates</h2>
-
-![](assets/orient-illustrations/home-updates.svg){.orient-illust fig-alt=""}
-Dated government and business news, trial and operating use cases, and the timeline.
-
-- [Government news](news.qmd)
-- [Business news](industry.qmd)
-- [Use cases](usecases.qmd)
-- [Timeline](dates.qmd)
-:::
-:::
-
-::: {.related-tool}
-<p class="related-tool-eyebrow">Related tool</p>
-::: {.hub-card .hub-card-external}
-<h2 class="hub-card-title">Harbour Dispatch</h2>
-
-![](assets/orient-illustrations/home-harbour-dispatch.svg){.orient-illust fig-alt=""}
-Play a Science Park dispatch shift, price a two-seat airport air taxi flight, or decide when to run a Victoria Harbour light show.
-
-- [Science Park drone dispatch](https://kochiuyu.github.io/harbour-dispatch/dist/){target="_blank" rel="noopener"}
-- [Airport air taxi market](https://kochiuyu.github.io/harbour-dispatch/dist/simulations/harbour-air-taxi/){target="_blank" rel="noopener"}
-- [Victoria Harbour drone light show](https://kochiuyu.github.io/harbour-dispatch/dist/simulations/harbour-light-show/){target="_blank" rel="noopener"}
-- [Browse teaching simulations](https://kochiuyu.github.io/harbour-dispatch/){target="_blank" rel="noopener"}
-:::
-:::
+  <div class="other-rooms" id="other-resources">
+    <section>
+      <h2>Official facts</h2>
+      <a href="glossary.html">Glossary</a>
+      <a href="tracker.html">Official status</a>
+      <a href="landscape.html">Companies &amp; sectors</a>
+    </section>
+    <section>
+      <h2>Updates</h2>
+      <a href="news.html">Government news</a>
+      <a href="industry.html">Business news</a>
+      <a href="usecases.html">Use cases</a>
+      <a href="dates.html">Timeline</a>
+    </section>
+    <section class="related">
+      <h2>Harbour Dispatch</h2>
+      <p>Apply your decisions in a teaching simulation.</p>
+      <a href="https://kochiuyu.github.io/harbour-dispatch/dist/" target="_blank" rel="noopener">Science Park drone dispatch <span aria-hidden="true">↗</span></a>
+      <a href="https://kochiuyu.github.io/harbour-dispatch/dist/simulations/harbour-air-taxi/" target="_blank" rel="noopener">Airport air taxi market <span aria-hidden="true">↗</span></a>
+      <a href="https://kochiuyu.github.io/harbour-dispatch/dist/simulations/harbour-light-show/" target="_blank" rel="noopener">Victoria Harbour drone light show <span aria-hidden="true">↗</span></a>
+      <a href="https://kochiuyu.github.io/harbour-dispatch/" target="_blank" rel="noopener">Browse teaching simulations <span aria-hidden="true">↗</span></a>
+    </section>
+  </div>
+</div>
+```

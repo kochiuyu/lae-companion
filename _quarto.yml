@@ -1,6 +1,8 @@
 project:
   type: website
-  post-render: _search-index.py
+  post-render:
+    - _search-index.py
+    - _study.py
   resources:
     - slides/
     - assets/
