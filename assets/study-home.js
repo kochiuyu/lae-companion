@@ -106,17 +106,72 @@
     if (!list?.length) return;
     const namesByKind={lab:'Live example',work:'Worked question',scene:'Walkthrough'};
     const plural={lab:'Live examples',work:'Worked questions',scene:'Walkthroughs'};
-    const normalize=value=>value.normalize('NFKD').toLowerCase()
-      .replace(/\p{M}/gu,'').replace(/break[-\s]+even/g,'breakeven')
-      .replace(/(utili|optimi|generali|decentrali|annuali)s/g,'$1z')
-      .replace(/[^a-z0-9]+/g,' ').trim();
+    const {normal,searchIndex,courseSearch}=window.laeStudy;
+    // Short prompts leave out the subject. Keep these labels tied to the
+    // actual example, so a search never tags a whole week indiscriminately.
+    const subjects={
+      'explore-clinic':'Orient drone delivery medical sample handover last mile van courier',
+      'explore-mission':'airport passenger air taxi door to door service',
+      'explore-access':'market structure competition entry site control',
+      'explore-seat':'revenue management seat allocation discount',
+      'explore-funnel':'potential demand market sizing',
+      'explore-pad':'vertiport charging capacity turnaround',
+      'explore-partners':'drone inspection contract platform integrator',
+      'explore-trial':'regulatory testing pilot programme',
+      'explore-corridor':'airspace coordination capacity',
+      'explore-market':'demand funnel capacity',
+      'explore-neighbours':'noise privacy environment access externalities',
+      'explore-pitch':'presentation team project',
+      'explore-pairs':'network connections routes',
+      'try-wait':'value of time generalized cost',
+      'try-ticket':'ticket price partner payments operating margin profit',
+      'try-seats':'empty seat occupancy',
+      'try-market':'competition market concentration HHI',
+      'try-rent':'rooftop fixed cost utilization',
+      'try-cask':'aircraft utilization operating cost',
+      'try-load':'breakeven volume load factor',
+      'try-weather':'weather risk availability payment',
+      'try-price':'price pricing revenue demand curve',
+      'try-bottleneck':'capacity constraint demand supply',
+      'try-taxi':'air taxi value of time generalized cost',
+      'try-discount':'price elasticity of demand',
+      'try-accept':'public acceptance willingness to fly',
+      'try-shock':'disruption cancellation risk',
+      'try-site':'vertiport infrastructure breakeven',
+      'try-downtime':'return on investment reliability',
+      'try-peak':'peak pricing congestion',
+      'try-topology':'network design vertiport location',
+      'try-contract':'availability payment performance deductions',
+      'try-stage':'decision tree value of information',
+      'try-lead':'early market access readiness',
+      'try-trial':'regulatory testing redesign',
+      'try-delay':'congestion external cost',
+      'try-bid':'slot allocation auction',
+      'try-coordination':'shared coordination fixed cost',
+      'try-discountRate':'NPV cash flow timeline',
+      'try-demand':'capacity utilization demand funnel',
+      'try-monte':'Monte Carlo simulation probability downside risk',
+      'try-quiet':'noise pollution payback',
+      'try-carbon':'carbon emissions grid electricity energy charging',
+      'try-priority':'opportunity cost public service displacement',
+      'try-capstone':'capacity breakeven weather',
+      'try-connections':'network route pairs',
+      'try-lease':'leasing risk default',
+      'try-exam':'noise externality breakeven',
+      'practise-limit-pricing':'competition market entry',
+      'practise-worked-illustration-capacity-vs-price-war-visual-1':'price competition',
+      'practise-a-simple-daily-economic-cost-approximation':'CAPEX OPEX aircraft residual value',
+      'practise-daily-infrastructure-cost-economic-sketch':'CAPEX vertiport residual value',
+      'practise-worked-illustration-funding-the-ramp-up-visual-1':'CAPEX OPEX infrastructure funding',
+      'practise-funding-a-public-service-commitment':'opportunity cost displacement'
+    };
     const examples=list.map(([lesson,kind,id,title,text])=>{
       const n=Number(lesson.slice(-2));
       const label=n?'Week '+n:'Orient', topic=n?topics[n-1]:'Clinic delivery';
       const model=kind==='lab'?names[id.slice(4)]||'':'';
       return {label,topic,title,kind,href:lesson+'.html#'+id,
-        headline:normalize(model+' '+title),
-        terms:normalize([title,model,topic,text,namesByKind[kind]].join(' '))};
+        headline:normal(model+' '+title),
+        terms:searchIndex([title,model,topic,text,namesByKind[kind],subjects[id]].join(' '))};
     });
     const review=main.querySelector('#review'), tools=el('div','home-examples study-ui');
     tools.setAttribute('role','search');
@@ -142,7 +197,8 @@
     results.id='matching-examples';
     for (const control of [entry,filter,more]) control.setAttribute('aria-controls',results.id);
     const footer=el('div','found-info');
-    footer.append(intro,count,reset);
+    const broader=courseSearch(entry);
+    footer.append(intro,count,reset,broader);
     form.append(label,filter);
     tools.append(form,footer,results,more);
     review.querySelector('.review-links').before(tools);
@@ -171,16 +227,21 @@
       if (move) results.children[first]?.focus();
     }
     function search() {
-      const query=normalize(entry.value);
+      const query=normal(entry.value);
       const active=!!(entry.value.trim()||filter.value);
       const week=query.match(/\b(?:week|wk|w)\s*0*(\d+)\b/);
       const terms=query.replace(/\b(?:week|wk|w)\s*0*(\d+)\b/,'').split(/\s+/).filter(Boolean);
       matches=active&&!!(query||filter.value)?examples.filter(item=>
         (!filter.value||item.kind===filter.value)&&(!week||item.label==='Week '+week[1])&&
         terms.every(t=>item.terms.includes(t))):[];
-      const score=item=>terms.reduce((sum,t)=>sum+(item.headline.includes(t)?1:0),0);
+      const score=item=>terms.reduce((sum,t)=>sum+(item.headline.includes(t)?2:0),0)+
+        (terms.length&&item.kind==='lab'?1:0);
       matches.sort((a,b)=>score(b)-score(a));
-      count.textContent=!active?'':matches.length?(matches.length+' '+(matches.length===1?'match':'matches')):'No matches. Try a shorter term or all types.';
+      const elsewhere=!!terms.length&&typeof window.quartoOpenSearch==='function';
+      broader.hidden=!elsewhere;
+      count.textContent=!active?'':matches.length?(matches.length+' '+(matches.length===1?'match':'matches')):
+        filter.value?'No matches of this type. Try all types.':elsewhere?'No matching examples.':'No matches. Try another term.';
+      count.classList.toggle('no-matches',active&&!matches.length);
       intro.hidden=active;reset.hidden=!active;
       results.replaceChildren();paint();
     }

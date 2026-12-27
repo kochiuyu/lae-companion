@@ -15,8 +15,7 @@
   const numberText=n=>n+' '+noun+(n===1?'':'s');
   const all=(scope,selector)=>Array.from(scope.querySelectorAll(selector));
   const filtered=(node,hide)=>node?.classList.toggle('study-filtered',hide);
-  const normal=value=>value.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase()
-    .replace(/([a-z])[-‐‑–]([a-z])/g,'$1 $2').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  const {normal,searchIndex,courseSearch}=window.laeStudy;
   const heading=element=>label(element.querySelector('h2,h3,legend'));
   const weekNumber=section=>Number(section.id.slice(-2));
   const kindName=id=>id.endsWith('-main')?'main':'supplementary';
@@ -148,7 +147,7 @@
 
   function entries(section) {
     const items=[], groups=[], details=section.querySelector('details.fig-week-details');
-    const item=(nodes,words,kind='')=>items.push({nodes,words:normal(words),kind,visible:true});
+    const item=(nodes,words,kind='')=>items.push({nodes,words:searchIndex(words),kind,visible:true});
     if (page==='formulas'||page==='tables') {
       for (const block of all(section,':scope > section.level3')) {
         const words=label(block);
@@ -254,7 +253,8 @@
     if (page==='readings') toolbar.append(category);
     count.setAttribute('role','status');count.setAttribute('aria-atomic','true');
     result.append(count,clear);clear.hidden=true;
-    matches.append(el('strong','','No matches here'),el('div','','Try a shorter phrase or choose another week.'),again);
+    const broader=courseSearch(search);
+    matches.append(el('strong','','No matches here'),el('div','','Try a shorter phrase or choose another week.'),again,broader);
     const title=main.querySelector('#title-block-header');
     title.querySelector('p.subtitle')?.classList.add('print-reference');
     title.append(el('p','subtitle study-ui',guide));
@@ -263,7 +263,7 @@
       if (n?.matches('p,ul')) n.classList.add('print-reference');
     }
     rows[0].section.before(nav,toolbar,result,matches);
-    return {weeks,category,search,tabs,count,result,matches,clear,again};
+    return {weeks,category,search,tabs,count,result,matches,clear,again,broader};
   }
 
   // A single reader uses the original, zoomable diagrams. The list remains
@@ -417,7 +417,7 @@
   ready(()=>{
     const rows=all(main,':scope > section.level2[id^="week-"]').map(entries);
     if (!rows.length||rows.some(row=>!row.items.length)) return;
-    const {weeks,category,search,tabs,count,result,matches,clear,again}=tools(rows);
+    const {weeks,category,search,tabs,count,result,matches,clear,again,broader}=tools(rows);
     for (const row of rows) weekTools(row);
     const gallery=page==='figures'?figureReader(rows,result,count):null;
     if (gallery) {
@@ -489,6 +489,7 @@
       count.textContent=(active?found+' of '+numberText(total):numberText(total))+
         (weeks.value?' · Week '+weeks.value:sections?' across '+sections+(sections===1?' week':' weeks'):'');
       matches.hidden=!!found;
+      broader.hidden=!terms.length||typeof window.quartoOpenSearch!=='function';
       clear.hidden=!active;
       gallery?.update();
       main.dispatchEvent(new Event('study:filtered'));

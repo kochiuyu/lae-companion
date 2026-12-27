@@ -263,7 +263,13 @@
     border-radius:1em;font-size:.854rem;font-weight:620;min-height:2.1rem;
   }
   .example-prompts button:hover {background:#e9e1f7;border-color:#c2b5d6}
-  .found-info .found-number {flex:1}
+  .found-info .found-number {flex:1 0 auto}
+  .found-info .found-number.no-matches {flex-shrink:1}
+  .found-info .search-course {margin-left:.25rem}
+  @media(max-width:31rem) {
+    .found-info .found-number.no-matches {flex-basis:100%}
+    .found-info .found-number:empty {flex-basis:0}
+  }
   .topic-results {border-block:1px solid var(--line);margin-bottom:.42rem}
   .page-home main a.topic-result {
     display:grid;grid-template-columns:minmax(10rem,.92fr) minmax(0,3fr) minmax(0,1.5fr) auto;

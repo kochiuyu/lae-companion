@@ -126,8 +126,67 @@
       }));
     });
   }
+  // The same topic can appear as a formula, an acronym or a question.
+  // Keep the original words in the page and normalise only the search index.
+  const normal=value=>value.normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'')
+    .replace(/[^\p{L}\p{N}]+/gu,' ').trim()
+    .replace(/\bbreak even\b/g,'breakeven')
+    .replace(/\bkilomet(?:er|re)s?\b/g,'km')
+    .replace(/\b(utili|optimi|generali|decentrali|annuali)s/g,'$1z')
+    .replace(/\btravell?er/g,'traveler')
+    .replace(/\btaxis\b/g,'taxi')
+    .replace(/\b(drone|slot|flight|seat|fee|price|passenger|emission|fare|route|ticket|market|cost|lease|profit|airport|vertiport|mission|charge|trip|site|operator)s\b/g,'$1');
+  const concepts=[
+    [/\b(?:cask|cost per available seat km)\b/,'CASK cost per available seat kilometre'],
+    [/\b(?:npv|net present value)\b/,'NPV net present value discounting'],
+    [/\b(?:vot|value of time)\b/,'VOT value of time'],
+    [/\b(?:hhi|herfindahl|market concentration)\b/,'HHI Herfindahl Hirschman index market concentration competition'],
+    [/\b(?:co2e?|carbon|emission)\b/,'carbon emissions CO2 CO2e'],
+    [/\b(?:charging|electricity|kwh)\b/,'energy'],
+    [/\b(?:capex|capital expenditure)\b/,'CAPEX capital expenditure'],
+    [/\b(?:opex|operating expenditure)\b/,'OPEX operating expenditure'],
+    [/\b(?:utm|uas traffic management|unmanned traffic management)\b/,'UTM UAS unmanned aircraft traffic management'],
+    [/\b(?:air taxi|airtaxi)\b/,'air taxi airtaxi']
+  ];
+  function searchIndex(text) {
+    const words=normal(text);
+    return [words,...concepts.filter(([pattern])=>pattern.test(words))
+      .map(([,aliases])=>normal(aliases))].join(' ');
+  }
+  // Pass the reader's own words to the existing site search, without
+  // creating a URL, storing the term or loading a second search index.
+  function courseSearch(input) {
+    const button=el('button','study-small search-course','Search all pages');
+    button.setAttribute('aria-haspopup','dialog');
+    button.addEventListener('click',()=>{
+      const value=input.value.trim();
+      if (!value||typeof window.quartoOpenSearch!=='function') return;
+      window.quartoOpenSearch();
+      requestAnimationFrame(()=>{
+        const field=document.querySelector('.aa-Form .aa-Input');
+        if (!field) return;
+        const overlay=field.closest('.aa-DetachedOverlay');
+        if (overlay) {
+          const panel=field.closest('.aa-DetachedContainer');
+          panel?.setAttribute('role','dialog');
+          panel?.setAttribute('aria-label','Search all pages');
+          const closed=new MutationObserver(()=>{
+            if (overlay.isConnected) return;
+            closed.disconnect();
+            if (document.activeElement===document.body&&button.isConnected)
+              button.focus({preventScroll:true});
+          });
+          closed.observe(overlay.parentElement,{childList:true});
+        }
+        field.value=value;
+        field.dispatchEvent(new Event('input',{bubbles:true}));
+        field.focus();
+      });
+    });
+    return button;
+  }
   window.laeStudy={el,link,main,icon,page,group,route,titles,topics,week,label,ready,data,
-    currentId,jump,choose,checklist,store,saveKey,returnToSearch};
+    currentId,jump,choose,checklist,store,saveKey,returnToSearch,normal,searchIndex,courseSearch};
   window.laeStudy.modelNames={
     wait:'Waiting time',ticket:'Ticket margin',seats:'Load factor',market:'Market shares',rent:'Rent per flight',
     cask:'Cost per seat-km',load:'Breakeven',weather:'Grounded days',price:'Fare & revenue',bottleneck:'Capacity',

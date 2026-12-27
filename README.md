@@ -21,7 +21,7 @@ Built with [Quarto](https://quarto.org/) (`quarto preview` to preview, `quarto r
 ## Study on the website
 
 - [Try a delivery](https://kochiuyu.github.io/lae-companion/#delivery) and change the van journey. The two routes tie when the van takes 12 minutes. Use the week chooser to open a lesson, a specific model, its slides or its self-check.
-- [Find a worked example](https://kochiuyu.github.io/lae-companion/?topic=CASK#examples) by keyword, week or type. A result takes the reader straight to a live model, question or illustrated walkthrough in the lesson.
+- [Find a worked example](https://kochiuyu.github.io/lae-companion/?topic=CASK#examples) by keyword, week or type. Try “CASK”, “competition” or “carbon”. A result opens the model, question or walkthrough in the lesson. **Search all pages** carries the same words into the course search.
 - Complete the eight Orient pages in order. The last page has ten video checkboxes. Only explicit ticks are stored in this browser. A student can clear those ticks and immediately undo the change.
 - Each weekly reading opens with a guided diagram. Follow **Try in the notes** for the interactive models, or open the practice questions and reveal one calculation at a time. **Open slide** keeps the lesson in memory. Close the slide to return to the same example, or choose **Read** to go to its source.
 - The five Review pages share a week filter. Examples include [Week 4 formulas](https://kochiuyu.github.io/lae-companion/formulas.html?week=4), [Week 3 figures](https://kochiuyu.github.io/lae-companion/figures.html?week=3) and [main readings](https://kochiuyu.github.io/lae-companion/readings.html?list=main). Search terms typed into a filter stay on the page. Self-check answers are kept only while the page is open.
@@ -31,6 +31,8 @@ Built with [Quarto](https://quarto.org/) (`quarto preview` to preview, `quarto r
 After the search index is generated, `_study.py` adds the reading tools to Home, Orient, Teach and Review. It reads the existing lesson cues, generates the matching reference links and adds a content hash to each script and stylesheet it manages. Run a full render after changing a cue, formula link or review item. Keep the original HTML and slide IDs as the fallback for direct links and printing.
 
 The files in `assets/study-*` share the slide models in `assets/experiments.js` and `assets/scenes.js`. To add a model, give its cue a unique `lab` within the week and add a short link label to `modelNames` in `assets/study.js`. In the reading the address is `#try-<lab>`. For a worked cue the corresponding address is `#practise-<slide-id>`.
+
+When a prompt leaves its subject implicit, add the relevant search terms to `subjects` in `assets/study-home.js` under its example ID. General abbreviations and alternate spellings belong in `assets/study.js`. After a Quarto upgrade, check that **Search all pages** opens the search panel with the student's words and that Escape returns focus.
 
 Equations use KaTeX from `_vendor/katex-0.19.3` with its MIT licence. This is the same renderer as the offline classroom edition. The build unpacks the WOFF2 fonts from its CSS and serves them locally on demand. To update it, use the matching licensed JS, CSS with the WOFF2 data included and licence, change `MATH` in `_study.py`, then check the lessons, reference pages and projected equations together.
 
