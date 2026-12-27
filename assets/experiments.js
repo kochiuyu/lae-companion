@@ -376,15 +376,26 @@
       cases:[[100,100,'100 slots'],[80,100,'80 slots'],[79,100,'79 slots'],[100,75,'75 buyers']],
       bars:['Requests','Slots','Sold'],bound:120,scale:count,
       calc:(x,f)=>{
-        const sales=Math.min(x,f);
-        const detail=x===f ? (x===100?'All 100 slots sell. Losing 20 would take profit to zero.':'Both demand and capacity must rise by five to break even.') :
-          x>f ? (f<80?'Only 75 buyers. Five more would cover the fixed bill. Adding slots cannot help.':'All requests are served. More slots alone bring no extra fares.') :
-          f<80 ? 'The site limits sales. Even serving all 75 requests would leave a loss.' :
-          x===80 ? 'The 80 flights cover fixed costs exactly. Any further lost flight costs HK$500.' :
-          x>80 ? n(x-80)+(x===81?' flight above':' flights above')+' break-even. Each adds HK$500.' :
-            n(80-x)+(x===79?' more slot':' more slots')+' needed for break-even. More requests alone cannot help.';
-        return profile(money(sales*500-40000),'daily operating profit',detail,
-          [f,x,sales],n(sales)+' × 500 − 40,000');
+        const sales=Math.min(x,f), margin=600-100, fixed=40000;
+        const target=Math.ceil(fixed/margin);
+        const buyers=Math.max(0,target-f), slots=Math.max(0,target-x);
+        const extraSlots=n(slots)+(slots===1?' more slot':' more slots');
+        let detail;
+        if (buyers && slots) {
+          detail='To sell '+n(target)+' flights and break even, find '+n(buyers)+' more buyers and secure '+extraSlots+'.';
+        } else if (buyers) {
+          detail='There are enough slots. Find '+n(buyers)+' more buyers to reach the '+n(target)+' flights needed to break even.';
+        } else if (slots) {
+          detail='There are enough buyers. Secure '+extraSlots+' to reach '+n(target)+' flights and break even.';
+        } else if (sales===target) {
+          detail='These '+n(target)+' flights just cover costs. Losing one flight would mean a '+money(margin)+' loss.';
+        } else {
+          const buffer=sales-target;
+          detail=n(buffer)+(buffer===1?' flight':' flights')+' above break-even. '+
+            (x>f?'All requests are served. More slots alone bring no extra fares.':'Losing one sale cuts profit by '+money(margin)+'.');
+        }
+        return profile(money(sales*margin-fixed),'daily operating profit',detail,
+          [f,x,sales],n(sales)+' × '+n(margin)+' − '+n(fixed));
       }
     },
     connections: {
