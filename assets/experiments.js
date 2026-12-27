@@ -12,36 +12,57 @@
   const min = x => n(x) + ' min';
   const pairs = x => x*(x-1)/2;
   const count = x => n(x);
-  const profile = (value, label, detail, values) => ({value,label,detail,values});
+  // The visible calculation uses the same inputs as the graph. Keep each
+  // expression short enough to read aloud, with the units in the caption.
+  const bracket = x => x < 0 ? '(−' + n(-x) + ')' : n(x);
+  const minutes = x => n(x)+(x===1?' minute':' minutes');
+  const receipts = new Intl.NumberFormat('en-HK',{maximumFractionDigits:3});
+  const revenue = x => 'HK$'+receipts.format(x)+'m';
+  const profile = (value, label, detail, values, work) => ({value,label,detail,values,work});
   const models = {
     discountRate: {
-      given:'Invest HK$50m today. Net receipts are HK$10m, HK$40m and HK$50m in years 1, 2 and 3.',
-      control:'Discount rate',range:[0,40,1],unit:pct,cases:[10,0,25,40],
-      bars:['Year 1 PV','Year 2 PV','Year 3 PV'],bound:50,scale:millions,
-      calc:x=>{
-        const values=[10,40,50].map((v,i)=>v/(1+x/100)**(i+1));
+      given:'Pay HK$50m now. Receive HK$10m, HK$40m and HK$50m at the ends of years 1, 2 and 3, or shift all three one year later.',
+      control:'Discount rate',range:[0,40,1],unit:pct,
+      choice:[0,1],choiceLabel:'Timing of receipts',setting:'Rate and timing',
+      optionText:f=>f?'1 year late':'On time',
+      caseText:(x,f)=>pct(x)+(f?' · 1 year late':' · on time'),
+      cases:[[10,0,'10% · on time'],[10,1,'10% · late'],[0,0,'0%'],[40,0,'40%']],
+      bars:['First receipt PV','Second receipt PV','Third receipt PV'],bound:50,scale:millions,
+      calc:(x,f)=>{
+        const values=[10,40,50].map((v,i)=>v/(1+x/100)**(i+1+f));
         const pv=values.reduce((a,b)=>a+b,0);
-        return profile(millions(pv-50),'net present value',millions(pv)+' present value of receipts less the initial HK$50m.',values);
+        const effect=x===0?'At 0% the extra wait makes no difference.':
+          'A year of delay costs '+millions(pv*x/100/(f?1:1+x/100))+' in present value.';
+        return profile(millions(pv-50),'net present value',
+          (pv>=50?'Receipts cover the outlay. ':'Receipts fall short. ')+effect,
+          values,millions(pv)+' − HK$50m');
       }
     },
     lease: {
-      given:'Monthly lease HK$300k. Operator revenue HK$250k. Owner incurs HK$150k. Vary the amount actually paid.',
-      control:'Payment this month',range:[0,300,10],unit:k,cases:[300,250,150],
+      given:'The operator collects HK$250k and owes HK$300k rent this month. The owner has HK$150k of costs. Track cash only.',
+      control:'Payment this month',range:[0,300,10],unit:k,cases:[300,250,150,0],
       bars:['Operator balance','Owner balance'],bound:250,signed:true,scale:k,
       calc:x=>profile(k(300-x),'unpaid rent',
-        'A missed payment leaves an obligation. How much could the owner recover?',[250-x,x-150])
+        'Together they retain HK$100k. '+
+        (x<150 ? 'The owner cannot pay all the bills from rent collected.' :
+        x===150 ? 'The owner just covers costs. The operator still owes half the rent.' :
+        x<250 ? 'The operator holds cash but still owes rent.' :
+        x===250 ? 'The operator pays all receipts to the owner and still owes HK$50k.' :
+        'The operator needs '+k(x-250)+' from other funds.'),
+        [250-x,x-150], 'HK$300k − '+k(x))
     },
     coordination: {
-      given:'Daily coordination costs HK$30 per flight, or HK$12,000 for the digital system plus HK$3 per flight.',
-      control:'Operations per day',range:[100,2000,25],unit:count,cases:[1000,425,450],
+      given:'Coordinating a flight costs HK$30. A shared system costs HK$12,000 a day plus HK$3 per flight.',
+      control:'Operations per day',range:[100,2000,1],unit:count,cases:[1000,444,445],
       bars:['Current process','Digital system'],bound:60000,scale:money,
-      calc:x=>profile(money(27*x-12000),'daily saving with digital',
-        'Over 30 days the difference is '+money(30*(27*x-12000))+'. Assume the same service quality.',[30*x,12000+3*x])
+      calc:x=>profile(money(27*x-12000),'daily saving with the system',
+        'Each flight saves HK$27 before the fixed bill. Over 30 days, the '+(27*x<12000?'extra cost is ':'net saving is ')+money(30*Math.abs(27*x-12000))+'.',
+        [30*x,12000+3*x],n(x)+' × 27 − 12,000')
     },
     monte: {
-      given:'Monte Carlo draws one year at a time. Strong +HK$5m (20%), base +HK$3m (50%), weak −HK$1m (30%).',
+      given:'Each draw is a year. The marks show the assumed chances of a strong year (20%), a normal year (50%) and a loss (30%).',
       control:'Sample size',options:['10 draws','100 draws','1,000 draws','10,000 draws'],
-      bars:['Strong +HK$5m','Base +HK$3m','Weak −HK$1m'],bound:100,scale:pct,
+      bars:['Strong +HK$5m','Base +HK$3m','Weak −HK$1m'],targets:[20,50,30],bound:100,scale:pct,
       calc:i=>{
         // A reproducible sample lets a lecturer compare the first 10 draws
         // with longer runs of the same process.
@@ -54,8 +75,9 @@
         }
         const [strong,base,weak]=counts;
         return profile(pct(weak/years*100),'of simulated years lose money',
-          n(weak)+' losses in '+n(years)+' draws. Mean profit '+millions((5*strong+3*base-weak)/years)+'.',
-          counts.map(v=>100*v/years));
+          'Mean profit is '+millions((5*strong+3*base-weak)/years)+'. '+
+          (years<1000?'Do the bars reach the marks? Compare a larger sample.':years===1000?'Only one loss short of 300. Will another 9,000 draws get closer?':'The first 1,000 draws came closer to 30%. More draws need not get closer every time.'),
+          counts.map(v=>100*v/years),n(weak)+' losses ÷ '+n(years)+' years');
       }
     },
     topology: {
@@ -68,197 +90,331 @@
       ][x]
     },
     stage: {
-      given:'Spend HK$50m to receive HK$100m on success or zero on failure. A HK$5m study reveals the outcome first.',
-      control:'Chance of success',range:[0,100,5],unit:pct,cases:[50,90,100],
+      given:'Pay HK$50m for a chance at HK$100m or nothing. A HK$5m study reveals the outcome first. Walking away pays zero.',
+      control:'Chance of success',range:[0,100,5],unit:pct,cases:[50,90,100,5],
       bars:['Commit now','Study first'],signed:true,bound:50,scale:millions,
-      calc:x=>profile(millions(45-x/2),'expected gain over committing now',
-        x<10 ? 'Both options lose money on average. What if you can walk away at no cost?' :
-          'The study lets you invest only after good news. Would its value cover a delay?',[x-50,x/2-5])
+      calc:x=>{
+        const commit=x-50,study=x/2-5;
+        const decision=x<10 ? 'Walk away for zero. The study loses less than investing now, but both lose money on average.' :
+          x===10 ? 'The study breaks even. Walking away also gives zero.' :
+          x<90 ? 'Study first. Invest only on good news. Expected value is '+millions(study)+'.' :
+          x===90 ? 'Both earn HK$40m on average. A cost of delay would favour investing now.' :
+          'Commit now. Avoiding a loss is worth less than the HK$5m study.';
+        return profile(millions(study-commit),'study minus immediate investment',
+          decision,[commit,study],bracket(study)+' − '+bracket(commit)+'   (HK$m)');
+      }
     },
     wait: {
-      given:'Airport to Central. A 10-minute flight competes with a 45-minute trip. Time is worth HK$1,000/hour.',
+      given:'A 10-minute flight plus waiting competes with a 45-minute trip. An hour saved is worth HK$1,000.',
       control:'Boarding and waiting', range:[0,35,1], unit:min, cases:[5,25,35],
       bars:['Alternative','Air wait','Flight','Time saved'], bounds:[0,45], scale:min,
       intervals:x=>[[0,45],[0,x],[x,x+10],[x+10,45]],
       calc:x=>profile(money(Math.round((35-x)*1000/60)),'value of time saved',
-        (10+x)+' min by air. '+n(35-x)+' min saved × HK$1,000 ÷ 60.')
+        x===35 ? 'Both trips take 45 minutes. The time advantage has gone.' :
+        'The air trip takes '+(10+x)+' minutes. You save '+minutes(35-x)+'.',
+        [],n(35-x)+' ÷ 60 × 1,000')
     },
     ticket: {
-      given:'For this separate fare split, partners receive HK$200 and the operator spends another HK$70 per ticket.',
+      given:'For this ticket, HK$200 goes to partners. The operator spends another HK$70 to serve the passenger.',
       control:'Fare', range:[200,350,5], unit:money, cases:[300,270,250],
       bars:['Fare','Partners','Own costs','Margin'], bounds:[-70,350], scale:money,
       intervals:x=>[[0,x],[x-200,x],[x-270,x-200],[0,x-270,x-270]],
-      calc:x=>profile(money(x-270),'operator margin',money(x-200)+' remains after paying partners.')
+      calc:x=>profile(money(x-270),'operator margin per ticket',
+        x===270 ? 'After the partners take their share, exactly HK$70 remains to cover costs.' :
+        money(x-200)+' remains after paying partners. That '+(x<270?'falls short of':'exceeds')+' the HK$70 cost.',
+        [],n(x)+' − 200 − 70')
     },
     seats: {
-      given:'Four seats per flight. Daily cost is HK$10,000 plus HK$100 per flight.',
+      given:'Each flight offers four seats. Pay HK$10,000 per day plus HK$100 each time the aircraft flies.',
       control:'Average load', range:[25,100,5], unit:pct, cases:[[50,10,'10 flights at 50%'],[80,25,'25 flights at 80%']],
-      choice:[10,25], choiceLabel:'Flights per day',
+      choice:[10,25], choiceLabel:'Flights per day',setting:'Flights and load',
+      optionText:f=>f+' flights/day',caseText:(x,f)=>f+' flights · '+pct(x),
       drawing:'seats',
       calc:(x,f)=>{
-        const p=f*4*x/100;
-        return profile(money((10000+100*f)/p),'cost per passenger',money(10000/p)+' fixed + '+money(100*f/p)+' variable per passenger on average.');
+        const p=f*4*x/100,cost=10000+100*f;
+        return profile(money(cost/p),'cost per passenger',
+          'Each fare must cover '+money(10000/p)+' of fixed cost and '+money(100*f/p)+' of flight cost.',
+          [],money(cost)+' ÷ '+n(p)+' riders');
       }
     },
     market: {
-      given:'Market concentration on one delivery corridor. Square each percentage share and sum the results.',
+      given:'These firms serve one corridor. Square each percentage share and add the squares to get the HHI.',
       control:'Market shares', options:['4 equal','2 equal','80 / 20','Monopoly'],
       drawing:'shares',
       calc:x=>{
         const v=[[25,25,25,25],[50,50,0,0],[80,20,0,0],[100,0,0,0]][x];
-        return profile(n(v.reduce((a,b)=>a+b*b,0)),'HHI',v.filter(Boolean).map(a=>a+'²').join(' + '),v);
+        const detail=['Four equal firms split the corridor.','Two equal firms give the lowest HHI for a duopoly.',
+          'Still two firms. Squaring gives the larger firm more weight.','One firm has the whole market. This is the maximum.'][x];
+        const squares=['4 × 25²','2 × 50²','80² + 20²','100²'][x];
+        return profile(n(v.reduce((a,b)=>a+b*b,0)),'concentration index (HHI)',detail,v,squares);
       }
     },
     rent: {
-      given:'A rooftop pad costs HK$1 million per 30-day month. Each flight adds HK$50.',
+      given:'A rooftop pad costs HK$1m to rent for 30 days. Each flight adds HK$50.',
       control:'Flights per day',range:[20,200,10],unit:count,cases:[20,100,200],
       curve:x=>1000000/(30*x)+50,axis:'Average cost per flight',scale:x=>money(Math.round(x)),
       calc:x=>profile(money(Math.round(1000000/(30*x)+50)),'average cost per flight',
-        money(Math.round(1000000/(30*x)))+' rent per flight + HK$50')
+        n(30*x)+' monthly flights share the rent. Each carries '+money(Math.round(1000000/(30*x)))+' of it.',
+        [],'1,000,000 ÷ '+n(30*x)+' + 50')
     },
     cask: {
-      given:'Four seats, 10 km per trip and HK$12,000 in daily operating costs.',
+      given:'Each trip offers four seats over 10 km. Hold daily operating costs at HK$12,000.',
       control:'Trips per day',range:[10,50,5],unit:count,cases:[10,25,50],
       curve:x=>300/x,axis:'Cost per available seat-km',scale:money,
-      calc:x=>profile(money(300/x),'per available seat-km',n(40*x)+' seat-km per day. One seat over 10 km costs '+money(3000/x)+'.')
+      calc:x=>profile(money(300/x),'per available seat-km',
+        n(x)+' trips offer '+n(40*x)+' seat-km. One seat over 10 km costs '+money(3000/x)+'.',
+        [],'12,000 ÷ ('+n(x)+' × 4 × 10)')
     },
     load: {
-      given:'Four seats at HK$500 each. Fixed cost is HK$20,000/day. Each flight costs another HK$100.',
+      given:'Sell up to four seats at HK$500 each. Pay HK$20,000 a day plus HK$100 per flight.',
       control:'Average load',range:[25,100,5],unit:pct,cases:[40,60,90],
-      curve:x=>Math.ceil(20000/(20*x-100)),axis:'Breakeven flights per day',scale:count,stepped:true,
-      calc:x=>profile(n(Math.ceil(20000/(20*x-100))),'flights per day to break even',
-        n(.04*x)+' paying passengers on average. Contribution is '+money(20*x-100)+' per flight.')
+      curve:x=>Math.ceil(20000/(20*x-100)),axis:'Breakeven flights per day',scale:count,
+      // At this load, exactly n flights cover the daily bill.
+      loadFor:n=>(20000/n+100)/20,
+      calc:x=>{
+        const contribution=20*x-100;
+        const target=20000/contribution;
+        const exact=Math.abs(target-Math.round(target*100)/100)<1e-9;
+        return profile(n(Math.ceil(target)),'flights a day to break even',
+          n(.04*x)+(x===25?' paying passenger':' paying passengers')+' per flight on average. Each flight leaves '+money(contribution)+'. '+(!Number.isInteger(target)?'Round up to a whole flight.':'The last flight just covers the bill.'),
+          [],'20,000 ÷ '+n(contribution)+(!Number.isInteger(target)?(exact?' = ':' ≈ ')+n(target):''));
+      }
     },
     weather: {
-      given:'50 missions per open day at HK$500 each. Cost is HK$100 per mission plus HK$600k per month.',
+      given:'Fly 50 missions per open day for HK$500 each or take a fixed HK$750k a month. Pay HK$100 per mission plus HK$600k a month.',
       control:'Open days out of 30',range:[10,30,1],unit:count,cases:[30,25,20],
       bars:['Usage fees','Commitment','Total cost'],bound:750,scale:k,
-      calc:x=>profile(k(20*x-600),'usage contract result', 'With a HK$750k commitment the result is '+k(150-5*x)+' before credits.',[25*x,750,600+5*x])
+      calc:x=>profile(k(20*x-600),'monthly result on usage fees',
+        x===30 ? 'At 30 open days, both contracts break even before credits.' :
+        'A fixed HK$750k payment leaves '+k(150-5*x)+' before any credits.',
+        [25*x,750,600+5*x],n(x)+' × HK$20k − HK$600k')
     },
     price: {
-      given:'Demand is 8,000 − 8 × fare. Every requested trip can be served.',
+      given:'At a zero fare there are 8,000 requests. Each extra dollar costs eight sales. Assume enough seats.',
       control:'Fare',range:[0,1000,25],unit:money,cases:[300,500,700],
-      curve:x=>x*(8000-8*x)/1e6,axis:'Revenue',scale:millions,
-      calc:x=>profile(millions(x*(8000-8*x)/1e6),'revenue',n(8000-8*x)+' trips × '+money(x)+'. Costs still matter for profit.')
+      curve:x=>x*(8000-8*x)/1e6,mirror:x=>1000-x,axis:'Revenue',scale:revenue,
+      calc:x=>profile(revenue(x*(8000-8*x)/1e6),'fare revenue',
+        x===500 ? 'Revenue peaks here. Would the same fare maximise profit if carrying a passenger costs money?' :
+        (x===0||x===1000) ? 'At a zero fare nobody pays. At HK$1,000 nobody buys. Both earn zero.' :
+        money(1000-x)+' earns the same revenue with '+n(16*Math.abs(500-x))+(x<500?' fewer':' more')+' passengers.',
+        [],n(8000-8*x)+' trips × '+money(x))
     },
     bottleneck: {
-      given:'20,000 × 60% × 35% = 4,200 potential passengers per day. Four seats per flight at 80% load.',
+      given:'There are 4,200 requests per day. Of the four seats per flight, assume 80% are usable for these trips.',
       control:'Flights per day',range:[100,1500,25],unit:count,cases:[300,900,1400],
-      curve:x=>Math.min(4200,x*3.2),axis:'Trips served per day',scale:count,
-      calc:x=>profile(n(Math.min(x*3.2,4200)),'passengers served daily',n(x)+' flights × 4 seats × 80% = '+n(x*3.2)+' places. '+(x*3.2<4200?'Capacity limits trips.':'Demand limits trips.'),[4200,x*3.2,Math.min(x*3.2,4200)])
+      curve:x=>Math.min(4200,x*3.2),limit:4200/3.2,axis:'Trips served per day',scale:count,
+      calc:x=>{
+        const capacity=x*4*.8,served=Math.min(4200,capacity);
+        return profile(n(served),'passengers served daily',
+          capacity<4200 ? n(4200-capacity)+' people still need seats. More flights would help.' :
+            'All 4,200 can fly. '+n(capacity-4200)+' places remain. Sales flatten from 1,313 flights.',
+          [4200,capacity,served],n(x)+' × 4 × 80% = '+n(capacity));
+      }
     },
     taxi: {
-      given:'Time is worth HK$15/min. Taxi takes 45 min and costs HK$350 + HK$50. Air takes 12 min plus waiting and costs HK$800 + HK$80.',
+      given:'Value time at HK$15 a minute. A taxi costs HK$400 and takes 45 minutes. Flying costs HK$880 and takes 12 minutes plus waiting.',
       control:'Extra wait for air',range:[0,10,1],unit:min,cases:[0,1,5],
       bars:['Taxi, 45 min','Air, incl. wait'],bound:1250,scale:money,
-      calc:x=>profile(x===1?'Tie':(x<1?'Air':'Taxi'),'lower generalized cost', 'Air takes '+(12+x)+' min. The cost gap is '+money(Math.abs(15*x-15))+'.',[1075,1060+15*x])
+      calc:x=>profile(x===1?'Tie':(x<1?'Air':'Taxi'),'lower door-to-door cost',
+        x===1 ? 'One minute of waiting cancels the entire saving.' :
+        'Flying takes '+minutes(12+x)+' and costs '+money(Math.abs(15*x-15))+(x<1?' less.':' more.'),
+        [1075,1060+15*x],'880 + '+n(12+x)+' × 15 = '+n(1060+15*x))
     },
     discount: {
-      given:'A 20% fare cut takes HK$500 to HK$400. Start with 100 trips. Assume enough capacity.',
-      control:'Elasticity magnitude',range:[.5,2,.1],unit:x=>x.toFixed(1),cases:[.5,1,2],
+      given:'Cut the fare 20% from HK$500 to HK$400. Start with 100 sales and enough seats. Estimate the percentage rise in trips.',
+      control:'Elasticity magnitude',range:[.5,2,.05],unit:x=>x.toFixed(x*10%1===0?1:2),cases:[.5,1,2,1.25],
       bars:['Old revenue','New revenue'],bound:56000,scale:money,
-      calc:x=>profile(money(400*(100+20*x)-50000),'revenue change',n(100+20*x)+' trips at HK$400 using the linear approximation.',[50000,400*(100+20*x)])
+      calc:x=>profile(money(400*(100+20*x)-50000),'revenue change',
+        x===1.25 ? '125 sales exactly match the original revenue. A 20% fare cut needs 25% more customers.' :
+        n(100+20*x)+' sales at HK$400. That is '+(x<1.25?'below':'above')+' the 125 needed to match the original revenue.',
+        [50000,400*(100+20*x)],n(100+20*x)+' × 400 − 50,000')
     },
     accept: {
-      given:'Start with 4,200 potential trips per day. Treat acceptance as an explicit assumption.',
+      given:'Start with 4,200 daily requests. Suppose the first estimate overlooked a concern about flying. What share still want to fly?',
       control:'Share retained',range:[0,100,5],unit:pct,cases:[90,60,100],
       bars:['Potential','After acceptance'],bound:4200,scale:count,
-      calc:x=>profile(n(42*x),'adjusted trips per day','4,200 × '+pct(x)+'. What local evidence supports that assumption?',[4200,42*x])
+      calc:x=>profile(n(42*x),'potential trips per day',
+        (x===100?'No trips are lost.':n(4200-42*x)+' trips drop out.')+(42*x>=960?' All 960 usable seats still sell.':(' '+n(960-42*x)+' of the 960 usable seats are empty.')),
+        [4200,42*x],'4,200 × '+pct(x))
     },
     shock: {
-      given:'A normal week has 100 trips at HK$500. Demand stays at 100. Only capacity changes.',
-      control:'Loss of capacity',range:[0,100,5],unit:pct,cases:[0,30,50],
+      given:'Start with 100 weekly requests and 100 places at HK$500 each. Weekly fixed costs are HK$40,000. Ignore variable costs.',
+      control:'Loss of capacity',range:[0,100,5],unit:pct,cases:[0,30,50,20],
       bars:['Demand','Capacity','Served'],bound:100,scale:count,
-      calc:x=>profile(money(500*(100-x)),'weekly revenue',n(100-x)+' trips × HK$500',[100,100-x,100-x])
+      calc:x=>profile(money(500*(100-x)),'weekly revenue',
+        x===20?'Exactly 80 sales pay the fixed bill. One more cancellation would cause a loss.':
+        n(100-x)+' sales leave '+money(Math.abs(10000-500*x))+(x>20?' of fixed costs unpaid.':' after fixed costs.'),
+        [100,100-x,100-x],n(100-x)+' trips × HK$500')
     },
     site: {
-      given:'Up to 100 movements a day at HK$200 each. Ignore variable facility cost.',
+      given:'Each site offers 100 movements a day at HK$200 each. Daily fixed costs are HK$15,000 or HK$4,000. Ignore variable costs.',
       control:'Capacity used',range:[0,100,5],unit:pct,cases:[20,75,100],
       bars:['Fee revenue','Costly site','Cheaper site'],bound:20000,scale:money,
-      calc:x=>profile(money(200*x-15000),'daily result at the costly site','Cheaper site result is '+money(200*x-4000)+' per day.',[200*x,15000,4000])
+      calc:x=>profile(money(200*x-15000),'daily result at the HK$15k site',
+        'The cheaper site '+(x===20?'breaks even.':(x<20?'loses ':'earns ')+money(Math.abs(200*x-4000))+' a day.')+' Break-even takes 20 movements versus 75.',
+        [200*x,15000,4000],n(x)+' × 200 − 15,000')
     },
     downtime: {
-      given:'Investment HK$10m. Annual revenue before disruption is HK$4m. Annual cost stays at HK$2.5m.',
-      control:'Revenue lost',range:[0,50,5],unit:pct,cases:[0,20,40],
+      given:'Invest HK$10m. Before closures, annual revenue is HK$4m. Costs stay at HK$2.5m even when the site closes.',
+      control:'Revenue lost',range:[0,50,2.5],unit:pct,cases:[0,20,40,37.5],
       bars:['Revenue','Cost'],bound:4,scale:millions,
-      calc:x=>profile(pct(15-.4*x),'simple annual return',millions(1.5-.04*x)+' surplus ÷ HK$10m investment.',[4-.04*x,2.5])
+      calc:x=>profile(pct(15-.4*x),'simple annual return',
+        x===37.5 ? 'The HK$2.5m still earned just pays the annual costs. Nothing remains to recover the investment.' :
+        (x>37.5?'Annual loss of ':'Annual surplus of ')+millions(Math.abs(1.5-.04*x))+'. A 37.5% loss of revenue wipes out the return.',
+        [4-.04*x,2.5],'('+n(4-.04*x)+' − 2.5) ÷ 10')
     },
     peak: {
-      given:'Two slots are available. The example fee is HK$100 plus HK$200 times requests per slot.',
+      given:'Two slots are available. Start with HK$100 and add HK$200 for each request per slot.',
       control:'Requests',range:[2,12,1],unit:count,cases:[2,4,8],
       curve:x=>100+100*x,axis:'Fee per slot',scale:money,
-      calc:x=>profile(money(100+100*x),'fee per slot',n(x/2)+' requests per slot. Which users can reschedule?')
+      calc:x=>profile(money(100+100*x),'fee per slot',
+        (x===2 ? 'One request per slot.':n(x/2)+' requests per slot.')+' Who could switch to a quieter hour?',
+        [],'100 + 200 × ('+n(x)+' ÷ 2)')
     },
     contract: {
-      given:'300 missions cost HK$560k. Compare HK$1,000 per mission with HK$650k for readiness plus HK$200 per mission.',
+      given:'300 missions cost HK$560k this month. Compare HK$1,000 per mission with HK$650k for readiness plus HK$200 per mission.',
       control:'Readiness deductions',range:[0,200,10],unit:k,cases:[0,150,200],
       bars:['Usage revenue','Mixed revenue','Total cost'],bound:710,scale:k,
-      calc:x=>profile(k(150-x),'mixed contract result','The usage contract loses HK$260k. Who bears the demand risk?',[300,710-x,560])
+      calc:x=>profile(k(150-x),'mixed contract result',
+        'Usage alone loses HK$260k. '+(x===150?'The deduction uses up the mixed contract’s entire surplus.':x>150?'Both contracts now lose money.':'The readiness fee still covers the gap.'),
+        [300,710-x,560],'710k − '+n(x)+'k − 560k')
     },
     trial: {
-      given:'A redesign costs HK$20m. A HK$5m trial would detect the problem before investment.',
-      control:'Chance of redesign',range:[0,100,5],unit:pct,cases:[40,25,10],
-      bars:['Expected loss','Trial cost'],bound:20,scale:millions,
-      calc:x=>profile(millions(x*.2-5),'net expected saving',pct(x)+' × HK$20m − HK$5m. What if the trial misses the issue?',[x*.2,5])
+      given:'A late redesign costs HK$20m. A HK$5m trial can catch problems early. Each one it catches avoids the entire loss.',
+      control:'Chance of redesign',range:[0,100,5],unit:pct,
+      choice:[100,50],choiceLabel:'Share of problems caught',setting:'Redesign risk and detection',
+      optionText:f=>f===100?'Catch all':'Catch half',
+      caseText:(x,f)=>pct(x)+(f===100?' risk · all caught':' risk · half caught'),
+      cases:[[40,100,'40% · all'],[40,50,'40% · half'],[25,100,'25% · all'],[50,50,'50% · half']],
+      bars:['Loss avoided','Trial fee'],bound:20,scale:millions,
+      calc:(x,f)=>{
+        const saved=x*f/500;
+        const threshold=f===100?25:50;
+        const label=x===threshold?'The saving just pays for the trial.':
+          (x>threshold?'The trial pays on average. ':'The fee exceeds the saving. ')+'Break-even risk is '+threshold+'%.';
+        return profile(millions(saved-5),'net expected saving',label,[saved,5],
+          pct(x)+' × '+pct(f)+' × 20 − 5   (HK$m)');
+      }
     },
     lead: {
-      given:'Each useful month of early entry earns HK$2m in contribution. Extra compliance costs HK$15m.',
+      given:'Each extra month in the market contributes HK$2m. Meeting requirements early costs an extra HK$15m.',
       control:'Useful lead',range:[0,12,1],unit:x=>x+' mo',cases:[12,6,8],
       bars:['Contribution','Extra cost'],bound:24,scale:millions,
-      calc:x=>profile(millions(x*2-15),'net value of earlier entry',x+(x===1?' month':' months')+' × HK$2m − HK$15m',[2*x,15])
+      calc:x=>profile(millions(x*2-15),'net value of early entry',
+        x<8 ? 'Seven months still leave a HK$1m gap. Try eight.' :
+          'The eighth month takes the project past break-even.',
+        [2*x,15],n(x)+' × HK$2m − HK$15m')
     },
     delay: {
-      given:'Three flights lose HK$100, HK$60 and HK$40 per minute of delay.',
+      given:'One flight delays three others equally. Each minute costs those flights HK$100, HK$60 and HK$40 respectively.',
       control:'Delay per flight',range:[1,15,1],unit:min,cases:[1,5,10],
       bars:['Flight 1','Flight 2','Flight 3'],bound:1500,scale:money,
-      calc:x=>profile(money(200*x),'cost to other flights','HK$200 per minute across all three flights.',[100*x,60*x,40*x])
+      calc:x=>profile(money(200*x),'cost to the other flights',
+        'Together they lose HK$200 a minute. Who pays if the first flight causes the delay?',
+        [100*x,60*x,40*x],'(100 + 60 + 40) × '+n(x))
     },
     bid: {
-      given:'Each operator earns HK$2,000 and needs HK$300 contribution. A spends HK$1,200 and B spends HK$600.',
+      given:'Each flight earns HK$2,000 and must leave HK$300 after paying the slot fee. Other costs are HK$1,200 for A and HK$600 for B.',
       control:'Slot fee',range:[0,1500,50],unit:money,cases:[500,800,1100],
       bars:['A can pay','B can pay','Slot fee'],bound:1500,scale:money,
-      calc:x=>profile(x<=500?'Both':x<=1100?'B only':'Neither','can meet the target','After the fee, A keeps '+money(800-x)+' and B keeps '+money(1400-x)+'.',[500,1100,x])
+      calc:x=>profile(x<=500?'Both':x<=1100?'B only':'Neither','can meet the target',
+        'A keeps '+money(800-x)+' and B keeps '+money(1400-x)+'. Compare each with HK$300.',
+        [500,1100,x], 'B keeps 1,400 − '+n(x)+' = '+(1400-x<0?'−':'')+n(Math.abs(1400-x)))
     },
     demand: {
-      given:'300 potential trips a day. Reliable capacity is 256. Fare HK$400, with 330 operating days.',
-      control:'Acceptance',range:[50,100,1],unit:pct,cases:[90,85,60],
-      curve:x=>Math.min(3*x,256),axis:'Daily trips served',scale:count,
-      calc:x=>profile(millions(Math.min(3*x,256)*.132),'annual revenue',n(3*x)+' wanted, '+n(Math.min(3*x,256))+' served daily. '+(3*x<256?'Demand limits sales.':'Capacity limits sales.'),[3*x,256,Math.min(3*x,256)])
+      given:'Some of the original 300 daily buyers change their minds. Keep 256 places, a HK$400 fare and 330 operating days.',
+      control:'Share still willing',range:[50,100,1],unit:pct,cases:[90,85,60,86],
+      curve:x=>Math.min(3*x,256),limit:256/3,axis:'Daily trips served',scale:count,
+      calc:x=>{
+        const served=Math.min(3*x,256);
+        return profile(revenue(served*.132),'annual revenue',
+          n(3*x)+' want to fly. '+(3*x<256?n(256-served)+(served===255?' place goes unused.':' places go unused.'):n(3*x-served)+' cannot get a place.'),
+          [3*x,256,served],n(served)+' × 400 × 330');
+      }
     },
     quiet: {
-      given:'An upgrade costs HK$3m. Annual noise costs fall from HK$1.5m to HK$0.3m. Ignore discounting.',
-      control:'Years',range:[1,8,1],unit:count,cases:[5,2,3],
+      given:'Pay HK$3m now. Noise costs fall from HK$1.5m to HK$0.3m per year. Savings accrue evenly. Ignore discounting.',
+      control:'Years',range:[1,8,.5],unit:count,cases:[5,2,2.5,3],
       bars:['No upgrade','With upgrade'],bound:12,scale:millions,
-      calc:x=>profile(millions(1.2*x-3),'cumulative saving','Each year saves HK$1.2m before recovering the upfront cost.',[1.5*x,3+.3*x])
+      calc:x=>profile(millions(1.2*x-3),'net saving to date',
+        x<2.5?'Annual savings of HK$1.2m have yet to cover the initial cost.':
+        x===2.5?'The savings exactly cover the upgrade halfway through year 3.':
+          'The first 2½ years pay for the upgrade. Each extra year saves HK$1.2m.',
+        [1.5*x,3+.3*x],n(x)+' × HK$1.2m − HK$3m')
     },
     carbon: {
-      given:'Each operation uses 50 kWh. Allocate another 12 kg CO₂e for aircraft, batteries and infrastructure.',
-      control:'Grid intensity',range:[.1,1,.1],unit:x=>x.toFixed(1)+' kg/kWh',cases:[.8,.2],
+      given:'One flight uses 50 kWh. Count another 12 kg of CO₂e for its share of aircraft, batteries and infrastructure.',
+      control:'Grid intensity',range:[.1,1,.02],unit:x=>x.toFixed(2)+' kg/kWh',cases:[.8,.2,.24],
       bars:['Electricity','Embodied','Total'],bound:62,scale:x=>n(x)+' kg',
-      calc:x=>profile(n(50*x+12)+' kg','CO₂e per operation','50 kWh × '+x.toFixed(1)+' kg CO₂e/kWh + 12 kg',[50*x,12,50*x+12])
+      calc:x=>profile(n(50*x+12)+' kg','CO₂e per flight',
+        x===.24?'Charging and making the equipment each account for 12 kg.':
+        x===.2?'From 52 to 22 kg is a 58% cut overall. The 12 kg from making the equipment stays.':
+        x<.24?'Making the equipment now accounts for more than half the total.':
+          'Charging accounts for more than half the total. Only this part falls with cleaner electricity.',
+        [50*x,12,50*x+12],'50 × '+x.toFixed(2)+' + 12')
     },
     priority: {
-      given:'100 daily slots. Each commercial flight contributes HK$400. A public flight costs HK$100 and earns no fee.',
-      control:'Priority slots',range:[0,100,5],unit:count,cases:[20,0,50],
-      bars:['Commercial','Public cost'],bound:40000,scale:money,
-      calc:x=>profile(money(40000-500*x),'daily result before fixed cost',money(500*x)+' below the all-commercial case.',[400*(100-x),100*x])
+      given:'100 slots per day. Each commercial flight contributes HK$400. Each public flight uses a slot and costs HK$100. No subsidy yet.',
+      control:'Public flights',range:[0,100,1],unit:count,
+      choice:[100,80],choiceLabel:'Commercial flights requested',setting:'Public flights and buyers',
+      optionText:f=>f+' buyers',caseText:(x,f)=>n(x)+' public · '+f+' buyers',
+      cases:[[20,100,'20 · busy'],[20,80,'20 · quiet'],[0,100,'0 · busy'],[80,100,'80 · busy']],
+      bars:['Without priority','Public cost','Funding gap'],bound:50000,scale:money,
+      calc:(x,f)=>{
+        const sold=Math.min(100-x,f),lost=f-sold,cost=x*100,gap=lost*400+cost;
+        return profile(money(sold*400-cost),'daily balance before fixed costs',
+          (lost?lost+(lost===1?' sale lost. ':' sales lost. '):'No lost sales. ')+
+          money(400*lost)+' in displaced contribution plus '+money(cost)+' in public costs.',
+          [400*f,cost,gap],n(sold)+' × 400 − '+n(cost));
+      }
     },
     capstone: {
-      given:'Demand is 100 flights per day at HK$600. Variable cost HK$100 per flight. Fixed cost HK$40,000 a day.',
-      control:'Flight capacity per day',range:[50,120,1],unit:count,cases:[100,80,79,60],
-      bars:['Demand','Capacity','Served'],bound:120,scale:count,
-      calc:x=>profile(money(Math.min(x,100)*500-40000),'daily operating profit',n(Math.min(x,100))+' flights × HK$500 − HK$40,000',[100,x,Math.min(100,x)])
+      given:'Each customer books a whole flight at HK$600. Flying costs HK$100 per trip. Fixed costs are HK$40,000 per day.',
+      control:'Daily slots',range:[50,120,1],unit:count,
+      choice:[100,75],choiceLabel:'Flights requested per day',setting:'Daily slots and requests',
+      optionText:f=>f+' requests',caseText:(x,f)=>x+' slots · '+f+' requests',
+      cases:[[100,100,'100 slots'],[80,100,'80 slots'],[79,100,'79 slots'],[100,75,'75 buyers']],
+      bars:['Requests','Slots','Sold'],bound:120,scale:count,
+      calc:(x,f)=>{
+        const sales=Math.min(x,f);
+        const detail=x===f ? (x===100?'All 100 slots sell. Losing 20 would take profit to zero.':'Both demand and capacity must rise by five to break even.') :
+          x>f ? (f<80?'Only 75 buyers. Five more would cover the fixed bill. Adding slots cannot help.':'All requests are served. More slots alone bring no extra fares.') :
+          f<80 ? 'The site limits sales. Even serving all 75 requests would leave a loss.' :
+          x===80 ? 'The 80 flights cover fixed costs exactly. Any further lost flight costs HK$500.' :
+          x>80 ? n(x-80)+(x===81?' flight above':' flights above')+' break-even. Each adds HK$500.' :
+            n(80-x)+(x===79?' more slot':' more slots')+' needed for break-even. More requests alone cannot help.';
+        return profile(money(sales*500-40000),'daily operating profit',detail,
+          [f,x,sales],n(sales)+' × 500 − 40,000');
+      }
     },
     connections: {
-      given:'Count each possible pair of sites once. A route still needs demand, permission and capacity.',
-      control:'Sites',range:[2,20,1],unit:count,cases:[5,10,20],network:true,
-      calc:x=>profile(n(pairs(x)),'possible pairs',x+' × '+(x-1)+' ÷ 2'+(x===5?'. Suppose 6 pass screening.':x===20?'. At 15%, about 29 pass.':'. Which would pass screening?'))
+      given:'A link joins two sites. Count each pair once, even when flights run both ways. Actual routes still need permission and demand.',
+      control:'Sites',range:[2,20,1],unit:count,cases:[5,6,10,20],network:true,
+      calc:x=>profile(n(pairs(x)),'possible pairs',
+        x===5?'The purple site adds four links. If six of the ten pairs pass screening, four are ruled out.':
+        x===6?'Five new links, all in purple. The first five sites still have ten pairs among them.':
+        x===20?'19 links involve the purple site. If 15% of all pairs pass screening, about 29 remain.':
+          'The newest site adds '+n(x-1)+(x===2?' possible link.':' possible links.'),
+        [],x+' × '+(x-1)+' ÷ 2')
     },
     exam: {
-      given:'Demand is 200 flights. Capacity is 160. Fare HK$500, variable cost HK$100 and fixed cost HK$40,000/day.',
-      control:'Noise charge per flight',range:[0,200,10],unit:money,cases:[50,0,150],
-      bars:['Contribution','Fixed cost'],bound:64000,scale:money,
-      calc:x=>profile(money(160*(400-x)-40000),'daily operating profit', '160 flights × '+money(400-x)+' − HK$40,000',[160*(400-x),40000])
+      given:'200 requests a day. Each completed flight earns HK$500 and costs HK$100 before the charge. Fixed costs are HK$40,000 per day.',
+      control:'Noise charge per flight',range:[0,200,5],unit:money,
+      choice:[200,160,115,114],choiceLabel:'Reliable flights per day',setting:'Charge and daily capacity',
+      optionText:f=>f+' slots',caseText:(x,f)=>money(x)+' · '+f+' slots',
+      cases:[[50,160,'HK$50 · 160'],[150,160,'HK$150 · 160'],[50,115,'HK$50 · 115'],[50,114,'HK$50 · 114']],
+      bars:['Contribution','Fixed cost'],bound:80000,scale:money,
+      calc:(x,f)=>{
+        const sold=Math.min(f,200), margin=400-x, contribution=sold*margin;
+        const need=Math.ceil(40000/margin), buffer=sold-need;
+        const result=contribution===40000?'Exactly enough to cover fixed costs.':
+          buffer<0?n(-buffer)+' more '+(buffer===-1?'sale':'sales')+' needed to break even.':
+          buffer===0?'One lost flight would put the route into loss.':
+          'The route can lose '+n(buffer)+(buffer===1?' flight':' flights')+' before it makes a loss.';
+        return profile(money(contribution-40000),'daily operating profit',
+          money(margin)+' left per flight. '+result,
+          [contribution,40000],n(sold)+' × '+n(margin)+' − 40,000');
+      }
     }
   };
 
@@ -371,28 +527,111 @@
       map.replaceChildren(...links,...nodes);
     };
   }
-  function curve(target,model,el) {
+  function curve(target,model,el,setValue,finish,comparison) {
     target.classList.add('lae-curve');
     const {range:[low,high,step],unit,scale}=model;
-    const points = [];
-    const samples=(high-low)/step*(model.stepped?1:12);
-    for (let i=0;i<=samples;i++) {
-      const x=low+(high-low)*i/samples;
-      points.push([x,model.curve(x)]);
+    const points = [[low,model.curve(low)]];
+    if (model.loadFor) {
+      // Breakeven falls one flight at a time. Use the actual threshold
+      // for each flight, independent of the slider's five-point intervals.
+      for (let n=model.curve(low)-1;n>=model.curve(high);n--) {
+        points.push([model.loadFor(n),n]);
+      }
+      points.push([high,model.curve(high)]);
+    } else {
+      const samples=Math.ceil((high-low)/step*12);
+      for (let i=1;i<=samples;i++) {
+        const x=low+(high-low)*i/samples;
+        points.push([x,model.curve(x)]);
+      }
+      if (model.limit) {
+        points.push([model.limit,model.curve(model.limit)]);
+        points.sort((a,b)=>a[0]-b[0]);
+      }
     }
     const max = Math.max(...points.map(p=>p[1]));
+    // A separate strip below the axis keeps each fare clear of its curve.
+    // Each comparison panel already names its input above the chart.
+    const baseline=comparison?241:202, peak=comparison?28:19;
     const X = v=>18+484*(v-low)/(high-low);
-    const Y = v=>241-213*v/max;
+    const Y = v=>baseline-(baseline-peak)*v/max;
     const chart = svg('svg',{viewBox:'0 0 520 263','aria-hidden':true});
     let path = 'M'+X(points[0][0])+','+Y(points[0][1]);
-    for (const [x,y] of points.slice(1)) path += model.stepped ? 'H'+X(x)+'V'+Y(y) : 'L'+X(x)+','+Y(y);
+    for (const [x,y] of points.slice(1)) path += model.loadFor ? 'H'+X(x)+'V'+Y(y) : 'L'+X(x)+','+Y(y);
     const dot = svg('circle',{r:10,fill:'#462368',stroke:'#fff','stroke-width':3});
-    const pin = svg('line',{stroke:'#57306e','stroke-width':2,'stroke-dasharray':'6 3',y2:241});
-    chart.append(svg('path',{d:'M18 15V241H506',stroke:'#716680','stroke-width':2,fill:'none'}),
-      svg('path',{d:path+'V241H18Z',fill:'#dbf1ea'}),
-      svg('path',{d:path,stroke:'#006858','stroke-width':5,fill:'none','stroke-linejoin':'round'}),pin,dot);
+    const pin = svg('line',{stroke:'#57306e','stroke-width':2,'stroke-dasharray':'6 3',y2:baseline});
+    chart.append(svg('path',{d:path+'V'+baseline+'H18Z',fill:'#dbf1ea'}),
+      svg('path',{d:'M18 9V'+baseline+'H506',stroke:'#716680','stroke-width':2,fill:'none'}),
+      svg('path',{d:path,stroke:'#006858','stroke-width':5,fill:'none','stroke-linejoin':'round'}),pin);
+    // In the price example, connect the two fares with the same revenue.
+    // Use a hollow marker and a matching outlined label for the other fare.
+    const twin = !comparison && model.mirror;
+    function badge(other) {
+      const g=svg('g',{'class':other?'lae-cursor lae-other':'lae-cursor'});
+      const box=svg('rect',{rx:7,height:42,y:-21,fill:other?'white':'#492660',stroke:'#492660','stroke-width':2.5});
+      const text=svg('text',{'text-anchor':'middle',y:10});
+      g.append(box,text);
+      chart.append(g);
+      return (x,paired)=>{
+        const value=unit(low+Math.round((x-low)/step)*step);
+        const span=Math.max(76,26+value.length*18);
+        text.textContent=value;
+        box.setAttribute('width',span);
+        box.setAttribute('x',-span/2);
+        const left=paired && x>(high+low)/2 ? 268 : 4;
+        const right=paired && x<(high+low)/2 ? 252 : 516;
+        const cx=Math.max(left+span/2,Math.min(right-span/2,X(x)));
+        g.setAttribute('transform','translate('+cx+' 235)');
+      };
+    }
+    const label=!comparison && badge(false);
+    const rail=twin && svg('path',{stroke:'#694088','stroke-width':2,'stroke-dasharray':'6 4',fill:'none'});
+    const partner=twin && svg('circle',{r:10,stroke:'#462368',fill:'white','stroke-width':4});
+    if (twin) chart.append(rail,partner);
+    const otherLabel=twin && badge(true);
+    if (model.limit) {
+      const knee=X(model.limit);
+      chart.append(svg('path',{d:'M'+knee+' '+baseline+'V'+peak+'H502',stroke:'#ab4a18',
+        'stroke-width':4,fill:'none','stroke-dasharray':'8 4'}));
+    }
+    chart.append(dot);
+    const live=!!setValue;
+    if (live) {
+      chart.classList.add('lae-draggable');
+      const tip=svg('title',{});
+      tip.textContent='Choose '+model.control.toLowerCase()+' here or use the slider below';
+      chart.prepend(tip);
+      let active=null;
+      const take=e=>{
+        const point=chart.createSVGPoint();
+        point.x=e.clientX;
+        point.y=e.clientY;
+        const matrix=chart.getScreenCTM();
+        if (!matrix) return;
+        const px=point.matrixTransform(matrix.inverse()).x;
+        const pos=Math.min(1,Math.max(0,(px-18)/484));
+        const level=low+Math.round((high-low)*pos/step)*step;
+        setValue(Math.min(high,Math.max(low,+level.toFixed(6))));
+      };
+      chart.addEventListener('pointerdown',e=>{
+        if (!e.isPrimary||e.button!==0||active!==null) return;
+        active=e.pointerId;
+        chart.setPointerCapture(active);
+        take(e);
+      });
+      chart.addEventListener('pointermove',e=>{if (active===e.pointerId) take(e)});
+      chart.addEventListener('pointerup',e=>{
+        if (active!==e.pointerId) return;
+        active=null;
+        take(e);
+        finish();
+      });
+      chart.addEventListener('lostpointercapture',e=>{
+        if (active===e.pointerId) {active=null; finish()}
+      });
+    }
     const legend=el('div','lae-axis');
-    legend.append(el('span','',unit(low)),el('span','',model.control),el('span','',unit(high)));
+    legend.append(el('span','',unit(low)),el('span','',live?'Drag · '+model.control:model.control),el('span','',unit(high)));
     target.append(el('p','lae-scale',model.axis+' (0 to '+scale(max)+')'),chart,legend);
     target.setAttribute('aria-label',model.axis+' from '+scale(points[0][1])+' to '+scale(points.at(-1)[1])+'. Maximum '+scale(max)+'.');
     // Move the marker along the economic curve, including the whole-flight
@@ -400,10 +639,19 @@
     let cursor, pending;
     function draw(x){
       cursor=x;
-      const v=model.stepped ? low+Math.floor((x-low)/step)*step : x;
-      const a=X(x),b=Y(model.curve(v));
+      const a=X(x),b=Y(model.curve(x));
       dot.setAttribute('cx',a); dot.setAttribute('cy',b);
       pin.setAttribute('x1',a); pin.setAttribute('x2',a); pin.setAttribute('y1',b);
+      const paired=twin && Math.abs(X(twin(x))-a)>=21;
+      if (label) label(x,paired);
+      if (twin) {
+        const other=X(twin(x));
+        rail.setAttribute('d',paired?'M'+a+' '+b+'H'+other+'V'+baseline:'');
+        partner.setAttribute('cx',other); partner.setAttribute('cy',b);
+        partner.setAttribute('visibility',paired?'visible':'hidden');
+        if (paired) otherLabel(twin(x),true);
+        chart.querySelector('.lae-other').setAttribute('visibility',paired?'visible':'hidden');
+      }
     }
     return (x,data,f,animate)=>{
       cancelAnimationFrame(pending);
@@ -448,11 +696,16 @@
   function bars(target,model,el) {
     target.classList.add('lae-series');
     if (model.signed) target.classList.add('lae-signed');
-    const marks=model.bars.map(label=>{
+    const marks=model.bars.map((label,i)=>{
       const row=el('div','lae-measure');
       const value=el('b'), fill=el('span','lae-fill'), track=el('span','lae-track');
       track.setAttribute('aria-hidden','true');
       track.append(fill);
+      if (model.targets) {
+        const reference=el('span','lae-reference-tick');
+        reference.style.left=(100*model.targets[i]/model.bound)+'%';
+        track.append(reference);
+      }
       row.append(el('span','',label),value,track);
       target.append(row);
       return {value,fill};
@@ -466,10 +719,10 @@
   }
   // A comparison keeps the first case fixed. Both plots come from the
   // same calculator and use the same units and domains as the live view.
-  function makePlot(node, model, el) {
+  function makePlot(node, model, el, setValue, finish, comparison=false) {
     if (model.drawing) return drawings[model.drawing](node,el);
     if (model.network) return network(node);
-    if (model.curve) return curve(node,model,el);
+    if (model.curve) return curve(node,model,el,setValue,finish,comparison);
     if (model.intervals) return cascade(node,model,el);
     return bars(node,model,el);
   }
@@ -483,11 +736,15 @@
     intro.prepend(el('b','','Example. '));
     const main=el('div','lae-result'), plot=el('div','lae-plot'), caption=el('div','lae-reading');
     const headline=el('strong'), label=el('b'), detail=el('span');
+    const working=el('div','lae-live-sum lae-run');
     caption.setAttribute('role','status');
     caption.setAttribute('aria-atomic','true');
-    caption.append(headline,label,detail);
+    caption.append(headline,label,working,detail);
     main.append(plot,caption);
-    const redraw=makePlot(plot,model,el);
+    function setOnPlot(x) {
+      if (x!==state.x) change(x,state.f,false);
+    }
+    const redraw=makePlot(plot,model,el,setOnPlot,fit);
 
     // A question is an alternative view of this one slide. Hide both the
     // plotted answer and its text equivalent until the presenter reveals it.
@@ -516,14 +773,14 @@
     const choices=model.options ? model.options.map((t,i)=>[i,undefined,t]) :
       model.cases.map(c=>Array.isArray(c)?c:[c,undefined,model.unit(c)]);
     const buttons=[];
-    const inputText=(x,f)=>model.options ? model.options[x] : (model.choice ? f+' flights · '+model.unit(x) : model.unit(x));
+    const inputText=(x,f)=>model.options ? model.options[x] : (model.caseText ? model.caseText(x,f) : model.unit(x));
     let asking=!!(guide && prompt), pair=null;
     function comparisonColumn(fixed) {
       const column=el('div','lae-scenario');
       const caseName=el('b','lae-case-name');
       const result=el('strong','lae-case-value'), unit=el('span','lae-case-unit');
       const picture=el('div','lae-plot');
-      const marks=makePlot(picture,model,el);
+      const marks=makePlot(picture,model,el,fixed?null:setOnPlot,fit,true);
       const header=el('div','lae-case-caption');
       const tag=el('span','lae-case-tag',fixed?'Start':'Try');
       tag.setAttribute('aria-hidden','true');
@@ -562,7 +819,7 @@
       state.f=f;
       const data=model.calc(x,f);
       if (asking) {
-        setting.textContent=model.choice ? 'Flights and load' : model.control;
+        setting.textContent=model.setting || model.control;
         inputSummary.textContent=inputText(x,f);
         if (drawMap) drawMap(x,data,f,false);
       } else if (pair) {
@@ -571,6 +828,8 @@
         headline.textContent=data.value;
         headline.toggleAttribute('data-loss',data.value.startsWith('−'));
         label.textContent=data.label;
+        working.hidden=!data.work;
+        working.textContent=data.work || '';
         detail.textContent=data.detail;
         redraw(x,data,f,adjust);
       }
@@ -582,7 +841,7 @@
       if (select) select.value=f;
       buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(choices[i][0]===x&&choices[i][1]===f)));
       if (adjust) fit();
-      else if (root.isConnected && (root.offsetHeight >= root.closest('.lae-slide-space').clientHeight || root.scrollWidth>root.clientWidth+1)) fit();
+      else if (root.isConnected && (root.offsetHeight >= root.closest('.lae-slide-space').clientHeight || root.scrollWidth>root.clientWidth+1 || caption.scrollWidth>caption.clientWidth+1)) fit();
     }
     function refresh() {
       display();
@@ -621,7 +880,7 @@
       if (model.choice) {
         select=el('select');
         select.setAttribute('aria-label',model.choiceLabel);
-        for (const v of model.choice) select.add(new Option(v+' flights/day',v));
+        for (const v of model.choice) select.add(new Option(model.optionText(v),v));
         select.addEventListener('change',()=>change(state.x,+select.value,true));
         switches.append(select);
       }
@@ -644,3 +903,4 @@
     return root;
   };
 })();
+

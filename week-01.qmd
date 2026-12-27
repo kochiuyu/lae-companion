@@ -16,66 +16,66 @@ format:
 ```{=html}
 <script type="application/json" class="lae-projection">
 {
-  "title": {"title":"Introduction to LAE","sub":"Who gains from a faster trip, and who earns the fare?"},
-  "learning-objectives": {"title":"Can a flight pay for itself?","rows":[["Mission","What problem does a low-altitude service solve?"],["Market","Who pays, and who keeps the money?"],["Permission","What can a controlled trial establish?"],["Viability","Does the fare cover the cost per passenger?"]]},
-  "one-completed-mission-visual-1": {"title":"What completes a mission?","lead":"The low-altitude economy includes the flight and the services that make it possible.","path":[["Customer","A customer needs a parcel delivered, an inspection or a faster trip."],["Operator","The operator organises a permitted flight and takes responsibility for delivery."],["Inputs","Aircraft, landing sites, digital coordination and insurance all cost money."],["Outcome","Compare the completed job with the customer’s best alternative."]],"scene":"mission"},
-  "policy-band-vs-flying-limits-visual-1": {"title":"Which height applies?","table":[["Context","Height","What it describes"],["Hong Kong policy","About 1,000 m","Economic activity in low airspace"],["Hong Kong, Cap. 448G","A1 100 ft, A2 300 ft","Ordinary limits above ground for small unmanned aircraft"],["Mainland scheme","120 m and 300 m","Different airspace categories"]],"close":"Flying higher than Hong Kong’s ordinary limits requires CAD permission."},
-  "how-lae-differs-from-traditional-aviation": {"title":"How does a short urban flight differ?","table":[["","Traditional airline","Urban air service"],["Route","Longer, airport to airport","Short urban trips"],["Sites","Large central airports","Local pads and charging"],["Operations","Large aircraft","Small aircraft, frequent trips"]],"close":"Which costs must a four-seat aircraft recover?"},
-  "how-to-read-each-family-economically-visual-1": {"title":"Four services, four constraints","table":[["Service","Customer benefit","Possible limit"],["Cargo","Reach blocked roads","Payload and permission"],["Passengers","Save travel time","Access to landing sites"],["Inspection","Reduce disruption","Privacy and safety"],["Emergency","Reach patients sooner","Funding for standby cover"]],"close":"Which customer would pay for a faster response?"},
-  "value-of-time-vot": {"title":"What is a minute worth?","lead":"Value of time (VOT) measures what a traveller would pay to save time.","equation":"\\text{Value of time saved} = \\text{VOT} \\times \\Delta T","close":"For a 30-minute saving at HK$5 per minute, how much extra would you pay?","check":[["Time saved","30 minutes compared with the best alternative."],["Value","30 × HK$5 = *HK$150* per traveller."]]},
-  "a-three-step-viability-screen": {"title":"Three tests for a viable service","rows":[["Customer","How much is the time saved worth?"],["Operator","Does annual revenue cover operating costs?"],["Investor","Does future cash justify the initial investment?"]],"close":"A traveller can save time while the operator loses money."},
-  "generalized-cost-and-mode-choice": {"title":"Which trip would the traveller choose?","lead":"Generalized cost puts time and money on the same scale.","equation":"\\text{GC}=\\text{fare}+\\text{VOT}\\times\\text{total time}","close":"Count waiting and transfers. With everything else equal, the traveller prefers the lower cost."},
-  "door-to-door-friction-destroys-value-visual-1": {"title":"What does waiting cost?","lab":"wait","ask":"How many minutes does flying save? What are they worth?"},
-  "finding-a-maximum-ticket-price-against-airport-express": {"title":"What does the Airport Express trip cost?","lead":"Example at HK$10 per minute","numbers":[["HK$115","Rail fare"],["24 min","Journey time"]],"equation":true,"close":"What air fare would match that total cost?"},
-  "finding-a-maximum-ticket-price-against-airport-express-equation-1": {"title":"How much can the air taxi charge?","lead":"The rail trip costs HK$355 including time. The air taxi takes eight minutes.","equation":true,"close":"At HK$275 the two trips cost the traveller the same."},
-  "hong-kongmacao-exercise-compare-price-ceilings-visual-1": {"title":"Hong Kong to Macao in 20 minutes","lead":"Example at HK$10 per minute. What air fare matches each alternative?","table":[["Mode","Fare","Time"],["Helicopter","HK$4,000","15 min"],["Bus","HK$60","90 min"],["Ferry","HK$170","60 min"]],"check":[["Helicopter","4,000 + 10 × (15 − 20) = *HK$3,950*"],["Bus","60 + 10 × (90 − 20) = *HK$760*"],["Ferry","170 + 10 × (60 − 20) = *HK$570*"],["Choice","The ferry sets the tightest ceiling, all else equal."]]},
-  "illustrative-unit-economics-not-market-data-visual-1": {"title":"How much of the fare does the operator keep?","lab":"ticket","ask":"After paying partners and covering costs, does the operator earn a profit?"},
-  "regulatory-sandboxes-in-hong-kong": {"title":"What can a sandbox trial establish?","path":[["Propose","Specify the service, route and intended customer."],["Test","Operate under approved conditions and keep the required safety controls."],["Measure","Record incidents and performance before investing in a larger service."],["Decide","Use trial evidence to revise operating and safety requirements."]]},
-  "the-empty-seat-problem-and-unit-cost": {"title":"Why do empty seats matter?","lead":"Daily fixed costs fall on the passengers who actually fly.","equation":"\\text{Fixed cost per passenger}=\\frac{\\text{Daily fixed cost}}{\\text{Flights per day}\\times\\text{seats}\\times\\text{load factor}}","close":"Add variable cost per passenger to get total unit cost."},
-  "illustrative-comparison-visual-1": {"title":"Can fuller flights cut unit cost?","lab":"seats","ask":"How many seats sell per day? What does each passenger cost?"},
-  "in-class-exercise-map-the-money": {"title":"Does the fare cover the cost?","lead":"Hong Kong to Shenzhen airports. Travellers value time at HK$5 per minute.","rows":[["Fare ceiling","Compare HK$150 for 60 minutes with 30 minutes by air."],["Ticket split","What remains in the separate [1]?"],["Unit cost","10 flights × 4 seats. Pay HK$6,000 daily plus HK$100 per flight, including partners."]],"close":"At the fare ceiling, compare 80% and 50% occupancy.","check":[["Fare","HK$150 + 30 × HK$5 = *HK$300*."],["Separate ticket split","HK$100 after partners and HK$30 after own costs."],["80% occupancy","HK$7,000 ÷ 32 = *HK$218.75* per passenger."],["50% occupancy","HK$7,000 ÷ 20 = *HK$350*. Only the 80% case covers cost."]]},
-  "summary": {"title":"When is a faster service viable?","rows":[["Traveller","Time saved sets a limit on the fare premium."],["Operator","Paying passengers must cover the full cost."],["Regulator","Trial evidence informs permission to expand."]],"close":"Which assumption would you test before investing?"},
-  "in-class-exercise-map-the-money-appendix": {"title":"Map the Money","lead":"Groups of 4–5. Choose an airport shuttle or hospital delivery.","rows":[["Draw for 10 minutes","Trace the service from operator to customer and payment back to each partner."],["Discuss for 5 minutes","Who bears the cost of a cancellation?"]],"close":"Share one conflict or assumption that changes the deal."},
-  "one-completed-mission": {"title":"Where does the mission begin and end?","lead":"The [1] links the aircraft to a complete service.","path":[["Need","A customer wants a delivery, an inspection or a passenger trip."],["Inputs","The operator needs a site, equipment, staff, data and permission."],["Delivery","Someone must complete the handover at the destination."],["Outcome","Compare the result with the next best alternative."]]},
-  "policy-band-vs-flying-limits": {"title":"What does 1,000 metres describe?","rows":[["Policy","About 1,000 m describes the broad economic activity under discussion."],["Operation","The actual aircraft, location and activity determine which conditions apply."]],"close":"Where would you check before assuming a flight is allowed?"},
-  "policy-band-vs-flying-limits-visual-2": {"title":"Three heights, three questions","table":[["Figure","Question"],["About 1,000 m","Which activities fall within the policy description?"],["100 ft above ground","What ordinary height applies to Category A1?"],["300 ft above ground","What ordinary height applies to Category A2?"]],"close":"Check [1], [2] and [3] for scope and exceptions."},
-  "scope-labels-keep-them-distinct-visual-1": {"title":"How precise is the word “drone”?","rows":[["Everyday use","People describe many unmanned aircraft as drones."],["Hong Kong SUA","Check the small unmanned aircraft definition and weight category."],["Aircraft concept","An eVTOL describes electric vertical take-off and landing."]],"close":"Which classification answers a permission question? [1]"},
-  "how-lae-differs-from-traditional-aviation-visual-1": {"title":"Change the aircraft, change the economics","path":[["Seats","A small aircraft spreads its cost across fewer paying passengers."],["Frequency","More trips can spread the daily lease over more sales."],["Sites","Short flights still need pads, charging and handling."],["Result","A fast flight may offer little benefit after transfers."]]},
-  "what-different-cost-structure-means-in-practice": {"title":"Which costs take the biggest share?","rows":[["Seats","[1] per passenger depends on how many fly. Revisit [2]."],["Partners","Short flights still incur site and coordination charges. See [3]."],["Operating hours","Fewer permitted flights raise the fixed cost per flight. Try [4]."]]},
-  "lae-uam-and-aam-visual-1": {"title":"Which term fits this case?","rows":[["LAE","Low-altitude services and the activities that support them."],["[1]","Movement within an urban area."],["[2]","A broader industry term that can include regional links."]],"close":"For the course scope see [4]. For permissions see [3]."},
-  "lae-uam-and-aam-visual-2": {"title":"A label depends on the question","path":[["Airport shuttle","An urban passenger flight is an example of urban air mobility."],["Cargo inspection","A low-altitude drone mission can have no passengers at all."],["Regional link","Advanced air mobility may include longer trips between cities."],["Permission","A market label cannot tell us whether this specific route can operate."]]},
-  "why-the-nesting-matters-for-analysis": {"title":"Does the label imply a service exists?","rows":[["Cargo trial","Evidence for one unmanned mission cannot establish passenger readiness."],["Regional concept","A proposed link can describe an ambition before a timetable exists."]],"close":"What would verify a regular cross-boundary service? See [1]."},
-  "four-ways-to-create-value-in-the-sky": {"title":"What does the customer actually buy?","rows":[["Cargo","A delivery by a promised time."],["Passengers","A reliable time saving."],["Inspection","Information without closing the asset."],["Emergency response","A faster intervention."]],"close":"Which alternative does each service replace?"},
+  "title": {"title":"Introduction to LAE","sub":"What fare would make you switch from the train?"},
+  "learning-objectives": {"title":"Can an airport shuttle pay for itself?","rows":[["Passenger","How much faster is the full journey?"],["Operator","How much of each fare is left after paying partners?"],["Trial","What could we measure before committing to a route?"],["Decision","How many tickets must we sell to cover costs?"]]},
+  "one-completed-mission-visual-1": {"title":"When is the trip complete?","lead":"Think of a passenger going from the airport to Central.","path":[["Customer","The passenger wants to reach a meeting on time. The train is an option."],["Operator","Someone must organise the flight, secure permission and deliver the promised trip."],["Inputs","The operator pays for an aircraft, two sites, coordination and insurance."],["Outcome","Stop the clock at the meeting, even if the last leg is on foot. Did flying save time?"]],"scene":"mission","close":"The low-altitude economy (LAE) includes the services behind the flight."},
+  "policy-band-vs-flying-limits-visual-1": {"title":"Which height applies?","table":[["Context","Height","What it describes"],["Hong Kong policy","About 1,000 m","Low-altitude economic activity"],["Hong Kong, Cap. 448G","A1 100 ft, A2 300 ft","Ordinary height limits above ground"],["Mainland scheme","120 m and 300 m","Airspace categories"]],"close":"For small unmanned aircraft in Hong Kong, flying above the ordinary limits requires CAD permission."},
+  "how-lae-differs-from-traditional-aviation": {"title":"What changes on a four-seat shuttle?","table":[["","Typical airline route","Urban shuttle example"],["Journey","Airport to airport","Short trip across town"],["Sites","Large airports","Local pads and charging"],["Seats","Many per flight","Four per flight"]],"close":"One empty seat on this shuttle leaves a quarter of its capacity unsold."},
+  "how-to-read-each-family-economically-visual-1": {"title":"Who benefits from the flight?","table":[["Service","Customer benefit","Possible obstacle"],["Cargo","Bypass a road closure","Payload limit"],["Passengers","Arrive sooner","Time to reach the pad"],["Inspection","Keep a bridge open","Privacy and safety"],["Emergency","Reach the scene sooner","Cost of standing by"]],"close":"Who would pay to keep the aircraft ready between calls?"},
+  "value-of-time-vot": {"title":"What are 30 minutes worth?","lead":"Value of time (VOT) is how much someone would pay to save time. Here we price one minute.","equation":"\\text{Value}=\\mathrm{VOT}\\times\\text{minutes saved}","close":"One route saves 30 minutes. At HK$5 a minute, how much extra could it cost?","work":["The traveller saves 30 minutes at HK$5 per minute.","5\\times30=150","The time saving justifies an extra HK$150. To find the full fare, add the price of the alternative."]},
+  "a-three-step-viability-screen": {"title":"A faster trip faces three tests","rows":[["Passenger","Does the time saved justify the extra fare?"],["Operator","Can enough passengers pay that fare to cover costs?"],["Investor","Is the future cash worth more today than the investment?"]],"close":"A passenger can gain time on every trip while the operator loses money."},
+  "generalized-cost-and-mode-choice": {"title":"How can we compare time with money?","lead":"Generalized cost (GC) adds the fare to the value of travel time. VOT is the traveller’s value of one minute.","equation":"\\mathrm{GC}=\\text{Fare}+\\mathrm{VOT}\\times\\text{minutes}","close":"The fare stays at HK$100 and a minute is worth HK$5. Would you choose a 20-minute ride with a 15-minute wait or a 30-minute ride with no wait?","work":["Count both the wait and the ride. Shorter ride, longer journey.","100+5(15+20)=275","Choose the 30-minute ride. It saves five minutes overall, worth HK$25."],"account":[["HK$","Fare","Time","Total"],["With wait",100,175],["No wait",100,150]]},
+  "door-to-door-friction-destroys-value-visual-1": {"title":"What does waiting cost?","lab":"wait","ask":"How many minutes does flying save at this wait? Price the saving, then change the queue."},
+  "finding-a-maximum-ticket-price-against-airport-express": {"title":"What is the train really costing this traveller?","lead":"The Airport Express costs HK$115 and takes 24 minutes. Value one minute at HK$10.","numbers":[["HK$115","Assumed rail fare"],["24 min","Time on the train"]],"equation":"\\mathrm{GC}_{\\text{rail}}=115+10\\times24=355","close":"An eight-minute flight replaces the train. If everything else takes the same time, is the saving worth HK$240?","check":[["On the train","The full 24 minutes on the train are worth HK$240."],["On the aircraft","Eight minutes still cost HK$80 in time."],["Time saved","Only 16 minutes disappear, worth HK$160. How much extra fare would that justify?"]]},
+  "finding-a-maximum-ticket-price-against-airport-express-equation-1": {"title":"What fare would match the train?","lead":"Train fare HK$115 for 24 minutes. The flight takes 8 minutes. Value time at HK$10 a minute.","equation":"\\text{Air fare limit}=355-10\\times8=275","close":"Both trips cost HK$355 including time. What if boarding the flight takes five extra minutes?","work":["At HK$10 a minute, five more minutes bring the air trip to 13 minutes.","355-10\\times13=225","To keep the same HK$355 total, the fare must fall by HK$50."],"account":[["HK$","Fare","Time","Total"],["Train",115,240],["Air",275,80],["Air + wait",225,130]]},
+  "hong-kongmacao-exercise-compare-price-ceilings-visual-1": {"title":"Can a 20-minute air taxi compete?","lead":"Hong Kong to Macao. Value time at HK$10 per minute. Assume the times cover the same stages of each journey.","table":[["Mode","Fare","Time"],["Helicopter","HK$4,000","15 min"],["Bus","HK$60","90 min"],["Ferry","HK$170","60 min"]],"check":[["Helicopter","`4,000 + 10 × (15 − 20) = HK$3,950`"],["Bus","`60 + 10 × (90 − 20) = HK$760`"],["Ferry","`170 + 10 × (60 − 20) = HK$570`"],["Choice","HK$570 matches the cheapest alternative once time counts."]],"close":"Find the air fare that ties each option. Which sets the lowest ceiling?"},
+  "illustrative-unit-economics-not-market-data-visual-1": {"title":"After paying partners, what is left?","lab":"ticket","ask":"Start with a separate HK$300 ticket. What is the margin at this fare? Now try a lower fare."},
+  "regulatory-sandboxes-in-hong-kong": {"title":"What could a sandbox trial tell us?","path":[["Propose","Define the route, passengers and the boarding time we need to achieve."],["Test","Run the trial under the approved conditions. Time the whole boarding process."],["Measure","How often does boarding take more than five minutes? Record delays as well as safety events."],["Decide","Recalculate the fare limit with the observed waits. Revise the service before seeking wider permission."]],"lead":"Suppose the airport shuttle needs a five-minute boarding time to compete.","close":"What can a controlled trial tell us about regular operations?"},
+  "the-empty-seat-problem-and-unit-cost": {"title":"Why do empty seats matter?","lead":"The daily lease costs HK$10,000. Ten flights offer 40 seats in total.","equation":"\\text{Rent per rider}=\\frac{\\text{Daily lease}}{\\text{Riders per day}}","close":"If the share of seats sold (load factor) falls from 100% to 50%, what happens to rent per rider?","work":["At full load, each rider covers HK$250 of rent. Half full, only 20 riders share the same bill.","\\frac{10{,}000}{20}=500","Rent per passenger doubles. Each rider must also cover a share of flight costs."]},
+  "illustrative-comparison-visual-1": {"title":"Can fuller flights cut unit cost?","lab":"seats","ask":"With ten flights, what happens to cost per passenger when load rises from 50% to 100%? Then try 25 flights."},
+  "in-class-exercise-map-the-money": {"title":"Can the airport link cover its costs?","lead":"Hong Kong to Shenzhen airports. Pay HK$150 for 60 minutes by road or fly in 30. Time is worth HK$5 a minute.","rows":[["Fare","What air fare matches the road trip?"],["Daily cost","HK$6,000 plus HK$100 for each of ten four-seat flights. Partner charges included."]],"close":"Test 80% and 50% load. Keep the [1] separate.","check":[["Matching fare","`150 + 30 × 5 = HK$300`. Both trips cost HK$450 including time."],["80% load","`7,000 ÷ 32 = HK$218.75` each. Daily profit is HK$2,600."],["50% load","`7,000 ÷ 20 = HK$350` each. The day loses HK$1,000."],["Separate split","HK$100 after partners, HK$30 after other costs. Do not charge partners twice."]]},
+  "summary": {"title":"Would you launch the airport link?","rows":[["Decision","How many paying passengers do you need?"],["Evidence","What would convince you they will buy tickets at that price?"]],"close":"Try 23 passengers, then 24.","lead":"You can offer 40 seats a day. The most each traveller will pay is HK$300. The day costs HK$7,000.","check":[["23 passengers","`23 × 300 = HK$6,900`. The day loses HK$100."],["24 passengers","`24 × 300 = HK$7,200`. The day earns HK$200 at 60% load."],["Decision","Look for repeat bookings at HK$300. A maximum fare alone tells us little about sales."]]},
+  "in-class-exercise-map-the-money-appendix": {"title":"Map the Money","lead":"Groups of 4–5. Choose an airport shuttle or hospital delivery.","rows":[["Draw for 10 minutes","Trace the service from operator to customer and payment back to each partner."],["Discuss for 5 minutes","Who bears the cost of a cancellation?"]],"close":"Share one conflict or assumption that changes the deal.","check":[["Conflict","A clinic wants a flight on call. The operator pays for staff even when the phone never rings."],["Possible deal","A fee for being ready plus a payment per delivery. Agree what happens if the aircraft is unavailable."]]},
+  "one-completed-mission": {"title":"Where does the delivery end?","lead":"What counts as success in the [1]? A clinic needs a lab result today.","path":[["Need","The clinic wants the lab to receive the sample before collection closes."],["Inputs","The operator needs a site, trained staff, equipment, data and permission."],["Delivery","Someone must take the sample from the landing site to the lab."],["Outcome","Compare arrival at the lab with a courier’s delivery. Which option meets the deadline?"]]},
+  "policy-band-vs-flying-limits": {"title":"What does 1,000 metres describe?","rows":[["Policy","The figure describes the broad band of economic activity under discussion."],["Operation","Which aircraft, location and activity does the proposal cover?"]],"close":"Which document would you need before promising the route to a buyer?","lead":"A proposal claims a route is allowed because the aircraft stays below 1,000 metres.","check":[["What the figure supports","It helps describe the sector. It cannot tell the operator whether this flight is permitted."],["What to check","Identify the applicable operating conditions, restrictions at the actual site and any required permissions."]]},
+  "policy-band-vs-flying-limits-visual-2": {"title":"Match each height to its purpose","table":[["Figure","What does it describe?"],["About 1,000 m","Hong Kong’s policy description of the sector"],["100 ft above ground","Ordinary height limit for Category A1"],["300 ft above ground","Ordinary height limit for Category A2"]],"close":"What would you still need to check at the proposed site?","refs":[[1,"Key numbers"],[2,"Height terms"],[3,"Official status"]]},
+  "scope-labels-keep-them-distinct-visual-1": {"title":"What can the word “drone” tell us?","rows":[["Drone","An everyday name for many unmanned aircraft."],["SUA","A small unmanned aircraft. Check the Hong Kong definition and weight category."],["eVTOL","An aircraft that uses electric power to take off and land vertically."]],"close":"Which term tells us whether a particular route is permitted? [1]","check":[["None alone","The first is a broad label. The second helps identify a regulatory category. The third tells us how the aircraft operates."],["Missing facts","Identify the proposed activity, location, aircraft and applicable conditions."]]},
+  "how-lae-differs-from-traditional-aviation-visual-1": {"title":"Change the aircraft, change the economics","path":[["Seats","One unsold seat on a four-seat flight leaves 25% of its capacity empty."],["Frequency","Extra flights spread the daily lease only if they bring in more paying customers."],["Sites","The aircraft still needs a place to land and time to recharge."],["Result","Would two frequent flights win enough extra customers to pay for the second departure?"]]},
+  "what-different-cost-structure-means-in-practice": {"title":"Does an empty seat raise the rent?","rows":[["Seats","Spread the same [1] over half as many paying passengers."],["Partners","A landing charge may still be due for a nearly empty flight."],["Hours","A shorter operating window may also reduce the number of flights."]],"close":"Which bill changes in total? Which changes per passenger?","refs":[[2,"Seats"],[3,"Partner payments"],[4,"Shorter day"]],"check":[["Daily rent","The lease bill stays put. Its cost per paying passenger doubles when sales halve."],["Landing fee","If the fee is per landing, a nearly empty arrival incurs the whole fee. Cancelling an arrival may save it."]]},
+  "lae-uam-and-aam-visual-1": {"title":"Which term fits this case?","rows":[["LAE","Low-altitude services and the activities that support them."],["[1]","Movement within an urban area."],["[2]","A broader industry term that can include regional links."]],"close":"Would you describe a proposed intercity link as an urban service?","refs":[[4,"Course scope"],[3,"Regulator roles"]]},
+  "lae-uam-and-aam-visual-2": {"title":"A label depends on the question","path":[["Airport shuttle","A shuttle within the city is an example of urban air mobility."],["Inspection","A drone checking a bridge creates value without selling a passenger seat."],["Regional link","Advanced air mobility can include longer trips between cities."],["Permission","Which source would tell you whether this particular route can operate?"]]},
+  "why-the-nesting-matters-for-analysis": {"title":"Does the label imply a service exists?","rows":[["Cargo trial","Evidence for one unmanned mission cannot establish passenger readiness."],["Regional concept","A proposed link can describe an ambition before a timetable exists."]],"close":"What would establish that passengers can buy a regular service? See [1].","lead":"A developer announces a cross-boundary route after one successful parcel flight.","check":[["Look for","A current timetable, fares, booking availability and records of trips actually operated."],["Check scope","Match the operator, route, aircraft, passenger use and dates to the supporting evidence."]]},
+  "four-ways-to-create-value-in-the-sky": {"title":"What does the customer actually buy?","rows":[["Cargo","A delivery by a promised time."],["Passengers","A reliable time saving."],["Inspection","Information without closing the asset."],["Emergency response","A faster intervention."]],"close":"Which existing service would the customer otherwise use?"},
   "how-to-read-each-family-economically-visual-2": {"title":"Which constraint matters most?","path":[["Cargo","Will payload and route restrictions allow the promised delivery?"],["People","Can a traveller reach the pad quickly enough to save time?"],["Inspection","Can the camera collect usable evidence while protecting privacy?"],["Response","Who funds standby capacity when demand is unpredictable?"]]},
-  "the-hk350-billion-projection": {"title":"What does HK$350 billion mean?","lead":"Our Hong Kong Foundation’s 2025 scenario","rows":[["Location","Hong Kong."],["Horizon","Annual industry value added in 2050."],["Scope","Supporting services as well as flight operations."]],"close":"Check the assumptions in [1] and the date on the [2]."},
-  "the-hk350-billion-projection-visual-1": {"title":"Can we use HK$350bn as ticket revenue?","lead":"The estimate concerns annual industry value added in Hong Kong in 2050.","close":"Which parts of that description matter to an operator?","check":[["Measure","Value added excludes intermediate purchases. Ticket revenue is a sales measure."],["Source","The scenario comes from Our Hong Kong Foundation."],["Decision","Estimate route demand, fares and capacity separately."]]},
-  "services-layer-hypothesis": {"title":"What could Hong Kong provide besides flights?","lead":"Consider the [1] around a route.","rows":[["Before launch","Finance aircraft, arrange leases and assess risk."],["During operations","Coordinate routes, maintain assets and manage contracts."],["After a loss","Investigate a claim and determine who pays."]]},
-  "net-present-value-npv": {"title":"What is the investment worth today?","lead":"Net present value discounts future net cash flows to today.","equation":"\\text{NPV}=\\text{PV of future net cash flows}-\\text{initial investment}","close":"Which assumption affects cash flow most?"},
-  "net-present-value-npv-visual-1": {"title":"Read the sign of NPV","rows":[["Positive","The project clears the assumed return threshold."],["Zero","Discounted inflows just cover the investment."],["Negative","The proposed terms fall short."]],"close":"What could reverse the decision?"},
-  "a-three-step-viability-screen-visual-1": {"title":"Test a service in three steps","path":[["Create","How much time does the traveller save compared with the best alternative?"],["Capture","What part of that benefit can the operator charge for and keep?"],["Invest","Does the remaining cash justify the assets required?"]]},
-  "connecting-the-three-steps-worked-intuition": {"title":"Can a valuable trip still lose money?","lead":"Time saved is worth HK$500 in [1].","rows":[["Fare","In [2], a HK$300 ticket leaves HK$100 after partner payments."],["Costs","Deduct another HK$70. A HK$30 fare cut would remove the margin."]],"close":"Which risks could a trial on [3] reveal?"},
-  "generalized-cost-and-mode-choice-visual-1": {"title":"Build a door-to-door comparison","path":[["Fare","Start with the ticket and unavoidable charges."],["Access","Count the trip to the pad, check-in and waiting."],["Travel","Add the flight, transfer and journey to the destination."],["Compare","Value the minutes and compare with the best alternative."]]},
-  "how-gc-connects-to-vot-and-to-fare-caps": {"title":"What is the maximum competitive fare?","lead":"Take the alternative’s generalized cost and deduct the air traveller’s time cost.","equation":true,"close":"Assume equal comfort and reliability. Does a longer wait raise or lower the ceiling?"},
-  "door-to-door-friction-destroys-value-visual-2": {"title":"A ten-minute flight with two waits","lead":"The alternative takes 45 minutes. Time is worth HK$1,000 per hour.","table":[["Wait","Air trip","Time saved","Value"],["5 min","15 min","30 min","HK$500"],["25 min","35 min","10 min","About HK$167"]],"close":"Which part of the journey should the operator improve?"},
-  "finding-a-maximum-ticket-price-against-airport-express-visual-1": {"title":"Competing with the Airport Express","lead":"Time is worth HK$10 per minute.","path":[["Rail","Add the HK$115 fare to 24 minutes of travel. Total cost is HK$355."],["Air","Eight minutes cost the traveller HK$80 in time."],["Ceiling","HK$355 − HK$80 leaves a maximum matching fare of HK$275."],["Test","A five-minute air-side delay would lower that ceiling to HK$225."]]},
-  "how-the-week-1-tools-fit-on-one-page-visual-1": {"title":"Which calculation answers the question?","table":[["Question","Calculation"],["What do minutes save?","Time saved × value per minute"],["Which trip wins?","Fare plus value of time"],["What does the operator keep?","Fare less partner and operating costs"],["Is the investment justified?","Discounted net cash flows less investment"]]},
-  "roles-visual-1": {"title":"Who supplies the flight?","rows":[["Aircraft","The [3] supplies the aircraft or components."],["Site","Provide landing, handling and charging."],["Coordination","Share traffic information and manage access."],["Finance","Lease assets and insure specified risks."]],"close":"See [1], [2] and [4]."},
-  "how-a-ticket-price-might-be-shared": {"title":"How is one fare shared?","lead":"Start with the price the customer actually pays.","rows":[["Partners","Deduct lease, site, coordination, finance and insurance payments."],["Operations","Deduct energy, maintenance and labour."]],"close":"Who has the bargaining power to protect their share?"},
-  "illustrative-unit-economics-not-market-data-visual-2": {"title":"Where the HK$300 ticket goes","lead":"Partner payments in a separate classroom example.","bars":[["Landing site","100","HK$100"],["Lease","50","HK$50"],["Insurance and finance","30","HK$30"],["Coordination","20","HK$20"]],"close":"HK$100 remains. Energy and staffing costs of HK$70 leave a HK$30 margin."},
-  "stakeholder-conflict-and-externalities": {"title":"Who has no seat at the bargaining table?","lead":"An [1] affects someone outside the transaction.","rows":[["Passenger","Pays for time saved."],["Operator","Earns a return on service."],["Neighbour","May experience noise without receiving a payment."]],"close":"How would an overnight restriction change the economics?"},
-  "operating-restrictions-raise-unit-cost-visual-1": {"title":"A shorter operating window","lead":"Daily aircraft lease HK$10,000. Compare fixed cost per flight.","bars":[["50 flights","200","HK$200"],["20 flights","500","HK$500"]],"close":"How much extra must each remaining flight recover?"},
-  "why-new-aviation-products-face-high-entry-barriers": {"title":"What slows a new entrant?","rows":[["Evidence","Testing and documentation take time and money."],["Scope","One trial may cover only a specific route or aircraft."],["Delay","Revenue starts later while costs continue."]],"close":"Check [1] and [2] before assuming a launch date."},
-  "keep-two-hong-kong-programmes-separate-visual-1": {"title":"Two programmes, two selection counts","rows":[["First Sandbox","38 selected from 72 applications in the first batch."],["Sandbox X","15 + 4 + 6 + 13 = 38 across four module groups."]],"close":"Check [1] and [3]. For the circulars see [9] and [10]."},
-  "entry-barriers-as-a-simple-sum": {"title":"What is the cost of entry?","lead":"Estimate the resources required before regular sales begin.","equation":true,"close":"A trial may reduce uncertainty without removing the need for compliance."},
-  "entry-barriers-as-a-simple-sum-visual-1": {"title":"Where does the money go before launch?","rows":[["Investment","Aircraft, infrastructure, software and staff."],["Compliance","Testing, evidence and procedures."],["Delay","Holding costs while waiting."],["Uncertainty","Allow for redesign or changes in scope."]],"close":"Check for costs already counted elsewhere."},
-  "working-with-the-greater-bay-area": {"title":"What could a regional partner contribute?","rows":[["Production","Aircraft, components and electronics supply chains."],["Services","Financing, insurance, logistics and professional expertise."],["Coordination","Permissions and procedures on both sides."]],"close":"Which capability would a cross-boundary service still need to prove?"},
-  "the-empty-seat-problem-and-unit-cost-visual-1": {"title":"Three ways to change the denominator","rows":[["Utilisation","How often does the aircraft fly?"],["Capacity","How many seats can it offer each flight?"],["Load factor","What share of seats have paying passengers?"]],"close":"Multiply all three to find paying passenger-trips per day."},
-  "the-empty-seat-problem-and-unit-cost-visual-2": {"title":"The cost of an empty seat","lead":"Four seats, HK$10,000 daily fixed cost and HK$100 per flight.","table":[["Flights","Load","Passengers","Cost each"],["10","50%","20","HK$550"],["25","80%","80","HK$156.25"]],"close":"Hold the schedule fixed. What happens when load doubles?"},
-  "technology-as-an-economic-tool": {"title":"What does the technology change?","rows":[["Aircraft","Range, payload, speed and energy per trip."],["Ground systems","Turnaround time and available capacity."],["Coordination","Staff time, reliability and access."]],"close":"Which input to the business case changes first?"},
-  "putting-week-1-together": {"title":"Tell the story of one mission","path":[["Customer","What changes compared with the next best option?"],["Service","Can the operator deliver the promised trip repeatedly?"],["Payment","Who gets each part of the ticket price?"],["Investment","What remains after all necessary costs?"]]},
-  "study-checklist": {"title":"Review the customer’s decision","rows":[["Define","Use a mission to distinguish LAE, UAM and AAM."],["Verify","Separate the policy description from ordinary operating heights."],["Calculate","Turn minutes into money and find a fare ceiling."],["Apply","Show how partners share the ticket."]]},
-  "study-checklist-points-7": {"title":"Review the operator’s decision","rows":[["Volume","Explain the effect of fewer flights and empty seats."],["Entry","Name the costs a trial could reduce."],["Evidence","Distinguish the two sandbox programmes and the HK$350bn scenario."]],"close":"What would you test before financing the route?"},
-  "looking-ahead-to-week-2": {"title":"One rooftop, several rivals","lead":"Two operators need the same landing site.","close":"Could sharing a scarce input encourage more competition? Take the question to [1] after the [2]."}
+  "the-hk350-billion-projection": {"title":"What does HK$350 billion mean?","lead":"A speaker says “Hong Kong will sell HK$350bn of air tickets in 2050.” Which words would you change?","rows":[["Source","Our Hong Kong Foundation’s 2025 scenario."],["Measure","Annual industry value added in Hong Kong in 2050."],["Scope","Flight operations and supporting services."]],"close":"Give the projection in one sentence.","refs":[[1,"Readings"],[2,"Timeline"]]},
+  "the-hk350-billion-projection-visual-1": {"title":"Can we use HK$350bn as ticket revenue?","lead":"A pitch cites a Hong Kong estimate for 2050. A team calls it the size of its passenger market.","close":"Who made the estimate? What does it measure? What evidence would you need to forecast ticket sales?","check":[["Source","Our Hong Kong Foundation’s scenario covers annual industry value added in 2050."],["Measure","Value added excludes intermediate purchases. A ticket sale records the full fare."],["Route","Estimate demand at the proposed fare. Check how many trips the operator can actually serve."]]},
+  "services-layer-hypothesis": {"title":"What could Hong Kong provide besides flights?","lead":"Consider the [1] behind an aircraft built elsewhere.","rows":[["Before launch","Finance aircraft, arrange leases and assess risk."],["During operations","Coordinate routes, maintain assets and manage contracts."],["After a loss","Investigate a claim and determine who pays."]],"close":"Which of these services could earn revenue in Hong Kong even if the aircraft never lands here?"},
+  "net-present-value-npv": {"title":"What is the investment worth today?","lead":"Net present value (NPV) compares what you pay now with the present value (PV) of future cash flows.","equation":"\\mathrm{NPV}=\\mathrm{PV}(\\text{net cash flows})-\\text{outlay}","close":"Pay HK$100 now and collect HK$110 in one year. At a 10% discount rate, is that enough? What if the money arrives later?","work":["Turn the HK$110 receipt into today’s money by dividing by 1.10. Then subtract the initial HK$100.","\\frac{110}{1.10}-100=0","The project just earns the required return. A later payment would put NPV below zero."]},
+  "net-present-value-npv-visual-1": {"title":"What would change the investment decision?","rows":[["Positive NPV","The cash flows exceed the return the investor requires."],["Zero NPV","Cash flows repay the investment and earn exactly that return."],["Negative NPV","The investment falls short at this price and timing."]],"close":"A one-year receipt of HK$110 justifies HK$100 today at 10%. What if it arrives in year two?","work":["Keep the discount rate at 10% for both years. Pay HK$100 now and collect HK$110 in year two.","\\frac{110}{1.10^2}-100\\approx-9.09","The extra year cuts the receipt’s value today to HK$90.91. Paying HK$100 would cost the investor HK$9.09 in present value."]},
+  "a-three-step-viability-screen-visual-1": {"title":"Test a service in three steps","path":[["Create","Would the time saved persuade travellers to pay HK$300?"],["Capture","Subtract each day’s cost from ticket revenue. What does a year earn?"],["Invest","How much could the operator pay today for the cash it expects to keep?"]],"lead":"The airport link sells 24 tickets at HK$300 on each of 300 days. Assume HK$7,000 per day covers all operating costs.","close":"Would a profitable year justify buying the aircraft?","work":["24 tickets bring in HK$7,200 a day. Subtract the daily operating bill before multiplying by 300 days.","300\\times(7{,}200-7{,}000)=60{,}000","The operation earns HK$60,000 a year. To judge the purchase, compare the present value of future cash flows with the cost today."]},
+  "connecting-the-three-steps-worked-intuition": {"title":"Can a valuable trip still lose money?","lead":"Five minutes of waiting leaves a 30-minute saving worth HK$500 on [1].","rows":[["Operator","In the separate [2], HK$100 remains after partners take their share."],["Margin","Deduct HK$70 for the operator’s costs. A HK$30 fare cut would wipe out the rest."]],"close":"Which of these assumptions could a [3] test?"},
+  "generalized-cost-and-mode-choice-visual-1": {"title":"Build a door-to-door comparison","path":[["Fare","Start with the fare and unavoidable fees on each route."],["Access","Start both clocks at the same door. Include the walk to the pad and the boarding queue."],["Travel","Add the ride and the time to reach the final destination."],["Compare","Put a value on each journey’s minutes. Add that to its fare. Which total is lower?"]]},
+  "how-gc-connects-to-vot-and-to-fare-caps": {"title":"What is the maximum competitive fare?","lead":"Take the best alternative’s generalized cost (GC). Subtract the value of the entire air journey, door to door.","equation":"P_{\\max}=\\mathrm{GC}_{\\text{alternative}}-\\mathrm{VOT}\\times T_{\\text{air}}","close":"The train costs HK$355 including time. At HK$10 per minute, what fare could a 36-minute air trip command?","work":["Include access and waiting in the 36 minutes. The time alone costs HK$360.","355-10\\times36=-5","Even a free ride loses by HK$5 in this example. Look for a shorter journey or another benefit that the passenger values."]},
+  "door-to-door-friction-destroys-value-visual-2": {"title":"What is a longer queue worth?","lead":"The alternative takes 45 minutes. Time is worth HK$1,000 per hour.","table":[["Wait","Air trip","Time saved","Value"],["5 min","15 min","30 min","HK$500"],["25 min","35 min","10 min","About HK$167"]],"close":"The flight time stays the same. How much value does the extra wait destroy?","work":["Waiting rises by 20 minutes. Convert that delay to hours before multiplying by the hourly value.","\\frac{20}{60}\\times1{,}000\\approx333.33","The extra wait costs about HK$333. Even removing the entire ten-minute flight could only recover half the lost time."]},
+  "finding-a-maximum-ticket-price-against-airport-express-visual-1": {"title":"Competing with the Airport Express","lead":"Time is worth HK$10 per minute.","path":[["Rail","The HK$115 fare plus 24 minutes worth HK$240 gives HK$355."],["Air","Eight minutes cost the traveller HK$80 in time."],["Ceiling","`355 − 80 = HK$275`. At this fare, the two trips tie."],["Test","A five-minute delay adds HK$50 in time. The matching fare falls to HK$225."]]},
+  "how-the-week-1-tools-fit-on-one-page-visual-1": {"title":"Which calculation answers the question?","table":[["Question","Calculation"],["What is the time saving worth?","Multiply minutes saved by value per minute"],["Which trip wins?","Compare fare plus time cost"],["What does the operator keep?","Deduct partner payments and own costs"],["Is the investment justified?","Compare discounted net cash flows with the outlay"]]},
+  "roles-visual-1": {"title":"Who supplies the flight?","rows":[["Aircraft","An [3] supplies the aircraft or components."],["Site","Provide landing, handling and charging."],["Coordination","Share traffic information and manage access."],["Finance","Lease assets and insure specified risks."]],"refs":[[1,"Business map"],[2,"Companies"],[4,"Key numbers"]]},
+  "how-a-ticket-price-might-be-shared": {"title":"How is one fare shared?","lead":"Partners take a fixed amount from each ticket. The operator offers a HK$10 discount.","rows":[["Partners","Check what the site owner, lessor and other providers still collect."],["Operations","Allow for energy, maintenance and labour."]],"close":"Who absorbs the discount if every cost per ticket stays the same?","check":[["Operator","The customer pays HK$10 less. The operator keeps HK$10 less per ticket."],["Negotiation","Would the site owner accept a smaller fee if the discount brought more landings? Check capacity first."]]},
+  "illustrative-unit-economics-not-market-data-visual-2": {"title":"Where the HK$300 ticket goes","lead":"Partner payments in a separate classroom example.","bars":[["Landing site","100","HK$100"],["Lease","50","HK$50"],["Insurance and finance","30","HK$30"],["Coordination","20","HK$20"]],"close":"Partners receive HK$200. Deduct HK$70 for energy, maintenance and labour. The operator keeps HK$30."},
+  "stakeholder-conflict-and-externalities": {"title":"Who has no seat at the bargaining table?","lead":"An [1] affects someone outside the transaction.","rows":[["Passenger","Pays to save time."],["Operator","Receives the fare and pays to run the flight."],["Neighbour","Loses sleep without sharing in the fare."]],"close":"What would change for each person if the last flight moved an hour earlier?"},
+  "operating-restrictions-raise-unit-cost-visual-1": {"title":"A shorter operating window","lead":"Daily aircraft lease HK$10,000. Compare fixed cost per flight.","bars":[["50 flights","200","HK$200"],["20 flights","500","HK$500"]],"close":"Does losing 60% of departures raise fixed cost per flight by 60%?","work":["The lease is still HK$10,000. Each of 20 flights now carries HK$500 of rent instead of HK$200.","\\frac{500-200}{200}=150\\%","Departures fall 60%. Rent per flight rises 150% because the same bill is divided among fewer flights."]},
+  "why-new-aviation-products-face-high-entry-barriers": {"title":"What slows a new entrant?","rows":[["Evidence","Testing and documentation take time and money."],["Scope","One trial may cover only a specific route or aircraft."],["Delay","Revenue starts later while costs continue."]],"close":"Which cash payments can the entrant delay?","lead":"The aircraft lease starts this month. Ticket sales must wait for the proposed operation to clear review.","refs":[[1,"Week 7 readings"],[2,"Key numbers"]]},
+  "keep-two-hong-kong-programmes-separate-visual-1": {"title":"Two programmes, two selection counts","rows":[["First Sandbox","Proposals came from 72 applicants. The first batch included 38 projects."],["Sandbox X","`15 + 4 + 6 + 13 = 38` projects across four groups in October 2026."]],"close":"Which number tells you how many flights took place?","refs":[[1,"Official status"],[3,"Key numbers"],[9,"Week 7"],[10,"Week 8"]],"check":[["Selections","Neither. Each total describes selection into a programme."],["Evidence","Look for dated records of tests actually flown. Match the programme and the period."]]},
+  "entry-barriers-as-a-simple-sum": {"title":"What makes entry expensive?","lead":"Amounts in HK$ thousands. Investment *I* costs 600, compliance 100 and a month’s delay 50 in rent. Allow 20 for other expected losses.","equation":"\\text{Entry cost}=I+C_{\\text{rules}}+C_{\\text{delay}}+C_{\\text{risk}}","close":"What should the firm budget? Should it include that same rent again as a risk?","work":["Add the four separate costs in HK$ thousands. Check that no item appears twice.","600+100+50+20=770","Count the extra rent once. If it already appears under delay, including it again would raise the estimate from HK$770,000 to HK$820,000."]},
+  "entry-barriers-as-a-simple-sum-visual-1": {"title":"Where does the money go before launch?","rows":[["Investment","Check when aircraft, software and site payments fall due."],["Compliance","Separate planned tests from any repeat work."],["Delay","Identify extra rent and wages during the wait."]],"close":"Which costs of the delay would you count only once?","lead":"The route opens a month late. Which bills are new, and which were already in the budget?"},
+  "working-with-the-greater-bay-area": {"title":"What could a regional partner contribute?","rows":[["Production","Who supplies the aircraft, components and spare parts?"],["Services","Who arranges finance, insurance and delivery beyond the landing site?"],["Coordination","Which permissions and procedures are needed on each side?"]],"close":"Where could a parcel arrive by air on time and still miss the buyer’s deadline?","lead":"Two partners want to offer a cross-boundary delivery."},
+  "the-empty-seat-problem-and-unit-cost-visual-1": {"title":"How many people share the daily lease?","rows":[["Utilisation","How many flights leave each day?"],["Capacity","How many seats are offered on each flight?"],["Load factor","What fraction of seats sell?"]],"close":"Try ten four-seat flights at an average load of 50%.","work":["Ten flights offer 40 seats. Half sell. Count passenger trips, including both legs if someone returns.","10\\times4\\times0.5=20","Twenty passenger trips share the lease. Adding flights reduces the lease cost per rider only if more people fly."]},
+  "the-empty-seat-problem-and-unit-cost-visual-2": {"title":"The cost of an empty seat","lead":"Four seats, HK$10,000 daily fixed cost and HK$100 per flight.","table":[["Flights","Load","Passengers","Cost each"],["10","50%","20","HK$550"],["25","80%","80","HK$156.25"]],"close":"The two rows change both flights and load. Hold flights at ten and double the load. What happens?","work":["Ten flights still cost HK$11,000. At full load all 40 seats sell.","\\frac{11{,}000}{40}=275","Cost per passenger falls from HK$550 to HK$275. This time the only change is occupancy."]},
+  "technology-as-an-economic-tool": {"title":"What is a faster charger worth?","rows":[["Minutes","How much sooner could the next flight leave?"],["Capacity","Is a crew, pad and slot available at that time?"],["Sales","Which extra passenger would buy the new trip?"]],"close":"If every slot is already taken, where could faster charging still help?","check":[["Reliability","A faster charge can absorb a late arrival and protect the next scheduled trip."],["Value","Compare cancellations avoided and refunds saved with the charger’s extra cost. Count a new sale only if a slot and a buyer are available."]]},
+  "putting-week-1-together": {"title":"Tell the story of one mission","path":[["Customer","What changes compared with the next best option?"],["Service","Can the operator deliver the promised trip repeatedly?"],["Payment","Who gets each part of the ticket price?"],["Investment","What remains after all necessary costs?"]],"lead":"Choose a parcel, passenger or inspection. Explain the mission from order to payment.","close":"Give one piece of evidence that would persuade a customer to order again."},
+  "study-checklist": {"title":"Would the traveller pay HK$250?","rows":[["Fare","What is the highest air fare that matches rail?"],["Wait","Now the passenger queues for five extra minutes. Does the HK$250 ticket still work?"]],"lead":"Use the rail comparison again. Rail costs HK$115 and takes 24 minutes. Flying takes eight. Each minute is worth HK$10.","close":"Assume other journey stages are identical.","check":[["Before waiting","The matching fare is `115 + 16 × 10 = HK$275`. At HK$250 flying wins by HK$25."],["After waiting","The matching fare falls to `115 + 11 × 10 = HK$225`. Rail now wins by HK$25."],["Switch point","An extra 2½ minutes would use up the original HK$25 advantage."]]},
+  "study-checklist-points-7": {"title":"Does a good deal for the traveller pay the operator?","rows":[["Volume","What if only 20 of the 40 seats sell?"],["Trial","What would tell us whether 24 passengers will buy tomorrow?"],["Evidence","Could a project selection count or an industry projection settle the question?"]],"close":"What would you test before financing the route?","lead":"Return to the separate airport link. Each ticket brings in HK$300. Ten scheduled flights cost HK$7,000 together.","check":[["Shortfall","`20 × 300 − 7,000 = −HK$1,000` for the day."],["Data","Measure paid bookings, actual departures and cancellations at that fare."],["Scope","The selection count and value-added projection cover different populations and outcomes."]]},
+  "looking-ahead-to-week-2": {"title":"One rooftop, several rivals","lead":"Two rival operators need the same landing site. The landlord offers one exclusive lease.","close":"Who could compete if the rivals shared the roof? Look for a similar case in the [2] before [1].","check":[["Shared costs","Splitting the rent could allow a smaller operator to enter."],["Shared access","If one rival still controls the morning slots, can the entrant serve the same customers?"]]}
 }
 </script>
 ```
@@ -87,7 +87,7 @@ format:
 [Self-check](#self-check)
 :::
 
-**This week:** define LAE, see where a service creates value, follow the money through its value chain, and use simple calculations to judge viability. Hong Kong's sandbox shows how a service can be tested. Start with [§1](#what-is-the-low-altitude-economy); use the [summary](#summary) and [self-check](#self-check) after reading.
+**Would you switch from the train to a flying shuttle?** Start with the time you would save from door to door. Then ask how much of the fare the operator keeps and how many seats it can sell. Begin with [the service](#what-is-the-low-altitude-economy), then use the [summary](#summary) and [self-check](#self-check) to test your decision.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
@@ -128,7 +128,7 @@ By the end of Week 1 you should be able to:
 
 ### One completed mission
 
-Picture one completed mission, not one vehicle on a poster:
+Imagine a passenger going from the airport to a meeting in Central. Follow the trip all the way to the meeting.
 
 - Someone needs a delivery, inspection, medical transfer, or similar **outcome**.  
 - An **operator** flies or manages the aircraft.  
@@ -137,7 +137,7 @@ Picture one completed mission, not one vehicle on a poster:
 - **Customers or mission sponsors** pay for the outcome.  
 - Supporting services (finance, insurance, training, platforms) keep the operation going.
 
-That whole chain is what this course means by LAE. Same idea in plain language: [What is LAE?](primer.qmd).
+Together, these people and services form the low-altitude economy. See [What is LAE?](primer.qmd) for other missions.
 
 **Why start with the mission?** Commercial and policy questions attach to outcomes — time saved, risk avoided, access gained — not to airframe marketing. Week 1’s quantitative tools (VOT, generalized cost, unit cost) all measure *service* performance. Weeks 5–8 later ask whether sites and airspace can deliver that performance at scale.
 
@@ -351,9 +351,9 @@ Traditional scheduled aviation typically uses large, expensive aircraft, large c
 - An **entire ecosystem** — sites, charging, digital coordination, insurance, maintenance — not only an airframe.  
 - Different **cost structures**, operating models, and regulatory needs.
 
-**Analogy used in class:** think less like a traditional airline network and more like a high-frequency network service for the sky — where waiting, access, and reliability matter as much as cruise speed.
+**Compare two departures.** Losing one sale on a four-seat shuttle leaves a quarter of its seats empty. On a 200-seat aircraft, one empty seat is half of one per cent of capacity.
 
-**Classroom implication:** a fast aircraft does not automatically create a valuable *service*.
+A small aircraft may leave more often, but each departure still needs a landing site, power and ground support. Which costs would you pay even on an empty flight?
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w01-differs-svg" aria-labelledby="w01-differs-svg-title">
@@ -399,15 +399,15 @@ Three contrasts matter for later weeks:
 2. **Ground and digital share of cost.** Vertiport fees, charging, and traffic-management services can claim a large slice of a short-trip fare ([§9](#the-lae-value-chain-who-creates-value-and-who-gets-paid)).  
 3. **Operating-window sensitivity.** Noise or community limits that cut daily flights raise fixed cost per flight even if the aircraft is unchanged ([§9](#operating-restrictions-raise-unit-cost)).
 
-None of these require inventing Hong Kong fare data. They are structural reasons LAE economics look different from long-haul airline economics.
+To compare two services, first ask which costs change with the number of passengers and which remain even when a seat goes unsold.
 
 ---
 
-Cost structure alone does not fix vocabulary. Policy papers, OEM decks, and Hong Kong readings mix [**LAE**](glossary.qmd#lae), [**UAM**](glossary.qmd#uam), and [**AAM**](glossary.qmd#aam). Before naming a use case, keep the nesting straight so you do not cite the wrong comparator as if it were Cap. 448G law.
+The same airport shuttle might be described using [**LAE**](glossary.qmd#lae), [**UAM**](glossary.qmd#uam) or [**AAM**](glossary.qmd#aam). Each term draws attention to a different part of the service. Operating permission is a separate question.
 
 ## 3. LAE, UAM, and AAM
 
-You will hear three acronyms constantly. Keep them **nested**, not interchangeable:
+Use the following distinctions when comparing proposals.
 
 | Term | Meaning in this course |
 |------|-------------------------|
@@ -628,30 +628,30 @@ Treat this as a **hypothesis to test**, not a settled fact. OHKF’s focus on su
 
 ## 6. Value of time and net present value
 
-Sections 1–5 defined the field. Sections 6–8 open the **quantitative toolkit**. The goal is not memorising symbols — it is knowing which question each tool answers.
+A faster trip may be valuable to a passenger and still lose money for the operator. We need two separate tests. What will the passenger pay today? Will future cash justify the investment?
 
 ### Value of time (VOT)
 
-**Value of time (VOT)** expresses how much a customer is willing to pay to save travel (or delivery) time. It is not a universal constant: it varies across customers, trip purposes, and situations. Saving twenty minutes may be worth far more for an urgent medical delivery than for a routine errand.
+**Value of time (VOT)** is how much someone would pay to save a unit of travel or delivery time. The same person might value a minute differently on the way to a flight and on the way home.
 
-Time-related benefit per trip:
+Express the saving in the same units as VOT.
 
 $$
 \text{Value of time saved per trip} = \text{VOT} \times \Delta T
 $$
 
-where $\Delta T$ is time saved relative to the best alternative (same time units as VOT).
+Here $\Delta T$ is the time the alternative takes less the time the proposed service takes. If VOT is hourly, divide minutes saved by 60 first.
 
-**Intuition.** VOT converts minutes into money so you can compare a faster but dearer option with a slower but cheaper one. It does **not** by itself tell you demand volume, load factor, or NPV.
+**Try it.** At HK\$5 per minute, saving 30 minutes is worth HK\$150. This is the extra amount a traveller might pay. If the existing trip costs HK\$150, the matching fare is HK\$300.
 
-Customer value is only step one. Investors still ask whether the **cash stream**, after costs and risk, justifies what must be spent today — that is NPV.
+How many people would actually buy the ticket at HK\$300? That matters to an investor because only completed sales generate fare revenue.
 
 ### Net present value (NPV)
 
-**Net present value (NPV)** asks whether the future cash a project generates is enough to justify the investment made today, under stated assumptions:
+**Net present value (NPV)** puts the future cash and today’s outlay on a common date. Discount each future net cash flow, then subtract the initial investment.
 
 $$
-\text{NPV} = -\text{Initial investment} + \text{Present value of future profits}
+\text{NPV} = \text{PV of future net cash flows} - \text{Initial investment}
 $$
 
 | NPV result (under stated assumptions) | Interpretation |
@@ -659,9 +659,9 @@ $$
 | Positive | Project may be financially attractive |
 | Negative | Does not justify the investment |
 
-NPV is not a guarantee — it is a careful way to organise cash, timing, and risk later in the course. Week 6’s staging / real-options logic and Week 9’s downside analysis refine what “under stated assumptions” means.
+**What does zero mean?** Invest HK\$100 now and receive HK\$110 in a year. At a required return of 10%, the receipt is worth HK\$100 today. An NPV of zero means the project earns exactly the required return. If the same payment arrives in year two, its present value falls to HK\$90.91 and NPV falls to −HK\$9.09.
 
-Put VOT and NPV on one screen with a middle step — **capture** — so time savings are not mistaken for automatic profit.
+Before valuing the whole project, check how much of the traveller’s saving the operator can keep.
 
 ### A three-step viability screen
 
@@ -676,7 +676,9 @@ $$
   
 3. **Does the project justify the initial investment?** (NPV).
 
-**Core lesson:** time savings support willingness to pay, but fare, demand, costs, and investment determine financial viability.
+**A profitable year.** Suppose the airport link sells 24 tickets at HK\$300 on each of 300 operating days. If HK\$7,000 covers the day’s operating costs, the HK\$7,200 of sales leave HK\$200 a day, or HK\$60,000 a year.
+
+**A worthwhile investment?** The operating profit alone cannot tell us. We also need the purchase price, future cash flows, their timing and a discount rate. Time savings help explain what a customer might pay. Paid bookings determine how much of that value reaches the operator.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w01-vot-npv-svg" aria-labelledby="w01-vot-npv-svg-title">
@@ -723,13 +725,13 @@ $$
 
 ### Connecting the three steps (worked intuition)
 
-1. **Create customer value.** Suppose door-to-door time savings are worth HK$500 per trip under a high VOT ([§8.1](#door-to-door-friction-destroys-value)).
-2. **Capture value.** The operator must charge for some of that value *and* cover operating cost after paying partners (vertiport, energy, insurance — [§9](#illustrative-unit-economics-not-market-data)). If partners take HK$200 of a HK$300 ticket, the operator receives HK$100 before its own costs; a small fare cut can erase its margin.
-3. **Justify investment.** The stream of margins, after tax and risk, must cover upfront aircraft, site, and compliance investment (NPV). A sandbox may reduce delay and uncertainty ([§11](#regulatory-sandboxes-in-hong-kong)); it does not invent positive margins.
+1. **Customer.** If a journey saves half an hour and time is worth HK\$1,000 per hour, that traveller gains HK\$500 in time ([§8.1](#door-to-door-friction-destroys-value)).
+2. **Operator.** In the separate [ticket example](#illustrative-unit-economics-not-market-data){data-slide-ref="illustrative-unit-economics-not-market-data-visual-1"}, partners receive HK\$200 from a HK\$300 fare. Another HK\$70 goes to operating costs. A fare cut of HK\$30 would use up the entire margin.
+3. **Investor.** Estimate how many tickets will sell and when the cash arrives. Subtract the remaining costs and compare the discounted cash flows with what must be spent up front. A [trial](#regulatory-sandboxes-in-hong-kong){data-slide-ref="regulatory-sandboxes-in-hong-kong"} can help estimate delays and take-up.
 
 ---
 
-VOT and NPV tell you what time is worth and whether investment might pay. Travellers still choose among **modes**. Generalized cost puts money and time on one scale so you can see when a faster air option can (and cannot) beat MTR, taxi, or Airport Express.
+To find the most the operator can charge for a time saving, start with the best journey the passenger can already buy.
 
 ## 7. Generalized cost and mode choice
 
@@ -790,11 +792,11 @@ $$
 P_{\max} = GC_A - \text{VOT}\times T_{\text{air}}
 $$
 
-That is exactly the Airport Express screen in [§8.2](#finding-a-maximum-ticket-price-against-airport-express). Notice what is missing: waiting at the vertiport, access time to the pad, cancellation risk, and perceived safety. Adding friction raises door-to-door $T_{\text{air}}$, which lowers $P_{\max}$ — which is why friction in [§8.1](#door-to-door-friction-destroys-value) destroys value even when cruise time is unchanged.
+Suppose a passenger values time at HK\$10 per minute. Five extra minutes in the boarding queue reduce the matching fare by HK\$50. [§8.2](#finding-a-maximum-ticket-price-against-airport-express) works through the rail comparison. [§8.1](#door-to-door-friction-destroys-value) shows why the queue belongs in the calculation.
 
 ---
 
-The formulas are short; mistakes usually come from **wrong door-to-door times** or from treating a classroom fare ceiling as a forecast. The next examples apply VOT and GC under stated assumptions — then connect the answers to partner payments and unit cost.
+Choose the start and end of both journeys before comparing the times. A comparison from the airport platform to the rail station will miss the walk from the landing site to the office.
 
 ## 8. Worked illustrations (classroom assumptions)
 
@@ -881,15 +883,15 @@ The next two examples apply VOT and generalized cost. Figures are **illustrative
 </figure>
 ```
 
-**Takeaway:** a fast aircraft does not guarantee a valuable service. Waiting, transfers, and access time can sharply reduce the fare premium customers will accept.
+**What changed?** The passenger waited 20 minutes longer. At HK\$1,000 per hour that removes about HK\$333 of the benefit. Even cutting the flight itself to zero would recover only ten minutes.
 
-**Connecting idea.** Case B is not “bad luck.” It is what happens when vertiport processing, security, or schedule padding is ignored in the business case. Infrastructure economics (Week 5) and public acceptance / operating windows (Weeks 9–10) re-enter here as determinants of $\Delta T$, not as separate soft topics.
+Measure actual handover and boarding times during a trial. In Week 5 we ask how a site creates queues, and in Weeks 9 and 10 we consider the effect of operating restrictions.
 
 ### 8.2 Finding a maximum ticket price against Airport Express
 
 **Scenario (illustrative):** what is the most a time-sensitive traveller would pay for an air taxi before choosing the Airport Express? Assume **VOT = HK$10 per minute**.
 
-**Airport Express (assumed for the exercise):** ticket HK$115; journey 24 minutes. (The HK$115 figure is used as a classroom anchor for the formula — treat it as part of the illustrative setup, not as a claim about every fare class or access journey.)
+**Rail assumption.** Use HK\$115 and 24 minutes. For this first comparison, leave out access and waiting time on both sides.
 
 $$
 GC_{\text{AE}} = 115 + 10\times 24 = \mathbf{HK\$355}
@@ -901,9 +903,9 @@ $$
 P + 10\times 8 = 355 \implies P = \mathbf{HK\$275}
 $$
 
-Under these simplified assumptions, **HK$275** makes the traveller indifferent. Actual demand also depends on waiting, access, reliability, comfort, and perceived safety — none of which are in the short formula.
+At HK\$275 the two journeys tie. Now add five minutes of boarding time only to the air trip. The 13 minutes cost HK\$130 in time, leaving a maximum matching fare of **HK\$225**.
 
-**Connecting idea.** $P=\text{HK\$275}$ is a **ceiling under stated assumptions**, not a forecast price. If partner payments alone claim HK$200 of a HK$300 ticket ([§9](#illustrative-unit-economics-not-market-data)), a fare near HK$275 may still leave a thin operator margin — connecting GC to value-chain capture.
+**Would anyone actually buy the ticket?** This calculation gives the fare at which a traveller with this VOT would be indifferent. To forecast sales we still need evidence about the number of such travellers, reliability, comfort and access. The [ticket split](#illustrative-unit-economics-not-market-data) uses a separate fare assumption.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w01-ae-ceiling-svg" aria-labelledby="w01-ae-ceiling-svg-title">
@@ -946,19 +948,25 @@ Under these simplified assumptions, **HK$275** makes the traveller indifferent. 
 | Bus | HK$60 | 1.5 hr |
 | Ferry | HK$170 | 1 hr |
 
-**Compute and compare price ceilings for different substitutes.**
+**Which option sets the ceiling?** Work out each alternative’s total fare and time cost. Deduct HK\$200 for the proposed 20-minute journey. Try all three before checking your answer.
+
+::: {.callout-note collapse="true" title="Check the three fare ceilings"}
+The helicopter costs HK\$4,150 including time, so the matching air fare is HK\$3,950. The bus costs HK\$960 in total, leaving HK\$760. The ferry costs HK\$770 in total, leaving HK\$570.
+
+**HK\$570** is the highest air fare that matches the cheapest option for this traveller. Quoting the helicopter comparison alone would overstate the competitive fare by HK\$3,380.
+:::
 
 ### 8.3 How the Week 1 tools fit on one page
 
 | Tool | Answers | Feeds into |
 |------|---------|------------|
-| VOT × ΔT | How much time savings are *worth* | Willingness to pay; GC |
-| Generalized cost | Which mode wins on money + time | Maximum fare; demand sketches (Week 4) |
-| Ticket split | Who captures the fare | Operator margin; partner bargaining |
-| Cost per passenger | Fixed cost ÷ (flights × seats × load) | Fare floor before profit |
-| NPV | Whether investment is justified | Staging / sandbox learning (Week 6–7) |
+| VOT × ΔT | What is the time saving worth? | Maximum fare premium |
+| Generalized cost | Which trip costs less including time? | Fare ceiling and demand (Week 4) |
+| Ticket split | How much of the fare goes to partners? | Operator margin and bargaining |
+| Cost per passenger | Total cost ÷ paying passenger trips | Average fare needed to cover all costs |
+| NPV | Are discounted net cash flows worth the outlay? | Whether and when to invest (Weeks 6–7) |
 
-A coherent Week 1 answer moves **down** this table: customer value → mode comparison → capture → unit cost → investment — without double-counting the same constraint twice.
+The first two rows ask what the passenger could pay. The next two test whether the operator can cover costs at that price. Count each partner payment once, then use the resulting cash flows to judge the investment.
 
 ---
 
@@ -1028,9 +1036,9 @@ Separate from the HK$275 fare ceiling. A passenger pays **HK$300**. This table s
 </table>
 ```
 
-If all costs stayed unchanged, cutting the fare by HK$50 would turn a HK$30 margin into a HK$20 loss. Real contracts differ; the point is **sensitivity**, not the specific split.
+**Change only the fare.** At HK\$270, the last HK\$30 of margin disappears. At HK\$250, the operator loses HK\$20 per sale if all payments stay fixed.
 
-**Connecting idea.** Compare this margin with the GC ceiling of HK$275 in §8.2. Under those two *separate* classroom setups, the operator is already near a knife-edge: customer indifference is not the same as a thick margin after partners are paid. Week 3’s revenue management and Week 6’s partnership payment design exist because this tension is structural.
+The [rail comparison](#finding-a-maximum-ticket-price-against-airport-express) sets a fare from the customer’s point of view. This example sets a minimum from the operator’s point of view. For an actual route, estimate both under the same conditions. Week 3 looks at pricing and Week 6 at renegotiating payments.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w01-valuechain-svg" aria-labelledby="w01-valuechain-svg-title">
@@ -1100,9 +1108,9 @@ Acceptance is not only reputation. When communities or rules shrink the operatin
 | Flights per day | 50 | 20 |
 | Fixed cost per flight | HK$10,000 / 50 = **HK$200** | HK$10,000 / 20 = **HK$500** |
 
-Public acceptance is not only a communications issue. Operating limits change utilization, unit costs, and commercial viability. Weeks 8–10 return to congestion, noise, privacy, and social impact.
+**Check the percentage.** A cut from 50 flights to 20 removes 60% of departures. The fixed cost per flight rises by HK\$300, which is 150% of the original HK\$200. The lease itself has stayed fixed.
 
-**Connection.** The same HK$10,000/day fixed cost reappears in the empty-seat unit-cost equation ([§13](#the-empty-seat-problem-and-unit-cost)). Restrictions that cut flights are economically equivalent to a utilization shock.
+A restriction can also change which passengers want to fly. [§13](#the-empty-seat-problem-and-unit-cost) adds empty seats to the calculation.
 
 ---
 
@@ -1189,7 +1197,7 @@ GBA strategy does not fix aircraft economics. Many passenger concepts under disc
 
 ## 13. The empty-seat problem and unit cost
 
-Airlines amortise expensive aircraft across hundreds of seats. Many eVTOL concepts under discussion have only a handful of seats (class examples often use **four**). You cannot divide pilot and machine cost by 300; you divide by a small number. Unless utilization and load factor are high, ticket prices rise sharply.
+Each of the four seats in this example accounts for a quarter of capacity. When a seat travels empty the daily lease still has to be paid. The operator can try to raise the fare, but the customer can switch to another mode.
 
 [**Utilization**](glossary.qmd#utilization) = how often the aircraft flies. [**Load factor**](glossary.qmd#load-factor) = share of seats that are filled.
 
@@ -1209,7 +1217,7 @@ $$
 | **Capacity** | Seats available |
 | **Load factor** | Share of seats actually occupied |
 
-**Core lesson:** operators need both frequent operations *and* sufficient demand. Flying often does not help if the aircraft repeatedly flies empty.
+**What happens if flights double but sales stay the same?** The daily lease is still spread over the same number of people. Each additional departure also costs money. Where the variable cost is charged per flight, divide total flight costs by paying passengers to get the first term.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w01-empty-seat-svg" aria-labelledby="w01-empty-seat-svg-title">
@@ -1256,13 +1264,13 @@ $$
 | Variable cost per passenger | HK$50 | HK$31.25 |
 | **Total cost per passenger** | **HK$550** | **HK$156.25** |
 
-Technology may help, but demand, load factor, charging, maintenance, infrastructure, weather, and regulation all affect achievable utilization. Week 3 develops cost structures and revenue management ([Week 3](week-03.qmd)).
+Both frequency and load change between rows. To isolate the effect of load, keep ten flights and sell all 40 seats. The day still costs HK\$11,000, but cost per passenger halves to HK\$275.
 
-**Connecting idea.** Case A’s HK$550 cost per passenger sits far above the illustrative GC fare ceiling of HK$275 in §8.2. Under those two classroom setups, the service cannot clear both a customer indifference fare and a low-utilization cost floor. That is the empty-seat problem in one sentence: **customer value and aircraft economics must meet in the middle.**
+That HK\$275 happens to match the ceiling in [§8.2](#finding-a-maximum-ticket-price-against-airport-express). These are separate examples. Before launching a real service, estimate what travellers would pay and how many seats would sell on the same route at that fare. [Week 3](week-03.qmd) develops the cost and revenue tests.
 
 ---
 
-Unit cost and fare ceilings set the economic target. **Technology** matters when it moves those levers — shorter door-to-door time, higher reliable flights per day, lower energy or maintenance — not when it only improves a brochure.
+A faster charger can shorten a turnaround. When would those minutes turn into another paid trip?
 
 ## 14. Technology as an economic tool
 
@@ -1275,11 +1283,11 @@ Treat technology as a lever on economics, not as an end in itself:
 
 **Classroom lesson:** a technically impressive aircraft creates commercial value only when the **complete operating system** is safe, reliable, convenient, and affordable.
 
-**Tie-back.** Technology that cuts boarding time raises $\Delta T$ and VOT-based willingness to pay ([§8.1](#door-to-door-friction-destroys-value)). Technology that raises daily flights lowers fixed cost per passenger ([§13](#the-empty-seat-problem-and-unit-cost)). Technology that only looks good on a poster does neither.
+Cutting boarding time raises the [time saved](#door-to-door-friction-destroys-value) for existing passengers. Adding a departure can reduce [fixed cost per passenger](#the-empty-seat-problem-and-unit-cost) if it attracts extra customers. Distinguish the benefit of a shorter journey from the benefit of extra sales.
 
 ---
 
-Pull the thread. Define the system. Trace value. State Hong Kong scale with correct attribution. Use VOT / GC / NPV. Ask who gets paid. Keep sandboxes distinct. Note the GBA caveat. Check empty-seat unit cost. Treat technology as a lever.
+Try the airport link below. The decision turns on the number of tickets the operator can sell at the fare travellers will accept.
 
 ## 15. Putting Week 1 together
 
@@ -1324,7 +1332,7 @@ Consider a hypothetical link between Hong Kong and Shenzhen airports. The curren
 
 **Occupancy.** Daily cost is HK\$6,000 + 10 × HK\$100 = HK\$7,000. At 80% there are 32 passengers, or HK\$218.75 each. At 50% there are 20 passengers, or HK\$350 each. Charging HK\$300 gives a daily surplus of HK\$2,600 or a loss of HK\$1,000 respectively.
 
-**Discuss.** The ceiling is a maximum willingness to pay. What evidence would establish that at least 24 people a day would actually pay it?
+**Decision point.** At HK\$300 a ticket, 23 sales bring in HK\$6,900. One more brings the total to HK\$7,200 and covers the day’s costs. That requires 60% of the 40 seats. What evidence would convince you that 24 people will pay that fare on a typical day?
 
 </details>
 

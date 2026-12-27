@@ -14,16 +14,16 @@ format:
 ```{=html}
 <script type="application/json" class="lae-projection">
 {
-  "title": {"title":"Orient","sub":"What does it take to deliver one flight?"},
-  "orient-briefing": {"title":"What makes a flight worth funding?","rows":[["Mission","Whose problem does it solve?"],["Payment","Who pays for the whole service?"],["Evidence","What can the source prove?"]]},
-  "start-with-the-route": {"title":"The eight Orient pages","lead":"Complete every page before [8].","rows":[["The service","[1], [2], [3]"],["The rules","[4], [5]"],["The evidence","[6], this guide and [7]"]]},
-  "define-a-complete-lae-service": {"title":"A medical sample needs to reach a lab","lead":"Would a drone beat a road courier?","path":[["Clinic","The clinic needs a test result in time to treat a patient."],["Operator","Check the aircraft, route permission and weather before accepting the job."],["Handover","Who collects the sample from the landing site and takes it to the lab?"],["Laboratory","Compare total time to the result, including ground transfers."]],"close":"[1]","scene":"clinic"},
-  "see-the-twelve-week-course-arc": {"title":"Can a Hong Kong service work?","rows":[["Weeks 1–3","Who competes, and what does one trip cost?"],["Weeks 4–10","Test demand against capacity, permission and public acceptance."],["Weeks 11–12","Defend a decision and explain what could change it."]],"close":"[1]"},
-  "follow-value-and-payment": {"title":"Who pays for a faster trip?","path":[["Customer","How much is the time saved worth against the best alternative?"],["Operator","What fare can the operator charge? How many trips can it deliver?"],["Suppliers","Deduct aircraft, landing, coordination and insurance costs."],["Risk","Who still has bills to pay when flights stop?"]],"close":"[1]"},
+  "title": {"title":"Orient","sub":"A drone takes eight minutes. When does the sample reach the lab?"},
+  "orient-briefing": {"title":"Would the clinic pay for a faster flight?","rows":[["Outcome","When does the lab get the sample by road and by air?"],["Payment","Would the clinic pay extra for the time saved?"],["Evidence","Which times did someone measure, and which did we assume?"]]},
+  "start-with-the-route": {"title":"Eight pages before Week 1","lead":"Start with this guide. Follow the links in order.","rows":[["Service","[1], [2], [3]"],["Rules and claims","[4], [5], [6]"],["Watch","[7], then open [8]."]]},
+  "define-a-complete-lae-service": {"title":"Does the sample reach the lab sooner?","lead":"In this example a road courier takes 25 minutes.","path":[["Clinic","Start the clock when the sample is ready. The clinic waits 5 minutes for collection."],["Operator","The flight takes 8 minutes. The sample reaches the landing site 13 minutes after the call."],["Handover","The van takes 15 more minutes to reach the lab. Which route wins?"],["Laboratory","By air and van, `5 + 8 + 15 = 28` minutes. The road courier arrives 3 minutes earlier."]],"close":"Where could we save four minutes? [1]","scene":"clinic"},
+  "see-the-twelve-week-course-arc": {"title":"How would we decide whether to launch?","rows":[["Weeks 1–3","Who else can deliver the sample? What does one delivery cost?"],["Weeks 4–10","Can we win enough orders and operate reliably with local support?"],["Weeks 11–12","Make a recommendation. Name one finding that would change it."]],"close":"[1]"},
+  "follow-value-and-payment": {"title":"Who pays when the aircraft stays grounded?","path":[["Customer","The clinic wants a sample delivered on time. It can still call a courier."],["Operator","Does the contract pay per delivery or for being ready when a call comes?"],["Suppliers","The operator owes the aircraft lease and site rent even on a day with no flights."],["Risk","With payment per delivery, the operator loses revenue. A readiness fee shifts some risk to the clinic."]],"close":"[1]"},
   "know-who-decides-what": {"title":"Who decides what in Hong Kong?","rows":[["Working Group","Coordinates government policy."],["TLB","Runs policy and trial programmes."],["CAD","Regulates small unmanned aircraft."],["OFCA","Handles the relevant spectrum licence."]],"close":"A trial still needs the relevant permissions. [1]"},
-  "ask-what-a-claim-actually-says": {"title":"A proposed corridor makes the headlines","lead":"“Shenzhen and Hong Kong discuss a corridor.”","rows":[["What do we know?","The two cities discussed a route."],["What needs proof?","Permissions, a timetable and actual flights."]],"close":"Check the issuer, date and programme. [1]"},
-  "read-the-numbers-with-their-labels": {"title":"Do both counts of 38 mean the same thing?","lead":"Hong Kong trial programmes","numbers":[["38 projects","First Sandbox, from 72 applications"],["38 selections","Across Sandbox X modules"]],"close":"Can you combine the two counts? [1]","check":[["Scope","The first batch and Sandbox X refer to different programmes."],["Status","Selection and the start of testing are different milestones."]]},
-  "watch-question-then-begin-week-1": {"title":"From the videos to Week 1","lead":"Watch all ten [1].","rows":[["For each mission","Identify the customer’s problem and one practical constraint."],["For a factual claim","Check the date and issuer in [2]."]],"close":"Bring one question about the service to [3]."}
+  "ask-what-a-claim-actually-says": {"title":"What does this headline establish?","lead":"Example headline. “Shenzhen and Hong Kong discuss a corridor.”","rows":[["Discussed","The cities have talked about a route."],["Still to check","Who can operate it? Has anyone flown it on a regular timetable?"]],"close":"Which source would settle the second question? [1]","check":[["Permission","Look for a dated decision naming the operator and route."],["Operations","Check records of flights actually made. A proposed timetable alone cannot confirm them."]]},
+  "read-the-numbers-with-their-labels": {"title":"Do these two counts mean 76 flights?","lead":"Two Hong Kong programmes each reported a count of 38.","numbers":[["38 projects","First Sandbox batch. Proposals came from 72 applicants."],["38 selections","Sandbox X. Total across four groups in October 2026."]],"close":"What exactly did the issuers count? [1]","check":[["Selection","The figures refer to projects selected in separate programmes."],["Activity","A project may involve many flights, or none yet. Check dated test records before reporting a number of flights."]]},
+  "watch-question-then-begin-week-1": {"title":"One question to bring to Week 1","lead":"As you watch the ten [1], pick one mission.","rows":[["Name the customer","What would they do without an aircraft?"],["Find a constraint","Which wait, cost or permission could change the result?"],["Check the claim","Find its issuer and date in [2]."]],"close":"Bring the question and your evidence to [3]."}
 }
 </script>
 ```
@@ -58,8 +58,9 @@ For a term or a dated programme claim, use the [Glossary](glossary.qmd) or [Offi
 Classroom worked examples use round figures for learning — cite [Key numbers](key-figures.qmd) and [Who decides what?](regulators.qmd#standing-caveats) for programme facts.
 
 - Open a week under **Teach**. The full notes, worked examples and readings are together on one page. Begin with [Week 1](week-01.qmd).
-- Choose **Present lesson** to teach from that page. Select **Notes** for context or **Read this section** to return to the relevant part of the lesson. A break slide marks a change of slot. Extra examples follow the appendix divider.
-- Use **Print slides** to print the presentation or save a PDF through the browser. Earlier class-outline PDFs are archive copies.
+- Choose **Present lesson**. Select **Teach** to let the class predict the result first. Use the right arrow to advance through an example, **A** to reveal the answer and **C** to compare two settings when **Compare** is available.
+- Choose **Show working** on a calculation to see how the numbers fit the rule. **Notes** gives the explanation, **Diagram** opens the original figure where available and **Read** returns to that part of the lesson.
+- A break marks a change of teaching slot. Extra examples follow the appendix divider. Choose **Print** for a paper copy or to save a PDF. Earlier class-outline PDFs are archive copies.
 - Choose **Self-check** to practise privately. Try [Week 1 questions](week-01.qmd#self-check) or the [complete set](quizzes.qmd). Answers stay in this page and clear when you reload.
 
 ## Review
@@ -89,7 +90,7 @@ This site has no Blackboard admin. Course logistics stay on the teaching platfor
 
 ## Orient briefing
 
-Orient prepares you to read the weekly lessons as a complete service and to check each claim against its source. The eight-page route moves through three questions:
+Suppose a clinic has a choice between an eight-minute flight and a 25-minute road delivery. Before recommending either one, decide when to start and stop the clock. These are classroom times. Use the same three questions throughout the course.
 
 - What mission creates value, and how would the full service deliver it?
 - Who pays, who decides, and what evidence supports a number or programme claim?
@@ -105,27 +106,27 @@ Orient builds the vocabulary and source habits needed before Week 1. Work throug
 
 ### 2. Define a complete LAE service
 
-The low-altitude economy is a system that delivers a mission, not merely an aircraft. A medical-sample delivery is a classroom example, not a claim that a particular route operates.
+For the clinic, the job is complete when the lab receives the sample. In this classroom example both couriers start when the sample is ready. The road courier takes 25 minutes.
 
-- Name the customer and the outcome they need.
-- Identify the operator, aircraft, take-off and landing sites, digital coordination, and support services.
-- Ask what improves against the existing alternative: time, cost, risk, access, or a mission that was hard to perform. [Read the primer](primer.qmd).
+- The clinic waits five minutes for the drone. The flight takes eight minutes and a van takes another 15 minutes to reach the lab. That makes 28 minutes in total.
+- A four-minute reduction in the handover and van journey brings the total to 24 minutes. The drone service now wins by a minute. Would the clinic pay for that minute?
+- Repeat the comparison for a different mission. Include the operator, both sites, coordination and ground connections. If access or reliability matters more than speed, change the measure of success. [Read the primer](primer.qmd).
 
 ### 3. See the twelve-week course arc
 
-The course tests whether an LAE service can work commercially, fit Hong Kong policy and regulation, and earn public acceptance. The focus is Hong Kong and the Greater Bay Area; global AAM material is used for comparison.
+We will test whether a low-altitude service in Hong Kong or the Greater Bay Area can attract customers, cover its costs, obtain permission and earn local support. International examples give us comparisons.
 
-- Weeks 1–3 establish the market and unit economics.
-- Weeks 4–10 add demand, sites, partnerships, regulation, airspace, and social impact.
-- Weeks 11–12 combine the tools into a conditioned strategy and final review. [See the week map](overview.qmd#week-conceptual-map).
+- In Weeks 1–3, identify the alternatives and work out what a completed trip costs.
+- In Weeks 4–10, decide how many trips could actually run. Check demand, sites, partners, permission, airspace and the effects on neighbours.
+- In Weeks 11–12, defend a decision. Say how far a key assumption could change before you would reverse it. [See the week map](overview.qmd#week-conceptual-map).
 
 ### 4. Follow value and payment
 
-A fast aircraft is not automatically a valuable service. The operator must deliver an outcome that someone values enough to fund, while paying for the full chain of inputs and risk.
+Suppose weather grounds the aircraft for a day. The clinic can call the road courier. The operator still owes the lease and site rent. Which contract keeps the service available tomorrow?
 
-- Value may come from time saved, lower cost or risk, better access, or an otherwise difficult mission.
-- Trace who pays the operator and who supplies aircraft, sites, coordination, insurance, and other services.
-- Compare the payment with costs and capacity, then ask who bears the downside. [See the business map](business-overview.qmd).
+- Paying per delivery gives the operator a reason to complete each job. If nothing flies, it receives nothing.
+- A fee for being ready shifts some demand risk to the clinic. The contract must define readiness and what happens when the operator falls short.
+- Trace each payment to the operator or its suppliers. Compare the cost with the benefit of keeping this service available alongside the courier. [See the business map](business-overview.qmd).
 
 ### 5. Know who decides what
 
@@ -137,7 +138,7 @@ Hong Kong institutions have different roles. The Working Group sets cross-govern
 
 ### 6. Ask what a claim actually says
 
-Before repeating a headline, check its legal label, programme, place, date, and issuer. The Common questions page explains frequent confusions.
+A headline can accurately report a discussion without establishing that a service runs. Check the programme, place, date and issuer. To support a claim about regular operations, look for records of completed flights.
 
 - Everyday “drone” speech is not identical to the legal SUA category under Cap. 448G.
 - A discussed Shenzhen–Hong Kong corridor is not evidence of day-to-day operating flights.
@@ -148,7 +149,7 @@ Before repeating a headline, check its legal label, programme, place, date, and 
 Numbers describe different things. Keep a policy description, a flying limit, a trial count, and a projection in their own categories. The Key numbers page links each figure to its issuer.
 
 - About 1,000 m describes the Hong Kong LAE policy field; ordinary Cap. 448G A1/A2 limits are 100/300 ft AGL.
-- The first Sandbox selected 38 projects from 72 applications; Sandbox X has 38 selected modules. These are separate counts.
+- The first Sandbox received proposals from 72 applicants and selected 38 projects. The October 2026 Sandbox X lists counted 38 projects across four groups. Neither figure is a flight count.
 - OHKF’s HK$350 billion is a 2050 Hong Kong industry value-added projection, not a government figure. [Check the figures and issuers](key-figures.qmd).
 
 ### 8. Watch, question, then begin Week 1
@@ -157,4 +158,4 @@ The ten short [LAE 101 videos](videos.qmd) introduce aircraft, sites, traffic co
 
 - For each video, identify the customer problem and one operational constraint.
 - Bring one question about demand, cost, permission, or public acceptance to class.
-- Start [Week 1](week-01.qmd) with a complete mission rather than a vehicle alone.
+- Start [Week 1](week-01.qmd) ready to describe the whole trip, including what happens before take-off and after landing.

@@ -16,50 +16,50 @@ format:
 ```{=html}
 <script type="application/json" class="lae-projection">
 {
-  "title": {"title":"Sustainability in urban air operations","sub":"What does the flight cost the people who live below it?"},
-  "learning-objectives": {"title":"How should we judge a corridor?","rows":[["Impacts","Whose costs are missing from the fare?"],["Carbon","What is the comparison per passenger or delivery?"],["Fairness","Who funds quieter service or priority access?"],["Accountability","What should trigger corrective action?"]]},
-  "can-an-lae-service-be-sustainable-and-viable": {"title":"A new electric route near homes","lead":"Travellers save time. Residents hear every departure.","rows":[["Operator","Can the service cover its costs?"],["Neighbourhood","What changes for households near the route?"],["Public customer","Could another mode deliver the same benefit?"]]},
-  "externalities": {"title":"Which effects fall outside the transaction?","lead":"An [1] is a benefit or cost to others that the price leaves out.","rows":[["Cost","A resident loses sleep after a late flight."],["Benefit","Faster public response helps people who never buy a ticket."]],"close":"Whose effects would a profit calculation leave out?"},
-  "externalities-visual-2": {"title":"Follow a flight through the neighbourhood","path":[["Departure","Who hears repeated take-offs near the landing site?"],["Overflight","What might an onboard camera record beyond its intended task?"],["Charging","Where does the electricity come from?"],["Access","Who receives the service and who funds it?"]],"scene":"neighbours"},
-  "pricing-a-noise-externality-economic-benchmark": {"title":"How would we price the next noisy flight?","lead":"An economic benchmark for a noise charge","equation":true,"close":"Estimate the harm to others from one more operation. A decibel reading alone cannot tell us its cost."},
-  "pricing-noise-in-practice": {"title":"What changes the harm from noise?","rows":[["Time","The same sound can matter more at night."],["Place","How many people hear it? What else can they hear?"],["Frequency","An isolated flight and a repeated service differ."]],"close":"Which exposure data would you seek? Check [1]."},
-  "worked-illustration-quieter-technology-visual-1": {"title":"When does quieter technology pay off?","lab":"quiet","ask":"Have the annual savings paid for the upgrade yet?"},
-  "privacy-governance-for-onboard-cameras": {"title":"What should the camera keep?","path":[["Purpose","What must the operator see to complete the inspection?"],["Collection","Could the camera avoid recording nearby homes?"],["Access","Who can see, copy or share the images?"],["Retention","When should files be removed, and who can verify this?"]]},
-  "two-privacy-designs-visual-1": {"title":"Is the extra privacy spending justified?","lead":"Example with 50,000 operations per year.","table":[["","Base design","Extra controls"],["Processing per flight","HK$4","HK$8"],["Fixed annual cost","HK$600,000","HK$1m"],["Annual total","HK$800,000","HK$1.4m"]],"close":"Which improvement would justify the extra HK$600,000?"},
-  "carbon-cost-scenarios-appraisal-aid-not-a-claimed-cad-tax-visual-1": {"title":"What value do we place on emissions?","lead":"Example with 50,000 operations a year. Use HK$1 per kg CO₂e for appraisal.","table":[["Emissions per flight","Annual emissions","Annual cost"],["40 kg","2m kg","HK$2m"],["10 kg","0.5m kg","HK$0.5m"]],"close":"The carbon price is a classroom assumption."},
-  "carbon-cost-scenarios-appraisal-aid-not-a-claimed-cad-tax-visual-2": {"title":"Which input drives the carbon cost?","path":[["Intensity","How many kilograms of CO₂e arise from each operation?"],["Activity","Multiply by the number of operations per year."],["Value","Apply a value per kilogram to annual emissions."],["Compare","At 50,000 flights and HK$1/kg, cutting 30 kg per flight saves HK$1.5m a year."]]},
-  "ghg-inventory-and-life-cycle-assessment": {"title":"How clean is an electric flight?","rows":[["Company inventory","Which emissions belong in the organisation’s reporting boundary?"],["Life cycle","What did it take to build, power, maintain and retire the aircraft?"]],"close":"Check the accounting boundary in [1] before comparing modes."},
-  "ghg-inventory-and-life-cycle-assessment-visual-2": {"title":"Which emissions go where?","rows":[["Scope 1","Direct emissions from sources the organisation controls."],["Scope 2","Purchased energy, including charging electricity."],["Scope 3","Other value-chain emissions, such as purchased equipment."]],"close":"[1] follows a product or service across its life."},
-  "electricity-related-operational-emissions": {"title":"Emissions from charging","lead":"Use electricity per operation and a compatible grid factor.","equation":"\\text{kg CO}_2\\text{e}=\\text{kWh used}\\times\\text{kg CO}_2\\text{e per kWh}","close":"Does the electricity estimate include charging losses?"},
-  "two-grid-factors-visual-1": {"title":"Same aircraft, different electricity","lead":"Each operation uses 50 kWh. Compare electricity-related emissions only.","bars":[["0.8 kg CO₂e/kWh","40","40 kg"],["0.2 kg CO₂e/kWh","10","10 kg"]],"close":"What emissions have we left out?"},
-  "life-cycle-emissions-per-functional-unit": {"title":"What is the right unit of comparison?","lead":"Add aircraft, battery, infrastructure, operating and end-of-life emissions within the boundary.","equation":"\\text{Emissions per unit}=\\frac{\\text{Total life-cycle emissions}}{\\text{Lifetime service units}}","close":"Choose the same unit for both alternatives, such as one passenger-km."},
-  "two-electricity-mixes-visual-1": {"title":"How much does a cleaner grid change?","lab":"carbon","ask":"Which is larger, emissions from charging or the other 12 kg? What is the total?"},
-  "public-acceptance-by-use-case": {"title":"Would residents accept the same route?","lead":"Compare two missions using the same aircraft.","rows":[["Medical response","Who benefits from a faster arrival?"],["Routine delivery","Could a road courier serve the same purpose?"]],"close":"Which conditions change acceptance? See [1]."},
-  "equity-social-licence-and-funding-commitments": {"title":"Who can depend on the service?","lead":"[1] means continuing community trust. Formal permission remains a separate requirement.","rows":[["Access","Who qualifies and who can afford the service?"],["Funding","Who pays for priority or subsidised trips?"]],"close":"How would affected households raise a concern?"},
-  "funding-a-public-service-commitment": {"title":"Who pays for public-service flights?","rows":[["Commercial service","Add the contribution from paid flights."],["Public service","Add the public payment and subtract the cost of priority flights."],["Fixed costs","Deduct the costs for the same period."]],"close":"How many commercial flights does the commitment displace?"},
-  "twenty-priority-slots-visual-1": {"title":"What does reserving slots cost?","lab":"priority","ask":"What is left before fixed costs? Count displaced flights as well as public costs."},
-  "sustainability-kpi-design-visual-1": {"title":"Make each promise measurable","table":[["Promise","Indicator","Who reviews it?"],["Quieter route","Noise exposure by area","Operator, monthly"],["Privacy","Unresolved incidents","Data lead, per incident"],["Lower emissions","CO₂e per passenger-trip","Analyst, quarterly"],["Fair access","Eligible requests served","Public customer, monthly"]]},
-  "in-class-exercise-sustainability-agreement": {"title":"Negotiate a corridor near homes","lead":"Operator, residents, regulator, public customer and data adviser. Agree in 15 minutes, defend in 5.","rows":[["Cost","Choose [1], [2] or [3]. Keep assumptions separate."],["Accountability","Use the [4] and [5] to set five measures, owners and review dates."]],"close":"Who can pause service and verify the remedy?","check":[["Example","20 public flights displace HK$8,000 contribution and add HK$2,000 of cost if all slots would sell."],["Funding","HK$10,000 per day restores the earlier result. Could fewer slots work?"],["Review","Track noise, privacy, emissions, requests served and complaints by neighbourhood."]]},
-  "mitigation-scorecard-visual-1": {"title":"Who is accountable for mitigation?","rows":[["Impact","Record the baseline, affected group and cost."],["Response","Name the measure, payer and accountable person."],["Trigger","Agree on a threshold, review date and corrective action."]],"close":"How would you detect a shift in noise to another neighbourhood?"},
-  "summary": {"title":"Does the case still stand?","rows":[["Impacts","Count effects on people outside the transaction."],["Comparison","Use consistent service units and life-cycle boundaries."],["Commitment","Say who funds mitigation and checks results."]],"close":"Verify local figures and roles in [1] and [2]."},
-  "externalities-visual-1": {"title":"From a complaint to a response","path":[["Observe","What changed, who experienced it and when?"],["Measure","Compare exposure with an agreed baseline."],["Act","Test an operational change, a quieter design or compensation."],["Review","Did the remedy work, or did the burden move elsewhere?"]]},
-  "worked-illustration-quieter-technology-visual-2": {"title":"Check the quieter aircraft over five years","lead":"Ignore discounting. Upgrade cost HK$3m.","table":[["","Before","After"],["Annual noise-related cost","HK$1.5m","HK$0.3m"],["Five years of costs","HK$7.5m","HK$1.5m"],["Including upgrade","HK$7.5m","HK$4.5m"]],"close":"The five-year saving is HK$3m. What if the aircraft retires early?"},
-  "privacy-control-cost": {"title":"What does camera privacy cost?","lead":"Add fixed governance costs, processing for q operations at v each, and audit or incident costs A.","equation":true,"close":"Which spending is needed even if no operation takes place?"},
-  "two-privacy-designs-visual-2": {"title":"Audit a more expensive camera system","path":[["Purpose","Name the minimum data needed to perform the inspection."],["Design","Specify what to mask, retain, review and remove."],["Cost","Compare HK$800,000 with HK$1.4m per year for 50,000 operations."],["Benefit","What additional protection does the extra HK$600,000 buy?"]]},
-  "carbon-cost-scenarios-appraisal-aid-not-a-claimed-cad-tax-visual-3": {"title":"Price a change in emissions","lead":"50,000 operations a year. Assume a value of HK$1 per kg CO₂e.","bars":[["40 kg per operation","2000000","HK$2m"],["10 kg per operation","500000","HK$0.5m"]],"close":"How would doubling the carbon value affect the difference?"},
-  "ghg-inventory-and-life-cycle-assessment-visual-1": {"title":"Are we counting a company or a journey?","rows":[["Organisation","Track direct emissions, purchased energy and other value-chain emissions."],["Service","Count the relevant life-cycle emissions for a common unit such as a passenger-km."]],"close":"Where would you put battery manufacture in each comparison?"},
-  "two-grid-factors-visual-2": {"title":"A unit check for electricity","lead":"Each flight uses 50 kWh.","table":[["Grid factor","Calculation","Per flight"],["0.8 kg CO₂e/kWh","50 × 0.8","40 kg CO₂e"],["0.2 kg CO₂e/kWh","50 × 0.2","10 kg CO₂e"]],"close":"What boundary would include losses while charging?"},
-  "two-electricity-mixes-visual-2": {"title":"What remains after cleaner electricity?","lead":"Classroom comparison in kg CO₂e per operation.","table":[["Grid case","Electricity","Allocated assets","Total"],["Higher intensity","40","12","52"],["Lower intensity","10","12","22"]],"close":"Why would doubling occupancy change emissions per passenger?"},
-  "public-acceptance-by-use-case-visual-1": {"title":"Does the purpose of the flight matter?","path":[["Mission","Compare an urgent medical delivery with a routine order."],["Residents","Would expectations differ for noise, time of day and frequency?"],["Users","Does public support tell us what customers will pay?"],["Evidence","Test acceptance locally for this mission and route."]]},
-  "what-the-commitment-does-not-show": {"title":"What does reserving capacity prove?","rows":[["Service","Specify eligible users and the response promised."],["Funding","Name the payer and the opportunity cost."],["Trust","Measure outcomes and complaints separately from approval."]],"close":"Check the original commitments and programmes in [1]."},
-  "what-the-commitment-does-not-show-visual-1": {"title":"How does a priority reservation change income?","lead":"Each commercial flight contributes HK$400. Public flights cost HK$100 each.","table":[["Daily slots","Commercial margin","Public cost","Net before fixed cost"],["100 commercial","HK$40k","HK$0","HK$40k"],["80 commercial, 20 public","HK$32k","HK$2k","HK$30k"]],"close":"How much funding restores the earlier result?"},
-  "mitigation-scorecard-visual-2": {"title":"Give each target an owner","rows":[["Noise","The operator tracks exposure by route and reviews it monthly."],["Privacy","The data lead escalates unresolved incidents."],["Climate","An analyst checks emissions per passenger-trip each quarter."],["Access","The public customer reviews eligible requests served."]]},
-  "one-page-tool-map-from-externality-to-kpi-visual-1": {"title":"Design a remedy residents can check","table":[["Decision","Record"],["Impact","Who is affected and how much?"],["Action","Which change would reduce the burden?"],["Funding","What does it cost and who pays?"],["Indicator","What result would trigger review?"],["Owner","Who acts and reports back?"]]},
-  "one-page-tool-map-from-externality-to-kpi-visual-2": {"title":"A test for a quieter route","path":[["Baseline","Measure exposure by neighbourhood before the change."],["Action","Shift the proposed time or route and identify the payer."],["Check","Compare exposure, service access and complaints across areas."],["Respond","Name the person who must pause or revise the service if harm moves elsewhere."]]},
-  "putting-week-10-together": {"title":"What makes a sustainability promise credible?","rows":[["Evidence","Match the unit and boundary across alternatives."],["Funding","Estimate the cost of mitigation and reserved capacity."],["Accountability","Assign an owner and publish a response when a threshold is missed."]]},
-  "study-checklist": {"title":"Review the community case","rows":[["Noise","Estimate the harm from one more operation and identify affected groups."],["Privacy","Design the data process and price the controls."],["Funding","Explain what a priority reservation costs and who should pay."]]},
-  "study-checklist-points-7": {"title":"Review the emissions case","rows":[["Energy","Calculate operational emissions for two electricity mixes."],["Life cycle","Allocate aircraft, battery and infrastructure impacts per service unit."],["Accountability","Define the baseline, measurement, owner, trigger and response."]]},
-  "looking-ahead-to-week-11": {"title":"What belongs in the capstone pitch?","lead":"A panel wants to know whether it should finance the corridor.","close":"Which social or environmental result would cause your team to change the recommendation?"}
+  "title": {"title":"Sustainability in urban air operations","sub":"The flights are electric. Will the neighbours get a quieter morning?"},
+  "learning-objectives": {"title":"Would you change the 7 am service?","rows":[["Noise","What would one more flight cost nearby households?"],["Privacy","Does an inspection require images of nearby homes?"],["Carbon","Would an electric flight cut emissions for this particular journey?"],["Fairness","Who pays for quieter aircraft and priority flights?"]]},
+  "can-an-lae-service-be-sustainable-and-viable": {"title":"The first flight of the morning","lead":"A shorter airport transfer helps passengers catch an early connection. Residents ask the operator to move it.","rows":[["Move it later","Which passengers would miss a connection?"],["Buy quieter equipment","How many mornings of savings would cover the cost?"],["Keep the time","Who would bear the remaining noise?"]],"close":"Which comparison would help you decide?"},
+  "externalities": {"title":"Whose costs are missing from the fare?","lead":"An [1] arises when an action affects others and the decision maker leaves part of that effect out.","rows":[["Cost","A nearby resident loses sleep after a late flight."],["Benefit","A faster public response can benefit people who never bought a ticket."]],"close":"Which effects could remain even if the operator made no profit?"},
+  "externalities-visual-2": {"title":"One flight, four questions","path":[["Departure","Whose morning changes when the aircraft takes off at 7 am?"],["Overflight","What could a camera capture outside its intended field of work?"],["Charging","Where did the electricity come from? What would a different journey use?"],["Access","Who gets a faster connection? Who lives below the route but cannot use it?"]],"scene":"neighbours"},
+  "pricing-a-noise-externality-economic-benchmark": {"title":"How much harm does one more flight cause?","lead":"As a pricing benchmark, set the charge on the next flight equal to the harm it adds for others. MEC means marginal external cost.","equation":"\\text{Noise charge}^{*}=\\mathrm{MEC}_{\\text{noise}}","close":"Suppose the total daily harm rises from HK$1,200 to HK$1,350. What is the extra cost?","work":["Illustrative money values for the affected group, holding other activity fixed.","1{,}350-1{,}200=150","The benchmark for that additional flight is HK$150. A sound reading alone cannot tell us the money value."]},
+  "pricing-noise-in-practice": {"title":"Would the same aircraft cost more at 7 am?","rows":[["Time","How does background noise change during the day?"],["Place","How many people are exposed and where?"],["Frequency","Is this the first flight or one of many?"]],"close":"Which measurements would support a decision on the next departure? Check [1]."},
+  "worked-illustration-quieter-technology-visual-1": {"title":"When does quieter technology pay off?","lab":"quiet","ask":"An upgrade lasts either two or five years. Would you buy it in both cases? Find the payback point."},
+  "privacy-governance-for-onboard-cameras": {"title":"An inspection camera faces a row of flats","path":[["Purpose","The buyer needs a picture of a roof defect. Which details establish its location and size?"],["Collection","Can the inspection avoid recording windows, passers-by or unrelated audio?"],["Access","Who needs the original image? Could the buyer receive a cropped report?"],["Retention","Who decides when the original can be removed, and who checks that it was?"]]},
+  "two-privacy-designs-visual-1": {"title":"What does an extra HK$600,000 buy?","lead":"Compare annual costs at 50,000 inspections. Leave separate incident and audit costs at zero.","table":[["","Base design","Extra controls"],["Processing per flight","HK$4","HK$8"],["Fixed annual cost","HK$600,000","HK$1m"],["Annual total","HK$800,000","HK$1.4m"]],"close":"How much more does the second design cost per flight? Is a larger budget evidence of better protection?","work":["The table uses HK$ thousands. Spread the extra HK$600,000 over 50,000 inspections.","600{,}000/50{,}000=12","The extra HK$12 per flight includes HK$8 of fixed cost and HK$4 of processing. Which risk does it remove?"],"account":[["HK$k","Fixed","Process","Total"],["Base",600,200],["Upgrade",1000,400]]},
+  "carbon-cost-scenarios-appraisal-aid-not-a-claimed-cad-tax-visual-1": {"title":"What is the value of cutting emissions?","lead":"50,000 flights a year. Use HK$1 per kg of CO₂ equivalent for this comparison.","table":[["Emissions per flight","Annual emissions","Annual cost"],["40 kg","2m kg","HK$2m"],["10 kg","0.5m kg","HK$0.5m"]],"close":"What is the largest extra annual expense the reduction could offset at this assumed value?","check":[["Difference","Each flight saves 30 kg. Across the year that is 1.5 million kg of CO₂e."],["Appraisal","At HK$1 per kg this benefit covers up to HK$1.5m of extra annual cost. The operator need not receive that money."]]},
+  "carbon-cost-scenarios-appraisal-aid-not-a-claimed-cad-tax-visual-2": {"title":"What if activity doubles?","path":[["Intensity","Begin at 40 kg CO₂e per flight. A change of electricity brings this down to 10 kg."],["Activity","The original 50,000 flights emit 2 million kg. At 100,000 cleaner flights the new total is 1 million kg."],["Value","At the illustrative HK$1 per kg, the annual cost falls from HK$2m to HK$1m."],["Compare","Emissions per flight fell by 75%. Why did annual emissions fall by only 50%?"]]},
+  "ghg-inventory-and-life-cycle-assessment": {"title":"What exactly are we measuring?","rows":[["Company","What should the annual greenhouse gas inventory include?"],["Journey","How much was emitted to build, power, maintain and retire the equipment used for a trip?"]],"close":"Would adding the two totals count charging twice?","lead":"An operator buys batteries and the electricity to charge them.","refs":[[1,"Purchased electricity"],[2,"Value chain"]],"check":[["Charging","The same electricity can appear in both accounts. Adding them would count it twice."],["Boundary","The company total covers a reporting period. The trip estimate allocates part of a product’s lifetime emissions to one journey."],["Choice","Compare the same service, over the same boundary and in the same units."]]},
+  "ghg-inventory-and-life-cycle-assessment-visual-2": {"title":"Where do charging emissions belong?","rows":[["Scope 1","Direct emissions from sources the company owns or controls."],["Scope 2","Emissions from generating the electricity it buys to charge aircraft."],["Scope 3","Other emissions in its supply chain, such as making purchased batteries."]],"close":"[1] asks a different question about the whole life of a product or service."},
+  "electricity-related-operational-emissions": {"title":"How much CO₂e comes from charging?","lead":"The grid meter records 50 kWh per flight. Each kWh accounts for 0.8 kg of CO₂ equivalent (CO₂e) in this example.","equation":"\\text{kg CO}_2\\text{e}=\\text{kWh}\\times\\text{grid factor}","close":"How much comes from charging? Would a reading at the battery cover the same losses?","work":["Use the electricity drawn at the meter. The battery may receive less because charging uses energy.","50\\times0.8=40","The 40 kg CO₂e covers electricity per flight. Manufacturing and infrastructure lie outside this estimate."]},
+  "two-grid-factors-visual-1": {"title":"Same aircraft, different electricity","lead":"Each flight draws 50 kWh at the meter. These bars cover charging only.","bars":[["0.8 kg CO₂e/kWh","40","40 kg"],["0.2 kg CO₂e/kWh","10","10 kg"]],"close":"How much lower are electricity emissions on the cleaner grid?","check":[["Difference","`40 − 10 = 30` kg of CO₂e per flight."],["Percentage","`30 ÷ 40 = 75%` of the original charging emissions."],["Boundary","The aircraft, batteries and infrastructure still need to be made."]]},
+  "life-cycle-emissions-per-functional-unit": {"title":"Where does the empty return go?","lead":"Divide the emissions of the whole service by the transport it delivers. Choose the same unit for both alternatives.","equation":"\\text{Emissions per unit}=\\frac{\\text{Total emissions}}{\\text{Units delivered}}","close":"Each leg emits 40 kg CO₂e. Four passengers fly 10 km out. Nobody flies back. How much CO₂e per passenger-km?","work":["Both legs add emissions. Only the outward trip contributes passenger-kilometres.","(40+40)/(4\\times10)=2","That is 2 kg CO₂e per passenger-km for the two flights. Leaving out the empty return would halve the estimate."]},
+  "two-electricity-mixes-visual-1": {"title":"How much does a cleaner grid change?","lab":"carbon","ask":"Charging emissions fall by 75% as the grid factor drops from 0.8 to 0.2. Does the total fall by 75% too?"},
+  "public-acceptance-by-use-case": {"title":"Would neighbours judge both flights alike?","lead":"Same aircraft, route, time of day and noise. Change only the reason for the flight.","rows":[["Urgent delivery","A time-sensitive medical delivery arrives earlier."],["Routine order","A parcel arrives sooner than a road courier could bring it."]],"close":"Whose views would you seek? What can [1] tell you about this particular route?"},
+  "equity-social-licence-and-funding-commitments": {"title":"Passengers want the service. Do residents?","lead":"[1] means continuing trust among the people affected. A flight permission answers a separate question.","rows":[["Access","Can the people living under the route actually use it?"],["Remedy","Who hears complaints and who can change the timetable?"]],"close":"Would surveying paying customers alone answer either question?"},
+  "funding-a-public-service-commitment": {"title":"Do 20 public flights displace 20 sales?","rows":[["Busy day","100 commercial customers want slots."],["Quiet day","Only 80 commercial customers want slots."]],"close":"Serve 20 public missions. How much funding would restore the all-commercial result in each case?","lead":"100 daily slots. A commercial flight contributes HK$400. A public flight costs HK$100.","work":["All 20 public flights cost HK$100 each. A lost sale costs another HK$400 in contribution.","20\\times100+20\\times400=10{,}000","At the peak, funding must also cover HK$8,000 of lost business. On the quiet day only the HK$2,000 direct bill remains."],"account":[["HK$","Direct","Forgone","Gap"],["Busy",2000,8000],["Quiet",2000,0]]},
+  "twenty-priority-slots-visual-1": {"title":"What does priority actually cost?","lab":"priority","ask":"Keep 20 public flights. Compare demand for 100 sales with demand for 80. Can the final balance be the same while the cost differs?"},
+  "sustainability-kpi-design-visual-1": {"title":"Which promises could residents check?","table":[["Issue","Measure","Review"],["Noise","Exposure by neighbourhood","Operator, monthly"],["Privacy","Unresolved incidents","Data lead, per incident"],["Climate","CO₂e per passenger-km","Analyst, quarterly"],["Access","Eligible requests served","Buyer, monthly"],["Complaints","Cases past the deadline","Liaison, monthly"]]},
+  "in-class-exercise-sustainability-agreement": {"title":"Negotiate a corridor near homes","lead":"Speak for residents, operator, regulator, buyer or data adviser. Negotiate for 15 minutes. Defend for 5.","rows":[["Cost","Choose noise, privacy or public flights. Price one proposal."],["Promises","Agree on five measures. Give each an owner, review date, trigger and response."]],"close":"Who can pause service? Who checks the remedy?","check":[["Noise","Saving HK$1.2m a year recovers HK$3m after 2½ years, before discounting."],["Privacy","The extra controls cost HK$12 per inspection. Which exposure falls?"],["Public flights","20 flights cost HK$10,000 on a busy day including lost contribution, HK$2,000 on a quiet day."],["Example trigger","If exposure rises at either site, review the route with residents before adding flights."]],"refs":[[1,"Noise"],[2,"Privacy"],[3,"Public flights"],[4,"Measures"],[5,"Review"]]},
+  "mitigation-scorecard-visual-1": {"title":"Did the quieter route just move the noise?","rows":[["Before","Compare exposure in both neighbourhoods for the same morning period."],["After","Record the new exposure, enquiries and missed connections."],["Action","Name who can alter the plan if the burden moves."]],"close":"Would fewer complaints prove that less noise was heard?","lead":"Complaints near the original pad fall after the first departure moves."},
+  "summary": {"title":"Should the first flight stay?","rows":[["Evidence","Who benefits? Compare the same journey and include empty returns."],["Cost","Can the quieter plan cover its cost over the life of the equipment?"],["Promise","What will you measure, who will pay and when will you review it?"]],"close":"Verify the local figures and identify the decision maker.","refs":[[1,"Key numbers"],[2,"Regulator roles"]]},
+  "externalities-visual-1": {"title":"From a complaint to a response","path":[["Observe","What changed, who experienced it and when?"],["Measure","Compare exposure with an agreed baseline."],["Act","Test an operational change, a quieter design or compensation."],["Review","Did the remedy work, or did the burden move elsewhere?"]],"lead":"Complaints fall after moving the first flight to a different street.","close":"Which result would make you put the old route back?"},
+  "worked-illustration-quieter-technology-visual-2": {"title":"Check the quieter aircraft over five years","lead":"Ignore discounting. Upgrade cost HK$3m.","table":[["","Before","After"],["Annual noise-related cost","HK$1.5m","HK$0.3m"],["Five years of costs","HK$7.5m","HK$1.5m"],["Including upgrade","HK$7.5m","HK$4.5m"]],"close":"Suppose the aircraft retires in two years. Would you still recover the cost?","work":["Savings are HK$1.2m each year. Ignore discounting and resale. Amounts in HK$ millions.","2(1.5-0.3)-3=-0.6","Two years leave a HK$600,000 shortfall. It takes two and a half years if savings accrue evenly."]},
+  "privacy-control-cost": {"title":"Which privacy costs rise with traffic?","lead":"Allow HK$600,000 a year for governance. Processing costs HK$4 on each of 50,000 operations. Audits add HK$50,000.","equation":"C_{\\text{privacy}}=F+qv+A","close":"Add the fixed bill *F*, processing *qv* and audits *A*. Which term falls if flights stop for a month?","work":["Only the processing bill falls with the number of operations. Assume the other bills remain due.","600{,}000+4(50{,}000)+50{,}000=850{,}000","Budget HK$850,000. If the fixed contract already pays for those audits, leave out that extra bill."]},
+  "two-privacy-designs-visual-2": {"title":"Audit a more expensive camera system","path":[["Purpose","Name the minimum data needed to perform the inspection."],["Design","Specify what to mask, retain, review and remove."],["Cost","Compare HK$800,000 with HK$1.4m per year for 50,000 operations."],["Benefit","What additional protection does the extra HK$600,000 buy?"]],"lead":"The upgrade adds HK$400,000 in fixed costs and HK$4 per inspection. Next year the operator expects half as many inspections.","close":"At 25,000 inspections, does the extra cost per flight stay at HK$12?","work":["Divide the additional fixed bill across the remaining inspections. Each still adds HK$4.","\\frac{400{,}000}{25{,}000}+4=20","At half the volume the extra cost rises to HK$20 per inspection. The fixed bill is spread over fewer customers."]},
+  "carbon-cost-scenarios-appraisal-aid-not-a-claimed-cad-tax-visual-3": {"title":"Price a change in emissions","lead":"50,000 operations a year. Assume a value of HK$1 per kg CO₂e.","bars":[["40 kg per operation","2000000","HK$2m"],["10 kg per operation","500000","HK$0.5m"]],"close":"How would doubling the carbon value affect the difference?","work":["Raise the classroom value to HK$2 per kg of CO₂e. Annual activity stays at 50,000 operations.","(40-10)\\times50{,}000\\times2=3{,}000{,}000","The annual benefit doubles to HK$3m. The emissions avoided remain 1.5 million kg."]},
+  "ghg-inventory-and-life-cycle-assessment-visual-1": {"title":"Are we counting a company or a journey?","rows":[["Organisation","Track direct emissions, purchased energy and other value-chain emissions."],["Service","Count the relevant life-cycle emissions for a common unit such as a passenger-km."]],"close":"Where would you put battery manufacture in each comparison?","check":[["Company","For an operator buying batteries from another firm, manufacturing emissions are in the value chain."],["Service","Allocate the battery’s production and replacements across the transport they deliver. Include each contribution once."]]},
+  "two-grid-factors-visual-2": {"title":"A unit check for electricity","lead":"Each flight uses 50 kWh.","table":[["Grid factor","Calculation","Per flight"],["0.8 kg CO₂e/kWh","`50 × 0.8`","40 kg CO₂e"],["0.2 kg CO₂e/kWh","`50 × 0.2`","10 kg CO₂e"]],"close":"Use kWh drawn from the grid to include energy lost in charging."},
+  "two-electricity-mixes-visual-2": {"title":"What remains after cleaner electricity?","lead":"Classroom comparison in kg CO₂e per operation.","close":"Are four passengers on the higher-carbon flight cleaner per passenger than one on the lower-carbon flight?","check":[["Higher intensity","`52 ÷ 4 = 13` kg per passenger."],["Lower intensity","`22 ÷ 1 = 22` kg per passenger."],["Comparison","The ranking reverses. Check journey length, empty flights and whether the assumed energy use stays fixed."]],"breakdown":[["kg CO₂e","Power","Assets","Total"],["Higher",40,12],["Lower",10,12]]},
+  "public-acceptance-by-use-case-visual-1": {"title":"Does the purpose of the flight matter?","path":[["Mission","Compare an urgent medical delivery with a routine order."],["Residents","Would expectations differ for noise, time of day and frequency?"],["Users","Does public support tell us what customers will pay?"],["Evidence","Test acceptance locally for this mission and route."]],"lead":"A survey reports support for urgent medical deliveries. A retailer wants to quote the result.","close":"Draft one question that could distinguish acceptance of the retailer’s service from willingness to use it."},
+  "what-the-commitment-does-not-show": {"title":"What does reserving capacity prove?","rows":[["Service","Specify eligible users and the response promised."],["Funding","Name the payer and the opportunity cost."],["Trust","Measure outcomes and complaints separately from approval."]],"close":"How would you report performance?","lead":"A site reserves 20 opportunities for medical deliveries. Five eligible requests arrive and only three reach the clinic on time.","check":[["Delivery","`3 ÷ 5 = 60%` of eligible requests met the deadline. Investigate the other two."],["Capacity","Twenty reservations describe the resources set aside. The buyer also needs evidence about actual service."]],"refs":[[1,"Readings"]]},
+  "what-the-commitment-does-not-show-visual-1": {"title":"How does a priority reservation change income?","lead":"Each commercial flight contributes HK$400. Public flights cost HK$100 each.","table":[["Daily slots","Commercial margin","Public cost","Net before fixed cost"],["100 commercial","HK$40k","HK$0","HK$40k"],["80 commercial, 20 public","HK$32k","HK$2k","HK$30k"]],"close":"What if only 80 commercial slots would have sold?","check":[["Busy day","Compared with HK$40,000, the daily result falls HK$10,000."],["Quiet day","80 sales would have contributed HK$32,000. The same HK$30,000 balance now leaves only a HK$2,000 gap."]]},
+  "mitigation-scorecard-visual-2": {"title":"Give each target an owner","rows":[["Noise","The operator tracks exposure by route and reviews it monthly."],["Privacy","The data lead escalates unresolved incidents."],["Climate","An analyst checks emissions per passenger-trip each quarter."],["Access","The public customer reviews eligible requests served."]],"lead":"Suppose the complaint count falls while response times double.","close":"Who reviews late replies? What would that person publish?"},
+  "one-page-tool-map-from-externality-to-kpi-visual-1": {"title":"Design a remedy residents can check","table":[["Decision","Record"],["Impact","Who is affected and how much?"],["Action","Which change would reduce the burden?"],["Funding","What does it cost and who pays?"],["Indicator","What result would trigger review?"],["Owner","Who acts and reports back?"]],"lead":"Residents ask for fewer flights before 8 am. The first airport connection leaves at 8 am.","close":"Who could be worse off under the proposed change?"},
+  "one-page-tool-map-from-externality-to-kpi-visual-2": {"title":"A test for a quieter route","path":[["Baseline","Measure exposure by neighbourhood before the change."],["Action","Shift the proposed time or route and identify the payer."],["Check","Compare exposure, service access and complaints across areas."],["Respond","Name the person who must pause or revise the service if harm moves elsewhere."]],"lead":"The proposed route passes over fewer homes. One block would hear every flight.","close":"Which local measurement could a citywide average hide?"},
+  "putting-week-10-together": {"title":"What makes a sustainability promise credible?","rows":[["Evidence","Match the unit and boundary across alternatives."],["Funding","Estimate the cost of mitigation and reserved capacity."],["Accountability","Assign an owner and publish a response when a threshold is missed."]],"lead":"The proposal claims “a cleaner journey for everyone”.","close":"What could residents check after the first month, before a full year of records exists?"},
+  "study-checklist": {"title":"Which five public flights cost more?","rows":[["Today","Ten slots serve the public. Five more sit empty."],["Proposal","Add two groups of five public flights, one group at a time."]],"lead":"100 daily slots. Commercial demand is 85. Each sale contributes HK$400. Each public flight costs HK$100.","close":"What is the cost of each extra group?","check":[["From 10 to 15","All five use empty slots. Direct cost is HK$500."],["From 15 to 20","Five sales are displaced. Add HK$2,000 of lost contribution to the HK$500 cost."],["Funding","The two groups together need HK$3,000 to leave the operator as well off as before."]]},
+  "study-checklist-points-7": {"title":"Can cleaner power cut emissions if flights grow?","rows":[["Original","50,000 flights a year."],["Proposal","100,000 flights a year. Keep the allocation per flight fixed."]],"lead":"Emissions fall from 52 to 22 kg CO₂e per flight, including 12 kg for assets in each case.","close":"How many kilograms would the change avoid per year?","work":["The original service accounts for 2.6 million kg. The proposed service accounts for 2.2 million kg.","50{,}000(52)-100{,}000(22)=400{,}000","Annual emissions fall by about 15.4%. Check how many passengers travelled and whether the extra flights would require more aircraft."]},
+  "looking-ahead-to-week-11": {"title":"What belongs in the capstone pitch?","lead":"A panel will fund one route. Your proposal shortens the trip but shifts morning noise to a new group of households.","close":"Which evidence would make you recommend a smaller trial or a different timetable?"}
 }
 </script>
 ```
@@ -71,7 +71,7 @@ format:
 [Self-check](#self-check)
 :::
 
-**This week:** measure and manage noise, privacy, greenhouse-gas emissions, and equity impacts with clear boundaries and measurable KPIs. Start with [§1](#can-an-lae-service-be-sustainable-and-viable); use the [summary](#summary) and [self-check](#self-check) after reading. Worked numbers are classroom examples, not current Hong Kong market data.
+**Should the first airport flight leave at 7 am?** Start with the [case near homes](#can-an-lae-service-be-sustainable-and-viable). At the [summary](#summary), decide what you would change, then try the [self-check](#self-check). The calculations use classroom assumptions.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
@@ -99,27 +99,27 @@ format:
 
 ## Learning objectives
 
-By the end of Week 10 you should be able to:
+After this week, you should be able to do five things.
 
-1. **Identify** major environmental and social externalities associated with urban air operations.  
-2. **Compare** pricing, operating restrictions, standards, mitigation, and compensation as policy responses.  
-3. **Calculate** simple operational and life-cycle greenhouse-gas indicators using transparent boundaries.  
-4. **Evaluate** privacy and public-acceptance measures using necessity, proportionality, and stakeholder evidence.  
-5. **Design** measurable sustainability KPIs and assess who benefits, who pays, and who bears residual impacts.
+1. **Identify** costs and benefits that fall on people outside a transaction.
+2. **Compare** a charge, an operating restriction, a technical change and compensation.
+3. **Calculate** emissions for a flight and for the service it provides. State what the figures include.
+4. **Evaluate** how a camera design protects privacy and whose views a survey measures.
+5. **Design** a measurable commitment. Say who pays, who checks it and what happens if it fails.
 
 ---
 
 ## 1. Can an LAE service be sustainable and viable?
 
-Imagine a proposed electric-aircraft corridor near a dense urban community. The service may reduce travel time or improve delivery and public-service performance. Electricity use, vehicle manufacturing, noise, visual effects, data collection, and infrastructure still create impacts.
+The 7 am departure lets passengers catch a connection. Several neighbours say it wakes them. The operator could move the first departure, buy quieter equipment or keep the existing timetable. Each option changes someone’s morning.
 
-- “Electric” does **not** automatically mean zero-emission, quiet, private, equitable, or publicly accepted. The binding constraint for a project may be noise, privacy, greenhouse-gas emissions, energy demand, or unequal distribution of benefits — often more than one at once. Week 9 asked who gains and who bears costs; this week builds the measurement tools.
-- **Link back to Weeks 6–9.** Week 6 availability payments and Week 8 public-service priority already encode who pays for non-commercial missions. Week 9 hedonic and distribution tables ask who bears noise and who gains access. Week 10 turns those questions into operational metrics: marginal external cost screens, privacy-control cost, Scope 2 / LCA boundaries, and KPIs with owners and corrective action.
-- **Connecting idea.** A business case that shows positive contribution (Week 9 funnel) can still fail social licence if noise, privacy, or equity leftovers are left unmanaged. Sustainability is a set of constraints and a measurement discipline — not a marketing label for electric propulsion.
+- **Move it.** Which travellers would miss their connections? Would road transport serve them as well?
+- **Change the equipment.** How much noise would the upgrade prevent at the homes affected? How long would the aircraft have to stay in service to recover the cost?
+- **Keep it.** Who bears the remaining disturbance? Week 9 measured demand from buyers. Residents who never buy a seat can still be affected.
 
 ---
 
-Section 1 asked whether electric propulsion equals sustainability. **Externalities** make the gap concrete. Noise and other unpriced burdens must enter cash flow or operating limits — not footnotes.
+Start by asking whether the operator making the choice has a reason to count all these effects.
 
 ## 2. Externalities
 
@@ -171,21 +171,21 @@ An [**externality**](glossary.qmd#externality) is a cost or benefit that falls o
 </figure>
 ```
 
-An **externality** arises when an activity affects third parties and those effects are not fully reflected in the decision-maker’s private costs or benefits ([Glossary](glossary.qmd)):
+An [**externality**](glossary.qmd) occurs when a decision affects other people and the decision maker does not fully account for that effect. The time a passenger saves is normally a private benefit. Faster emergency access that also helps other residents could generate a benefit beyond the buyer.
 
 | Type | Examples |
 |------|----------|
 | **Noise and visual effects** | Annoyance, sleep disturbance, amenity, land-use impacts |
 | **Privacy and data** | Excessive collection, surveillance concerns, security risk, loss of trust |
 | **Climate and energy** | Operational electricity emissions, supply-chain emissions, peak-load requirements |
-| **Positive effects** | Time savings, safer inspection, emergency response, knowledge, network benefits |
+| **Benefits to others** | Faster public response for nearby households, lessons that other operators can use |
 
 ### Pricing a noise externality (economic benchmark)
 
-Name the intermediates:
+Compare two otherwise identical mornings, with and without the extra flight. The difference in harm to everyone outside the transaction is the marginal external cost of that flight.
 
-- $C^{*}_{\mathrm{noise}}$ — efficient charge per operation (economic benchmark, not a published CAD tariff)  
-- $\mathrm{MEC}_{\mathrm{noise}}$ — marginal external noise cost  
+- $C^{*}_{\mathrm{noise}}$ is the charge per flight in a simple economic benchmark.
+- $\mathrm{MEC}_{\mathrm{noise}}$ is the extra noise cost the flight imposes on others.
 
 $$
 \begin{aligned}
@@ -196,15 +196,15 @@ $$
 
 ### Pricing noise in practice
 
-- Marginal external cost depends on exposure, time, location, number of affected people, baseline noise, event frequency, and health or amenity effects.
-- Decibels are **logarithmic** — “decibels above a limit” should **not** automatically be multiplied by flights and a fixed monetary rate.
-- Practical instruments may use certified noise categories, time-of-day charges, quotas, curfews, route restrictions, or performance standards.
-- Charges should encourage quieter operations without implying that every impact can simply be paid for (Week 9 hedonic thinking informs estimation; it does not replace regulation).
-- Vascik & Hansman and the NASA UAM noise technical paper (see [Readings](#readings)) treat noise as a **scaling constraint**, not a side note.
+- Suppose total noise harm rises from HK\$1,200 to HK\$1,350. The next flight adds HK\$150. Dividing the whole day’s damage equally among flights would give an average, which may be quite different.
+- The money values are invented. Decibels use a logarithmic scale. Multiplying a sound level by the number of flights will not tell you the value of lost sleep.
+- Start with the time, background noise, frequency of flights and number of people exposed. A change in departure time or route can affect each of these.
+- Compare a charge, quieter equipment, a limit on departures and compensation. A payment may offset a financial loss while leaving the noise itself unchanged.
+- Vascik and Hansman and the NASA noise review in the [readings](#readings) explain why noise can limit the growth of urban air services.
 
 ### Worked illustration (quieter technology)
 
-**Illustrative assumptions:** quieter-technology upgrade costs HK\$3M; reduces expected annual noise charges, monitoring cost, and disruption by HK\$1.2M (from HK\$1.5M to HK\$0.3M). A complete appraisal should discount cash flows (Week 8 $\mathrm{NPV}$ logic with $\mathrm{CF}_{t}$) and test performance, maintenance, and demand effects. Not Hong Kong noise limits, charges, or technology quotations.
+**Example.** An operator can spend HK\$3m today to reduce expected noise charges, monitoring costs and disruption from HK\$1.5m to HK\$0.3m a year. The saving is HK\$1.2m each year. These are assumed costs for the operator. They do not measure the full benefit of quieter mornings to residents.
 
 | | Without upgrade | With upgrade |
 |--|-----------------|--------------|
@@ -213,7 +213,7 @@ $$
 | Five-year undiscounted total | HK\$7.5M | HK\$4.5M |
 | **Illustrative five-year saving** | | **HK\$3M** |
 
-**Connecting idea.** If community acceptance binds before contribution does, a quieter-tech $\mathrm{NPV}$ that ignores mitigation cost is incomplete. Put noise cost in the cash-flow path — or in an operating restriction that cuts $K$ (Week 9 capacity) — rather than as a footnote.
+**Would you spend the money if the aircraft retired in two years?** Two years save HK\$2.4m, leaving HK\$600,000 unrecovered. If savings accrue evenly, the upgrade pays for itself after two and a half years. With five years of use the undiscounted gain is HK\$3m. For an investment decision, bring each saving back to today’s value as in Week 8. Check maintenance, resale and whether quieter operations change the timetable.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w10-quieter-svg" aria-labelledby="w10-quieter-svg-title">
@@ -249,26 +249,26 @@ $$
 
 ---
 
-Noise is one channel. **Privacy governance** for onboard cameras is another OPEX and trust cost — explicit, not a vague ESG haircut on revenue.
+A quieter aircraft would help households below a flight path. A camera on that same aircraft raises a different question about what the operator records.
 
 ## 3. Privacy governance for onboard cameras
 
-Cameras may support navigation, inspection, security, or evidence collection — privacy risk depends on what is captured, retained, linked, and used.
+A roof inspector needs an image of a crack. A wide shot also takes in several windows. The quickest way to avoid storing images of the residents may be to change what the camera records in the first place.
 
-- Define a **lawful and specific purpose** before collecting personal data.  
-- Test **necessity and proportionality**; consider less intrusive alternatives.  
-- **Minimize** field of view, resolution, recording duration, identifiers, audio, and retention where not needed.  
-- Use access controls, encryption, logs, retention limits, deletion procedures, notices, and incident response.  
-- Onboard masking may be one control — it is not universally required or sufficient by itself.  
-- Hong Kong privacy guidance for drone cameras emphasizes avoiding excessive collection, notification, security, and responsible data handling. Course notes do not invent a specific ordinance text; verify current Office of the Privacy Commissioner for Personal Data (PCPD) / regulator materials when designing a real plan.
+- Describe the task and the lawful purpose for collecting any personal data.
+- Show why the needed detail cannot be obtained in a less intrusive way.
+- Test a tighter field of view, shorter recording, lower resolution or removal of unnecessary sound and identifiers.
+- Identify who sees the original, who gets a cropped report, how files are protected and when someone checks deletion. Plan notices, access logs and a response to incidents.
+- Masking faces is one possible control. Check whether the remaining details still identify someone.
+- For Hong Kong, consult the Office of the Privacy Commissioner for Personal Data (PCPD) [guidance for cameras on drones and vehicles](https://www.pcpd.org.hk/english/resources_centre/publications/files/guidance_cameras_vehicles.pdf). The cost comparison below cannot establish whether a particular design is lawful.
 
 ### Privacy-control cost
 
-- $F_{\mathrm{gov}}$ — fixed governance and system cost (privacy impact assessment (PIA), design, notices, access controls, training, vendor assurance)  
-- $q$ — operations (or other activity units) in the period  
-- $v$ — variable processing cost per unit (secure processing, storage, communications, review, deletion)  
-- $A$ — audit and incident cost  
-- $C_{\mathrm{priv}}$ — annual privacy-control cost  
+- $F_{\mathrm{gov}}$ covers fixed annual costs such as system design, notices, access controls and the privacy impact assessment.
+- $q$ counts operations in the year.
+- $v$ covers processing, secure storage, review and deletion for one operation.
+- $A$ covers audits and incidents outside the fixed contract.
+- $C_{\mathrm{priv}}$ is the total annual cost of the controls.
 
 $$
 \begin{aligned}
@@ -277,11 +277,11 @@ C_{\mathrm{priv}}
 \end{aligned}
 $$
 
-Cost cannot be inferred from an unsupported percentage of flight operating cost. Compare controls using privacy effectiveness, safety compatibility, reliability, and total cost.
+If the aircraft stops flying for a month, which bills stop too? Processing new images could fall to zero. The operator may still need to secure stored images and check access to them.
 
 ### Two privacy designs
 
-**Illustrative assumptions:** 50,000 operations/year; fixed privacy-system and governance cost HK\$600k/year (base design); set $A = 0$ in the teaching screen.
+**Example.** Compare two designs for 50,000 inspections per year. For this comparison set $A=0$.
 
 | | Lower variable cost | Higher-assurance design |
 |--|---------------------|-------------------------|
@@ -289,7 +289,7 @@ Cost cannot be inferred from an unsupported percentage of flight operating cost.
 | Fixed | HK\$600k | HK\$1M |
 | **Annual cost** | **HK\$800k** | **HK\$1.4M** |
 
-The more expensive design is justified only if additional controls materially improve privacy, security, or operational assurance. Not a compliance quotation or claim that either design is legally sufficient.
+The second design adds HK\$400,000 in fixed costs and HK\$200,000 in processing. Across 50,000 inspections that works out to an extra HK\$12 each, of which only HK\$4 varies directly with each new inspection. Ask which privacy risk the additional spending reduces. If a separate audit costs HK\$50,000, add it once to the affected design.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w10-privacy-svg" aria-labelledby="w10-privacy-svg-title">
@@ -326,22 +326,22 @@ The more expensive design is justified only if additional controls materially im
 </figure>
 ```
 
-**Connecting idea.** Privacy cost enters Week 6 OPEX and Week 9 contribution the same way compliance cost did in Week 7 — as an explicit channel, not a vague “ESG haircut” on revenue.
+For the business case, put the per-inspection costs beside other variable costs. Keep the annual system fee with fixed commitments. A general percentage reduction in revenue tells us little about either bill.
 
 ---
 
-Privacy is operational; carbon often enters as appraisal. **Carbon cost scenarios** are teaching aids — **not** a claimed CAD aviation tax — unless an issuer rule applies.
+The operator pays for the camera controls. For carbon emissions we also need to consider a cost society might bear even if the operator never receives an invoice.
 
 ## 4. Carbon cost scenarios (appraisal aid — not a claimed CAD tax)
 
-A carbon value can support investment appraisal. **Illustrative assumptions:** 50,000 operations/year; carbon value HK\$1 per kg $\mathrm{CO}_{2}\mathrm{e}$.
+Assigning a money value to emissions lets us compare a reduction with the cost of achieving it. For 50,000 flights each year, use an illustrative value of HK\$1 per kilogram of carbon dioxide equivalent ($\mathrm{CO}_{2}\mathrm{e}$).
 
 | Intensity | Annual emissions | Annual carbon cost |
 |-----------|------------------|--------------------|
 | 40 kg $\mathrm{CO}_{2}\mathrm{e}$/operation | $50{,}000 \times 40 = 2{,}000{,}000$ kg | **HK\$2M** |
 | 10 kg $\mathrm{CO}_{2}\mathrm{e}$/operation | $50{,}000 \times 10 = 500{,}000$ kg | **HK\$0.5M** |
 
-This is **not** a claim that CAD imposes such a tax. Emissions factors and boundaries must be sourced.
+The change avoids 1.5 million kg a year, valued here at HK\$1.5m. That is an appraisal benefit. Entering it as cash received by the operator would require a separate payment arrangement. The assumed value is a classroom input, with no claim of a local tax.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w10-carbon-cost-svg" aria-labelledby="w10-carbon-cost-svg-title">
@@ -373,7 +373,7 @@ This is **not** a claim that CAD imposes such a tax. Emissions factors and bound
 </figure>
 ```
 
-**Connecting idea.** Treat the carbon value as an **appraisal dial** (like Week 8’s illustrative peak charge), not as an invented Hong Kong aviation carbon levy. If a real carbon price or reporting rule applies, cite the issuer.
+Double the assumed value per kg. Which number changes, the kg avoided, the monetary benefit or both?
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w10-carbon-dial-svg" aria-labelledby="w10-carbon-dial-svg-title">
@@ -406,7 +406,7 @@ This is **not** a claim that CAD imposes such a tax. Emissions factors and bound
 
 ---
 
-A carbon value needs an inventory. **GHG scopes and LCA** answer different boundary questions — do not add them into one misleading total.
+**What if the cheaper, cleaner service attracts twice as many flights?** At 10 kg per flight, 100,000 flights emit a million kg. Compared with the original 2 million kg, total emissions fall by 50% even though emissions per flight fall by 75%. Check both the rate and the activity level.
 
 ## 5. GHG inventory and life-cycle assessment
 
@@ -445,11 +445,11 @@ A carbon value needs an inventory. **GHG scopes and LCA** answer different bound
 </figure>
 ```
 
-Corporate greenhouse-gas (GHG) **scopes** and product **life-cycle assessment (LCA)** answer related but different questions:
+A company can prepare an annual greenhouse gas (GHG) inventory. A traveller deciding between road and air wants to know the emissions for a comparable journey. A life-cycle assessment (LCA) can help answer that second question.
 
-- An electric aircraft may have zero in-flight exhaust emissions while still having Scope 2 and Scope 3 emissions.
-- Corporate scopes should not simply be added without checking boundaries and double counting.
-- Stolaroff et al. and Kasliwal et al. ([Readings](#readings)) illustrate why delivery-drone and VTOL sustainability claims depend on grid intensity, utilization, and the comparison mode — not on “electric” alone.
+- For the company, ask which sources it controls, which electricity it purchases and what other activities in its value chain cause emissions. See the GHG Protocol guidance on [purchased energy](https://ghgprotocol.org/scope-2-guidance) and the [value chain](https://ghgprotocol.org/corporate-value-chain-scope-3-standard).
+- For the journey, include its share of those emissions within the chosen boundary. Adding the company total to a journey estimate would count some of the same electricity twice.
+- Stolaroff and colleagues and Kasliwal and colleagues in the [readings](#readings) illustrate how electricity, utilisation and the choice of alternative can change a comparison.
 
 | Concept | Focus |
 |---------|--------|
@@ -460,9 +460,9 @@ Corporate greenhouse-gas (GHG) **scopes** and product **life-cycle assessment (L
 
 ### Electricity-related (operational) emissions
 
-- $E_{\mathrm{kWh}}$ — electricity consumed per operation (kWh), including charging losses if inside the boundary  
-- $f_{\mathrm{grid}}$ — electricity emissions factor (e.g. kg $\mathrm{CO}_{2}\mathrm{e}$/kWh)  
-- $e_{\mathrm{op}}$ — operational electricity-related emissions per operation  
+- $E_{\mathrm{kWh}}$ measures the electricity drawn for one flight, in kilowatt-hours.
+- $f_{\mathrm{grid}}$ gives the emissions per kilowatt-hour, in kg of CO₂e.
+- $e_{\mathrm{op}}$ gives the emissions from charging for one flight, in kg of CO₂e.
 
 $$
 \begin{aligned}
@@ -471,18 +471,18 @@ e_{\mathrm{op}}
 \end{aligned}
 $$
 
-Match units carefully. Include charging losses and relevant facility energy if they fall within the boundary. Distinguish location-based grid factors from market-based contractual claims where applicable. Compare modes using a consistent functional unit (passenger-km, tonne-km, or completed mission).
+Kilowatt-hours cancel when we multiply by kg per kWh. A reading at the grid meter can already include charging losses. A reading at the battery may omit them. Specify the measurement point, the treatment of site energy and whether the factor reflects the local grid or a contractual supply arrangement.
 
 ### Two grid factors
 
-**Assumption (illustrative):** $E_{\mathrm{kWh}} = 50$.
+**Example.** Both flights draw 50 kWh at the meter.
 
 | Factor $f_{\mathrm{grid}}$ | Result $e_{\mathrm{op}}$ |
 |--------|--------|
 | 0.8 kg/kWh | **40 kg $\mathrm{CO}_{2}\mathrm{e}$/operation** |
 | 0.2 kg/kWh | **10 kg $\mathrm{CO}_{2}\mathrm{e}$/operation** |
 
-Electricity source matters — these figures alone do not establish whether the service outperforms another transport mode. Occupancy, distance, infrastructure, and life-cycle emissions also matter. Use current, sourced factors for an actual inventory.
+The electricity source changes the result for an identical aircraft. Before comparing the service with a bus or car, check occupancy, distance, infrastructure and lifetime use. For a real inventory, cite the factor, year and electricity supply.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w10-grid-eop-svg" aria-labelledby="w10-grid-eop-svg-title">
@@ -516,9 +516,9 @@ Electricity source matters — these figures alone do not establish whether the 
 
 ### Life-cycle emissions per functional unit
 
-- $E_{\mathrm{v}}, E_{\mathrm{b}}, E_{\mathrm{i}}, E_{\mathrm{o}}, E_{\mathrm{e}}$ — vehicle, battery, infrastructure, operations, and end-of-life emissions in the chosen boundary  
-- $U$ — lifetime functional units (passenger-km, tonne-km, missions, …)  
-- $e_{\mathrm{FU}}$ — life-cycle emissions per functional unit  
+- $E_{\mathrm{v}}, E_{\mathrm{b}}, E_{\mathrm{i}}, E_{\mathrm{o}}, E_{\mathrm{e}}$ cover the vehicle, batteries, infrastructure, operation and end of life. Keep these categories separate.
+- $U$ measures the service delivered over that life. Examples include passenger-kilometres, tonne-kilometres and completed missions.
+- $e_{\mathrm{FU}}$ is the life-cycle emissions per unit of service.
 
 $$
 \begin{aligned}
@@ -527,11 +527,11 @@ e_{\mathrm{FU}}
 \end{aligned}
 $$
 
-State lifetime, utilization, replacement cycles, occupancy or payload, system boundary, and allocation method. Scope 3 is **not** a universal fixed percentage of total emissions. Compare alternatives using the **same** boundary and functional unit.
+**Where does the empty flight go?** To isolate this effect, count charging only. Four passengers travel 10 km out. The return flight is empty. If each leg emits 40 kg, the aircraft produces 80 kg for 40 passenger-km, or 2 kg per passenger-km. Ignoring the return would give just 1. Apply the same rule to both modes. For a full life-cycle comparison, also specify the lifetime, use, replacements and allocation of shared equipment.
 
 ### Two electricity mixes
 
-**Illustrative assumptions:** embodied aircraft, battery, and infrastructure emissions allocated at 12 kg $\mathrm{CO}_{2}\mathrm{e}$ per operation (a teaching allocation of embodied mass into a per-operation screen — not a published factor).
+**Example.** Allocate 12 kg of CO₂e to each flight for making the aircraft, batteries and infrastructure. Hold that allowance fixed to see what a change in electricity does. The 12 kg is a classroom assumption.
 
 | | Higher-carbon electricity | Lower-carbon electricity |
 |--|---------------------------|--------------------------|
@@ -539,7 +539,7 @@ State lifetime, utilization, replacement cycles, occupancy or payload, system bo
 | Allocated embodied | 12 kg | 12 kg |
 | **Total** | **52 kg $\mathrm{CO}_{2}\mathrm{e}$/operation** | **22 kg $\mathrm{CO}_{2}\mathrm{e}$/operation** |
 
-Decarbonizing electricity reduces operational emissions; embodied emissions remain sensitive to lifetime use and replacement assumptions. Not a comparative claim about jets or sustainable aviation fuel.
+The total falls by 30 kg, about 58% of the original 52 kg. At a grid factor of 0.24 kg per kWh, charging and allocated production each account for 12 kg. Now compare four passengers on the 52 kg flight with one passenger on the 22 kg flight. At the same distance and assumed energy use, the first delivers 13 kg per passenger and the second 22. The ranking depends on how many people travel.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w10-lca-total-svg" aria-labelledby="w10-lca-total-svg-title">
@@ -573,27 +573,27 @@ Decarbonizing electricity reduces operational emissions; embodied emissions rema
 </figure>
 ```
 
-**Connecting idea.** Do not add [Scope 1+2+3](glossary.qmd#ghg-scopes) totals to an LCA total without a boundary map — that is the GHG analogue of Week 9’s double-counted barrier haircuts.
+**Check for overlap.** Circle the purchase of electricity in the [corporate inventory](glossary.qmd#ghg-scopes) and in the life-cycle calculation. It is the same electricity, viewed from two perspectives.
 
 ---
 
-Inventories measure burdens. **Public acceptance by use case** asks whose consent matters — traveller choice share is not the same as resident social licence under the route.
+Even a journey with fewer emissions may attract objections. Does the purpose of the trip make a difference?
 
 ## 6. Public acceptance by use case
 
-**AiRMOUR** was a closed EU research action on sustainable urban air mobility (UAM). It looked mainly through the lens of emergency medical services, while also considering other applications ([Glossary · AiRMOUR](glossary.qmd) — **not** a company or original equipment manufacturer (OEM) brand).
+[**AiRMOUR**](https://cordis.europa.eu/project/id/101006601) was a European research project on urban air mobility with a focus on emergency and medical services. It ended in 2023. See [AiRMOUR in the glossary](glossary.qmd).
 
-- Acceptance may vary with perceived public benefit, urgency, safety, noise, privacy, fairness, trust, location, and available alternatives.
-- Urgent medical applications may receive stronger support than some non-urgent applications — acceptance is **not** automatic or perfectly divided into two groups.
-- Infrastructure maintenance, surveying, and environmental monitoring may also be viewed favourably in some contexts.
-- Local engagement and evidence are necessary before transferring European findings to Hong Kong.
-- **Classroom lesson:** segment by use case and affected stakeholder; test assumptions rather than assigning universal acceptance scores (Week 9 distribution theme; EASA societal-acceptance study listed with Week 4 / Week 9 readings).
+- Picture two flights along the same route at the same time. One carries an urgent medical item. The other delivers a routine order.
+- Would residents judge the noise differently if they knew the purpose? Would the answer change with repeated flights?
+- Try the same comparison with an infrastructure inspection, survey or environmental monitoring flight.
+- Local alternatives matter. A fast road connection can change the value of a few minutes saved.
+- Ask users and affected non-users separately. An overseas result cannot establish acceptance for this route in Hong Kong.
 
-**Connecting idea.** Choice share $s$ in the Week 9 funnel is not the same as community acceptance of overflights. A high $s$ among travellers can coexist with low **[social licence](glossary.qmd#social-license)** (continuing acceptance and trust among people affected by the route) among residents under the route — model both.
+Week 9’s choice share $s$ measures how many eligible buyers would choose the service. It tells us little about the [social licence](glossary.qmd#social-license) of the operator among residents beneath it.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w10-accept-usecase-svg" aria-labelledby="w10-accept-usecase-svg-title">
-<p class="wdiag-cap" id="w10-accept-usecase-svg-title"><strong>Use-case acceptance ≠ traveller share $s$</strong> — acceptance may vary with perceived public benefit, urgency, safety, noise, privacy, and fairness. AiRMOUR = closed EU research action, <strong>not</strong> an OEM. Urgent medical applications may receive stronger support than some leisure uses — <strong>not</strong> automatic or binary. High choice share $s$ among travellers (Week 9 funnel) can coexist with low <strong>social licence</strong> among residents under the route. Do <strong>not</strong> transfer EU scores to Hong Kong as fact.</p>
+<p class="wdiag-cap" id="w10-accept-usecase-svg-title"><strong>Who buys a ticket? Who supports the route?</strong> Week 9’s choice share <var>s</var> is the fraction of eligible travellers who would use the service. Residents under the route may object to noise or loss of privacy. Ask whether the purpose of the flight, such as an urgent medical delivery, changes their view. Use the completed European AiRMOUR project to frame a question for local residents. Measure support separately in Hong Kong.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="p5-title p5-desc">
   <title id="p5-title">Use-case acceptance is not traveller share s</title>
   <desc id="p5-desc">Public acceptance may vary by use case from emergency medical services to leisure. High traveller choice share can coexist with low resident social licence under the route. AiRMOUR is a closed EU research action, not an OEM. Do not transfer EU scores to Hong Kong as fact.</desc>
@@ -632,24 +632,24 @@ Inventories measure burdens. **Public acceptance by use case** asks whose consen
 
 ---
 
-Acceptance and equity meet funding. **Social licence and public-service commitments** need a payable source when priority flights displace commercial contribution.
+Some operators offer priority access for public services. What is the commercial cost of that promise?
 
 ## 7. Equity, social licence, and funding commitments
 
-[**Social licence**](glossary.qmd#social-license) refers to continuing acceptance and trust among affected communities and stakeholders. It complements, but does **not** replace, legal approval.
+[**Social licence**](glossary.qmd#social-license) describes continuing trust and acceptance among people affected by the service. Check formal permission separately.
 
-- Ask who receives time savings, service improvements, employment, and business opportunities — and who bears noise, privacy, safety, land-use, and fiscal costs.
-- Consider affordability, accessibility, geographic coverage, consultation, complaints, and remedies.
-- Acceptance may change over time and cannot be purchased by one symbolic public-service commitment.
-- **Classroom lesson:** build legitimacy through performance, transparency, participation, mitigation, and fair distribution of benefits and costs.
+- Map the households that save time, those that gain employment and those that bear disruption.
+- Ask who can afford the fare, reach the site and make a complaint.
+- A promise to reserve flights has little value if eligible requests routinely go unserved.
+- Agree how to report performance, remedy problems and revisit the decision with residents.
 
 ### Funding a public-service commitment
 
-- $Q_{C}, m_{C}$ — commercial quantity and contribution margin per unit  
-- $P_{\mathrm{PS}}$ — public-service payment (procurement, availability payment, or other transparent source)  
-- $Q_{P}, c_{P}$ — public-service quantity and incremental cost per unit  
-- $F$ — fixed cost allocated to the period  
-- $\Pi_{\mathrm{net}}$ — net contribution after the commitment  
+- $Q_{C}$ counts commercial flights actually sold. Each contributes $m_{C}$.
+- $P_{\mathrm{PS}}$ is the public payment for the service or for being ready.
+- $Q_{P}$ counts public flights operated. Each adds $c_{P}$ to costs.
+- $F$ is the fixed cost for the same period.
+- $\Pi_{\mathrm{net}}$ is the balance after the payment, the public flights and fixed costs.
 
 $$
 \begin{aligned}
@@ -658,32 +658,32 @@ $$
 \end{aligned}
 $$
 
-Funding may come from commercial cross-subsidy, public procurement, availability payment (Week 6), philanthropy, or another transparent source. Specify eligibility, service level, opportunity cost, accountability, and long-term affordability.
+A public buyer could pay for readiness as in Week 6. Other possibilities include commercial cross-subsidy and philanthropy. Specify who qualifies, how fast the operator must respond, who pays for capacity held in reserve and how long the arrangement can last.
 
 ### Twenty priority slots
 
-**Assumptions (illustrative):** 100 daily slots; commercial contribution HK\$400/flight; public-service incremental cost HK\$100/flight; $P_{\mathrm{PS}} = 0$ and $F$ omitted in the teaching screen below.
+**Busy day.** All 100 daily slots could be sold. Each commercial flight contributes HK\$400. A public flight uses a slot and costs HK\$100. Assume all 20 reserved flights operate. Start with no public payment and leave the same fixed costs out of both columns.
 
 | | All commercial | Twenty priority slots |
 |--|----------------|----------------------|
 | Commercial contribution | $100 \times 400$ = HK\$40,000 | $80 \times 400$ = HK\$32,000 |
 | Public-service cost | — | $20 \times 100$ = HK\$2,000 |
 | **Net before fixed cost** | **HK\$40,000/day** | **HK\$30,000/day** |
-| Opportunity cost vs all-commercial | — | HK\$10,000/day |
+| Total funding gap vs all-commercial | — | HK\$10,000/day |
 
 ### What the commitment does not show
 
-- The commitment has a measurable cost.
-- Whether it is justified — and who should fund it — requires public-value and distributional assessment.
-- No claim that the commitment secures approval or acceptance.
-- Keep **Sandbox ≠ Sandbox X** when citing trial programmes; Action Plan language and Sandbox X commitments stay with the 2025 Policy Address / Official status issuers ([Readings](#readings)). Do not claim cross-boundary corridors as day-to-day operating service.
+- The operator gives up HK\$8,000 of commercial contribution and spends HK\$2,000 on public flights. The total funding gap is HK\$10,000. Only the first part is lost sales contribution.
+- **Quiet day.** With just 80 requests for commercial flights the original contribution would have been HK\$32,000. The 20 public flights now displace no sales. The final balance is still HK\$30,000, but restoring the earlier position costs only HK\$2,000.
+- If a slot is held but never used, ask about the sale it displaced and any cost of readiness. Do not charge the full flying cost for a flight that never took place. Funding a shortfall alone cannot establish the public benefit or acceptance.
+- Check a trial’s actual status in the [readings](#readings). Distinguish the original Regulatory Sandbox from Sandbox X and a proposed cross-boundary service from a regular operation.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w10-fund-ps-svg" aria-labelledby="w10-fund-ps-svg-title">
-<p class="wdiag-cap" id="w10-fund-ps-svg-title"><strong>Social licence ≠ legal approval</strong> — continuing acceptance complements permission. It does <strong>not</strong> replace it. Π<sub>net</sub> = Q<sub>C</sub> m<sub>C</sub> + P<sub>PS</sub> − Q<sub>P</sub> c<sub>P</sub> − F. Classroom: <strong>100</strong> daily slots; commercial <strong>HK$400</strong>/flight; public-service incremental <strong>HK$100</strong>/flight. <strong>20</strong> priority slots cost ~<strong>HK$10k/day</strong> opportunity vs all-commercial. P<sub>PS</sub> = transparent source only — not a claimed CAD noise tax. Commitment ≠ purchased acceptance</p>
+<p class="wdiag-cap" id="w10-fund-ps-svg-title"><strong>On a busy day, 20 public flights leave a HK$10,000 gap.</strong> Of that amount, HK$8,000 comes from lost commercial sales after variable costs. The flights themselves cost HK$2,000. With only 80 commercial requests, public flights use spare capacity and the gap falls to HK$2,000.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="q4-title q4-desc">
   <title id="q4-title">Social licence ≠ legal approval; public-service commitment has a measurable cost</title>
-  <desc id="q4-desc">Social licence is continuing acceptance and trust; it complements but does not replace legal approval. Net contribution equals commercial quantity times margin plus public-service payment minus public-service quantity times incremental cost minus fixed cost. Classroom: 100 daily slots at Hong Kong dollar 400 commercial contribution; twenty priority slots cost about 10 thousand per day opportunity versus all-commercial. Public-service payment must be a transparent source.</desc>
+  <desc id="q4-desc">100 commercial flights contribute HK$40,000. Substituting 20 public flights leaves 80 commercial flights contributing HK$32,000 and HK$2,000 of extra cost. The result is HK$30,000 before fixed costs.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Social licence ≠ legal approval</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Π_net = Q_C m_C + P_PS − Q_P c_P − F</text>
@@ -701,9 +701,9 @@ Funding may come from commercial cross-subsidy, public procurement, availability
   <rect x="374" y="156" width="310" height="100" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="529" y="184" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">20 priority slots</text>
   <text x="529" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">80×400 − 20×100 = HK$30k</text>
-  <text x="529" y="232" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Opp. cost ~HK$10k/day</text>
+  <text x="529" y="232" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Funding gap HK$10k/day</text>
   <rect x="60" y="276" width="600" height="30" rx="8" fill="#003366"/>
-  <text x="360" y="296" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">P_PS = transparent source only · commitment ≠ bought acceptance</text>
+  <text x="360" y="296" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Who pays for priority? What service does the payment secure?</text>
   <rect x="60" y="316" width="600" height="22" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="1.5"/>
   <text x="360" y="331" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Commitment does not secure approval or acceptance</text>
 </svg>
@@ -711,11 +711,11 @@ Funding may come from commercial cross-subsidy, public procurement, availability
 </figure>
 ```
 
-**Connecting idea.** Week 8’s priority rules decide *who flies*; this week’s $\Pi_{\mathrm{net}}$ decides *who pays* when priority displaces commercial contribution. Write both down before promising “twenty free public-service flights.”
+Week 8 asked which flight should have priority. Here we have estimated what honouring that decision would cost. Can the operator and public buyer agree on a payment and a way to verify delivery?
 
 ---
 
-Commitments need metrics. [**Sustainability KPI**](glossary.qmd#kpi) design ties noise, privacy, carbon, and equity to boundaries, owners, and corrective action — then the tool map closes the loop.
+Use a [key performance indicator](glossary.qmd#kpi) to turn a promise into a result someone can check.
 
 ## 8. Sustainability KPI design
 
@@ -727,7 +727,7 @@ Commitments need metrics. [**Sustainability KPI**](glossary.qmd#kpi) design ties
 | Equity | Service availability by area | Population, need, and affordability |
 | Governance | Complaints resolved on time | Defined process and deadline |
 
-For each key performance indicator (KPI), define baseline, target, measurement method, frequency, owner, assurance, and corrective action. There is **no** universal CAD or investor requirement that mandates a fixed trio of ratios invented in class. A KPI tracks performance — it does not by itself prove profitability or social acceptance.
+For each key performance indicator (KPI), record the baseline, target, method, frequency, owner, independent check and corrective action. For example, fewer complaints may reflect a harder reporting process. Compare complaints with measured exposure in the same neighbourhood and period.
 
 ### In-class exercise: sustainability agreement
 
@@ -749,17 +749,17 @@ For each key performance indicator (KPI), define baseline, target, measurement m
 
 **One possible agreement.** In the classroom priority case, 20 reserved flights displace HK\$8,000 of commercial contribution and add HK\$2,000 in public-service costs. Funding HK\$10,000 per day restores the previous contribution before fixed cost if all displaced slots would have sold. Name the payer and test whether a smaller reserve meets the need.
 
-Proposal for the group to amend:
+The group can amend the following proposal.
 
 | Indicator | Owner and review | Example trigger and response |
 |---|---|---|
 | Population-weighted noise exposure by route | Operator, monthly | Above the agreed baseline, review route and time with residents. |
 | Unresolved privacy incidents | Data lead, each incident | An unresolved incident triggers escalation and a review of affected data use. |
-| Life-cycle kg CO2e per passenger-trip | Analyst, quarterly | If intensity rises, examine occupancy and electricity mix. |
+| Life-cycle kg CO₂e per passenger-km | Analyst, quarterly | If intensity rises, examine occupancy and electricity mix. |
 | Eligible priority requests served | Public customer, monthly | Below the agreed share, reassess the reservation and funding. |
-| Outstanding complaints by neighbourhood | Community liaison, monthly | Repeated concentrations trigger a joint review and published response. |
+| Overdue complaints by neighbourhood | Community liaison, monthly | Repeated delays trigger a joint review and published response. |
 
-**Discuss.** Which measure might look better after moving the burden to another neighbourhood? Add a check that would reveal the shift.
+**Discuss.** Complaints fall near the original site after a morning route moves. Before declaring success, which neighbourhoods would you check, with what measurements and over what period?
 
 </details>
 
@@ -767,7 +767,7 @@ Proposal for the group to amend:
 
 ### Mitigation scorecard
 
-**Mitigation scorecard (classroom):** for each material impact (noise, privacy, climate, equity), record measure, KPI, and payer. Do **not** assume a 60 dB limit or a fixed number of free public-service flights. Define thresholds from evidence, regulation, operating context, and stakeholder agreement. Use this scorecard as the starting point for the exercise.
+**Build a scorecard.** Choose a material impact, a way to reduce it, an indicator and a payer. Ground any threshold in evidence, relevant requirements and agreement with the people affected. Add a decision that follows if the result falls short.
 
 | Impact | Possible measure | KPI to define | Payer to agree |
 |--------|------------------|---------------|----------------|
@@ -895,42 +895,42 @@ Proposal for the group to amend:
 
 ## 9. Putting Week 10 together
 
-Pull the thread. Measure externalities. Design for privacy. Treat carbon as an appraisal dial. Keep GHG and LCA boundaries distinct. Separate acceptance from licence. Fund equity commitments. Set KPIs with owners. Electric alone is not sufficient.
+Would you keep the first flight at 7 am? Give a provisional decision and one fact that would change it.
 
-- Address externalities with a mix of technology, standards, operating rules, pricing, compensation, and engagement — not a single “noise × flights” shortcut. Privacy needs lawful purpose, necessity, proportionality, minimization, security, and accountability.
-- Corporate GHG scopes and LCA need clear boundaries; **electric operation does not imply zero life-cycle emissions**. Acceptance varies by use case; equity commitments and KPIs need measurable outcomes, funding, review, and corrective action.
+- Write down whose journey improves, how much harm the flight adds and one less disruptive alternative.
+- Give the annual cost, who pays and one observable result that would make you change the service. Check whether harm would simply move elsewhere.
 
 ---
 
 ## Summary {#summary}
 
-- Address externalities with a mix of technology, standards, operating rules, pricing, compensation, and engagement. Do not price noise by multiplying flights by decibels above an assumed threshold.
-- Privacy needs lawful purpose, necessity, proportionality, minimization, security, transparency, retention control, and accountability.
-- Electric operation is not zero life-cycle emissions; keep corporate GHG scopes and life-cycle assessment boundaries clear and consistent.
-- Public acceptance varies by use case and stakeholder. Equity commitments and KPIs need measurable outcomes, transparent funding, review, and corrective action.
+- A fare leaves out some effects on others. Compare the extra harm from the next flight with the cost of reducing it.
+- Start camera design with the information the job needs. Price both the ongoing controls and the work per inspection.
+- Count emissions on the same basis for each option. Include empty returns and state how much useful service the flights provide.
+- Priority flights may displace sales or use spare capacity. Identify the payer, the people served and who will respond to missed targets.
 
 **Classroom numbers:** Worked examples use round figures for learning. Sourced programme figures stay on [Key numbers](key-figures.qmd) and [Who decides what?](regulators.qmd#standing-caveats).
 
 ### Study checklist {#study-checklist}
 
-1. State why “electric” does not imply zero life-cycle emissions, quietness, privacy, or equity.  
-2. Define an externality; give one negative and one positive LAE example.  
-3. Write $C^{*}_{\mathrm{noise}} = \mathrm{MEC}_{\mathrm{noise}}$; say why “flights × dB above limit × \$” is wrong.  
-4. Appraise a quieter-tech upgrade with discounted cash flows — label figures illustrative.  
-5. Compute $C_{\mathrm{priv}} = F_{\mathrm{gov}} + q v + A$ for two assurance levels.  
-6. Separate an appraisal carbon dial from any claimed CAD carbon tax.  
-7. Compute $e_{\mathrm{op}}$ for two grid factors; state units and boundary.  
-8. Compute $e_{\mathrm{FU}}$; list what must be held constant when comparing modes.  
-9. Explain AiRMOUR as a closed EU research action — not an OEM brand; segment acceptance by use case.  
-10. Compute $\Pi_{\mathrm{net}}$ for a public-service slot commitment; name who pays.  
-11. Fill one mitigation-scorecard row (measure, KPI, payer) without inventing a 60 dB rule.  
-12. Keep **Sandbox ≠ Sandbox X**; cite 2025 Policy Address Action Plan / Sandbox X language only to the issuer.
+1. Explain how an electric flight can still create noise, privacy or access problems.
+2. Give an example of an external cost and an external benefit. Identify the third party in each.
+3. Use $C^{*}_{\mathrm{noise}}=\mathrm{MEC}_{\mathrm{noise}}$ and explain why a sound level alone cannot set a money charge.
+4. Compare two and five years of quieter service. Explain what discounting would change.
+5. Use $C_{\mathrm{priv}}=F_{\mathrm{gov}}+q v+A$ to compare two camera designs.
+6. Distinguish the appraisal value of an emissions cut from a cash payment.
+7. Calculate charging emissions under two grid factors and identify the units.
+8. Compare two journeys per passenger-km and include an empty return.
+9. Use the AiRMOUR example to frame a local question about acceptance.
+10. Calculate the cost of priority flights on a busy and a quiet day.
+11. Give a target, a person responsible and a response to a missed target.
+12. Distinguish the two Sandbox programmes and identify the source of a claim about service status.
 
 ### Looking ahead to Week 11
 
-Week 11 is **synthesis and capstone group presentations**. You combine demand, unit economics, infrastructure, regulation, airspace allocation, market sizing, and sustainability into one coherent commercial and institutional case.
+Week 11 brings these decisions into your group presentation. A panel considering the corridor will want to know which service you propose, who will pay for it and when you would stop.
 
-- **Preview question:** how will you integrate those building blocks into one master presentation?
+- **Prepare one sentence.** Name a condition that would turn your recommendation from expansion into a smaller trial.
 
 Continue: [Week 11](week-11.qmd) · [Course overview](overview.qmd).
 

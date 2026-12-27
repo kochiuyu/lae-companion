@@ -16,50 +16,50 @@ format:
 ```{=html}
 <script type="application/json" class="lae-projection">
 {
-  "title": {"title":"Demand for urban air mobility","sub":"Who would buy a ticket at a fare the operator can afford?"},
-  "learning-objectives": {"title":"From potential customers to paid trips","rows":[["Demand","Who wants to travel at this fare?"],["Capacity","How many of those trips can we serve?"],["Revenue","Would a discount earn more?"],["Risk","What if the service loses a third of its capacity?"]]},
-  "would-customers-actually-choose-it": {"title":"Can a faster flight lose to the train?","lead":"An airport traveller can also take a train, taxi, bus or car.","rows":[["Before take-off","How long to reach the pad, check in and wait?"],["After landing","How long to reach the terminal?"]],"close":"Which option saves time from door to door?"},
-  "link-back-to-week-3-and-week-1": {"title":"Can demand meet the breakeven target?","rows":[["Customer","Use [1] to compare complete journeys."],["Operator","Find the trips needed to cover fixed costs."]],"close":"Can we attract and serve that many paying customers?"},
-  "willingness-to-pay-and-a-simple-demand-curve": {"title":"Who would pay more to save time?","lead":"Willingness to pay (WTP) is the most someone would pay before choosing an alternative.","rows":[["Urgent trip","Missing a connection could cost a traveller hours."],["Flexible trip","A cheaper, slower train may work just as well."]],"close":"Whose ticket sells first as the price rises?"},
-  "linear-demand-classroom-form": {"title":"What does the demand curve say?","equation":true,"rows":[["*Q*","Trips customers want at fare *P*."],["*a*","Trips the model predicts at a zero fare."],["*b*","Trips lost for each HK$1 increase."]],"close":"What happens if the formula gives a negative quantity?"},
-  "caution-from-wtp-to-a-forecast": {"title":"Can we trust a survey answer?","path":[["Ask","Offer a specific route, fare and departure time."],["Compare","Include a realistic train, taxi or road option."],["Observe","Compare stated choices with bookings at several fares."],["Check","Would another group of travellers respond differently?"]]},
-  "worked-illustration-airport-service-prices-visual-2": {"title":"Which fare brings in the most revenue?","lab":"price","ask":"How many trips sell at this fare? What revenue do they bring in?"},
-  "what-demand-modelling-is-and-is-not": {"title":"How much demand can we defend?","rows":[["Evidence","Which journeys and customers did we observe?"],["Assumptions","Which choices, prices and alternatives did we assume?"],["Range","What changes between the low and high cases?"]],"close":"Check definitions in the [1] and evidence in [2]."},
-  "a-four-step-travel-demand-frame-and-a-simple-funnel": {"title":"How many trips reach this route?","path":[["Trips","How many relevant journeys take place each day?"],["Destinations","How many start and end in this corridor?"],["Mode","Which travellers would pay for an air trip?"],["Route","Which trips could use this route at the times people need?"]],"scene":"funnel"},
-  "managerial-demand-funnel": {"title":"How many trips can we serve?","lead":"Potential trips = relevant trips × corridor share × mode share.","equation":"Q_{\\text{served}}=\\min\\{Q_{\\text{potential}},\\;\\text{reliable capacity}\\}","close":"Use passengers on both sides and the same time period."},
-  "worked-illustration-demand-vs-capacity-visual-2": {"title":"When does capacity limit bookings?","lab":"bottleneck","ask":"Which limits bookings, passengers or seats? How many people can fly?"},
-  "generalized-cost-and-door-to-door-comparison": {"title":"What does the whole journey cost?","lead":"[1] converts travel time and other burdens to money.","equation":"GC=\\text{fare}+\\text{VOT}\\times\\text{total time}+\\text{other costs}","close":"Include access, waiting and transfers. Count each cost once."},
-  "worked-illustration-taxi-vs-air-mobility-visual-2": {"title":"Would you take the taxi or fly?","lab":"taxi","ask":"Which trip costs less once you include time? How close is the decision?"},
-  "elasticity-of-demand": {"title":"How sensitive are travellers to a fare change?","lead":"[1] measures the response to our own fare.","equation":true,"close":"Cross-price elasticity asks how bookings respond when a rival changes its fare."},
-  "elasticity-of-demand-visual-1": {"title":"When does a fare cut raise revenue?","lead":"Consider a small fare cut with spare capacity.","table":[["Demand","Elasticity magnitude","Revenue"],["Inelastic","Below 1","Falls ↓"],["Unit elastic","1","Almost unchanged"],["Elastic","Above 1","Rises ↑"]],"close":"What if we cannot carry the extra passengers?"},
-  "worked-illustration-discount-and-revenue-visual-2": {"title":"A 20% discount, two outcomes","lab":"discount","ask":"Will extra trips make up for the lower fare? Use the linear approximation."},
-  "heterogeneity-and-differentiated-products": {"title":"Does everyone need the same ticket?","rows":[["Flexible","A traveller with changing plans values a late booking or refund."],["Restricted","Another will book ahead for a discount."]],"equation":true,"close":"Add price × quantity for each product. Who might switch?"},
-  "worked-illustration-uniform-vs-two-products-visual-2": {"title":"Can two fares earn more than one?","lead":"Before capacity limits and switching between tickets","table":[["Offer","Flexible","Advance","Revenue"],["One price","4,000 at HK$500","2,000 at HK$500","HK$3.00m"],["Two prices","3,800 at HK$800","3,500 at HK$300","HK$4.09m"]],"close":"Which restrictions would make this comparison credible?"},
-  "public-acceptance-as-scenarios-airmour-lens": {"title":"What makes a community accept a route?","lead":"AiRMOUR studied urban air mobility, including emergency medical services.","rows":[["Purpose","Would the same flight be welcome for a parcel?"],["Place","Which homes, schools or public spaces lie along the route?"]],"close":"What evidence would change your estimate? [1]"},
-  "transparent-acceptance-adjustment": {"title":"How should acceptance enter a forecast?","lead":"Choose a factor and explain what evidence supports it.","equation":true,"close":"If mode share already reflects acceptance, adjusting it again counts the effect twice."},
-  "transparent-acceptance-adjustment-visual-2": {"title":"How much does acceptance matter?","lab":"accept","ask":"How many trips remain? What evidence would justify this assumption?"},
-  "scenario-analysis-and-shocks": {"title":"Which part of the forecast changed?","rows":[["Demand","Fewer travellers choose the service."],["Capacity","Weather or staffing reduces available seats."]],"equation":true,"close":"A fall in demand can leave sales unchanged when seats are scarce."},
-  "scenario-analysis-and-shocks-equation-1": {"title":"What happens to revenue after a shock?","lead":"Start with the fare and the trips actually sold.","equation":true,"close":"Check whether the contract requires refunds or service credits."},
-  "worked-illustration-weekly-capacity-shock-visual-1": {"title":"A bad week for capacity","lead":"100 customers at HK$500 each. Fixed costs are HK$40,000. Ignore variable cost.","table":[["","Normal week","30% capacity loss"],["Trips served","100","70"],["Revenue","HK$50,000","HK$35,000"],["After fixed cost","HK$10,000","−HK$5,000"]],"close":"How many trips would cover fixed cost?"},
-  "worked-illustration-weekly-capacity-shock-visual-2": {"title":"How much disruption can the route absorb?","lab":"shock","ask":"How many trips can still fly? How much revenue survives?"},
-  "hong-kong-and-the-gba-demand-hypotheses": {"title":"Does a Hong Kong result travel?","lead":"Test one corridor in the Greater Bay Area (GBA).","rows":[["Who travels?","Check purpose, frequency and alternatives."],["Who can operate?","Check permissions for each part of the route."]],"close":"A pilot result applies to its tested conditions. [1]"},
-  "hong-kong-and-the-gba-demand-hypotheses-visual-1": {"title":"Two markets to investigate","lead":"Propositions to test with route data","table":[["","Hong Kong","Wider GBA"],["Journeys","Dense urban trips","Urban and regional trips"],["Competition","Strong public transport","Varies across cities"],["Main question","How much time is each trip worth?","How much traffic could connect?"]]},
-  "one-page-tool-map-from-trips-to-cash-visual-2": {"title":"What turns a trip into revenue?","path":[["Market","Count relevant journeys and the share on this corridor."],["Choice","Compare total travel costs and estimate mode share at this price."],["Capacity","Limit sales to trips the service can deliver reliably."],["Cash","Apply fares, commitments, credits and costs. Check the downside."]]},
-  "in-class-exercise-the-pricing-sweet-spot": {"title":"The Pricing Sweet Spot","lead":"Groups of 4–5. Take 15 minutes to decide and 5 to discuss.","rows":[["Today","100 trips at HK$500. Cost HK$100 per trip. Capacity 120."],["Proposal","Cut the fare by 20%. Test both responses in the [1]."]],"close":"Find requests, sales, revenue and contribution. Cut the fare?","solution":[["Elasticity","Tickets sold","Revenue","Contribution"],["Original fare","100","HK$50,000","HK$40,000"],["0.5","110","HK$44,000","HK$33,000"],["2.0","120 of 140","HK$48,000","HK$36,000"]],"check":[["Decision","Keep the HK$500 fare. At HK$400 you need 134 sales to beat HK$40,000 contribution. Only 120 fit."]]},
-  "in-class-exercise-the-pricing-sweet-spot-visual-1": {"title":"Can you defend two fares?","lead":"Use the separate [1]. Capacity is 7,000, and each sale costs HK$100 to serve.","rows":[["Priority","Protect flexible bookings first. How many advance tickets fit?"],["Decision","Compare contribution with a single fare."]],"close":"What if flexible travellers switch to the cheaper offer?","check":[["Sales","3,800 flexible at HK$800 and 3,200 advance at HK$300."],["Revenue","HK$3.04m + HK$0.96m = *HK$4.00m*."],["Contribution","HK$3.30m with two fares against HK$2.40m with one."],["Risk","Switching to the cheaper fare could erode the gain."]]},
-  "summary": {"title":"When would you recommend a fare cut?","rows":[["Choice","Compare complete trips and estimate the response to price."],["Sales","Check how many extra bookings fit."],["Contribution","Deduct the cost of serving those trips."]],"close":"Which assumption could reverse your decision?"},
-  "worked-illustration-airport-service-prices-visual-1": {"title":"A higher price with fewer bookings","lead":"Classroom demand is 8,000 − 8 × fare.","table":[["Fare","Trips","Revenue"],["HK$300","5,600","HK$1.68m"],["HK$500","4,000","HK$2.00m"]],"close":"What happens at HK$700?","check":[["Demand","8,000 − 8 × 700 = 2,400 trips."],["Revenue","700 × 2,400 = *HK$1.68m*. Which fare gives better contribution?"]]},
-  "managerial-demand-funnel-equation-1": {"title":"What caps served demand?","lead":"Estimate potential trips at the chosen fare, then check available places.","equation":true,"close":"Customers and seats must refer to the same route, direction and period."},
-  "worked-illustration-demand-vs-capacity-visual-1": {"title":"Which number belongs in revenue?","lead":"20,000 relevant journeys per day.","table":[["Step","Calculation","Trips"],["Corridor","60% of journeys","12,000"],["Choose air","35% of corridor","4,200"],["Capacity","300 × 4 seats × 80%","960"],["Served","Lower of demand and capacity","*960*"]]},
-  "worked-illustration-taxi-vs-air-mobility-visual-1": {"title":"A minute changes the choice","lead":"Time is worth HK$15/min. Compare money costs in HK$.","table":[["","Taxi","Air"],["Fare and other burdens","350 + 50","800 + 80"],["Time cost","45 × 15","12 × 15"],["Generalized cost","1,075","1,060"]],"close":"What would an extra minute of waiting do?"},
-  "worked-illustration-discount-and-revenue-visual-1": {"title":"Test the 20% discount","lead":"Start at HK$500 and 100 trips. Ignore capacity limits here.","table":[["Response","New trips","Revenue at HK$400"],["Elasticity 0.5","110","HK$44,000"],["Elasticity 2.0","140","HK$56,000"]],"close":"How many trips preserve the old HK$50,000 revenue?","check":[["Volume","HK$50,000 ÷ HK$400 = *125 trips*."],["Limit","With only 120 places the operator cannot hit that revenue target."]]},
-  "worked-illustration-uniform-vs-two-products-visual-1": {"title":"Can two ticket types coexist?","lead":"Two offers before any capacity limit.","table":[["Ticket","Quantity","Price","Revenue"],["Flexible","3,800","HK$800","HK$3.04m"],["Restricted","3,500","HK$300","HK$1.05m"]],"close":"Who might switch to the cheaper ticket? What restriction would be fair?"},
-  "transparent-acceptance-adjustment-visual-1": {"title":"Change the acceptance assumption","lead":"Start at 4,200 trips before capacity limits.","bars":[["90% retained","3780","3,780 trips"],["60% retained","2520","2,520 trips"]],"close":"With room for only 960, would either estimate change actual sales?","check":[["Sales","Both scenarios still fill all 960 places."],["Implication","The change matters for expansion and unused demand."]]},
-  "one-page-tool-map-from-trips-to-cash-visual-1": {"title":"Trace the cash back to the customer","path":[["Receipts","Separate passenger revenue, committed payments and credits."],["Sales","Check the fare and the number of trips served."],["Capacity","Verify flights, seats, load and operating days."],["Demand","Defend the market size, corridor share and choice at this fare."]]},
-  "putting-week-4-together": {"title":"What could overturn the forecast?","rows":[["Choice","A competing mode saves more time than expected."],["Supply","Reliable capacity falls short of demand."],["Price","A discount fills seats at lower contribution."]],"close":"Which assumption has the greatest effect on the recommendation?"},
-  "study-checklist": {"title":"Review the travel decision","rows":[["Define","Distinguish willingness to pay from the chosen fare."],["Estimate","Build a funnel from relevant trips to served demand."],["Compare","Calculate generalized cost for a full trip, including access and waiting."]]},
-  "study-checklist-points-7": {"title":"Review the forecast","rows":[["Price","Compare demand responses to our fare and a rival’s fare."],["Products","Price separate tickets and test switching."],["Risk","Apply an acceptance or capacity change once and trace its effect on revenue."]]},
-  "looking-ahead-to-week-5": {"title":"The next bottleneck","lead":"Bookings exceed seats, and more aircraft are available.","close":"Can the landing site handle another arrival, charge and departure during the peak?"}
+  "title": {"title":"Demand for urban air mobility","sub":"A fare cut brings 40 more requests. With 20 spare seats, should you take it?"},
+  "learning-objectives": {"title":"Would you cut the airport fare?","rows":[["Customer","How much is a shorter journey worth?"],["Bookings","At a lower fare, how many more people would ask to fly?"],["Seats","How many of those requests can you accept?"],["Earnings","After serving the extra trips, what is left?"]]},
+  "would-customers-actually-choose-it": {"title":"Can a faster flight lose to the train?","lead":"The flight is quick. A passenger must still get from the hotel to the airport terminal.","rows":[["Before take-off","Reach the pad, check in and wait."],["After landing","Collect bags and transfer to the terminal."]],"close":"What would the train have to beat, the flight time or the whole journey?"},
+  "link-back-to-week-3-and-week-1": {"title":"How many customers must say yes?","rows":[["Customer","Compare this fare with the best alternative using [1]."],["Operator","Keep the 30 flights. How many paying passengers would cover the day?"]],"close":"Can the aircraft carry them? Would they buy?","lead":"Week 3 ended with 30 four-seat departures and 48 sales at HK$450. Costs were HK$23,000.","work":["All 30 departures together offer 120 seats. Round up to a whole ticket.","\\left\\lceil\\frac{23{,}000}{450}\\right\\rceil=52","Four more buyers would cover costs. There is room for them, but will they pay HK$450?"],"account":[["Seats","Sold","Empty","Offered"],["Today",48,72],["Target",52,68]]},
+  "willingness-to-pay-and-a-simple-demand-curve": {"title":"Who would pay more to save time?","lead":"Willingness to pay (WTP) is the most a person would pay before switching or cancelling.","rows":[["Urgent trip","Missing a connection would cost hours."],["Flexible trip","There is time to take a slower train."]],"close":"As the fare rises, who is likely to stop buying first?"},
+  "linear-demand-classroom-form": {"title":"If we charge one dollar more, who leaves?","equation":"Q=a-bP","rows":[["*Q*","Trips requested per day at fare *P*."],["*a*","Trips requested at a zero fare in this model."],["*b*","Trips lost per extra dollar, with other conditions fixed."]],"close":"Start at 8,000 trips and lose eight per dollar. Can we trust this line at HK$1,100?","work":["Example with 8,000 trips at a zero fare and eight fewer per extra dollar. Try HK$1,100.","8{,}000-8\\times1{,}100=-800","Demand reaches zero at HK$1,000. Beyond that point forecast zero trips or revise the model."]},
+  "caution-from-wtp-to-a-forecast": {"title":"Would the survey answer survive checkout?","path":[["Ask","Offer a specific airport departure at HK$500. Ask which journey the traveller would buy."],["Compare","Include the taxi and train with realistic access, waiting times and fares."],["Observe","Compare answers with paid bookings at several fares. Record requests turned away on full flights."],["Check","Would a leisure traveller on another day make the same choice?"]]},
+  "worked-illustration-airport-service-prices-visual-2": {"title":"Which fare brings in the most revenue?","lab":"price","ask":"Predict revenue at this fare. Compare HK$300 with HK$700. How can two fares earn the same amount?"},
+  "what-demand-modelling-is-and-is-not": {"title":"How do we know the forecast is credible?","rows":[["Observe","Count journeys by time, direction and purpose."],["Estimate","Which travellers choose air over the train at this fare?"],["Check","Compare the forecast with bookings and rejected requests."]],"close":"Which number could we verify today? Which one needs a trial?","refs":[[1,"Glossary"],[2,"Readings"]]},
+  "a-four-step-travel-demand-frame-and-a-simple-funnel": {"title":"Where do 4,200 possible trips come from?","path":[["Trips","Start with 20,000 relevant trips a day. A return journey counts twice."],["Destinations","60% start and end on this corridor. That leaves *12,000* one-way trips."],["Mode","At this fare, suppose 35% choose air. That makes *4,200* potential trips."],["Route","Which of the 4,200 can use this route at the time they want? Check available seats by departure."]],"scene":"funnel"},
+  "managerial-demand-funnel": {"title":"How many trips can we actually sell?","lead":"Use one direction and one day. Compare trips people request with the places the service can offer.","equation":"Q_{\\text{served}}=\\min(\\text{Demand},\\text{Capacity})","close":"4,200 requests. 300 flights with four seats. Only 80% of places are usable. Which number goes into ticket revenue?","work":["Of 1,200 scheduled seats, assume 80% are usable for these trips. That leaves 960 places.","\\min(4{,}200,960)=960","At most 960 tickets can sell. The remaining 3,240 requests indicate unmet demand, with no fare revenue."]},
+  "worked-illustration-demand-vs-capacity-visual-2": {"title":"When does capacity limit bookings?","lab":"bottleneck","ask":"Which limits sales at this schedule, requests or usable seats? At what point would adding flights stop helping?"},
+  "generalized-cost-and-door-to-door-comparison": {"title":"Is a 33-minute saving worth HK$480?","lead":"[1] adds fare *P*, the value of *T* minutes and other costs. VOT is the value of one minute.","equation":"\\mathrm{GC}=P+\\mathrm{VOT}\\times T+C_{\\text{other}}","close":"Air saves 33 minutes but costs HK$480 more in cash. At HK$15 a minute, which trip costs less overall?","work":["A 33-minute saving is worth HK$495 to this traveller. Subtract the extra amount paid.","33\\times15-480=15","Air wins by just HK$15. One extra minute of waiting erases the advantage."]},
+  "worked-illustration-taxi-vs-air-mobility-visual-2": {"title":"Would you take the taxi or fly?","lab":"taxi","ask":"At this wait, which trip has the lower total cost? Find the wait that leaves the traveller indifferent."},
+  "elasticity-of-demand": {"title":"How sensitive is demand to our fare?","lead":"[1] compares the percentage change in trips wanted with the percentage change in our fare.","equation":"E_d=\\frac{\\%\\text{ change in demand}}{\\%\\text{ change in fare}}","close":"Suppose the fare falls 5% and demand rises 10%. What is the sign of the response?","work":["Measured from the starting fare and trip count, demand rises 10% as the fare falls 5%.","E_d=\\frac{+10\\%}{-5\\%}=-2","The signs differ. The response has magnitude 2, so demand is elastic over this change."]},
+  "elasticity-of-demand-visual-1": {"title":"What can a small fare cut do?","lead":"Assume room for every extra passenger. The magnitude ignores the minus sign.","table":[["Demand","Elasticity magnitude","Revenue"],["Inelastic","Below 1","Falls ↓"],["Unit elastic","1","Almost unchanged"],["Elastic","Above 1","Rises ↑"]],"close":"Does the same reasoning apply to a 20% cut on a nearly full service?","check":[["Small cut","Elasticity describes the response near a particular fare."],["Large cut","Use the new price and quantity to calculate revenue directly. A 20% cut needs 25% more sales just to tie."],["Full service","A customer turned away buys no ticket. Use actual sales."]]},
+  "worked-illustration-discount-and-revenue-visual-2": {"title":"Can a 20% discount pay for itself?","lab":"discount","ask":"Assume spare seats. How many sales would preserve the original revenue? Test the estimated demand response."},
+  "heterogeneity-and-differentiated-products": {"title":"Why sell two types of ticket?","rows":[["Flexible","Refunds or a change of departure may justify a higher fare."],["Advance","A buyer commits early in return for a discount."]],"equation":"R=\\sum_i P_i Q_i","close":"Multiply the price of each ticket type by its sales, then add. If a buyer switches from HK$800 to HK$300, what is lost?","work":["The same person travels on the same flight. The change affects only the fare.","800-300=500","Revenue falls HK$500. One extra advance ticket brings in only HK$300, even if a seat is free."]},
+  "worked-illustration-uniform-vs-two-products-visual-2": {"title":"How much extra revenue do two fares earn?","lead":"Assume enough seats and no switching between offers.","table":[["Offer","Flexible","Advance","Revenue"],["One price","4,000 at HK$500","2,000 at HK$500","HK$3.00m"],["Two prices","3,800 at HK$800","3,500 at HK$300","HK$4.09m"]],"close":"How much of the increase comes from flexible tickets?","work":["Compare each group’s revenue in HK$ millions.","3.04-2.00=1.04","Flexible tickets explain HK$1.04m of the HK$1.09m gain. Advance sales bring in only HK$50,000 more."],"account":[["HK$m","Flexible","Advance","Total"],["One price",2,1],["Two prices",3.04,1.05]]},
+  "public-acceptance-as-scenarios-airmour-lens": {"title":"Whose acceptance matters?","lead":"AiRMOUR studied urban air mobility, including emergency medical services.","rows":[["Traveller","Would you buy a ticket at this price?"],["Neighbour","Would you accept daily flights near your home?"],["Purpose","Would your answer change for a medical flight?"]],"close":"Which response affects bookings? Which could affect operating hours? [1]"},
+  "transparent-acceptance-adjustment": {"title":"Have we counted reluctance twice?","lead":"Use a retention rate only if the starting forecast leaves out reluctance to fly.","equation":"Q_{\\text{adjusted}}=Q_{\\text{base}}\\times\\text{share retained}","close":"35% of 12,000 travellers would fly at this fare. Should we cut this forecast again because only 60% feel comfortable flying?","work":["Suppose 4,200 trips already reflect reluctance. Applying 60% again would give this estimate.","4{,}200\\times0.60=2{,}520","We would remove 1,680 trips without new evidence. Apply a factor only for a separate effect left out of the base."]},
+  "transparent-acceptance-adjustment-visual-2": {"title":"Fewer willing travellers. Fewer sales?","lab":"accept","ask":"This time demand excludes reluctance at the start. How many potential trips remain? Would 960 seats still fill?"},
+  "scenario-analysis-and-shocks": {"title":"When can demand fall without costing sales?","rows":[["Demand *D*","Fewer people want to fly at this fare."],["Capacity *K*","Weather or staffing reduces available seats."]],"equation":"Q_{\\text{served}}=\\min(D,K)","close":"Demand falls from 100 to 80. The operator can serve 70. How many sales disappear?","work":["Example with 70 seats. Initially 100 customers want to fly, so 70 can buy a seat.","\\min(80,70)=70","No sales disappear. The waiting list falls from 30 to 10. Below 70 customers, demand would limit sales."]},
+  "scenario-analysis-and-shocks-equation-1": {"title":"What does the operator actually receive?","lead":"100 customers prepay HK$500 each. The operator cancels 30 trips and refunds them in full. There is no guaranteed payment.","equation":"R=PQ+\\text{Guarantee}-\\text{Credits}","close":"Use completed trips for *Q* and fare for *P*. Should we also deduct the refunds from revenue *R*?","check":[["Sales","Starting with 70 completed trips at HK$500 gives HK$35,000."],["Cash","Starting with 100 prepaid trips gives HK$50,000. Refund HK$15,000 once and reach the same figure."],["Contract","Deduct any separate credit only if the contract requires it."]]},
+  "worked-illustration-weekly-capacity-shock-visual-1": {"title":"A bad week for capacity","lead":"Demand is 100 trips a week at HK$500. Fixed costs are HK$40,000. Ignore variable costs.","table":[["","Normal week","30% capacity loss"],["Trips served","100","70"],["Revenue","HK$50,000","HK$35,000"],["After fixed cost","HK$10,000","−HK$5,000"]],"close":"How many trips cover the fixed cost?","check":[["Breakeven","`40,000 ÷ 500 = 80` trips."],["Shortfall","The 70 available places leave 10 sales missing. Even a sellout loses HK$5,000."]]},
+  "worked-illustration-weekly-capacity-shock-visual-2": {"title":"At what point does the week make a loss?","lab":"shock","ask":"Fixed cost is HK$40,000 and each sale earns HK$500. How many cancellations would remove the entire surplus?"},
+  "hong-kong-and-the-gba-demand-hypotheses": {"title":"Would a Hong Kong forecast work elsewhere?","lead":"Test one corridor in the Greater Bay Area (GBA).","rows":[["Traveller","Which local alternative would a passenger actually take?"],["Operator","Can the operator offer the same route, hours and connections?"]],"close":"A pilot tests one set of conditions. Which would carry over? [1]"},
+  "hong-kong-and-the-gba-demand-hypotheses-visual-1": {"title":"Two markets to investigate","lead":"Treat these as hypotheses. Choose a specific pair of routes before comparing them.","table":[["","Hong Kong","Wider GBA"],["Journeys","Dense urban trips","Urban and regional trips"],["Competition","Strong public transport","Varies across cities"],["Main question","How much time is each trip worth?","How much traffic could connect?"]]},
+  "one-page-tool-map-from-trips-to-cash-visual-2": {"title":"Follow one request into the accounts","path":[["Market","Count trips on this corridor in this direction at the time of day the service will run."],["Choice","Compare door-to-door costs. At the offered fare, how many people would request a seat?"],["Capacity","Check the departure they need. An empty seat tonight cannot serve a passenger this morning."],["Cash","Charge for tickets sold, account for refunds once and subtract the cost of carrying those buyers."]]},
+  "in-class-exercise-the-pricing-sweet-spot": {"title":"The Pricing Sweet Spot","lead":"Groups of 4–5. Take 15 minutes to decide and 5 to discuss.","rows":[["Today","100 sales at HK$500. Cost HK$100 per trip. Capacity 120."],["Proposal","Cut the fare 20%. Test elasticity magnitudes of 0.5 and 2.0."]],"close":"Find requests, sales, revenue and contribution. Would you cut the fare?","solution":[["Elasticity","Tickets sold","Revenue","Contribution"],["Original fare","100","HK$50,000","HK$40,000"],["0.5","110","HK$44,000","HK$33,000"],["2.0","120 of 140","HK$48,000","HK$36,000"]],"check":[["Decision","Keep HK$500. At HK$400 each trip leaves HK$300. It takes 134 sales to beat HK$40,000. Only 120 fit."]],"refs":[[1,"Estimate demand"]]},
+  "in-class-exercise-the-pricing-sweet-spot-visual-1": {"title":"Can you defend two fares?","lead":"Capacity is 7,000. Each sale costs HK$100 to serve. Use the two fares on [1].","rows":[["Priority","Protect flexible bookings first. How many advance tickets fit?"],["Decision","Compare contribution with a single fare."]],"close":"What if flexible travellers switch to the cheaper offer?","check":[["Seats","Serve 3,800 flexible customers at HK$800 and 3,200 advance buyers at HK$300."],["Revenue","In HK$ millions, `3.04 + 0.96 = 4.00`."],["Contribution","Subtract HK$700,000 in trip costs. HK$3.30m remains, up from HK$2.40m."],["Risk","If a traveller changes ticket type but still flies, the operator loses HK$500 on that sale."]]},
+  "summary": {"title":"Which change would make the discount work?","rows":[["Today","100 customers at HK$500 leave HK$40,000 after trip costs. We can serve up to 120."],["Tomorrow","Suppose the site can serve all 140 at the same cost per trip."]],"close":"How much could we spend to expand and offer the discount instead?","lead":"At HK$400 the larger demand response brings 140 requests. Each sale contributes HK$300.","work":["The original contribution is HK$40,000. Now sell all 140 discounted tickets.","140\\times300-40{,}000=2{,}000","HK$2,000 is the most extra capacity can cost over the same period. Week 5 asks what it takes to add those places."]},
+  "worked-illustration-airport-service-prices-visual-1": {"title":"A higher price with fewer bookings","lead":"Demand starts at 8,000 trips and falls by eight for each HK$1 increase.","table":[["Fare","Trips","Revenue"],["HK$300","5,600","HK$1.68m"],["HK$500","4,000","HK$2.00m"]],"close":"What happens at HK$700?","check":[["Demand","`8,000 − 8 × 700 = 2,400` trips."],["Revenue","`700 × 2,400 = HK$1.68m`."],["Contribution","HK$300 and HK$700 earn the same revenue here. With a positive cost per trip, the higher fare leaves more."]]},
+  "managerial-demand-funnel-equation-1": {"title":"What happens to the 3,240 unmet requests?","lead":"A service gets 4,200 requests for 960 usable places a day.","equation":"Q_{\\text{served}}=\\min(\\text{Demand},\\text{Capacity})","close":"Can you infer demand from sales on a day that sells out?","check":[["Capacity","Both 4,200 and 1,000 requests could produce 960 sales."],["Evidence","Count failed attempts or waiting-list sign-ups. Check for repeat attempts by the same buyer."]]},
+  "worked-illustration-demand-vs-capacity-visual-1": {"title":"Which number belongs in revenue?","lead":"Three hundred four-seat flights a day. Assume 80% of seats are usable.","table":[["Step","Calculation","Trips"],["Corridor","60% of 20,000 journeys","12,000"],["Choose air","35% of corridor trips","4,200"],["Capacity","`300 × 4 × 80%`","960"],["Served","Smaller of demand and capacity","*960*"]],"close":"At HK$500, what is the largest daily ticket revenue here?","work":["Only the 960 usable seats can earn fares. Assume every seat sells.","960\\times500=480{,}000","HK$480,000 is the daily ceiling with these assumptions. A forecast based on 4,200 sales needs a larger timetable."]},
+  "worked-illustration-taxi-vs-air-mobility-visual-1": {"title":"A minute changes the choice","lead":"Time is worth HK$15/min. Compare money costs in HK$.","table":[["Cost in HK$","Taxi","Air"],["Fare and other costs","`350 + 50`","`800 + 80`"],["Time cost","`45 × 15`","`12 × 15`"],["Generalized cost","1,075","1,060"]],"close":"How valuable must a minute be for flying to beat the taxi?","work":["The air trip costs HK$480 more in money and saves 33 minutes before any extra wait.","\\frac{480}{33}\\approx14.55","At more than about HK$14.55 per minute, the traveller prefers air. Waiting reduces the saving."]},
+  "worked-illustration-discount-and-revenue-visual-1": {"title":"Test the 20% discount","lead":"Start at HK$500 and 100 trips. Use the size of the elasticity and a linear approximation.","table":[["Magnitude","New total trips","Revenue at HK$400"],["0.5","110","HK$44,000"],["2.0","140","HK$56,000"]],"close":"How many trips preserve the old HK$50,000 revenue?","check":[["Target","`50,000 ÷ 400 = 125` trips."],["Trade-off","A 20% price cut needs 25% more trips. With only 120 places, the old revenue is out of reach."]]},
+  "worked-illustration-uniform-vs-two-products-visual-1": {"title":"Can two ticket types coexist?","lead":"Two offers before any capacity limit.","table":[["Ticket","Quantity","Price","Revenue"],["Flexible","3,800","HK$800","HK$3.04m"],["Restricted","3,500","HK$300","HK$1.05m"]],"close":"Would a business traveller with a fixed return date have a reason to buy the flexible ticket?","check":[["Self-selection","If a change of departure matters, a traveller may pay for flexibility. A business trip alone tells us little."],["Test","Offer clear refund and change rules. Track which product people buy and how often they switch."]]},
+  "transparent-acceptance-adjustment-visual-1": {"title":"Change the acceptance assumption","lead":"Of 4,200 daily trips, assume these shares remain after an additional concern about flying.","bars":[["90% retained","3780","3,780 trips"],["60% retained","2520","2,520 trips"]],"close":"With room for only 960, would either estimate change actual sales?","check":[["Sales","Both scenarios still fill all 960 places."],["Implication","The change matters for expansion and unused demand."]]},
+  "one-page-tool-map-from-trips-to-cash-visual-1": {"title":"Can you audit a revenue forecast backwards?","path":[["Receipts","Separate passenger revenue, committed payments and credits."],["Sales","Check the fare and the number of trips served."],["Capacity","Verify flights, seats, load and operating days."],["Demand","Defend the market size, corridor share and choice at this fare."]]},
+  "putting-week-4-together": {"title":"What if the train fare falls?","rows":[["Own price","Compare air bookings at different air fares, holding the train fare fixed."],["Cross-price","Hold the air fare fixed. See how air bookings change when the train fare changes."]],"close":"The train fare falls 10% and requests to fly fall 4%. Are these services substitutes?","work":["Use the change in air demand in the numerator and the change in the train fare below.","E_{\\rm cross}=\\frac{-4\\%}{-10\\%}=+0.4","The positive sign is consistent with substitutes if other factors stayed fixed. Cheaper rail travel draws some buyers away."]},
+  "study-checklist": {"title":"Would you buy the shorter flight?","rows":[["Traveller","What time saving justifies the extra fare?"],["Operator","How long can access and waiting take before the taxi wins?"]],"lead":"A taxi costs HK$200 and takes 40 minutes. Air costs HK$300 and takes 15 minutes plus access and waiting. Value each minute at HK$5.","close":"Assume other costs are identical.","work":["Flying costs HK$100 extra. The traveller needs 20 minutes of time savings to justify it.","40-15-\\frac{300-200}{5}=5","At five extra minutes the journeys tie. Any longer and the taxi wins. Ask how many passengers really face that short wait."]},
+  "study-checklist-points-7": {"title":"Would you sell extra tickets to fill the aircraft?","rows":[["Demand","The forecast predicts 140 requests. How many become sales?"],["Revenue","Can a stronger demand response recover the original receipts?"]],"lead":"The seller cuts the fare from HK$500 to HK$400. Previously 100 people flew. Only 120 seats are available.","close":"Name a change to the offer that could protect the higher fare.","check":[["Limit","At most 120 can buy. Even a sellout earns only `120 × 400 = HK$48,000`."],["Alternative","Sell a restricted advance ticket and retain a flexible fare. Test how many full-fare buyers would switch."]]},
+  "looking-ahead-to-week-5": {"title":"Is an extra aircraft the answer?","lead":"140 requests compete for 120 places. A spare aircraft is available.","close":"Week 5 asks which change would create the next usable slot.","rows":[["Today","How many of the 20 extra buyers need the peak hour?"],["Tomorrow","Can the pad handle another arrival, charge the aircraft and release it in time?"]]}
 }
 </script>
 ```
@@ -71,7 +71,7 @@ format:
 [Self-check](#self-check)
 :::
 
-**This week:** test whether enough customers would choose an LAE service at a viable price. Start with [§1](#would-customers-actually-choose-it); use the [summary](#summary) and [self-check](#self-check) after reading.
+**A lower fare brings 40 more requests, but you have only 20 spare seats.** Would you offer the discount? Start with [the passenger’s choice](#would-customers-actually-choose-it), then test your decision in the [summary](#summary) and [self-check](#self-check).
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
@@ -111,9 +111,9 @@ By the end of Week 4 you should be able to:
 
 ## 1. Would customers actually choose it?
 
-- Imagine a proposed airport air-mobility service in Hong Kong. The aircraft may be technically able to complete the trip quickly. Customers still compare the **complete journey** with rail, taxi, bus, and private car.
-- The commercial question is not only whether the service can fly. It is whether **enough customers will choose it at a viable price** — linking back to Week 3 breakeven volume and contribution.
-- Factors that often matter: price, door-to-door time, reliability, convenience, and public confidence. Rankings differ by customer and trip purpose.
+- **Choose a journey.** An airport traveller in Hong Kong can take a train, taxi, bus or car. How much faster would flying be after transfers and waiting?
+- **Count buyers.** At the end of Week 3, a 30-flight schedule sold 48 tickets at HK\$450. To pay HK\$23,000 in costs it needed 52 sales. A four-seat aircraft had plenty of space. Would four more people buy?
+- **Check the terms.** A traveller about to miss a connection and one leaving early for a holiday might choose differently at the same fare.
 
 ::: {.callout-note appearance="simple"}
 **Classroom numbers.** Worked examples use round figures for learning, not current Hong Kong market data. Sourced programme figures stay on [Key numbers](key-figures.qmd) · [Who decides what?](regulators.qmd#standing-caveats).
@@ -121,7 +121,7 @@ By the end of Week 4 you should be able to:
 
 ### Link back to Week 3 (and Week 1)
 
-Week 3 produced a **required activity** number (missions or flights per day to cover fixed cost). Week 4 asks whether **demand at a viable price** can deliver that activity — after capacity binds. Week 1 already showed that friction and access time can destroy $\Delta T$ even when cruise is fast ([generalized cost](week-01.qmd#generalized-cost-and-mode-choice)). This week puts those ideas into a demand-modelling toolkit.
+[Week 1’s generalized cost](week-01.qmd#generalized-cost-and-mode-choice) helped us compare complete journeys. Week 3 gave us a sales target. This week we need evidence that people would buy that many tickets at a fare that covers the costs.
 
 ::: {.callout-note appearance="simple"}
 **Corridor language.** Planned or trial corridors are not day-to-day operating service — see [Who decides what?](regulators.qmd#standing-caveats).
@@ -129,42 +129,42 @@ Week 3 produced a **required activity** number (missions or flights per day to c
 
 ---
 
-Section 1 asked whether customers would choose the service at all. [**Willingness to pay (WTP)**](glossary.qmd#wtp) and a simple demand curve turn that into a classroom price–quantity picture. It is still **not** a Hong Kong forecast.
+Consider one person’s [willingness to pay](glossary.qmd#wtp). Then count how many people would still buy at each possible fare.
 
 ## 2. Willingness to pay and a simple demand curve
 
-- **Willingness to pay (WTP)** is the most a particular customer would pay for a service rather than go without it or switch to an alternative. Customers differ because they value time, reliability, comfort, and urgency differently. When price exceeds WTP for one option, the customer may leave *that* option — not necessarily leave travel altogether.
-- A **demand curve** shows expected quantity at different prices, holding other important conditions fixed. It helps compare volume, revenue, capacity need, and contribution across prices.
+- **Willingness to pay (WTP)** is the most someone would pay before switching to another option or dropping the trip. It can change with the purpose, budget or urgency of that trip.
+- A **demand curve** estimates how many trips people would request at each fare, holding other conditions fixed. A sold-out timetable can hide part of that demand.
 
 ### Linear demand (classroom form)
 
-In words: expected quantity falls linearly as price rises; the intercept is model demand at a zero price, and the slope says how many units drop for each Hong Kong dollar of price increase.
+This classroom model predicts the same fall in requested trips for each extra dollar. Name the route and time period before fitting the line.
 
 $$
 Q = a - bP
 $$
 
-- $Q$ — expected quantity in a defined period  
-- $P$ — price per unit  
-- $a$ — intercept (model demand at zero price)  
-- $b$ — quantity change associated with a HK$1 price rise  
-- Choke price $P = a/b$ — where modelled demand hits zero  
+- $Q$ is the number of trips people would request over the period.
+- $P$ is the price per trip in Hong Kong dollars.
+- $a$ is predicted demand at a zero fare.
+- $b$ is the number of trips lost per extra dollar. The slope is $-b$.
+- At the **choke price** $P = a/b$, predicted demand reaches zero. Use zero beyond that point or revise the model. Negative bookings have no meaning.
 
 ### Caution: from WTP to a forecast
 
-- **Caution:** a survey does not automatically yield a reliable demand curve. Use multiple observations, realistic alternatives, and validation against behaviour where possible.
-- **Connecting idea.** Individual WTP is not the same object as Week 1’s **GC-based fare ceiling** ($P_{\max}$ against an alternative). GC indifference is a *comparative* upper bound under stated time and fare assumptions. A market demand curve aggregates many customers’ choices under competition, information, and capacity. Do not paste one traveller’s $P_{\max}$ into $Q=a-bP$ and call it a Hong Kong forecast.
+- **Check what people do.** Include a realistic departure, fare, taxi and rail alternative in the survey. Where possible, compare the answers with paid bookings at different prices and record requests turned away.
+- **One traveller and the market.** Week 1’s fare ceiling is the point at which two trips have equal generalized cost for one traveller under stated assumptions. It cannot tell us how many other passengers would buy. Those people have different budgets and alternatives.
 
 ### Worked illustration (airport service prices)
 
-**Illustrative model:** $Q = 8{,}000 - 8P$ (demand falls by 800 trips for each HK$100 price rise).
+**Airport example.** Suppose daily requests follow $Q = 8{,}000 - 8P$. A HK\$100 rise costs 800 requests. At HK\$1,000 requests reach zero. Assume there are seats for everyone in this example.
 
 | Price | Quantity | Revenue |
 |-------|----------|---------|
 | HK$300 | $8{,}000 - 8(300) = 5{,}600$ | $300 \times 5{,}600 =$ **HK$1.68M** |
 | HK$500 | $8{,}000 - 8(500) = 4{,}000$ | $500 \times 4{,}000 =$ **HK$2.00M** |
 
-Under this particular linear model, HK$500 yields higher revenue. A **profit**-maximising price also needs cost and capacity (Week 3). If contribution margin is thin, the higher-revenue price can still lose money — or hit a pad/flight cap before 4,000 trips are served.
+**Try HK\$700.** That fare attracts 2,400 requests and raises HK\$1.68m, the same revenue as HK\$300 with 5,600 sales. At a positive constant cost per trip, the HK\$700 option costs less to serve. Revenue peaks at HK\$500 in this example. Profit depends on the cost of each sale and the seats available.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w04-wtp-svg" aria-labelledby="w04-wtp-svg-title">
@@ -198,32 +198,32 @@ Under this particular linear model, HK$500 yields higher revenue. A **profit**-m
 
 ---
 
-A demand curve is one sketch. **Demand modelling** more broadly is evidence plus explicit assumptions — and it is not a promise that a TAM slide will show up as cash.
+Those results depend on the two numbers in the demand curve. How would we estimate them on a route without a ticket office yet?
 
 ## 3. What demand modelling is (and is not)
 
-- Demand modelling uses evidence and **explicit assumptions** to estimate how many customers may choose a service under different conditions. It is **not** a precise prediction of exact headcounts. It combines market size, trip patterns, competing modes, price, time, reliability, access, and preferences. Present forecasts as **ranges or scenarios**, not a single certain number.
-- **Link to Week 3:** does forecast demand fit the price, capacity, and activity required to break even?
-- **Connecting idea.** NASA-sponsored UAM market work separates unconstrained and constrained markets: legal rules, weather, infrastructure, and acceptance shrink what raw “trip potential” might suggest ([Glossary](glossary.qmd); [Readings](#readings)). Use that *logic* in class. Do **not** copy NASA dollar / TAM figures into a Hong Kong business case as local demand. Do not treat NASA as Hong Kong law or as an HKSAR government number.
+- Begin with journey counts, times, fares and alternatives. Identify which inputs you observed and which you assumed. Try a lower and a higher estimate of take-up.
+- Compare served trips with the number needed to cover costs. Check whether the fare in the demand forecast is the one in the financial calculation.
+- NASA-sponsored UAM market studies distinguish a potential market from one constrained by infrastructure, rules, weather and acceptance ([Glossary](glossary.qmd), [Readings](#readings)). Use that distinction here. A market value estimated elsewhere cannot supply Hong Kong journey counts.
 
 ---
 
-Once modelling limits are clear, organise the work. A **four-step travel-demand frame** and a managerial funnel separate relevant trips, choice, and **served** demand under capacity.
+Start with a large set of journeys. Keep only the ones the proposed service could realistically compete for.
 
 ## 4. A four-step travel-demand frame and a simple funnel
 
-A traditional transport-planning structure organises the work. It is a **general transport-planning frame**, not a unique “NASA formula”:
+Transport planners often organise the questions into four steps. The framework is general. Different studies can estimate each step differently.
 
-1. **Trip generation** — how many relevant trips may occur?  
-2. **Trip distribution** — which origins and destinations?  
-3. **Mode choice** — what share may choose LAE vs rail, taxi, bus, or car?  
-4. **Network assignment** — how trips use routes and facilities  
+1. **Trip generation.** How many relevant trips occur?
+2. **Trip distribution.** Which origins and destinations do they connect?
+3. **Mode choice.** How many people would fly at this fare given the rail, road and bus options?
+4. **Network assignment.** Which routes, facilities and time slots would those travellers use?
 
 NASA-sponsored UAM market studies use detailed demand models. Primary document on this site: [Readings](#readings) (NASA *Urban Air Mobility Market Study* — NTRS 20190001472; UAM/AAM language for cross-checks, **not** an HKSAR demand forecast).
 
 ### Classroom demand funnel {#managerial-demand-funnel}
 
-In words: start from relevant trips, keep only the share on your corridor, then keep only the share that chooses your mode — that product is **potential** passenger-trips. Served trips cannot exceed available capacity.
+The two calculations below answer different questions. First estimate the trips people would request. Then check how many usable places exist for those journeys.
 
 $$
 \text{Potential LAE passenger-trips}
@@ -237,21 +237,21 @@ $$
 \min\{\text{Potential demand},\ \text{Available capacity}\}
 $$
 
-- The product is a **screening funnel**, not the full four-step model.
-- Assignment allocates trips on a network — do not treat it as an arbitrary demand haircut.
-- Keep **passenger-trips**, **flights**, and **seats** distinct.
-- **Connecting idea.** Mode share is an *outcome* of GC, preferences, and constraints — not a free parameter you dial to hit a target. If you raise mode share from 10% to 35% without changing fare, time, reliability, or acceptance assumptions, you have rewritten the story, not estimated demand.
+- Multiplying these shares is a quick first estimate. It leaves out much of the work in network assignment.
+- Match departures to travellers. An empty seat at 9 pm cannot carry someone who needs to arrive by 9 am.
+- A passenger on a return journey makes two passenger-trips. A flight may carry several people. Keep those units separate.
+- Explain why a traveller picks air. If the forecast needs 35% to choose it, compare fares, access and journey times with the best alternative. A financial target cannot supply the 35%.
 
 ### Worked illustration (demand vs capacity)
 
-**Assumptions (illustrative):** 20,000 relevant daily trips; 60% on the selected corridor; LAE mode share 35%.
+**A separate corridor example.** Of 20,000 relevant trips a day, suppose 60% use this corridor. That gives 12,000 one-way journeys. Suppose 35% would choose air at the fare tested. Only 80% of scheduled seats are assumed usable for these journeys, allowing for timing and direction.
 
 | | Potential demand | Capacity-constrained service |
 |--|------------------|------------------------------|
-| Calculation | $20{,}000 \times 0.60 \times 0.35$ | 300 flights/day × 4 seats × 80% load |
+| Calculation | $20{,}000 \times 0.60 \times 0.35$ | 300 flights/day × 4 seats × 80% usable |
 | Result | **4,200** passenger-trips/day | **960** passenger-trips/day |
 
-Potential demand may exceed capacity. Separate customers who **want** to travel from customers the system can **serve**: Week 3’s required flights/day only works if the **served** column can cover contribution.
+**Which figure earns revenue?** With 4,200 requests for 960 usable seats, at most 960 tickets sell. A further 3,240 requests bring in no fares. The 80% is a planning assumption about capacity here. Avoid multiplying by another 80% load factor after limiting sales.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w04-funnel-svg" aria-labelledby="w04-funnel-svg-title">
@@ -294,21 +294,21 @@ Potential demand may exceed capacity. Separate customers who **want** to travel 
 
 ---
 
-Funnels count potential choosers. **Generalized cost** asks whether the air option can beat door-to-door alternatives on money and time — the Week 1 tool, now aimed at demand.
+We assumed that 35% would choose air. Now compare the alternatives from the traveller’s door to the terminal.
 
 ## 5. Generalized cost and door-to-door comparison
 
-[**Generalized cost (GC)**](glossary.qmd#generalised-cost) combines the main burdens of a complete journey into a common money measure: fare and related charges; access, waiting, boarding, in-vehicle, and transfer time; and (where credible) reliability or inconvenience.
+[**Generalized cost (GC)**](glossary.qmd#generalised-cost) expresses fares, time and other burdens in the same money units. Include access, waiting, boarding and transfers in door-to-door time.
 
-Week 1 introduced a short form. Week 4 expands it — in words: fare plus value of time (VOT) times full door-to-door time, plus other monetized burdens you can justify.
+Keep the time units consistent. A value in dollars per minute needs a journey measured in minutes.
 
 $$
 GC = \text{Fare} + VOT \times \text{Door-to-door time} + \text{Other monetized burdens}
 $$
 
-- $VOT$ converts time to money.
-- Avoid **double counting** (for example putting the same weather delay in both expected time and a separate penalty unless the terms capture different effects).
-- Lower GC raises attractiveness but does **not** imply every customer switches — preferences differ; forecasts stay probabilistic.
+- The value of time ($VOT$) turns minutes into money.
+- If a likely delay is already in the expected journey time, count it only once. A separate reliability cost needs a different reason, such as the consequence of missing a connection.
+- Different people value a minute differently. A lower generalized cost for one traveller cannot establish a market share.
 
 ### Worked illustration (taxi vs air-mobility)
 
@@ -319,11 +319,11 @@ $$
 | Fare | HK$350 | HK$800 |
 | Door-to-door time | 45 min | 12 min |
 | Other burden | HK$50 | HK$80 |
-| **GC** (**generalized cost** — fare plus time valued in money) | $350 + 15(45) + 50 =$ **HK$1,075** | $800 + 15(12) + 80 =$ **HK$1,060** |
+| **Generalized cost (HK$)** | $350 + 15(45) + 50 =$ **HK$1,075** | $800 + 15(12) + 80 =$ **HK$1,060** |
 
-The air option is slightly preferred under these assumptions. A small change in waiting, reliability, or perceived risk could reverse the ranking — exactly the Week 1 friction lesson: pad access and boarding can erase cruise-time advantage.
+**A one-minute margin.** Air saves 33 minutes worth HK\$495, but the fare and other burdens cost HK\$480 more. The advantage is only HK\$15. One extra minute of waiting leaves the two trips tied.
 
-**Connecting idea.** GC ranks *options for a traveller type*. It does not by itself give mode share, elasticity, or revenue. Use GC to stress-test whether your fare is even in the ballpark; use the funnel and capacity check to turn “might prefer” into “how many can we serve.”
+**Find the traveller who would switch.** Before any extra wait, divide HK\$480 by 33. A value of time above roughly HK\$14.55 per minute favours air. A lower value favours the taxi. Estimating the number of people on either side requires further evidence.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w04-gc-svg" aria-labelledby="w04-gc-svg-title">
@@ -357,20 +357,20 @@ The air option is slightly preferred under these assumptions. A small change in 
 
 ---
 
-GC ranks options for a traveller type. **Elasticity** asks how quantity moves when *your* price (or a rival’s) changes — critical when public transport is strong.
+A change in the fare could move some of those travellers across the threshold. How large is the response?
 
 ## 6. Elasticity of demand
 
-[**Own-price elasticity**](glossary.qmd#elasticity-of-demand) asks how much quantity changes when *you* change your own price. **Cross-elasticity** asks how *your* demand responds when a competitor’s price changes (for example an MTR fare rise).
+[**Own-price elasticity**](glossary.qmd#elasticity-of-demand) measures the percentage response of trip requests to a percentage change in the service’s own fare. **Cross-price elasticity** uses the price of another service in the denominator.
 
 $$
 E_d = \frac{\%\ \text{change in quantity demanded}}{\%\ \text{change in price}}
 $$
 
-- Own-price elasticity is usually negative. Managers often quote the absolute value: $|E_d| < 1$ inelastic; $|E_d| > 1$ elastic.
-- Elasticity can vary by price, segment, period, and alternatives. Small-change approximations are weaker for large price moves.
+- If our fare falls 5% and requests rise 10%, elasticity is $-2$. Its magnitude is 2. A magnitude above 1 is elastic, below 1 inelastic and exactly 1 unit elastic.
+- For small price changes with enough seats, elastic demand means a fare cut raises revenue. For a large cut, calculate the new price times the estimated sales. The response can change along the curve.
 - **Caution:** emergency or public-service demand does **not** mean unlimited ability to charge — budgets, procurement, contracts, and policy still bind.
-- **Connecting idea.** Cross-elasticity to rail or taxi is often the real pricing story in Hong Kong corridors with strong public transport. Own-price elasticity measured in isolation (no alternatives in the survey) can understate switching when MTR or taxi quality changes.
+- **What if the train fare falls?** Suppose it falls 10% while the air fare stays unchanged and air requests fall 4%. Cross-price elasticity is $(-4\%)/(-10\%)=+0.4$. This is consistent with substitutes if other conditions are unchanged.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w04-elasticity-svg" aria-labelledby="w04-elasticity-svg-title">
@@ -407,14 +407,14 @@ $$
 
 ### Worked illustration (discount and revenue)
 
-**Starting point (illustrative):** price HK$500; volume 100; revenue HK$50,000. Consider a **20%** price cut to HK$400.
+**Separate discount example.** Start with 100 sales at HK\$500. Revenue is HK\$50,000. Cut the fare by 20% to HK\$400. For a first estimate, multiply the elasticity magnitude by 20% to get the percentage increase in requests. Assume every request can be served for now.
 
 | Approx. $|E_d|$ | Approx. volume change | New volume | New revenue |
 |-----------------|----------------------|------------|-------------|
 | 0.5 | +10% | 110 | $400 \times 110 =$ **HK$44,000** |
 | 2.0 | +40% | 140 | $400 \times 140 =$ **HK$56,000** |
 
-A discount can raise or lower revenue depending on response. Profit also needs capacity and incremental cost (Week 3). If pads already bind at 100 trips, the elastic case’s “+40% volume” never materialises — you only cut price on capacity you already fill.
+**Why does a 20% cut need 25% more sales?** Divide the original HK\$50,000 by HK\$400. Matching revenue needs 125 trips. Under this linear approximation the elasticity magnitude needed to tie is 1.25. The exercise later adds a capacity limit and a cost per trip.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w04-discount-rev-svg" aria-labelledby="w04-discount-rev-svg-title">
@@ -452,11 +452,11 @@ Average elasticities hide differences. **Heterogeneity** and product differentia
 
 ## 7. Heterogeneity and differentiated products
 
-- Customers differ in urgency, VOT, budget, reliability needs, access, booking flexibility, and willingness to try a new mode. One corridor may contain several segments with different demand curves.
-- Managers may offer different products, booking rules, service levels, memberships, or time-based prices — if operationally feasible, transparent, lawful, and acceptable.
-- Do not assume one demographic label perfectly predicts behaviour. Prefer offers defined by **product attributes** (flexibility, refundability, priority, timing) rather than protected personal characteristics.
+- The same passenger might pay for a flexible booking on a meeting day and accept a fixed departure on holiday. The journey matters as much as the person.
+- Give the buyer a meaningful choice. For example, a more expensive ticket could include date changes or a refund. A lower fare might require buying in advance.
+- Explain the rules before booking. Check that the operator can honour them, that they are fair and that customers who value flexibility would actually pay for it.
 
-In words: total revenue is the sum across products of each product’s price times the quantity that product attracts at that price.
+For each offer, multiply the fare by tickets sold. Add the results across offers.
 
 $$
 \text{Total revenue} = \sum_{i=1}^{n} P_i Q_i(P_i)
@@ -464,14 +464,14 @@ $$
 
 ### Worked illustration (uniform vs two products)
 
-**Scenario (illustrative):** airport corridor.
+**Separate two-fare example.** Consider an airport corridor with room for all customers. Initially a single fare attracts two groups. Then each group chooses the offer shown. Allow no further switching for this first calculation.
 
 | | Uniform fare HK$500 | Differentiated offers |
 |--|---------------------|------------------------|
 | Volumes | Flexible-business 4,000; advance 2,000 | Flexible HK$800 → 3,800; restricted HK$300 → 3,500 |
 | **Revenue** | **HK$3.00M** | $800\times3{,}800 + 300\times3{,}500 =$ **HK$4.09M** |
 
-Differentiation can raise revenue under assumed responses; still check cost, capacity, cannibalization, fairness, and implementation. Week 3 revenue management returns here: the goal is contribution, not filling every seat with the cheapest product.
+**Where did the extra HK\$1.09m come from?** Flexible bookings bring in HK\$3.04m instead of HK\$2m. Advance bookings bring in HK\$1.05m instead of HK\$1m. Most of the gain comes from the higher flexible fare. If a flexible traveller buys the restricted ticket instead, the operator gives up HK\$500 on that sale.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w04-hetero-svg" aria-labelledby="w04-hetero-svg-title">
@@ -515,24 +515,24 @@ Private WTP (willingness to pay) is not social licence. **Public acceptance** sc
 
 **AiRMOUR** was an EU-funded research and innovation project on sustainable urban air mobility. It focused strongly on emergency medical services. Its guidebook links urban design, aviation safety, public acceptance, and integration management — so acceptance is part of planning, not only a demand discount ([Readings](#readings) also list EASA societal-acceptance work as European comparator evidence).
 
-For Hong Kong applications:
+For a Hong Kong route, ask two separate groups of people.
 
-- Acceptance may differ by mission, location, affected group, perceived benefit, noise, privacy, safety, fairness, and trust.  
-- Emergency medical use may be viewed differently from leisure, passenger, inspection, or delivery — but “medical” does **not** imply full support, perfectly inelastic demand, or faster approval.  
-- Estimate acceptance **locally**; use scenarios until stronger evidence exists.
+- **Potential passengers.** Would they book at the proposed fare? A change in their confidence may affect demand.
+- **People under the route.** Would their response differ for a medical flight and a leisure flight? Concerns about noise, privacy, fairness and safety could affect the hours or route that the community would support.
+- Check local evidence for each effect. A medical purpose alone tells us little about the level of support or the price response.
 
 ### Transparent acceptance adjustment
 
-In words: take a base demand figure and multiply by an explicit acceptance factor you chose for the scenario — then defend that factor.
+Suppose the initial survey left out a particular concern about flying. To explore its effect, specify the share of potential customers who would still book. If the survey already captured that concern, skip this adjustment.
 
 $$
 \text{Scenario demand} = \text{Base demand} \times \text{Acceptance adjustment}
 $$
 
 - **Base (illustrative):** 4,200 potential trips/day before adjustment.
-- The factor is an **analyst-defined scenario input**, not an official AiRMOUR coefficient. Try several values (for example 0.6, 0.8, 1.0) and justify them.
-- Avoid double counting if acceptance already sits inside mode share or GC. Over time replace assumptions with survey, pilot, complaint, booking, and revealed-behaviour evidence.
-- **Comparators, not Hong Kong evidence.** EASA’s European societal-acceptance study ([Readings](#readings)) is **comparator evidence**, not a Hong Kong survey. AiRMOUR’s EMS (emergency medical) focus is a research lens, not a claim that Hong Kong medical missions already enjoy high acceptance or cleared corridors.
+- The share retained is a classroom assumption. AiRMOUR does not supply a coefficient for Hong Kong.
+- If the initial 4,200 already reflect reluctance, multiplying by 0.6 again would remove 1,680 trips without a reason. Compare assumptions with local surveys, bookings and pilot evidence.
+- EASA’s European study and AiRMOUR’s work on emergency medical services offer [comparisons](#readings). Neither establishes local acceptance or route approval.
 - Keep **Regulatory Sandbox ≠ Sandbox X**: trial participation is not a measured citywide acceptance rate.
 
 | Scenario | Adjustment | Demand |
@@ -577,14 +577,14 @@ Acceptance and preference are uncertain. **Scenario analysis** stresses demand, 
 
 ## 9. Scenario analysis and shocks
 
-A demand forecast should examine plausible changes, not one stable future:
+Return to a service with 100 requests and 100 available places. What changes first in each case?
 
 - **Demand shock** — fewer travellers or lower mode share.  
 - **Capacity shock** — weather, maintenance, staffing, or rules cut availability.  
 - **Price or cost shock** — fares, rival prices, energy, insurance, site costs.  
 - **Policy or acceptance change** — routes, hours, or confidence shift.  
 
-Purpose: see which assumptions matter and prepare responses before large investments.
+Separating the effects helps identify which response would help. A fare cut cannot replace a cancelled departure.
 
 $$
 Q_{\text{served}} = \min\{Q_{\text{demand}},\ Q_{\text{capacity}}\}
@@ -594,7 +594,7 @@ $$
 R = P \times Q_{\text{served}} + \text{Committed revenue} - \text{Refunds and credits}
 $$
 
-Model each channel explicitly — do not apply one unexplained “shock penalty” to revenue. Weather may cut **capacity** first; repeated unreliability can later cut **demand** (Week 3 weather channels return here).
+A storm can cut capacity today. A reputation for cancellations might cut future demand. Use a separate reason and period for each change. If a refund reverses a ticket already excluded from served sales, do not subtract it again.
 
 ### Worked illustration (weekly capacity shock)
 
@@ -606,7 +606,7 @@ Model each channel explicitly — do not apply one unexplained “shock penalty�
 | Revenue | HK$50,000 | HK$35,000 |
 | Margin before variable cost | **HK$10,000** | **−HK$5,000** |
 
-Responses can include reserves, flexible capacity, alternative modes, committed revenue, insurance, or revised pricing. Raising fare to HK$600 alone yields HK$42,000 only if all 70 customers still travel. Illustration excludes variable cost, refunds, credits, and demand response to the price change.
+At HK\$500 a trip it takes 80 sales to cover HK\$40,000. Losing 30 places leaves only 70 to sell. Charging HK\$600 could raise HK\$42,000 **if** all 70 customers still travel. Check demand again at the higher fare. Variable costs and refunds are excluded here.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w04-shock-svg" aria-labelledby="w04-shock-svg-title">
@@ -663,7 +663,7 @@ Scenarios need place. **Hong Kong and GBA demand hypotheses** ask where GC advan
 
 ---
 
-Hypotheses need a sequence. The **tool map** walks trips → WTP/GC → elasticity → funnel → served demand → contribution so mode-share claims cannot skip capacity.
+Check the forecast in both directions. Start from journeys and calculate sales. Then start from the required sales and ask what the route would need to carry.
 
 ## 11. One-page tool map (from trips to cash)
 
@@ -672,14 +672,14 @@ Hypotheses need a sequence. The **tool map** walks trips → WTP/GC → elastici
 | 1 | What trips are relevant? | Trip generation / market definition |
 | 2 | Which origin–destination (OD) pairs / corridor? | Distribution / corridor share |
 | 3 | What share might choose LAE? | Mode share (GC + preferences) |
-| 4 | What capacity can we offer? | Flights × seats × feasible load |
+| 4 | Which seats fit the journey? | Flights × seats × usable share |
 | 5 | How many can we serve? | $\min\{\text{potential},\ \text{capacity}\}$ |
 | 6 | What price / products? | $Q=a-bP$; segments; elasticity |
 | 7 | What acceptance scenarios? | Explicit adjustment factors |
 | 8 | What if weather / policy shocks? | Served trips and revenue under $R$ |
 | 9 | Does this cover Week 3 breakeven? | Required activity vs served activity |
 
-If step 9 fails, fix price, cost, capacity, product design, or the corridor definition — do not silently inflate mode share.
+If sales fall short, test a change in fare, cost, timetable or product. Keep the demand assumptions tied to evidence.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w04-toolmap-svg" aria-labelledby="w04-toolmap-svg-title">
@@ -741,9 +741,9 @@ Pull the thread. Start from WTP. Keep modelling limits honest. Use the funnel an
 
 ## 12. Putting Week 4 together
 
-- Demand models produce **scenarios**, not certainties. Separate potential demand, capacity, flights, and passengers served; use **generalized cost** for door-to-door comparison while treating mode choice as probabilistic.
-- Use **elasticity** and **segmentation** carefully; check capacity and cost before celebrating revenue. Put **acceptance** and **shocks** in explicit, justified assumptions.
-- Confront every demand headline with Week 3’s required activity and physical pad limits.
+- How many people request a trip at this fare, and how many can travel at the time they need?
+- If the fare changes, how much of the extra demand can turn into sales? How much does each sale contribute?
+- Would the same decision hold after a closure or a change in traveller confidence?
 
 ### In-class exercise: The Pricing Sweet Spot
 
@@ -783,11 +783,13 @@ Pull the thread. Start from WTP. Keep modelling limits honest. Use the funnel an
 | HK\$400 | 0.5 | 110 | 110 | HK\$44,000 | HK\$33,000 |
 | HK\$400 | 2.0 | 140 | 120 | HK\$48,000 | HK\$36,000 |
 
-For this approximation, the percentage gain in trips is elasticity magnitude × 20%. The larger response suggests HK\$56,000 of revenue before the capacity limit. Selling only 120 tickets changes the decision. The lower fare needs 134 served trips to beat the original contribution.
+The stronger response would bring 140 requests. At HK\$400 each, 120 sales cover HK\$12,000 in trip costs and leave HK\$36,000. Beating the original HK\$40,000 requires **134 sales**, beyond today’s limit. Keep the original fare.
+
+**What if capacity expands?** At 140 sales the new fare would contribute HK\$42,000. The gain over the original is HK\$2,000. Additional capacity costing more than that over the period would remove the advantage, even at the stronger response.
 
 **Extension.** The separate product example starts with 4,000 flexible and 2,000 advance tickets at HK\$500. With a capacity of 7,000 and demand for 3,800 flexible tickets at HK\$800 plus 3,500 restricted tickets at HK\$300, serving flexible customers first leaves 3,200 places. Revenue is HK\$4.00M. At HK\$100 incremental cost per trip, contribution is HK\$3.30M, compared with HK\$2.40M initially.
 
-**Discuss.** Would the result hold if flexible travellers could switch to restricted tickets? Which restriction could you defend to customers?
+**Discuss.** If a flexible traveller switches to the restricted fare and still flies, what happens to the HK\$500 difference? What change or refund condition could you defend to both groups?
 
 </details>
 
@@ -822,9 +824,9 @@ For this approximation, the percentage gain in trips is elasticity magnitude × 
 
 ### Looking ahead to Week 5
 
-Week 5 turns to **infrastructure economics and management**. Sites — not only aircraft — can bind. We look at vertiport types and throughput, breakeven activity, staged investment, and scarce slots.
+[Week 5](week-05.qmd) examines the cost of those extra places. A spare aircraft does little good if the pad cannot accommodate another departure.
 
-- **Preview question:** how should these demand forecasts shape where expensive vertiports go in land-scarce Hong Kong?
+**Preview question.** How much would you spend on a site that could handle all 140 requests?
 
 Continue: [Week 5](week-05.qmd) · [Course overview](overview.qmd).
 

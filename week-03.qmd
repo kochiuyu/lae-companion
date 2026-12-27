@@ -16,59 +16,59 @@ format:
 ```{=html}
 <script type="application/json" class="lae-projection">
 {
-  "title": {"title":"Cost Structures and Revenue Management","sub":"How many paying trips does the operation need?"},
-  "learning-objectives": {"title":"Can the service cover its costs?","rows":[["Assets","How much does each operating day cost?"],["Capacity","What does a seat-kilometre cost?"],["Sales","How many missions cover fixed costs?"],["Weather","Who still gets paid when flights stop?"]]},
-  "why-cost-and-revenue-structure-come-next": {"title":"Two questions for the same business case","rows":[["Operations","How many trips fit between charges, maintenance and turnarounds?"],["Revenue","How much income survives a quiet day or a cancellation?"]],"close":"Which assumption would you challenge first?"},
-  "capex-vs-opex-visual-2": {"title":"Two ways to classify the same cost","table":[["Question","Category","Example"],["What do we buy?","Capital expenditure (CAPEX)","An aircraft"],["What keeps it running?","Operating expenditure (OPEX)","Staff and energy"],["What stays at zero flights?","Fixed cost","Site lease"],["What grows with use?","Variable cost","Energy per flight"]]},
-  "a-simple-daily-economic-cost-approximation": {"title":"What does one operating day cost?","lead":"Spread the asset cost over useful operating days after allowing for resale value.","equation":true,"close":"What changes if the aircraft flies on fewer days?"},
-  "worked-illustration-investment-level-and-unit-cost-visual-1": {"title":"How does the investment affect unit cost?","lead":"1,825 operating days, no resale value and 50 missions a day.","table":[["","HK$10m asset","HK$6m asset"],["Daily asset cost","HK$5,479","HK$3,288"],["Daily OPEX","HK$8,000","HK$8,000"],["Cost per mission","*HK$270*","*HK$226*"]]},
-  "from-cost-stack-to-unit-economics-tool-chain-visual-1": {"title":"How does an aircraft generate cash?","path":[["Investment","Spread the purchase price, less resale value, over useful operating days."],["Operations","Add crew, maintenance, energy and site fees."],["Unit cost","Divide by the service delivered or the capacity offered."],["Contribution","Subtract variable cost from revenue. Does the total cover fixed costs?"]]},
-  "unit-economics-cask-and-mission-kilometres": {"title":"Which unit fits the service?","rows":[["Passengers","Compare flights, available seat-km or paying trips."],["Cargo","Compare completed missions, mission-km or kilograms delivered."]],"close":"An empty seat adds capacity. Does it add revenue?"},
-  "cask-cost-per-available-seat-kilometre": {"title":"What does an available seat-km cost?","lead":"One seat flown one kilometre counts even when empty.","equation":true,"close":"A lower CASK helps only if fares and demand support the service."},
-  "worked-illustration-utilization-and-cask-visual-1": {"title":"How does utilisation change CASK?","lab":"cask","ask":"How many seat-kilometres are available? Divide the daily cost by that total."},
-  "cost-per-mission-kilometre": {"title":"What does one mission-km cost?","lead":"For cargo, inspection and emergency work, use the distance flown on missions.","equation":true,"close":"Compare similar routes, payloads and service quality."},
-  "cost-per-mission-kilometre-visual-1": {"title":"A fixed budget across more missions","lead":"HK$12,000 per day. Each mission covers 8 km.","table":[["","20 missions","100 missions"],["Mission-km","160","800"],["Cost per km","HK$75","HK$15"],["Cost per mission","HK$600","HK$120"]],"close":"Which costs might actually rise with volume?"},
-  "revenue-models-more-than-one-transaction-type-visual-1": {"title":"Who bears the risk of an empty seat?","table":[["Payment","Usage risk","Example"],["Pay per use","Operator","Passenger fare"],["Subscription","Shared","Frequent users"],["Readiness fee","Customer or shared","Emergency cover"],["Other services","Depends on terms","Data or maintenance"]]},
-  "revenue-management-not-fill-every-seat": {"title":"Sell the last seat now or wait?","close":"Which option gives higher expected contribution?","scene":"seat","path":[["Sell now","A discount secures revenue but may displace a higher fare."],["Wait","A later buyer may pay more, or the seat may fly empty."]]},
-  "revenue-management-not-fill-every-seat-equation-1": {"title":"How much does a flight earn?","lead":"Load factor is the share of seats with paying passengers.","equation":true,"close":"Include discounts in the average fare. Would a fuller flight always earn more?"},
-  "breakeven-volume": {"title":"How many units cover fixed cost?","lead":"Each sale contributes its price less its variable cost.","equation":true,"close":"Use one unit throughout. What happens if contribution is zero?"},
-  "worked-illustration-price-and-breakeven-visual-1": {"title":"A lower price raises the breakeven target","lead":"Fixed cost HK$20,000 a day plus HK$100 per mission.","table":[["Mission price","Contribution","Missions needed"],["HK$500","HK$400","50 per day"],["HK$200","HK$100","200 per day"]],"close":"Can the operator sell and deliver 200 missions?"},
-  "worked-illustration-load-factor-and-breakeven-flights-visual-1": {"title":"How many flights break even?","lab":"load","ask":"What is the contribution per departure? How many whole flights cover the fixed cost?"},
-  "weather-downtime-and-risk-responses": {"title":"What happens when weather stops flights?","rows":[["Lost sales","Fewer paying trips and possible refunds."],["Continuing costs","Staff, leases and insurance still cost money."],["Recovery","Inspections, repositioning and service credits add costs."]],"close":"Will passengers rely on the service next time?"},
-  "managing-weather-risk": {"title":"Who can absorb a weather disruption?","path":[["Operations","Plan alternative routes, spare capacity and ground transport."],["Contract","Agree who pays for availability and when customers receive credits."],["Insurance","Check the trigger and exclusions. A loss may exceed the payout."],["Cash","Keep enough liquidity to pay bills before revenue recovers."]]},
-  "profit-under-a-mixed-revenue-sketch": {"title":"How much income survives a grounding?","rows":[["Receipts","Add commitments, usage fees and any insurance payout."],["Deductions","Subtract operating costs, premiums and service credits."]],"close":"Which payments still depend on readiness?"},
-  "worked-illustration-five-grounded-days-visual-1": {"title":"Who gets paid on grounded days?","lab":"weather","ask":"Which pays more, usage fees or a fixed HK$750k commitment before credits?"},
-  "one-page-tool-map-from-investment-to-cash-visual-1": {"title":"Can the business deliver enough missions?","path":[["Cost","Add the daily asset allocation and operating costs."],["Capacity","How many missions can the fleet complete reliably?"],["Contribution","How much does each paid mission leave after variable costs?"],["Breakeven","If required missions exceed capacity, what could change in the offer?"]]},
-  "week-3-closing-exercise": {"title":"Does the operation cover its costs?","lead":"Use the [1]. Fly 30 trips of 20 km with four seats. Pay HK$20,000/day plus HK$100 per flight.","rows":[["Load","Test 40% and 90% at HK$500, then HK$450."],["Find","Revenue and contribution per flight, daily profit, CASK and breakeven trips."]],"close":"What fare covers cost at 40% load?","solution":[["Load, fare","Sales/flight","Contribution/flight","Daily profit","Flights to break even"],["40%, HK$500","HK$800","HK$700","HK$1,000","29"],["40%, HK$450","HK$720","HK$620","−HK$1,400","33"],["90%, HK$500","HK$1,800","HK$1,700","HK$31,000","12"],["90%, HK$450","HK$1,620","HK$1,520","HK$25,600","14"]],"check":[["CASK","HK$23,000 ÷ 2,400 = *HK$9.58* per seat-km."],["40% fare floor","HK$23,000 ÷ 48 = *HK$479.17*. Only 30 flights fit."]]},
-  "summary": {"title":"What makes a cost estimate credible?","rows":[["Unit","Match the cost to the service or capacity you measure."],["Volume","Check breakeven against both demand and reliable capacity."],["Risk","Test who pays when activity falls."]],"close":"What could be wrong with a very low CASK?"},
-  "link-back-to-week-2": {"title":"What did the pad cost us?","lead":"Return to the rooftop lease from Week 2.","rows":[["Fixed","The site costs money even without flights."],["Variable","Each flight adds energy and wear."]],"close":"Which cost per trip falls as traffic rises?"},
-  "capex-opex-and-a-daily-economic-cost-sketch": {"title":"Estimate a day of operations","path":[["Buy","What assets does the service need to open?"],["Allocate","Subtract resale value and spread the remainder over useful days."],["Operate","Add fixed and variable spending for the day."],["Divide","How many passengers or missions share that total?"]]},
-  "capex-vs-opex": {"title":"Two questions about an expense","rows":[["Timing","Does the spending buy a long-lived asset or keep the service running?"],["Behaviour","Does the amount vary with activity over the period?"]],"close":"Which categories fit a site lease? What about electricity?"},
-  "capex-vs-opex-visual-1": {"title":"Which bill goes where?","table":[["Cost","Question","Example"],["[1]","What assets will we use over time?","Aircraft and site equipment"],["[2]","What keeps the service operating?","Staff, power and routine maintenance"]],"close":"A payment made before opening still needs classification."},
-  "worked-illustration-investment-level-and-unit-cost-visual-2": {"title":"What does HK$4m less investment save?","lead":"50 missions a day for 1,825 days. Daily OPEX is HK$8,000.","bars":[["HK$10m investment","270","HK$270 per mission"],["HK$6m investment","226","HK$226 per mission"]],"close":"Would the cheaper aircraft deliver the same service?"},
-  "the-hong-kong-premium-as-a-hypothesis": {"title":"Does Hong Kong cost more?","lead":"Consider possible causes and test them with local evidence.","rows":[["Space","Rent, structural works and access."],["Operations","Terrain, communications, weather and recovery."],["People","Skilled staff, compliance and insurance."]],"close":"Which two sites would make a fair comparison?"},
-  "from-cost-stack-to-unit-economics-tool-chain": {"title":"Choose the cost measure last","path":[["Assets","Specify the useful life, resale value and operating days."],["Spending","Separate fixed costs and the cost of each extra trip."],["Activity","Estimate flights, distance and capacity offered."],["Unit","Use seat-km for passenger capacity or mission-km for the work done."]]},
-  "from-cost-stack-to-unit-economics-tool-chain-visual-2": {"title":"Bridge market structure and unit cost","table":[["Question","Operating measure","Market issue"],["What did we buy?","Capital outlay","Entry barrier"],["What stays fixed?","Daily lease","Site access"],["What grows with volume?","Cost per extra flight","Pricing pressure"],["Can we spread rent?","Flights per site","Density"]]},
-  "worked-illustration-utilization-and-cask-visual-2": {"title":"Can we cut CASK by flying more?","lead":"Four seats, 10 km per trip and HK$12,000 per day.","table":[["Daily trips","Seat-km","CASK","10 km seat cost"],["10","400","HK$30","HK$300"],["50","2,000","HK$6","HK$60"]],"close":"Which costs would have to stay fixed?"},
-  "revenue-models-more-than-one-transaction-type": {"title":"What does the customer pay for?","rows":[["Transport","A completed journey or delivery."],["Access","A subscription, priority booking or allowance."],["Readiness","A provider available at the agreed time."],["Other services","Maintenance, software or data analysis."]]},
-  "revenue-models-more-than-one-transaction-type-visual-2": {"title":"Follow a month with no orders","path":[["Per use","No orders produce no usage revenue."],["Subscription","Income depends on membership renewals and the terms promised."],["Readiness","A fee may still be payable if staffing and coverage meet the contract."],["Other services","Will maintenance or analytics still be purchased?"]]},
-  "revenue-management-not-fill-every-seat-visual-1": {"title":"Does a full aircraft earn more?","lead":"Illustration with four seats and unchanged flight cost.","table":[["Offer","Seats sold","Fare","Revenue"],["Flexible fare","3","HK$500","HK$1,500"],["Discount fare","4","HK$300","HK$1,200"]],"close":"How high must the full-flight fare be to match HK$1,500?","check":[["Matching fare","HK$1,500 ÷ 4 = *HK$375* per seat."],["Contribution","Allow for costs that rise with each additional passenger."]]},
-  "breakeven-volume-equation-1": {"title":"Convert fixed cost to a daily target","lead":"Each completed mission leaves revenue less its variable cost.","equation":true,"close":"Round a fractional result up to the next whole mission."},
-  "breakeven-volume-visual-1": {"title":"When does breakeven fail?","path":[["Contribution","If each extra trip loses money, more volume increases the loss."],["Target","For positive contribution, divide fixed cost by contribution per unit."],["Demand","Will enough customers buy at this price?"],["Capacity","Can the operator serve the target on a normal day?"]]},
-  "worked-illustration-price-and-breakeven-visual-2": {"title":"What price covers 100 missions?","lead":"Fixed cost HK$20,000 daily and variable cost HK$100 per mission.","bars":[["HK$500 fare","50","50 missions"],["HK$200 fare","200","200 missions"]],"close":"Find a fare that breaks even at exactly 100.","check":[["Fixed share","HK$20,000 ÷ 100 = HK$200 per mission."],["Price","HK$200 + HK$100 variable cost = *HK$300*."]]},
-  "worked-illustration-load-factor-and-breakeven-flights-visual-2": {"title":"Check the load-factor calculation","lead":"Four seats, HK$500 fare, HK$100 per flight and HK$20,000 daily fixed.","table":[["Load","Paying passengers","Contribution","Flights needed"],["40%","1.6","HK$700","29"],["90%","3.6","HK$1,700","12"]],"close":"Why can average passengers be fractional while departures are whole?"},
-  "sensitivity-habit-classroom-method": {"title":"Isolate one change at a time","path":[["Baseline","Record fare, occupancy, volume, cost and profit."],["Shock","Change one input and state which others you hold fixed."],["Trace","Recompute contribution, breakeven and cash needs."],["Respond","Test whether the response is feasible before adding another shock."]]},
-  "sensitivity-habit-classroom-method-activity-1": {"title":"Higher rent and three grounded days","lead":"Four seats at HK$500, fixed costs HK$20,000/day plus HK$100/flight.","rows":[["Before calculating","Specify rent within fixed costs, load, flights, distance and period."],["Stress","Raise rent by 20%. Then lose three days to weather."]],"close":"Recompute profit, breakeven and CASK. Which fare restores viability?"},
-  "managing-weather-risk-visual-1": {"title":"When a storm disrupts the timetable","path":[["Bookings","Lost sales, rebooking and refunds change receipts."],["Operations","Inspect equipment, reposition aircraft and restore service."],["Contract","Check available hours, relief clauses and service credits."],["Funding","Which losses does insurance cover? How long must cash last?"]]},
-  "worked-illustration-five-grounded-days-visual-2": {"title":"Five days without flights","lead":"1,250 missions at HK$100 each plus HK$600,000 fixed cost.","table":[["Monthly","Usage only","Committed fee"],["Revenue","HK$625,000","HK$750,000"],["Cost","HK$725,000","HK$725,000"],["Result","*−HK$100,000*","*HK$25,000*"]],"close":"Would the contract pay in full after the closure?"},
-  "hong-kong-and-the-gba-cost-and-revenue-hypotheses": {"title":"How can a rule become a cost?","lead":"Test a specific route and trial condition.","rows":[["Staff","Who records each flight and handles exceptions?"],["Systems","Which communications or tracking services must stay available?"]],"close":"Check [1], [2] and the applicable guidance in [3]."},
-  "hong-kong-and-the-gba-cost-and-revenue-hypotheses-visual-1": {"title":"What could differ across the region?","table":[["Question","Hong Kong example","Wider GBA example"],["Site","Dense urban location","Wider choice of sites"],["Demand","High value of time","More varied journey types"],["Cost","Access and staffing","Coordination across jurisdictions"]],"close":"Test these hypotheses with comparable routes."},
-  "hong-kong-and-the-gba-cost-and-revenue-hypotheses-visual-2": {"title":"Does a regional network save money?","path":[["Production","Which local suppliers can lower acquisition and maintenance costs?"],["Volume","Can multiple routes use the same aircraft and facilities?"],["Coordination","Which new payments or compliance duties arise?"],["Net effect","Compare total cost per completed mission."]]},
-  "one-page-tool-map-from-investment-to-cash-visual-2": {"title":"Check the case in order","path":[["Assets","Translate investment and useful life into a daily allocation."],["Operations","Check fixed costs, variable costs and reliable capacity."],["Customers","Estimate fare, load and daily revenue."],["Cash","Test breakeven, weather losses and the first month’s cash requirement."]]},
-  "putting-week-3-together": {"title":"What does the headline cost leave out?","rows":[["CASK","Measures cost per unit of capacity offered."],["Load","Determines how many passengers share that cost."],["Contract","Determines what income remains on quiet days."]],"close":"Can the operator cover both a typical day and a disruption?"},
-  "study-checklist": {"title":"Review the cost side","rows":[["Classify","Distinguish capital spending from fixed and variable operating costs."],["Calculate","Compute daily asset allocation, CASK and cost per mission-km."],["Challenge","Name evidence for a local cost difference and check route comparability."]]},
-  "study-checklist-points-7": {"title":"Review the revenue side","rows":[["Payment","Compare use, subscriptions, readiness and other services."],["Breakeven","Change the fare and load separately. Can the operator meet each target?"],["Risk","Recalculate after a rent increase or lost operating days."]]},
-  "looking-ahead-to-week-4": {"title":"Will enough customers choose the service?","lead":"An operator needs 50 paid missions every day to break even.","close":"Which market evidence could tell us whether those 50 customers exist?"}
+  "title": {"title":"Cost Structures and Revenue Management","sub":"Would you sell the last seat for HK$300 or wait for HK$500?"},
+  "learning-objectives": {"title":"A full flight can still lose money","rows":[["Assets","How much of the aircraft’s cost falls on today?"],["Capacity","What does each seat cost to offer?"],["Sales","How many paid trips would cover the bills?"],["Weather","Who still gets paid on a day with no flights?"]]},
+  "why-cost-and-revenue-structure-come-next": {"title":"Can 30 flights support 50 sales?","rows":[["Operations","How many missions fit after charging and maintenance?"],["Sales","Does one fare buy a seat or a whole flight?"]],"close":"Is the forecast impossible?","lead":"A forecast counts 50 fares a day. The site can handle at most 30 departures.","check":[["Per flight","If a fare buys the whole aircraft, 50 sales need at least 50 departures."],["Per seat","Thirty four-seat flights offer 120 seats. Selling 50 seats means about 42% load."],["First step","Choose the unit before comparing sales and capacity."]]},
+  "capex-vs-opex-visual-2": {"title":"What do we buy, and when does the bill change?","table":[["Ask","Cost category","Example"],["What lasts for years?","Capital expenditure (CAPEX)","Aircraft"],["What keeps it running?","Operating expenditure (OPEX)","Staff and energy"],["What stays at zero flights?","Fixed cost","Site lease"],["What rises with flying?","Variable cost","Energy per flight"]],"close":"A site lease can be both an operating expense and a fixed cost."},
+  "a-simple-daily-economic-cost-approximation": {"title":"What does one operating day cost?","lead":"An aircraft costs HK$10m. Expect no resale value after 1,825 operating days. Running costs (OPEX) are HK$8,000 per day.","equation":"\\text{Daily cost}=\\frac{\\text{Price}-\\text{resale}}{\\text{Operating days}}+\\text{OPEX}","close":"If the aircraft flies on fewer days, which part of daily cost goes up?","work":["Spread the purchase price over operating days. Add one day of running costs.","\\frac{10{,}000{,}000-0}{1{,}825}+8{,}000\\approx13{,}479","The aircraft alone costs HK$5,479 per operating day. Fewer days raise that amount even if daily OPEX stays the same."]},
+  "worked-illustration-investment-level-and-unit-cost-visual-1": {"title":"What does a cheaper aircraft save?","lead":"1,825 operating days, no resale value and 50 missions a day.","table":[["","HK$10m asset","HK$6m asset"],["Daily asset cost","HK$5,479","HK$3,288"],["Daily OPEX","HK$8,000","HK$8,000"],["Cost per mission","*HK$270*","*HK$226*"]],"close":"The initial price falls by 40%. Why does the cost per mission fall by only about 16%?","check":[["Asset cost","Spread HK$4m less over 1,825 days. That saves about HK$2,192 a day."],["Per mission","`2,192 ÷ 50 ≈ HK$44`. The HK$8,000 daily running cost stays the same."]]},
+  "from-cost-stack-to-unit-economics-tool-chain-visual-1": {"title":"From buying an aircraft to selling a flight","path":[["Investment","How much of the purchase price will a future buyer repay through resale?"],["Operations","Which crew and site bills arrive even on a quiet day?"],["Unit cost","For the same period, divide costs by the trips or capacity they support."],["Contribution","Each sale pays its variable cost first. Is enough left across all sales to cover fixed costs?"]]},
+  "unit-economics-cask-and-mission-kilometres": {"title":"Pick a unit that fits the question","rows":[["Passenger capacity","How much does it cost to offer a seat for one kilometre?"],["Ticket sale","How much must each paying passenger cover?"],["Delivery","Do we want cost per parcel, per kilogram or per completed mission?"]],"close":"A seat flies empty. Which count includes it?"},
+  "cask-cost-per-available-seat-kilometre": {"title":"What does one available seat-kilometre cost?","lead":"Ten flights cover 10 km each. Each aircraft has four seats. The flights cost HK$12,000 in total.","equation":"\\mathrm{CASK}=\\frac{\\text{Operating cost}}{\\text{Available seat-km}}","close":"What is the cost per available seat-kilometre (CASK)? Would another passenger change it at no extra cost?","work":["Each flight offers 40 seat-km. All ten offer 400, even if some fly empty.","\\frac{12{,}000}{400}=30","CASK stays at HK$30 per seat-km. One more ticket adds revenue without changing cost or seats offered."]},
+  "worked-illustration-utilization-and-cask-visual-1": {"title":"How does utilisation change CASK?","lab":"cask","ask":"How many seat-km do the flights offer? What happens to CASK if trips double but daily cost stays fixed?"},
+  "cost-per-mission-kilometre": {"title":"What if the aircraft carries parcels?","lead":"One 8 km delivery adds 8 mission-km, however many parcels it carries.","equation":"\\text{Cost per km}=\\frac{\\text{Operating cost}}{\\text{Mission-km}}","close":"Can the operator lower cost per kilometre simply by flying farther?","check":[["Longer route","If costs stay fixed, more kilometres reduce the ratio even if no extra parcels arrive."],["Fair test","Compare similar routes and payloads. Check cost per successful delivery too."]]},
+  "cost-per-mission-kilometre-visual-1": {"title":"A fixed budget across more missions","lead":"HK$12,000 per day. Each mission covers 8 km.","table":[["","20 missions","100 missions"],["Mission-km","160","800"],["Cost per km","HK$75","HK$15"],["Cost per mission","HK$600","HK$120"]],"close":"If the 81st trip needs a second crew, which assumption fails?"},
+  "revenue-models-more-than-one-transaction-type-visual-1": {"title":"Who pays on a day with no orders?","table":[["Agreement","What the buyer pays for","Who bears low usage?"],["Per trip","A completed journey","Operator"],["Subscription","An agreed allowance","Depends on take-up and renewal"],["Readiness","A crew available on call","Buyer if cover is maintained"],["Other services","Data or maintenance","Depends on terms"]]},
+  "revenue-management-not-fill-every-seat": {"title":"Sell the last seat now or wait?","close":"Which choice gives more on average?","scene":"seat","path":[["Sell now","A customer offers HK$300 now. The booking is certain."],["Wait","There is a 50% chance of selling for HK$500 later. Otherwise the seat goes empty."]],"lead":"One seat left. Assume carrying one more passenger costs nothing extra.","work":["The later booking pays HK$500 or zero. The current offer is a certain HK$300.","0.5\\times500+0.5\\times0=250","Selling now wins by HK$50 on average. To beat HK$300, the chance of a later sale must exceed 60%."]},
+  "revenue-management-not-fill-every-seat-equation-1": {"title":"What if everyone gets the discount?","lead":"To find revenue *R*, use the share of seats sold (load factor) and the average fare paid. Now cut the price of *all four seats*.","equation":"R=\\text{Seats}\\times\\text{Load factor}\\times\\text{Fare}","close":"Three buyers pay HK$500 each. Would a full flight at HK$300 earn more?","work":["Three tickets at HK$500 earn HK$1,500. Reprice all four at HK$300.","4\\times100\\%\\times300=1{,}200","That loses HK$300 in sales. Discounting only the empty seat would have raised revenue to HK$1,800."]},
+  "breakeven-volume": {"title":"How many sales cover fixed costs?","lead":"From a price *p*, deduct the variable cost *v* of one sale. What remains contributes to fixed cost *F*.","equation":"Q_{\\text{break-even}}=\\frac{F}{p-v}","close":"Why must the price exceed variable cost?","check":[["Price equals cost","Each sale pays only its own variable cost. Nothing goes towards a positive fixed bill."],["Price below cost","An extra sale adds to the loss. Test a different fare or cost before raising volume."]]},
+  "worked-illustration-price-and-breakeven-visual-1": {"title":"How many more missions must a discount sell?","lead":"Fixed cost HK$20,000 a day plus HK$100 per mission.","table":[["Mission price","Contribution","Missions needed"],["HK$500","HK$400","50 per day"],["HK$200","HK$100","200 per day"]],"close":"The price falls by 60%. Why does the number of missions needed rise fourfold?","work":["Deduct the same HK$100 from both fares. The cheaper trip contributes one quarter as much.","20{,}000/(200-100)=200","Will customers buy 200 missions a day? Can the site deliver them?"],"account":[["HK$","Cost","Margin","Fare"],["Original",100,400],["Discount",100,100]]},
+  "worked-illustration-load-factor-and-breakeven-flights-visual-1": {"title":"How many whole flights break even?","lab":"load","ask":"At this load, how many tickets sell per flight on average? Deduct HK$100 per departure. How many departures cover the day?"},
+  "weather-downtime-and-risk-responses": {"title":"What changes when weather stops flights?","rows":[["Money lost","Fewer sales and possible refunds."],["Money saved","Less energy and wear on cancelled flights."],["Bills still due","Staff, leases and insurance."],["Recovery","Inspections, repositioning and possible credits."]],"close":"If a HK$500 mission is cancelled, which cost does the operator avoid?"},
+  "managing-weather-risk": {"title":"Who absorbs a disruption?","path":[["Operations","Can ground transport complete the job? What does the substitute cost?"],["Contract","Does the buyer still pay for readiness, or is a credit due?"],["Insurance","Which losses qualify? What is still uncovered?"],["Cash","Can the operator pay staff and rent before any reimbursement arrives?"]]},
+  "profit-under-a-mixed-revenue-sketch": {"title":"What is one grounded day worth?","rows":[["Usage fees","How much contribution disappears?"],["Fixed fee","Suppose a buyer pays for the month regardless of volume. Which costs change?"]],"close":"Leave out refunds and service credits for now.","lead":"Normally, 50 missions earn HK$500 each. Cancelling each mission saves HK$100 in running costs.","work":["The operator loses HK$25,000 of sales and avoids HK$5,000 of costs.","50\\times(500-100)=20{,}000","Under usage fees, the day costs HK$20,000 in lost contribution. A full monthly fee would leave the HK$5,000 cost saving with the operator."]},
+  "worked-illustration-five-grounded-days-visual-1": {"title":"Which contract survives five grounded days?","lab":"weather","ask":"What does the operator earn at this number of open days? Try 25. Would a credit for missed service change the answer?"},
+  "one-page-tool-map-from-investment-to-cash-visual-1": {"title":"What if the target exceeds capacity?","path":[["Cost","Find the daily fixed bill. Keep the cost of one more trip separate."],["Capacity","Set a limit after allowing for charging and turnaround."],["Contribution","At the expected load, how much does each flight leave towards the fixed bill?"],["Breakeven","If the target exceeds the limit, try a higher fare or fuller flights. Would customers still buy?"]]},
+  "week-3-closing-exercise": {"title":"Does the operation cover its costs?","lead":"30 daily flights, four seats over 20 km. Pay HK$20,000 a day plus HK$100 per flight.","rows":[["Four cases","Test fares of HK$500 and HK$450 at 40% and 90% load."],["Compare","Find revenue and contribution per flight, daily profit, CASK and break-even flights."]],"close":"At 40% load, which fare works within 30 flights? Revisit the [1].","solution":[["Load, fare","Sales/flight","Contribution/flight","Daily profit","Flights to break even"],["40%, HK$500","HK$800","HK$700","HK$1,000","29"],["40%, HK$450","HK$720","HK$620","−HK$1,400","33"],["90%, HK$500","HK$1,800","HK$1,700","HK$31,000","12"],["90%, HK$450","HK$1,620","HK$1,520","HK$25,600","14"]],"check":[["CASK","`23,000 ÷ 2,400 ≈ 9.58` HK$ per seat-km in all four cases."],["40% load","`23,000 ÷ 48 ≈ HK$479.17`. At HK$450 the route needs 33 flights. Only 30 can fly."]]},
+  "summary": {"title":"Same aircraft, same CASK. Why a loss?","close":"The busy day earns HK$25,600. The quiet day loses HK$1,400. How many more sales would cover the loss?","lead":"Both days offer 30 four-seat departures at HK$450 a ticket. Each day costs HK$23,000 for 2,400 seat-km.","work":["Three more tickets bring in HK$1,350, still HK$50 short.","4\\times450-1{,}400=400","Four more tickets turn the loss into a HK$400 surplus. Week 4 asks who would buy them."],"breakdown":[["Load","Sold","Empty","Seats"],["90%",108,12],["40%",48,72]]},
+  "link-back-to-week-2": {"title":"What happens to the roof bill?","lead":"Return to the rooftop lease from Week 2.","rows":[["Fixed","The site costs money even without flights."],["Variable","Each flight adds energy and wear."]],"close":"If flights double, which amount halves, which stays fixed and which doubles?","check":[["Halves","Rent per flight, on the same lease."],["Stays fixed","The total rent bill."],["Doubles","Total energy cost if each extra flight uses the same amount of energy."]]},
+  "capex-opex-and-a-daily-economic-cost-sketch": {"title":"Estimate a day of operations","path":[["Buy","What assets does the service need to open?"],["Allocate","Subtract resale value and spread the remainder over useful days."],["Operate","Add fixed and variable spending for the day."],["Divide","How many passengers or missions share that total?"]],"lead":"Buying an aircraft costs cash today. How much of that cost belongs to one working day?","close":"When would the cash payment appear in the accounts?"},
+  "capex-vs-opex": {"title":"Two questions about an expense","rows":[["Timing","Does the spending buy a long-lived asset or keep the service running?"],["Behaviour","Does the amount vary with activity over the period?"]],"close":"Which categories fit the site lease and the electricity bill?","check":[["Site","A fixed monthly fee for access is operating expenditure in this example. It stays due at zero flights."],["Power","Metered energy varies with use. A standing charge on the same bill stays fixed."]]},
+  "capex-vs-opex-visual-1": {"title":"Which bill goes where?","table":[["Cost","Question","Example"],["[1]","What assets will we use over time?","Aircraft and site equipment"],["[2]","What keeps the service operating?","Staff, power and routine maintenance"]],"close":"If you pay a year’s wages in advance, does that turn staff time into equipment?","check":[["Classification","Wages pay for work over the year. An early payment changes cash timing."],["Comparison","For a typical day, count the staff time used and the day’s share of asset cost. For cash planning, record when each payment falls due."]]},
+  "worked-illustration-investment-level-and-unit-cost-visual-2": {"title":"What does saving HK$4m up front do?","lead":"50 missions a day for 1,825 days. Daily OPEX is HK$8,000.","bars":[["HK$10m investment","270","HK$270 per mission"],["HK$6m investment","226","HK$226 per mission"]],"close":"The cheaper aircraft saves about HK$44 a mission. Would that still hold if it needed more maintenance?"},
+  "the-hong-kong-premium-as-a-hypothesis": {"title":"What would a fair cost comparison require?","lead":"A supplier quotes a lower price across the boundary. Both quotes cover one delivery.","rows":[["Site","Do both include rent, handling and the final transfer?"],["Operations","Are route length, payload and completion rates alike?"],["Staff","Are compliance work, insurance and recovery included?"]],"close":"Which difference could survive a like-for-like comparison?"},
+  "from-cost-stack-to-unit-economics-tool-chain": {"title":"What belongs in the cost per trip?","path":[["Assets","Specify the useful life, resale value and operating days."],["Spending","Separate fixed costs and the cost of each extra trip."],["Activity","Estimate flights, distance and capacity offered."],["Unit","Use seat-km for passenger capacity or mission-km for the work done."]]},
+  "from-cost-stack-to-unit-economics-tool-chain-visual-2": {"title":"How can a cost change competition?","table":[["Question","Operating measure","Market issue"],["What did we buy?","Capital outlay","Entry barrier"],["What stays fixed?","Daily lease","Site access"],["What grows with volume?","Cost per extra flight","Pricing pressure"],["Can we spread rent?","Flights per site","Density"]]},
+  "worked-illustration-utilization-and-cask-visual-2": {"title":"Can we cut CASK by flying more?","lead":"Four seats, 10 km per trip and HK$12,000 per day.","table":[["Daily trips","Seat-km","CASK","10 km seat cost"],["10","400","HK$30","HK$300"],["50","2,000","HK$6","HK$60"]],"close":"What happens to CASK if 50 trips require another HK$3,000 shift?","work":["Suppose 50 trips require an extra HK$3,000 shift. The flight plan still offers 2,000 seat-km.","\\frac{12{,}000+3{,}000}{2{,}000}=7.50","CASK would be HK$7.50. It would still fall from HK$30, but the saving would be smaller."]},
+  "revenue-models-more-than-one-transaction-type": {"title":"What does the customer pay for?","rows":[["Transport","A completed journey or delivery."],["Access","A subscription, priority booking or allowance."],["Readiness","A provider available at the agreed time."],["Other services","Maintenance, software or data analysis."]],"close":"If the buyer makes no trips this month, which agreements could still generate revenue?"},
+  "revenue-models-more-than-one-transaction-type-visual-2": {"title":"Follow a month with no orders","path":[["Per use","No orders produce no usage revenue."],["Subscription","Income depends on membership renewals and the terms promised."],["Readiness","A fee may still be payable if staffing and coverage meet the contract."],["Other services","Will maintenance or analytics still be purchased?"]],"lead":"A hospital orders no flights this month, but the crew stays ready throughout.","close":"Which payment could the operator still invoice? What evidence would the buyer want?"},
+  "revenue-management-not-fill-every-seat-visual-1": {"title":"Does a full aircraft earn more?","lead":"Illustration with four seats and unchanged flight cost.","table":[["Offer","Seats sold","Fare","Revenue"],["Flexible fare","3","HK$500","HK$1,500"],["Discount fare","4","HK$300","HK$1,200"]],"close":"How high must the full-flight fare be to match HK$1,500?","check":[["Matching fare","`1,500 ÷ 4 = HK$375` per seat."],["Contribution","A fourth passenger may add costs. Matching revenue may still leave less profit."]]},
+  "breakeven-volume-equation-1": {"title":"Why round the target up?","lead":"Divide daily fixed cost *F* by the positive contribution *c* from one mission.","equation":"N_{\\min}=\\left\\lceil\\frac{F}{c}\\right\\rceil","close":"The brackets mean round up. Can 28 flights at HK$700 each cover HK$20,000?","work":["Each flight leaves HK$700. At 28 flights, HK$19,600 falls HK$400 short.","\\left\\lceil \\frac{20{,}000}{700}\\right\\rceil=29","The 29th flight covers the shortfall and leaves HK$300."]},
+  "breakeven-volume-visual-1": {"title":"When does breakeven fail?","path":[["Contribution","If each extra trip loses money, more volume increases the loss."],["Target","For positive contribution, divide fixed cost by contribution per unit."],["Demand","Will enough customers buy at this price?"],["Capacity","Can the operator serve the target on a normal day?"]],"lead":"A route appears to break even at 60 flights a day. The site can handle 50.","close":"Which part of the proposal would you change first?"},
+  "worked-illustration-price-and-breakeven-visual-2": {"title":"What price covers 100 missions?","lead":"Fixed cost HK$20,000 daily and variable cost HK$100 per mission.","bars":[["HK$500 fare","50","50 missions"],["HK$200 fare","200","200 missions"]],"close":"Find a fare that breaks even at exactly 100.","work":["Use 100 sales to cover the HK$20,000 daily bill. Add HK$100 to operate each mission.","\\frac{20{,}000}{100}+100=300","HK$300 covers both costs. At that fare, what happens if only 99 missions sell?"]},
+  "worked-illustration-load-factor-and-breakeven-flights-visual-2": {"title":"Check the load-factor calculation","lead":"Four seats, HK$500 fare, HK$100 per flight and HK$20,000 daily fixed.","table":[["Load","Paying passengers","Contribution","Flights needed"],["40%","1.6","HK$700","29"],["90%","3.6","HK$1,700","12"]],"close":"Can a flight really carry 1.6 customers?","check":[["One day","Ten four-seat flights have 40 places. If 16 sell, load is 40%."],["Average","`16 ÷ 10 = 1.6`. Individual flights carry whole people. The average need not be a whole number."]]},
+  "sensitivity-habit-classroom-method": {"title":"How do you know what changed the result?","path":[["Baseline","Write down the fare, seats sold, flights and costs on a normal day."],["Shock","Change just one input. For instance, raise the rent but keep sales fixed."],["Trace","Which of contribution per flight, flights needed and daily profit move?"],["Respond","Can extra flights close the gap within the timetable? Then try one more change."]]},
+  "sensitivity-habit-classroom-method-activity-1": {"title":"Higher rent and three grounded days","lead":"30 days, 30 flights a day, 20 km per flight. Four seats at 40% load and HK$500 each.","rows":[["Costs","HK$20,000 daily including HK$5,000 rent, plus HK$100 per flight."],["Stress test","Raise rent by 20%. Then ground the aircraft for three days. Fixed costs continue."]],"close":"Find profit, break-even flights, CASK and a fare that covers all costs.","solution":[["30-day month","Profit","Flights needed","CASK"],["Baseline","HK$30,000","858","HK$9.58"],["Higher rent","HK$0","900","HK$10.00"],["Plus closures","−HK$63,000","900","HK$10.97"]],"check":[["Capacity","Only 810 flights can run. They carry 1,296 passengers."],["Fare","`711,000 ÷ 1,296 ≈ 548.61`. Charge at least HK$549 in whole dollars if load holds."]]},
+  "managing-weather-risk-visual-1": {"title":"When a storm disrupts the timetable","path":[["Bookings","Lost sales, rebooking and refunds change receipts."],["Operations","Inspect equipment, reposition aircraft and restore service."],["Contract","Check available hours, relief clauses and service credits."],["Funding","Which losses does insurance cover? How long must cash last?"]],"lead":"A storm closes the site for a day. Some customers accept a later flight.","close":"Which missed sales are truly lost and which are delayed?"},
+  "worked-illustration-five-grounded-days-visual-2": {"title":"Five days without flights","lead":"Pay HK$100 per mission plus HK$600,000 a month. After five lost days, 1,250 missions still earn HK$500 each under usage pricing.","table":[["Monthly","Usage only","Committed fee"],["Revenue","HK$625,000","HK$750,000"],["Cost","HK$725,000","HK$725,000"],["Result","*−HK$100,000*","*HK$25,000*"]],"close":"What size service credit would remove the surplus on the fixed fee?","check":[["Credit","`750,000 − 725,000 = HK$25,000`."],["Contract","A larger deduction produces a loss. Check what the contract promises for a weather closure."]]},
+  "hong-kong-and-the-gba-cost-and-revenue-hypotheses": {"title":"How can a rule become a cost?","lead":"Suppose a trial requires a record after every flight.","rows":[["Staff","Who completes the record? How many minutes per flight?"],["Systems","Which software and support bills continue on a day with no flights?"]],"close":"Which cost changes with volume?","refs":[[1,"Regulator roles"],[2,"Key numbers"],[3,"Readings"]]},
+  "hong-kong-and-the-gba-cost-and-revenue-hypotheses-visual-1": {"title":"Which regional cost differences could we test?","table":[["Question","Hong Kong example","Wider GBA example"],["Site","Dense urban location","Wider choice of sites"],["Demand","High value of time","More varied journey types"],["Cost","Access and staffing","Coordination across jurisdictions"]],"close":"Compare two similar routes at the same time of day. Which of these claims could you verify from invoices?"},
+  "hong-kong-and-the-gba-cost-and-revenue-hypotheses-visual-2": {"title":"Does a regional network save money?","path":[["Production","Which local suppliers can lower acquisition and maintenance costs?"],["Volume","Can multiple routes use the same aircraft and facilities?"],["Coordination","Which new payments or compliance duties arise?"],["Net effect","Compare total cost per completed mission."]],"lead":"Two routes can share an aircraft. The second route needs extra coordination.","close":"Could a lower purchase price still raise cost per completed mission?"},
+  "one-page-tool-map-from-investment-to-cash-visual-2": {"title":"Check the case in order","path":[["Assets","Translate investment and useful life into a daily allocation."],["Operations","Check fixed costs, variable costs and reliable capacity."],["Customers","Estimate fare, load and daily revenue."],["Cash","Test breakeven, weather losses and the first month’s cash requirement."]],"lead":"Start with a proposed service and work towards its first cash shortfall.","close":"Which of these numbers can you verify from a supplier quote? Which need evidence from customers?"},
+  "putting-week-3-together": {"title":"What does the headline cost leave out?","rows":[["CASK","Measures cost per unit of capacity offered."],["Load","Determines how many passengers share that cost."],["Contract","Determines what income remains on quiet days."]],"close":"Could the operator with more passengers still earn less?","lead":"Two operators report identical CASK. One sells twice as many tickets on the same schedule.","check":[["Price","A larger discount on every seat could outweigh the extra sales."],["Contract","The quieter operator might earn a fee for remaining available. Compare total receipts and costs for the same period."]]},
+  "study-checklist": {"title":"Can we compare these two unit costs?","rows":[["Passengers","Ten departures, four seats, 10 km each. Calculate CASK."],["Parcels","20 missions of 8 km each. Calculate cost per mission-km."]],"lead":"Two operators each spend HK$12,000 a day. One carries passengers, the other parcels.","close":"Does the lower number identify the more efficient operator?","check":[["Passenger service","`12,000 ÷ 400 = HK$30` per available seat-km."],["Parcel service","`12,000 ÷ 160 = HK$75` per mission-km."],["Decision","The units answer different questions. Compare like services, using the same output and standard of completion."]]},
+  "study-checklist-points-7": {"title":"Why can a closure improve one contract’s result?","rows":[["Normal month","1,500 missions. No deductions."],["Five days lost","1,250 missions. Suppose the buyer still pays in full."]],"lead":"A fixed payment of HK$750,000 still arrives. Monthly fixed cost is HK$600,000. Each avoided mission saves HK$100.","close":"Who bears the lost service? What contract term could change the result?","work":["Some costs fall while the payment stays fixed. Count the 250 missions that no longer incur a cost.","(1{,}500-1{,}250)\\times100=25{,}000","The operator gains HK$25,000 while the buyer loses coverage. A service credit of HK$25,000 removes the gain."]},
+  "looking-ahead-to-week-4": {"title":"Will enough customers choose the service?","lead":"The operator needs 50 paid missions a day. Each buyer orders ten.","close":"How many buyers are enough? What if the largest order does not repeat?","check":[["At the target","`50 ÷ 10 = 5` buyers. Losing one order leaves a gap of ten missions."],["Evidence","Look at repeat purchases, cancellations and the hours buyers need. Week 4 asks how bookings change with price."]]}
 }
 </script>
 ```
@@ -80,7 +80,7 @@ format:
 [Self-check](#self-check)
 :::
 
-**This week:** turn Week 2's density and scarce-site questions into a cost and revenue model. Start with [§1](#why-cost-and-revenue-structure-come-next); use the [summary](#summary) and [self-check](#self-check) after reading.
+**Sell the last seat for HK\$300 now or wait for a possible HK\$500?** To answer, separate the costs already committed from those of one more passenger. Begin with [a day of operations](#why-cost-and-revenue-structure-come-next), then revisit the [summary](#summary) and [self-check](#self-check).
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
@@ -120,8 +120,8 @@ By the end of Week 3 you should be able to:
 
 ## 1. Why cost and revenue structure come next
 
-- **Feasible is not viable.** A technically feasible LAE service is not automatically commercially viable. You must connect **asset cost**, **daily operations**, **capacity**, **demand**, **pricing**, and **risk**.
-- **Two reviews, one case.** Imagine two reviews of the same business case. One review asks how charging time, maintenance, and turnaround cap daily missions. Another asks whether subscriptions or availability contracts could make revenue more predictable. Both questions sit inside this week's toolkit.
+- **Test the timetable.** A business plan forecasts 50 fares a day. The only pad allows 30 departures. Fifty charter flights would be impossible, but 50 passenger bookings could fit on 30 four-seat departures.
+- **Test the income.** A booking fee, a monthly subscription and a contract for standby cover pay for different things. Which money still arrives on a day with no orders?
 
 ::: {.callout-note appearance="simple"}
 **Classroom numbers.** Worked examples use round figures for learning, not current Hong Kong market data. Sourced programme figures stay on [Key numbers](key-figures.qmd) · [Who decides what?](regulators.qmd#standing-caveats).
@@ -129,7 +129,7 @@ By the end of Week 3 you should be able to:
 
 ### Link back to Week 2
 
-Week 2 showed that scarce pads and density drive **average total cost (ATC)**. Week 3 makes that precise: what is **investment**, what is **recurring spend**, what is the right **unit**, and how does the **revenue model** change who bears volume risk? The same pad that raised ATC when under-used now appears as CAPEX or site OPEX. The same density logic reappears as utilization in CASK and as missions in breakeven.
+Week 2 showed how more departures can spread a site lease. This week we extend the calculation to the aircraft, its running costs and the payments that a customer agrees to make.
 
 ::: {.callout-note appearance="simple"}
 **Trial programmes.** Keep the first Regulatory Sandbox and Sandbox X separate — see [Who decides what?](regulators.qmd#standing-caveats).
@@ -137,13 +137,15 @@ Week 2 showed that scarce pads and density drive **average total cost (ATC)**. W
 
 ---
 
-Section 1 placed cost and revenue after market structure. Start with the **cost stack** (the layered list of capital and operating costs). Ask three questions: what is capital, what recurs every day, and how those pieces become a rough daily economic cost.
+Start with two questions about each bill. What does it buy? How does the amount change if we fly more often?
 
 ## 2. CAPEX, OPEX, and a daily economic-cost sketch
 
+Buying an aircraft and paying for today's electricity both cost money. Only one of those bills buys years of service. To compare a day of flying with the day’s ticket receipts, assign that day its share of aircraft cost and then add operating costs. To plan cash, go back to the dates on which the bills are actually due.
+
 ### CAPEX vs OPEX
 
-**CAPEX** is capital expenditure (money spent up front on assets). **OPEX** is operating expenditure (money spent to keep running). Keep them separate before you build any unit-cost number.
+**Capital expenditure (CAPEX)** buys assets that serve the business over time. **Operating expenditure (OPEX)** pays for running the service. We also need to know which bills are fixed over the planning period.
 
 | Label | Plain meaning | Typical LAE examples |
 |-------|---------------|----------------------|
@@ -159,7 +161,7 @@ Also separate, inside OPEX:
 
 Glossary: [CAPEX / OPEX](glossary.qmd#business-and-economics).
 
-**Connecting idea.** The CAPEX / OPEX label answers an *accounting and cash-timing* question. The fixed / variable split answers a *classroom / operating* question: what still burns cash if the fleet sits on the ground? Weather and demand shocks make that split non-negotiable. Mixing the two axes (“CAPEX is fixed, OPEX is variable”) is a common error — major software platforms can be CAPEX, and energy is OPEX but largely variable.
+**A quiet day.** The operator pays salaried staff and buys energy. Both are operating expenses. If flights stop for a day, the salary bill may stay unchanged while the energy bill falls. One electricity bill might even contain a fixed standing charge and a charge per kWh.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w03-cost-axes" aria-labelledby="w03-cost-axes-title">
@@ -214,7 +216,7 @@ Glossary: [CAPEX / OPEX](glossary.qmd#business-and-economics).
 
 ### A simple daily economic-cost approximation
 
-In words: take net asset cost (purchase price minus expected residual), spread it over useful operating days, then add that day's operating spend.
+Buying an aircraft and running it today create different costs. Estimate how much of its value each operating day uses up. Add the cost of running the service that day.
 
 $$
 \text{Daily economic cost}
@@ -223,7 +225,7 @@ $$
 + \text{Daily OPEX}
 $$
 
-This spreads net asset cost across expected operating life and adds daily operating spend.
+This daily allocation lets you compare aircraft that have different prices and useful lives. The purchase is paid for according to the payment agreement. The allocation itself is not another cash bill.
 
 - Financing cost, maintenance cycles, downtime, and residual value may need separate treatment in a full model.
 - Treat the formula as an **economic-cost sketch**, not complete accounting depreciation or a full cash-flow statement.
@@ -239,7 +241,7 @@ This spreads net asset cost across expected operating life and adds daily operat
 | Total daily economic cost | HK$13,479 | HK$11,288 |
 | **Cost per mission** | $\approx$ **HK$270** | $\approx$ **HK$226** |
 
-**Takeaway:** higher investment raises unit cost, but utilization and operating cost remain equally important. Cutting missions from 50 to 25 would roughly double cost per mission even if investment stayed at Case B — the Week 2 density lesson in different clothes.
+**Change only the aircraft price.** Saving HK\$4m over 1,825 days and 50 missions per day saves about HK\$44 per mission. A 40% cut in the asset price cuts total cost per mission by only about 16%, because running costs have stayed the same.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w03-invest-unit-svg" aria-labelledby="w03-invest-unit-svg-title">
@@ -355,20 +357,20 @@ The tool chain maps stack → unit measures → breakeven. [**CASK**](glossary.q
 
 ### CASK (cost per available seat-kilometre)
 
-In words: take operating cost for the period and divide by the seat-kilometres of capacity you **offered** (seats × kilometres flown), whether sold or empty.
+A seat offered over one kilometre counts as one available seat-kilometre, whether sold or empty. Add that capacity over all flights during the same period as the costs. For identical aircraft the following shortcut works.
 
 $$
 CASK = \frac{\text{Operating cost for the period}}{\text{Available seats} \times \text{Kilometres flown}}
 $$
 
-- Available seat-kilometres measure **capacity offered**, whether seats are sold or not.
-- More productive use can spread some fixed operating costs over more seat-km.
-- A low CASK does **not** guarantee profit: the operator must still fill seats and earn enough revenue.
-- Turnaround, charging, maintenance, weather, route length, and capacity all affect the measure.
+- A four-seat aircraft on a 10 km flight offers 40 seat-km. A second passenger boards. Capacity is still 40 seat-km.
+- Ten such trips offer 400 seat-km. If operating cost is HK\$12,000, CASK is HK\$30 whether the aircraft is full or half empty, provided the cost stays unchanged.
+- For aircraft of different sizes, calculate each flight’s seats times its distance and sum the results before dividing.
+- Check whether charging, maintenance, weather and turnaround allow the proposed flight count.
 
 Glossary: [CASK / CPMK](glossary.qmd#business-and-economics).
 
-**Connecting idea.** CASK is a **cost-of-capacity** metric. It does not replace revenue per passenger, contribution margin, or cash flow. Airlines sometimes pair cost and yield ideas; in this course, keep the managerial order clear: (1) what does capacity cost, (2) what contribution does a sold seat or mission earn, (3) how many units cover fixed cost. Do not invent Hong Kong eVTOL CASK benchmarks from airline averages — the cost stack and mission profile differ.
+**What did those seats earn?** CASK tells us what the capacity costs to offer. To test whether it pays, we need to know how many seats sold and at what fares.
 
 ### Worked illustration (utilization and CASK)
 
@@ -418,7 +420,7 @@ Glossary: [CASK / CPMK](glossary.qmd#business-and-economics).
 </figure>
 ```
 
-Higher utilization lowers CASK in this simplified example; it still does not prove demand or profitability. If charging and pad turnaround cannot support 50 trips, the right-hand column is fiction — Week 2 capacity limits return here.
+At 50 flights the table assumes the full day still costs HK\$12,000. If a second shift adds HK\$3,000, CASK becomes HK\$15,000 divided by 2,000 seat-km, or HK\$7.50. There is still a saving against ten flights. The original HK\$6 estimate was too low for this shift pattern.
 
 ### Cost per mission-kilometre
 
@@ -430,7 +432,7 @@ $$
 \frac{\text{Operating cost for the period}}{\text{Total mission-kilometres}}
 $$
 
-- Longer missions create more mission-km mechanically — compare routes with attention to length, payload, quality, and complexity.
+- Flying farther can improve this ratio even when the same parcel takes longer to arrive. Compare similar payloads, journey lengths and service standards. Also check cost per successful delivery.
 
 **Assumptions (illustrative):** daily operating cost HK$12,000; average mission **8 km**.
 
@@ -440,11 +442,11 @@ $$
 | Cost per mission-km | HK$75 | HK$15 |
 | Allocated cost per mission | **HK$600** | **HK$120** |
 
-Volume can cut allocated unit cost; capacity, demand, turnaround, and service rules constrain how much volume you can actually run (Week 2 density logic returns here).
+For the 100-mission plan, identify the first resource that might run out. Extra staff or charging equipment would change the daily budget.
 
 ---
 
-Unit cost alone does not pay the bills. **Revenue models** decide who pays for readiness vs usage — and who bears empty-seat or grounded-day risk.
+Next ask what the buyer agreed to purchase. Is the operator paid for a completed trip or for keeping an aircraft available?
 
 ## 5. Revenue models: more than one transaction type
 
@@ -462,7 +464,7 @@ LAE businesses may combine several models:
 - Data does not monetise itself — it needs useful products, rights, demand, security, and privacy compliance.
 - Mixing models can diversify revenue but raises contractual and operational complexity. Week 6 returns to partnerships and payment designs.
 
-**Connecting idea.** Availability payments buy **readiness**, not necessarily high flight volume. That is attractive when public agencies value coverage on bad weather days — and expensive for the buyer if paid capacity sits idle. Pay-per-use looks “simple” until a multi-day storm zeros usage revenue while fixed OPEX continues (see [§8](#weather-downtime-and-risk-responses)). Choose the model for the **risk you can actually manage**, not for the label that sounds modern.
+**Try a month with no orders.** Under usage pricing the operator receives nothing but still owes the lease. A standby agreement may pay the operator for staffing and readiness even without a call. Check the conditions. A weather closure can prevent an operator from meeting the promised availability ([§8](#weather-downtime-and-risk-responses)).
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w03-revenue-models-svg" aria-labelledby="w03-revenue-models-svg-title">
@@ -515,15 +517,15 @@ A revenue model names the transaction. [**Revenue management**](glossary.qmd#rev
 
 ## 6. Revenue management (not “fill every seat”)
 
-**Revenue management** allocates limited capacity and adjusts prices or conditions to improve **total expected contribution** — not merely to eliminate empty seats.
+**Revenue management** asks which bookings to accept, at what prices and when. Compare the additional revenue and additional costs of each choice.
 
-- Selling too cheaply can fill capacity while destroying revenue.  
-- Holding capacity for later high-value demand can sometimes raise total contribution.  
-- Managers weigh price, booking time, segment, expected demand, cancellations, and capacity.
+- **Sell now.** One seat remains. Someone offers HK\$300 now. Assume that carrying one more passenger costs nothing extra.
+- **Wait.** There is a 50% chance of a HK\$500 sale and a 50% chance of an empty seat. The average is HK\$250. The certain HK\$300 is better by HK\$50 in expected contribution.
+- **Change the odds.** At 60% the two choices tie. Above 60%, waiting earns more on average under these assumptions. If each passenger costs money to serve, compare contributions on both sides.
 
-**Classroom objective:** sell the right capacity to the right customer at the right time and price.
+**Now change the question.** What if the discount applies to everybody, including the three customers willing to pay full fare?
 
-A simple passenger-revenue identity — in words, seats offered times the share occupied by paying passengers times the average fare they pay:
+Use the average fare after discounts and count the share of seats sold.
 
 $$
 \text{Revenue per flight}
@@ -531,9 +533,9 @@ $$
 \text{Seats} \times \text{Load factor} \times \text{Average fare}
 $$
 
-Load factor is the share of available seats occupied by **paying** passengers. Average fare should reflect discounts and mix. Maximising load factor alone is the wrong goal if fares collapse.
+Three seats at HK\$500 earn HK\$1,500. If all four sell for HK\$300 each, revenue falls to HK\$1,200. The full flight needs an average fare of HK\$375 to match the three sales.
 
-**Connecting idea.** Load factor links **CASK** (cost of seats offered) to **cash** (seats sold). High utilization that fills seats at wrecked fares can look good on a load-factor chart and still fail contribution. For cargo, replace “load factor × fare” with payload × price per kg or price per mission — same managerial idea, different unit.
+If the first three fares are protected and only the empty seat sells at HK\$300, revenue rises to HK\$1,800. This is why an offer restricted to the last seat can change the decision. For a cargo service, apply the same reasoning to the last unit of payload or an extra delivery.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w03-rm-svg" aria-labelledby="w03-rm-svg-title">
@@ -577,7 +579,7 @@ Pricing and mix improve contribution *given* volume. [**Breakeven**](glossary.qm
 
 ## 7. Breakeven volume
 
-For one consistent service unit (flight, passenger, delivery, or mission):
+Choose a unit first. If the target is flights, use revenue per flight and variable cost per flight. Both must cover the same activity. The formula below requires a positive amount left after variable costs.
 
 $$
 \text{Breakeven units}
@@ -585,8 +587,8 @@ $$
 \frac{\text{Fixed cost}}{\text{Revenue per unit} - \text{Variable cost per unit}}
 $$
 
-- The denominator is **contribution margin per unit**.
-- For passenger flights, revenue per flight depends on fare **and** paying passengers per flight.
+- The difference in the denominator is the **contribution margin per unit**. With zero contribution a positive fixed bill stays unpaid. A negative contribution makes each extra sale add to the loss.
+- For a passenger flight, multiply average fare by paying passengers per flight before subtracting flight cost. Round required flights **up**, after division.
 
 Equivalently, a daily activity target:
 
@@ -636,7 +638,7 @@ $$
 | HK$500 | HK$400 | $20{,}000/400 =$ **50** |
 | HK$200 | HK$100 | $20{,}000/100 =$ **200** |
 
-Discounting sharply raises required volume — test whether that volume fits capacity and demand.
+Lowering the price from HK\$500 to HK\$200 leaves only a quarter of the former contribution per mission. That is why the break-even target quadruples. At a limit of 100 missions a day, the operator would need HK\$300 per mission just to break even, assuming it could sell all 100.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w03-price-be-svg" aria-labelledby="w03-price-be-svg-title">
@@ -677,7 +679,7 @@ Discounting sharply raises required volume — test whether that volume fits cap
 | 40% | 1.6 | HK$800 | HK$700 | $\approx$ **29** |
 | 90% | 3.6 | HK$1,800 | HK$1,700 | $\approx$ **12** |
 
-Fractional passengers are averages across many flights. Higher load factor can cut required flights **if** fare and costs stay unchanged.
+Ten flights offer 40 seats. If 16 sell, the average is 1.6 passengers per flight. At that load each flight contributes HK\$700. Twenty-eight flights contribute HK\$19,600, short of the HK\$20,000 bill. The 29th takes the total to HK\$20,300.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w03-lf-be-svg" aria-labelledby="w03-lf-be-svg-title">
@@ -711,20 +713,32 @@ Fractional passengers are averages across many flights. Higher load factor can c
 
 ### Sensitivity habit (classroom method)
 
-Class exercises often shock one input at a time — for example higher site rent, or several grounded days — then ask how much price or utilization must rise to restore breakeven. That habit matters more than any single table:
+**Sensitivity analysis** asks how the answer changes when one assumption moves. To see the effect of a rent increase, keep the flight plan and fare fixed at first.
 
-1. Freeze a transparent base case (fixed, variable, price, capacity).  
-2. Shock **one** driver (rent, energy, downtime, fare).  
-3. Recompute contribution and required activity.  
-4. Ask whether the new target is physically and commercially feasible.
+1. Write down the starting fare, load, schedule and costs.
+2. Change one input, such as rent.
+3. Recalculate contribution, break-even volume and profit.
+4. Compare the new target with the departures the site can handle and the sales customers will make.
 
-Do not treat the in-class “airport shuttle” table as a real Hong Kong operator model; it is a teaching example for shocks.
+::: {.exercise-activity}
+**Try a 30-day month.** Use the 40% load case at HK\$500 per passenger, with 30 flights of 20 km each day. Of the daily HK\$20,000 fixed bill, HK\$5,000 is rent. Each flight still costs HK\$100 to run.
 
-**Slide exercise:** in groups, using the base-case table above, raise vertiport rent by **20%** and test **three typhoon downtime days**. Recalculate daily profit, breakeven flights, and CASK; ask what ticket price would restore viability.
+Raise rent by **20%**. Next keep that higher rent and lose **three flying days** to weather. Pay fixed bills every day. Work out monthly profit, required flights, CASK and the fare needed to avoid a loss.
+:::
+
+::: {.callout-note collapse="true" title="Check the rent and weather calculations"}
+**Baseline.** Each flight contributes HK\$700. The planned 900 flights cover HK\$600,000 in monthly fixed costs and earn HK\$30,000. Breaking even for the month requires 858 whole flights. CASK is HK\$9.58.
+
+**Higher rent.** The extra HK\$1,000 a day absorbs all HK\$30,000 of profit. Monthly fixed cost is HK\$630,000. The plan now needs all 900 flights. Cost is HK\$720,000 for 72,000 seat-km, so CASK is HK\$10.
+
+**Three days lost.** There are 810 flights, 64,800 seat-km and 1,296 paying passengers. Total cost falls to HK\$711,000. Sales fall to HK\$648,000, leaving a HK\$63,000 loss. CASK rises to HK\$10.97. Break-even still needs 900 flights at the original fare.
+
+**Decision.** Divide HK\$711,000 by 1,296. The fare must be at least HK\$549 if charging whole dollars. Would 1,296 passengers still buy at that price?
+:::
 
 ---
 
-Breakeven on a clear-weather day is incomplete. **Weather downtime** hits revenue, fixed OPEX, and sometimes contracts at once — so risk responses belong in the same model as CASK.
+A higher fare is one response. A different agreement with the buyer can also change who pays during a closure.
 
 ## 8. Weather downtime and risk responses
 
@@ -799,7 +813,7 @@ Combine operational, contractual, and financial tools:
 
 ### Profit under a mixed-revenue sketch
 
-In words: add committed, usage, and any insurance cash; subtract fixed and variable operating cost plus premiums and service credits.
+For the same period, add the cash the operator is owed under each agreement. Subtract operating costs and any payments the operator must make for insurance or poor service.
 
 $$
 \begin{aligned}
@@ -823,7 +837,7 @@ $$
 | Fixed cost | HK$600,000 | HK$600,000 |
 | **Result (before credits/premiums)** | **Loss HK$100,000** | **Profit HK$25,000** |
 
-Committed revenue may stabilise cash flow; the contract must still specify availability, refunds, credits, and weather obligations. Illustration excludes taxes, financing, premiums, recovery costs, and possible service credits.
+**Why do the signs differ?** Each open day earns HK\$25,000 on usage fees and costs HK\$5,000 in variable costs. Losing five such days removes HK\$100,000 of contribution. Under a fixed monthly payment, revenue stays the same in this example while the five lost days save HK\$25,000 of running costs. A service credit of HK\$25,000 would wipe out that surplus. Check the contract before relying on it. The comparison excludes tax, financing, insurance premiums and recovery spending.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w03-grounded-days-svg" aria-labelledby="w03-grounded-days-svg-title">
@@ -911,7 +925,7 @@ These are **strategic hypotheses**, not universal facts. Compare specific sites,
 
 ---
 
-Hypotheses need a sequence. The **one-page tool map** walks investment → unit cost → revenue → breakeven → capacity consistency so the model cannot silently contradict itself.
+Follow one operation from purchase to cash receipts. Check that the same flight schedule appears in the cost and revenue calculations.
 
 ## 10. One-page tool map (from investment to cash)
 
@@ -921,12 +935,12 @@ Hypotheses need a sequence. The **one-page tool map** walks investment → unit 
 | 2 | What fixed vs variable OPEX? | Cost stack |
 | 3 | What unit matches the product? | Seat-km or mission-km / mission |
 | 4 | What is unit cost at realistic utilization? | CASK or cost per mission |
-| 5 | What is revenue and contribution per unit? | Fare × load (or mission price − variable) |
+| 5 | How much does one flight contribute? | Seats × load × average fare, less variable cost per flight |
 | 6 | How many units cover fixed cost? | Breakeven / required daily activity |
 | 7 | Who bears volume risk? | Pay-per-use vs subscription vs availability |
 | 8 | What if weather cuts open days? | Mixed-revenue profit + hedge costs |
 
-If step 6’s required activity exceeds step 4’s physical capacity, the model is inconsistent — fix price, cost, capacity, or the product before defending the case.
+If the plan needs 33 flights on a day with only 30 available, which could change first, the number of customers per flight, the price, the cost or the timetable?
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w03-toolmap-svg" aria-labelledby="w03-toolmap-svg-title">
@@ -979,13 +993,13 @@ If step 6’s required activity exceeds step 4’s physical capacity, the model 
 
 ---
 
-Pull the thread. Build the cost stack. Choose unit metrics. Design revenue. Apply revenue management. Check breakeven under downtime. State place-specific hypotheses. Then refuse sandbox participation as proof of unit economics.
+Try reversing the calculation. Start with the number of flights that can reliably leave the site and find the minimum fare the operation needs.
 
 ## 11. Putting Week 3 together
 
-- Separate **CAPEX**, recurring **fixed OPEX**, and **variable** cost before any unit metric. Use **CASK** for passenger capacity offered and **mission-based** measures for cargo / public service.
-- Breakeven needs a **consistent unit**, contribution margin, and a check against capacity and demand. Revenue management maximises **contribution**, not empty-seat guilt.
-- Subscriptions, availability contracts, insurance, and liquidity **reshape** risk — none is a free guarantee. Sandbox learning and compliance lines are real in cash, not substitutes for unit economics.
+- Choose a measure that fits the job. Use **CASK** for passenger capacity offered and a mission measure for delivery or inspection. Keep the date and period consistent.
+- Compare the number of paid trips needed to cover costs with demand and reliable capacity. A full aircraft can still lose money if fares fall too far.
+- Test a day with no flights. Identify the costs still due, the cash still owed by customers, the timing of any insurance payment and the money needed to stay open.
 
 ---
 
@@ -1015,9 +1029,9 @@ The schedule supplies 30 × 4 × 20 = **2,400 available seat-km**. Cost is HK\$2
 | 90% | HK\$500 | HK\$1,800 | HK\$1,700 | 12 | HK\$31,000 |
 | 90% | HK\$450 | HK\$1,620 | HK\$1,520 | 14 | HK\$25,600 |
 
-Divide HK\$20,000 by contribution per flight and round up. At the lower fare, 33 flights exceed the 30-flight limit. With 48 passengers the minimum fare is HK\$23,000 ÷ 48, about **HK\$479.17**.
+Divide HK\$20,000 by contribution per flight and round up. **At 40% load and HK\$450**, 33 flights exceed the daily limit of 30. With 48 passengers the minimum fare is HK\$23,000 divided by 48, about **HK\$479.17**.
 
-**Discuss.** Why might occupancy change when the fare falls? If weather cancels flights, which costs remain and who would bear them under an availability contract?
+**Could extra sales close the gap instead?** At HK\$450 the first three additional passengers bring in HK\$1,350, leaving HK\$50 to cover. A fourth makes the day profitable by HK\$400 if the schedule and cost stay the same. Week 4 asks what demand would support those sales.
 
 </details>
 

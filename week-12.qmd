@@ -16,44 +16,44 @@ format:
 ```{=html}
 <script type="application/json" class="lae-projection">
 {
-  "title": {"title":"Networks and final review","sub":"Which routes can become a reliable service?"},
-  "learning-objectives": {"title":"What can scale beyond a pilot?","rows":[["Network","How many links could we serve?"],["Coordination","Would digital systems reduce total costs?"],["Service roles","Who can insure or finance the assets?"],["Exam","Can you defend a decision when capacity or cost changes?"]]},
-  "the-next-horizon": {"title":"When is a trial repeatable?","lead":"Start with one completed mission. See [1].","rows":[["Delivery","Can operations repeat it under normal conditions?"],["Commercial case","Would enough customers pay the required fare?"],["Approval","What permissions and oversight does repeated service need?"]]},
-  "from-corridors-to-networks": {"title":"What changes when a site joins?","rows":[["Corridor","One link connects two sites."],["Network","A new site could connect with every existing site."]],"close":"How many possible links appear when a sixth site joins five?","check":[["New links","The sixth site has *five* possible connections."],["Total","Ten existing pairs plus five new ones gives *15*."]]},
-  "from-corridors-to-networks-visual-1": {"title":"Screen one possible route","path":[["Demand","Who would choose this journey, and at what price?"],["Capacity","Can both sites and the corridor handle it reliably?"],["Access","Does permission cover this route and time?"],["Value","Would the receipts cover costs and justify the local impacts?"]]},
-  "counting-possible-connections": {"title":"Count each pair once","lead":"With N sites, each can reach N − 1 others. Counting from both ends includes each pair twice.","equation":"L=\\frac{N(N-1)}{2}","close":"Count only distinct sites. See [1]."},
-  "counting-possible-connections-visual-1": {"title":"How fast do possible connections grow?","lab":"connections","ask":"How many pairs can you form without counting either direction twice?"},
-  "possibilities-not-routes": {"title":"When does direction matter?","lead":"An outbound trip and a return may face different demand or constraints.","close":"Check [1] and evaluate [2] before investing.","scene":"pairs","path":[["Undirected","Five sites give 10 distinct pairs."],["Directed","Five origins × four destinations give 20 possible one-way links."]]},
-  "digital-coordination-and-governance": {"title":"Who acts on shared information?","path":[["Plan","Publish the proposed route and time."],["Coordinate","Check conflicts and who can authorise a change."],["Monitor","Detect deviations and assign responsibility for responding."],["Recover","What happens if the data feed or a provider fails?"]]},
-  "digital-coordination-business-case": {"title":"What does switching systems save?","lead":"Compare equivalent services over the same year.","equation":true,"close":"Subtract digital running and transition costs. Include oversight, security and fallback arrangements."},
-  "value-of-better-risk-evidence-illustrative-visual-1": {"title":"Does better evidence reduce insurance costs?","lead":"Example with annual premiums and evidence costs.","table":[["","Before","After"],["Premium","HK$12.5m","HK$9m"],["New controls and data","HK$0","HK$3m"],["Total","HK$12.5m","HK$12m"]],"close":"The net saving is HK$0.5m. What evidence would an insurer accept?"},
-  "possible-hong-kong-service-roles": {"title":"Which services could Hong Kong supply?","rows":[["Finance","Lease aircraft and assess borrowers."],["Insurance","Assess risk using credible operating records."],["Professional services","Advise on contracts, evidence and cross-boundary responsibilities."]],"close":"Revisit the projection in [1] and the [2]. Who pays for these services?"},
-  "leasing-appraisal-risk-does-not-disappear": {"title":"What does the aircraft owner keep?","lead":"Start with lease receipts R each period.","equation":"\\mathrm{CF}_{L,t}=R_t-F_t-M_t-I_t-L_t","close":"Deduct financing, maintenance, insurance and expected credit losses. Which cost rises if the operator struggles?"},
-  "leasing-appraisal-risk-does-not-disappear-points-6": {"title":"Does the lease justify the purchase?","lead":"Subtract today’s purchase price and discount future net cash flows plus resale value.","equation":"\\mathrm{NPV}=-P_0+\\sum_{t=1}^{T}\\frac{\\mathrm{CF}_{L,t}}{(1+r)^t}+\\frac{V_T}{(1+r)^T}","close":"Match the rate to the cash flows. Account for financing consistently."},
-  "monthly-lease-scenario-visual-1": {"title":"Who loses when demand falls?","lead":"One month after disruption. Assume payment in full.","table":[["","Operator","Aircraft owner"],["Receipts","HK$250,000","HK$300,000"],["Payment or costs","HK$300,000","HK$150,000"],["Balance","*−HK$50,000*","*HK$150,000*"]],"close":"The owner’s balance is before credit losses. Can the operator keep paying?"},
-  "monthly-lease-scenario-visual-2": {"title":"What if the operator pays only part?","lab":"lease","ask":"What does each side have left this month? How much rent is still owed?"},
-  "from-local-evidence-to-transferable-capability": {"title":"What evidence can travel to another city?","path":[["Test","Document aircraft performance, weather, communications and incidents."],["Compare","Which local conditions differ at the next site?"],["Adapt","Revise procedures and test any new hazards."],["Verify","What evidence or permission must the new authority review?"]]},
-  "rules-and-comparators": {"title":"Would the same approval carry over?","rows":[["Methods","A tested process can inform the next trial."],["Rules","Check local duties, scope and authority for each operation."],["Evidence","Show which results still apply and where new tests are needed."]],"close":"Find the relevant comparison in [1]."},
-  "final-review-five-step-exam-method": {"title":"Five steps for an exam case","rows":[["Decision","Who chooses what, against which alternative?"],["Activity","Take the lower of demand and reliable capacity."],["Viability","Calculate contribution and profit."],["Constraints","Apply each shock once, where it belongs."],["Judgment","Recommend an action and a condition for changing it."]]},
-  "the-viability-test-reapplied": {"title":"Can the service earn an operating profit?","lead":"Use the same unit for demand D and reliable capacity K.","equation":true,"close":"Multiply served activity by price less variable cost, then deduct fixed costs."},
-  "adding-charges-and-shocks": {"title":"Where does each change belong?","rows":[["Capacity loss","Reduce flights available before counting sales."],["Per-flight fee","Subtract it from contribution on every served flight."],["Fixed payment","Add the amount once per relevant period."]],"close":"What would go wrong if we charged for all requested flights?"},
-  "quantitative-toolkit-recap-visual-1": {"title":"Which tool answers the question?","table":[["Question","Useful test"],["Who will pay?","Generalized cost and demand"],["Can we deliver?","Reliable capacity and site access"],["Can we cover costs?","Contribution and breakeven"],["Should we invest?","NPV and downside cases"],["Who else is affected?","External costs and distribution"]]},
-  "worked-illustration-capacity-and-cost-shock-visual-1": {"title":"Can the route absorb a noise charge?","lab":"exam","ask":"After the charge, how much does each flight contribute? Is the route profitable?"},
-  "reading-the-exam-shock": {"title":"How much room for another shock?","lead":"At HK$50 per flight for noise, each flight contributes HK$350.","numbers":[["160","Flights served daily"],["HK$40,000","Daily fixed cost"]],"close":"How many whole flights are needed to break even?","check":[["Profit","160 × HK$350 − HK$40,000 = *HK$16,000/day*."],["Breakeven","HK$40,000 ÷ HK$350 = 114.29. Round up to *115 flights*."],["Buffer","Capacity can fall by another 45 flights before the next cut makes a loss."]]},
-  "consistent-judgment": {"title":"How would you qualify the answer?","rows":[["Check","Keep units and time periods consistent."],["Challenge","Test a weaker case and explain whose costs change."],["Decide","Choose an action and state the evidence that would reverse it."]],"close":"Would a profitable day justify buying the aircraft?"},
-  "week-12-closing-exercise": {"title":"Four decisions for the final review","rows":[["Network","Count pairs among [1]. Which routes deserve investment?"],["Systems","Against HK$900k, test a [2] at HK$450k plus HK$120k to switch. Check the [3] separately."],["Leasing","Compare both sides of the [4]. What is missing for NPV?"],["Operations","Evaluate the [5]."]],"close":"Defend each decision and name one fact that could change it.","check":[["Network","Five sites give *10 pairs*. Check feasible demand, permission and impact."],["Systems","First-year saving *HK$330,000*. Insurance separately saves *HK$0.5m*."],["Lease","Operator *−HK$50k*, owner *+HK$150k* before credit losses. Check term, default risk and resale value."],["Operations","*HK$16,000* daily profit. At least 115 flights must operate."]]},
-  "summary": {"title":"Can this service last?","rows":[["Deliver","Count feasible journeys and explain the limiting resource."],["Earn","Check prices, costs, cash flows and who carries risk."],["Justify","Identify public benefits, local burdens and evidence for expansion."]],"close":"Verify local figures in [1] and responsibilities in [2]."},
-  "possibilities-not-routes-visual-1": {"title":"How many pairs survive screening?","lead":"Illustrative screening rates. Count unordered pairs only once.","table":[["Sites","Possible pairs","Pass rate","Candidates"],["5","10","60%","6"],["20","190","15%","About 29"]],"close":"What evidence would turn a candidate into a scheduled service?"},
-  "digital-coordination-business-case-visual-1": {"title":"Price the whole digital transition","rows":[["Current process","Count the staff, delays and systems that would actually disappear."],["New process","Include monitoring, cybersecurity and exception handling."],["Transition","Allow for migration, training and parallel operation."]],"close":"When do recurring savings recover the upfront spending?"},
-  "value-of-better-risk-evidence-illustrative-visual-2": {"title":"Does better evidence pay for itself?","lead":"The annual premium was HK$12.5m. Controls and evidence cost HK$3m in year one.","bars":[["Before","12.5","HK$12.5m"],["After, including controls","12","HK$12m"]],"close":"The saving assumes the new premium falls to HK$9m. How far must it fall to break even?","check":[["Required cut","At least *HK$3m* in year one."],["Highest premium","HK$12.5m − HK$3m = *HK$9.5m*."]]},
-  "possible-hong-kong-service-roles-visual-1": {"title":"Can Hong Kong earn revenue from services?","path":[["Offer","Choose one service such as leasing, insurance or data assurance."],["Buyer","Name the customer and why they would pay."],["Edge","Test local capability, cost and competing providers."],["Access","Verify regulation and access to the target market."]]},
-  "final-review-five-step-exam-method-visual-1": {"title":"Five moves in an exam answer","path":[["Define","State the decision, time horizon and alternative."],["Choose","Select the tool and explain the assumptions."],["Calculate","Keep the units and show intermediate results."],["Stress","Change one assumption and trace the effect."],["Decide","Recommend an action and explain when to reconsider."]]},
-  "reading-the-exam-shock-visual-1": {"title":"Check the noise charge calculation","lead":"Demand 200 flights, capacity 160. Fixed cost HK$40,000 daily.","rows":[["Per flight","HK$500 − HK$100 − HK$50 = HK$350."],["Contribution","160 × HK$350 = HK$56,000."],["Profit","HK$56,000 − HK$40,000 = *HK$16,000 a day*."]],"close":"Why would raising demand alone leave profit unchanged?"},
-  "conclusion-from-analysis-to-decision": {"title":"What would change your mind?","lead":"A positive expected return still leaves three questions.","rows":[["Delivery","Can the operator deliver reliably and lawfully?"],["Distribution","Who gains, who pays and who bears the risks?"],["Decision","What would justify expansion, delay or rejection?"]]},
-  "one-page-tool-map-from-network-option-to-exam-recommendation-visual-1": {"title":"Match each decision to a tool","table":[["Question","Tool"],["What could connect?","Pair count and route screen"],["Which option saves money?","Incremental cash flow and NPV"],["Who pays?","Contract and risk allocation"],["What if capacity falls?","Served volume and contribution"]]},
-  "putting-week-12-together": {"title":"Turn a possibility into a decision","path":[["Option","Choose a route or service and its best alternative."],["Case","Estimate viable demand, cost and investment over time."],["Shock","Reduce capacity or raise a unit cost and recalculate."],["Decision","Recommend proceeding, waiting, redesigning or stopping."]]},
-  "study-checklist": {"title":"Review the commercial case","rows":[["Network","Calculate possible pairs and screen a feasible subset."],["Digital service","Test recurring savings against switching costs."],["Hong Kong role","Name the customer, local advantage, price and risk owner."]]},
-  "study-checklist-points-7": {"title":"Review the final answer","rows":[["Evidence","Check programme names and the status of draft rules."],["Arithmetic","Recompute volume and profit after a capacity or cost change."],["Judgement","Name the assumption that could reverse the decision."]],"close":"Can the reader follow the calculation from one stated unit to one decision?"}
+  "title": {"title":"Networks and final review","sub":"Five sites offer ten possible links. Which one would you fund?"},
+  "learning-objectives": {"title":"What would a sixth site add?","rows":[["Network","Which new journeys could people actually make?"],["Coordination","Would sharing information save enough to pay for a new system?"],["Services","Who owns the aircraft and who bears a missed payment?"],["Final case","Would the service survive a loss of capacity and a higher cost per flight?"]]},
+  "the-next-horizon": {"title":"One mission succeeded. What can we repeat?","lead":"Remember the completed mission in Week 1. See [1].","rows":[["Delivery","Can we do it at the time customers need, day after day?"],["Sales","At the fare that covers costs, who will buy?"],["Scope","Does the evidence cover this operation at the proposed scale?"]],"close":"Which of those questions can a single success answer?"},
+  "from-corridors-to-networks": {"title":"Five sites become six","rows":[["Existing links","Each pair of sites can connect once, counting both directions together."],["Expansion","The sixth site could connect to any of the first five."]],"close":"Which links already existed? How many would the new site add?","check":[["Existing","Five sites have ten distinct pairs."],["Additional","Only the five pairs touching the new site are new."],["Total","`10 + 5 = 15` possible connections. Nothing in the count tells us whether anyone will travel."]]},
+  "from-corridors-to-networks-visual-1": {"title":"Which new connection deserves a flight?","path":[["Demand","People want to reach the airport in the morning. Would they pay the proposed fare?"],["Capacity","Do the departure pad and the airport both have room at that hour?"],["Access","What evidence confirms that this aircraft may use that route at that time?"],["Value","If the return flies empty, do the outward fares still cover both legs?"]]},
+  "counting-possible-connections": {"title":"Why divide the pair count by two?","lead":"Each of *N* sites has `N − 1` possible destinations. Counting from every site includes A to B and B to A.","equation":"L=\\frac{N(N-1)}{2}","close":"For an undirected pair, both entries describe the same link. See [1]. What does that give for 20 sites?","work":["Count 19 destinations from each of 20 origins, then remove the duplicates.","20\\times19/2=190","There are 190 possible pairs. A 15% screening rate gives about 29 candidates. None has a schedule yet."]},
+  "counting-possible-connections-visual-1": {"title":"Which links did the new site add?","lab":"connections","ask":"Compare five sites with six. Before you count all the lines, predict how many will touch the new site."},
+  "possibilities-not-routes": {"title":"When should we count each direction?","lead":"The morning flight to the airport is full. The return is empty.","close":"Check [1] and evaluate [2] before investing.","scene":"pairs","path":[["One pair","Five sites form ten distinct pairs. Travelling back uses the same pair."],["Two directions","Five origins with four destinations each give 20 one-way options. Forecast buyers separately for the return."]]},
+  "digital-coordination-and-governance": {"title":"Two operators request the same slot","path":[["Plan","Both request an 8 am departure. Which information needs to be shared?"],["Coordinate","The system flags a conflict. Who can assign the slot or change a request?"],["Monitor","One departure slips. Who tells the next operator, and who acts?"],["Recover","If the data feed fails, which arrangement maintains oversight? What does it cost?"]]},
+  "digital-coordination-business-case": {"title":"Will a digital system save money in year one?","lead":"Compare the same service for one year. Include staff who still handle exceptions.","equation":"S_{\\text{net}}=C_{\\text{old}}-C_{\\text{digital}}-C_{\\text{switch}}","close":"The old process costs HK$900k. The new one costs HK$450k plus HK$120k to switch. What changes in year two?","work":["Costs in HK$ thousands. Pay the switch cost once.","900-450-120=330","Year one saves HK$330,000. At unchanged volume and cost, year two saves HK$450,000."],"account":[["HK$k","Service","Switch","Total"],["Old",900,0],["Year 1",450,120],["Year 2",450,0]]},
+  "value-of-better-risk-evidence-illustrative-visual-1": {"title":"Is a lower premium enough?","lead":"Annual comparison for the same cover. Assume the insurer offers HK$9m if the operator introduces new controls and shares data.","close":"How far must the premium fall to pay for the extra controls?","work":["The premium falls by HK$3.5m. Deduct the cost of the evidence and controls. Amounts in HK$ millions.","12.5-9-3=0.5","The saving is HK$0.5m. At a new premium of HK$9.5m the two options tie. Ask what the insurer would offer."],"breakdown":[["HK$m","Premium","Controls","Total"],["Before",12.5,0],["After",9,3]]},
+  "possible-hong-kong-service-roles": {"title":"Who would buy a service from Hong Kong?","rows":[["Finance","An operator needs an aircraft without paying the purchase price up front."],["Insurance","An insurer wants evidence about losses on comparable operations."],["Advisory work","Partners need to know who pays after a cancellation or missed handover."]],"close":"Revisit [1] and the [2]. What would make a buyer choose a local provider?"},
+  "leasing-appraisal-risk-does-not-disappear": {"title":"How much rent can the owner count on?","lead":"Start with rent due *R*. Deduct financing costs *F*, maintenance *M*, insurance *I* and the expected shortfall *L*.","equation":"\\mathrm{CF}_{L,t}=R_t-F_t-M_t-I_t-L_t","close":"Rent is HK$300k. Other bills total HK$150k. With an expected HK$20k shortfall, what cash remains?","work":["Use HK$ thousands for one month. Deduct the expected shortfall once.","300-150-20=130","Expected cash is HK$130,000. Starting with HK$280,000 expected collections and deducting the HK$20,000 again would count the loss twice."]},
+  "leasing-appraisal-risk-does-not-disappear-points-6": {"title":"Does the lease justify buying the aircraft?","lead":"Pay HK$10m today. Collect HK$2m net rent and sell for HK$9m in a year. The required return is 10%.","equation":"\\mathrm{NPV}=-P_0+\\sum_{t=1}^{T}\\frac{\\mathrm{CF}_{L,t}}{(1+r)^t}+\\frac{V_T}{(1+r)^T}","close":"Discount the rent and resale value together. Would you buy if you could sell for only HK$8m?","work":["Year one brings HK$2m in net cash flow and HK$9m at resale. Use HK$ millions.","-10+\\frac{2+9}{1.10}=0","HK$9m at resale just earns the required return. At HK$8m, NPV falls to about −HK$0.91m."]},
+  "monthly-lease-scenario-visual-1": {"title":"Can the operator pay the full rent?","lead":"Monthly example. The operator pays in full using a cash reserve. The owner receives the same HK$300,000.","table":[["Cash this month","Operator","Owner"],["Receipts","HK$250,000","HK$300,000"],["Rent or other bills","HK$300,000","HK$150,000"],["Balance","*−HK$50,000*","*HK$150,000*"]],"close":"How much cash remains across the two parties together?","check":[["Combined","`−50,000 + 150,000 = HK$100,000`."],["Why","The rent leaves the operator and reaches the owner. It cancels when we combine the two cash accounts."],["Risk","The operator may run out of reserves before the next payment is due."]]},
+  "monthly-lease-scenario-visual-2": {"title":"What moves when rent goes unpaid?","lab":"lease","ask":"Compare HK$300k with HK$250k paid. Where does the HK$50k go? Does the combined balance change?"},
+  "from-local-evidence-to-transferable-capability": {"title":"Would the evidence travel to another city?","path":[["Test","A team completes an inspection route. Record the aircraft, conditions, interruptions and outcomes."],["Compare","The new route has taller buildings and different communications coverage. Which results still apply?"],["Adapt","Identify what the previous test missed. What must be checked again?"],["Verify","Which authority will review the evidence for the new operation?"]]},
+  "rules-and-comparators": {"title":"What kind of evidence do we have?","rows":[["Trial","A result under specified conditions. Check the scope before repeating it."],["Consultation","A proposed rule invites comment. Check separately what was adopted."],["Certification","Aircraft design evidence leaves the permission for a particular service to be checked."]],"close":"Identify one of these distinctions in [1]."},
+  "final-review-five-step-exam-method": {"title":"Build an exam answer in five steps","rows":[["Decision","Who must choose, over what period and against which alternative?"],["Activity","How many requests can the operation fulfil?"],["Viability","What is left per sale and after the fixed bill?"],["Shock","Which assumption changes? Recalculate it once."],["Judgement","What should happen next? What could reverse that choice?"]]},
+  "the-viability-test-reapplied": {"title":"Start with the flights we can sell","lead":"Use flights per day. Demand *D* is 200 and capacity *K* is 160. Each sale earns *p* and costs *v* to deliver.","equation":"\\Pi=(p-v)\\min(D,K)-F","close":"Fare HK$500. Variable cost HK$100. Fixed bill *F* HK$40,000 per day. How much is left before a noise charge?","work":["Choose the smaller of requests and slots. All 160 slots sell. Deduct the full fixed bill for the day.","(500-100)\\times160-40{,}000=24{,}000","Daily operating profit is HK$24,000 before a noise charge. More requests cannot raise sales at this capacity."]},
+  "adding-charges-and-shocks": {"title":"Which flights should bear the charge?","rows":[["Lost capacity","Limit sales before calculating receipts."],["Variable expense","Charge only for completed flights."],["Fixed expense","Keep the daily bill even when flights are lost."]],"close":"How much would charging all 200 requests overstate the bill?","lead":"There are 200 requests and 160 slots. Each completed flight carries a HK$50 charge.","work":["The 40 unserved requests incur no per-flight charge.","(200-160)\\times50=2{,}000","Charging for requests would understate daily profit by HK$2,000. Use HK$8,000 for 160 flights."]},
+  "quantitative-toolkit-recap-visual-1": {"title":"Which tool fits the decision?","table":[["Question","What to compare"],["Will people buy?","Fare, time and the next best journey"],["Can we deliver?","Bookings and usable slots"],["Can we cover costs?","Contribution and the fixed bill"],["Should we invest?","NPV and the downside cash need"],["Who else is affected?","Gains and costs by group"]]},
+  "worked-illustration-capacity-and-cost-shock-visual-1": {"title":"How much noise charge can the route absorb?","lab":"exam","ask":"With 160 slots, find the charge that wipes out profit. Return to HK$50 and test 115 flights, then 114."},
+  "reading-the-exam-shock": {"title":"Which lost flight turns profit into loss?","lead":"The HK$50 charge leaves HK$350 per flight after variable costs. All available slots sell.","numbers":[["160","Flights per day"],["HK$40,000","Daily fixed cost"]],"close":"What is the smallest whole number of flights that covers the bill?","check":[["Breakeven","`40,000 ÷ 350 ≈ 114.29`. Round up to *115*."],["115 flights","`115 × 350 − 40,000 = HK$250` of profit."],["114 flights","`114 × 350 − 40,000 = −HK$100`. The 46th lost flight turns profit into loss."]]},
+  "consistent-judgment": {"title":"Does a profitable day justify buying the aircraft?","rows":[["Check","How often can we deliver at least 115 flights?"],["Challenge","How large is the cash shortfall before sales recover?"],["Decide","Which funding, permission and local impact tests remain?"]],"close":"Give the panel one condition that would change your answer.","lead":"The service earns HK$16,000 on a 160-flight day under the classroom assumptions."},
+  "week-12-closing-exercise": {"title":"Four separate cases to defend","rows":[["Network","Count pairs among five sites. Which route would you test?"],["Systems","Compare HK$900k with HK$450k plus HK$120k to switch. Check insurance separately."],["Lease","Reconcile both balances. What is missing for NPV?"],["Operations","After the noise charge, how many more flights could we lose?"]],"close":"Name one fact that could change each decision.","check":[["Network","Five sites make *10 pairs*. Test one for demand, feasibility, permission and impact."],["Systems","Save *HK$330k* in year one. The separate insurance case saves *HK$0.5m*."],["Lease","Operator *−HK$50k*, owner *+HK$150k*. Check the term, collection risk, costs and resale."],["Operations","*HK$16,000* daily profit. The route can lose 45 of its 160 flights and still cover costs."]],"refs":[[1,"Sites"],[2,"Switch"],[3,"Insurance"],[4,"Lease"],[5,"Shock"]]},
+  "summary": {"title":"Which mission deserves to be repeated?","rows":[["Deliver","Name a customer, a journey and the resource that limits it."],["Earn","Show which sales cover the cost and who pays if demand falls."],["Justify","Identify one person helped and another who may bear a cost."]],"close":"What evidence would change your recommendation?","refs":[[1,"Key numbers"],[2,"Regulator roles"]]},
+  "possibilities-not-routes-visual-1": {"title":"How many pairs survive screening?","lead":"Illustrative screening rates. Count unordered pairs only once.","table":[["Sites","Possible pairs","Pass rate","Candidates"],["5","10","60%","6"],["20","190","15%","About 29"]],"close":"Why is the second answer approximate? Could the operator actually run half a route?","work":["Apply the assumed 15% rate to 190 possible pairs.","190\\times0.15=28.5","About 29 candidates is an estimate. Count the actual qualifying pairs before planning service."]},
+  "digital-coordination-business-case-visual-1": {"title":"When do the switching costs come back?","rows":[["Coverage","Does the new budget include people, monitoring, security and recovery?"],["Timing","Suppose the old costs stop at once and savings accrue evenly."]],"close":"How long before the savings pay for the switch?","lead":"The current system costs HK$900k a year. The new one costs HK$450k plus HK$120k to switch.","work":["The running cost falls by HK$450k per year. Spend HK$120k up front.","12\\times120/450=3.2","About 3.2 months. Running both systems together would delay that point."]},
+  "value-of-better-risk-evidence-illustrative-visual-2": {"title":"Does better evidence pay for itself?","lead":"The annual premium was HK$12.5m. Controls and evidence cost HK$3m in year one.","bars":[["Before","12.5","HK$12.5m"],["After, including controls","12","HK$12m"]],"close":"The saving assumes the new premium falls to HK$9m. How far must it fall to break even?","check":[["Required cut","At least *HK$3m* in year one."],["Highest premium","`12.5m − 3m = HK$9.5m`"]]},
+  "possible-hong-kong-service-roles-visual-1": {"title":"Would someone pay for an inspection record?","path":[["Offer","A service checks inspection records from operators using leased aircraft."],["Buyer","Would a lessor pay to understand the condition of a returned aircraft?"],["Evidence","Which repeated checks could show that the reports are reliable?"],["Access","Would the next market accept the method? Check local rules and competing suppliers."]]},
+  "final-review-five-step-exam-method-visual-1": {"title":"Five moves in an exam answer","path":[["Define","Decide whether to expand the route after a reduction in slots."],["Activity","200 buyers request flights. There are only 160 slots."],["Calculate","Each flight leaves HK$350 after the charge. Together they cover the HK$40,000 bill."],["Stress","115 flights still produce HK$250. At 114, the operator loses HK$100."],["Decide","Test how often the timetable falls below 115 and whether the investment remains worthwhile."]]},
+  "reading-the-exam-shock-visual-1": {"title":"Check the noise charge calculation","lead":"Demand 200 flights, capacity 160. Fixed cost HK$40,000 daily.","rows":[["Per flight","`500 − 100 − 50 = HK$350`"],["Contribution","`160 × 350 = HK$56,000`"],["Profit","`56,000 − 40,000 = HK$16,000` a day."]],"close":"The 160 available slots already sell. What would have to change for higher demand to raise profit?"},
+  "conclusion-from-analysis-to-decision": {"title":"What could overturn a positive NPV?","lead":"A positive expected return still leaves three questions.","rows":[["Delivery","Can the service meet the timetable within the permitted scope?"],["Distribution","Whose time does it save? Whose sleep does it disturb?"],["Decision","Which result would justify a trial instead of expansion?"]]},
+  "one-page-tool-map-from-network-option-to-exam-recommendation-visual-1": {"title":"Match each decision to a tool","table":[["Question","Tool"],["What could connect?","Pair count and route screen"],["Which option saves money?","Incremental cash flow and NPV"],["Who pays?","Contract and risk allocation"],["What if capacity falls?","Served volume and contribution"]],"lead":"A new link looks attractive. The lessor wants a guarantee and the busiest site may close two hours earlier.","close":"Which question would you settle before signing the lease?"},
+  "putting-week-12-together": {"title":"Choose the next link","path":[["Option","Choose one airport connection and name its best surface alternative."],["Case","Count buyers at the required fare. Check the outward and return journeys separately."],["Shock","Remove the last two operating hours. Which bookings and payments change?"],["Decision","Would you fund the link, change the timetable or wait? Name the missing evidence."]]},
+  "study-checklist": {"title":"Three claims worth challenging","rows":[["Network","“Twenty sites give us 190 routes.” How many actually pass the tests?"],["Digital service","“We will halve running costs.” Which costs continue during the change?"],["Lease","“The rent is fixed.” Who pays if the operator runs short of cash?"]]},
+  "study-checklist-points-7": {"title":"Read your conclusion once more","rows":[["Evidence","Did you distinguish a trial or draft from a permission?"],["Calculation","Can another reader reproduce the result with the same units?"],["Decision","What is the smallest change that would reverse your advice?"]],"close":"Name who should do what next and why."}
 }
 </script>
 ```
@@ -65,7 +65,7 @@ format:
 [Self-check](#self-check)
 :::
 
-**This week:** screen which network links could become viable services, assess digital coordination and Hong Kong service roles, then practise a conditional decision. Start with [§1](#the-next-horizon); for revision, use the [five-step exam method](#final-review-five-step-exam-method) and its [worked shock](#worked-illustration-capacity-and-cost-shock). Review the [summary](#summary) and [self-check](#self-check) afterward. Worked numbers are classroom examples, not current Hong Kong market data.
+**Five sites make ten possible pairs. Which one is worth serving?** Start with the [network decision](#the-next-horizon). Practise the [five-step exam method](#final-review-five-step-exam-method) on a [capacity and cost change](#worked-illustration-capacity-and-cost-shock). Finish with the [summary](#summary) and [self-check](#self-check). The figures are classroom examples.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
@@ -92,26 +92,26 @@ format:
 
 ## Learning objectives
 
-By the end of Week 12 you should be able to:
+After this week, you should be able to do five things.
 
-1. **Explain** how adding nodes increases possible connections without guaranteeing demand or value.  
-2. **Evaluate** digital coordination using total system cost, reliability, oversight, and governance.  
-3. **Assess** possible Hong Kong roles in financing, leasing, insurance, professional services, and data-enabled assurance.  
-4. **Apply** the course viability test to integrated quantitative scenarios.  
-5. **Develop** recommendations that remain consistent with operational, regulatory, financial, and social constraints.
+1. **Explain** what adding a site does to the number of possible connections.
+2. **Compare** the full costs of two coordination systems that provide the same service.
+3. **Assess** who might buy a Hong Kong service and who bears the risk if it fails.
+4. **Calculate** how a change in capacity and a new charge affect daily profit.
+5. **Recommend** an action and identify the evidence that would make you reconsider.
 
 ---
 
 ## 1. The next horizon
 
-The final week asks how an LAE project moves from a controlled trial to a **repeatable operating system** (a service you can run again and again under clear rules). A larger network may create more useful connections — and more coordination, repositioning, infrastructure, and regulatory requirements. Growth should follow evidence on demand, reliable capacity, unit economics, safety, and stakeholder impact.
+In Week 1 we started with one completed mission. By Week 11 we had to defend a timetable, a price and a budget. Imagine the panel has agreed to a small trial. A proposer now wants to add a sixth site to the five already in the plan.
 
-- Which part of the value chain is most likely to create durable value — aircraft, operations, infrastructure, software, finance, or professional services — is an empirical question (settled by evidence), not a slogan ([How does LAE work?](business-overview.qmd)).
-- **Connecting idea.** Week 11’s recommendation (proceed / stage / redesign / reject) is the input to Week 12’s network question: if you stage, which **node** or **link** earns the next gate — not “add twenty vertiports because $L$ looks large.”
+- Would the sixth site give people a journey they cannot make today? Would operators, site owners or a supporting service earn the new revenue? Revisit [How does LAE work?](business-overview.qmd).
+- Which one of those possible journeys would you test first? Identify the evidence for your choice before looking at the total number of links.
 
 ---
 
-Section 1 set the horizon: from trial to repeatable system. **Corridors to networks** asks how node count raises possible links. That is screening math — **not** a forecast that every link will fly.
+Start by counting the possibilities. Then cross out a connection that nobody would buy, one that cannot run reliably and one that costs more than it is worth.
 
 ## 2. From corridors to [networks](glossary.qmd#network-effects)
 
@@ -155,20 +155,20 @@ A **corridor** is one link. A **network** is many links among many nodes. Adding
 </figure>
 ```
 
-A **network** links several origins, destinations, operators, and supporting facilities:
+A **network** joins places where services can start, end or connect. A site is a *node*. A possible connection between two sites is a *link*.
 
-- More nodes create more possible connections, but only some will have sufficient demand and feasible operations.  
-- Network value depends on frequency, reliability, access, transfer quality, compatible systems, and customer needs.  
-- Cross-boundary services also require coordination on permissions, customs, immigration, quarantine, data, communications, liability, and emergency response.  
-- Empty repositioning, unbalanced demand, congestion, and duplicated infrastructure can offset network benefits.
-- **Classroom lesson:** count possible links first, then test which links are useful, serviceable, and commercially viable. Do **not** claim Greater Bay Area (GBA) corridors as day-to-day operating service on the evidence tracked here.
+- The new site might put a terminal within reach of a district that previously had poor access.
+- Its value also depends on journey times, frequency, reliable connections and whether passengers can transfer when they need to.
+- For a cross-boundary proposal, check permissions and the arrangements for border processing, data, communications, liability and emergency response.
+- A full flight out may need an empty flight back. Include the cost and emissions of both legs.
+- Treat the links in this exercise as possibilities. A line on a map is insufficient evidence of a scheduled Greater Bay Area service.
 
 ### Counting possible connections {#counting-possible-connections}
 
-Named identity on the hub: [Formulas · Week 12 undirected links](formulas.qmd#w12-links).
+Choose one site. It can connect to every site except itself. Now repeat that count from each site. The link from A to B appears again as B to A. Divide by two if they represent the same connection. See the [formula index](formulas.qmd#w12-links).
 
-- $N$ — number of active nodes  
-- $L$ — number of possible undirected pairs  
+- $N$ is the number of sites.
+- $L$ is the number of distinct pairs when we count both directions together.
 
 $$
 \begin{aligned}
@@ -177,7 +177,7 @@ L
 \end{aligned}
 $$
 
-**Illustrative expansion:**
+**Try five sites first.** Five origins with four possible destinations give 20 one-way options, or ten distinct pairs. A sixth site adds five new pairs. The original ten are still there.
 
 | | Five nodes | Twenty nodes |
 --|------------|--------------|
@@ -185,15 +185,15 @@ $$
 | Screening | Suppose 6 pass | Suppose 15% pass → ≈29 |
 | **Candidate links** | **6** | **≈29** |
 
-More nodes increase the option set; viable service grows only where demand, capacity, regulation, and operations align. Screening rates are classroom assumptions — not a GBA forecast.
+With 20 sites, 15% of 190 gives 28.5. That is an estimate of about 29 candidates. For scheduling, examine the actual list and count whole qualifying links. Both screening rates are assumptions.
 
 ### Possibilities, not routes
 
-- If direction matters, possible origin–destination links are $N(N-1)$.
-- The formula counts **possibilities**, not scheduled routes, flights, demand, profit, or network value.
-- Link counts grow **quadratically** with $N$ (order $N^{2}$), **not** exponentially.
-- Each proposed link still needs demand, capacity, infrastructure, operating permission, and acceptable cost.
-- **Connecting idea.** FAA UAM ConOps and AAM Implementation Plan ([Readings](#readings)) describe **maturation pathways** for US concepts of operations — they are comparators for structuring a network roadmap, not Hong Kong corridor licences.
+- If morning and evening demand differ, count the $N(N-1)$ possible directions and estimate sales separately for each.
+- The number of pairs tells us nothing by itself about the number of flights, orders or available slots.
+- Each new site adds one possible pair with each existing site. This is quadratic growth in the number of pairs.
+- For each candidate, check customer demand, reliable capacity at both ends, operating conditions, permission and cost.
+- The US Federal Aviation Administration documents in the [readings](#readings) illustrate ways to plan a network in stages. Check Hong Kong requirements separately.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w12-count-links-svg" aria-labelledby="w12-count-links-svg-title">
@@ -227,23 +227,23 @@ More nodes increase the option set; viable service grows only where demand, capa
 
 ---
 
-Networks need coordination. **Digital coordination and governance** put net savings and better risk evidence in the same $\mathrm{CF}_{t}$ path as Week 8 roadmap [NPV](glossary.qmd#npv) — or they are theatre.
+Suppose two operators ask for the same departure slot. A shared system might identify the conflict faster. Would it save enough staff time and delay to pay for itself? For a multi-year comparison, use the timing of costs and savings to calculate [NPV](glossary.qmd#npv) as in Week 8.
 
 ## 3. Digital coordination and governance
 
-Digital systems can support planning, authorization, identification, traffic information, monitoring, and conflict management (Week 8 unmanned traffic management (UTM) / U-space discussion). **U-space is not Hong Kong law.**
+A digital system can collect flight plans, share traffic information, identify conflicts and record decisions. Follow the 8 am request from Week 8 through the process.
 
-- Automation may reduce repetitive manual work and improve consistency at higher volumes — operators and service providers still need defined responsibilities, qualified personnel, cybersecurity, assurance, incident response, and regulatory oversight.
-- Human roles may change rather than disappear (exceptions, emergencies, degradation, accountability).
-- Algorithmic decisions should be traceable, testable, secure, and subject to appropriate review.
-- **Classroom lesson:** evaluate the complete socio-technical system, not simply the cost of an algorithm.
+- Who enters the request? What happens when two requests need the same slot?
+- Who can change the plan, and who will manage late departures and exceptions?
+- If a data feed fails, who takes over? Can the team reconstruct the original decision?
+- When costing the new system, remove only the work that actually disappears.
 
 ### Digital-coordination business case
 
-- $C_{\mathrm{legacy}}$ — cost of the current (less-integrated) process  
-- $C_{\mathrm{dig}}$ — recurring cost of the digital process  
-- $C_{\mathrm{trans}}$ — transition / migration cost (amortize or place in year 0 as required)  
-- $S_{\mathrm{net}}$ — net saving relative to the legacy process  
+- $C_{\mathrm{legacy}}$ is the cost of the existing process.
+- $C_{\mathrm{dig}}$ is the recurring cost of the new process for the same period.
+- $C_{\mathrm{trans}}$ covers the changeover, including training and parallel operation.
+- $S_{\mathrm{net}}$ is the saving after the costs of the change.
 
 $$
 \begin{aligned}
@@ -252,7 +252,9 @@ S_{\mathrm{net}}
 \end{aligned}
 $$
 
-Include software, communications, cybersecurity, certification, human oversight, maintenance, service-provider fees, and exception handling. Savings depend on annual activity, reliability, integration complexity, and how much manual work is actually displaced. Marginal digital cost may be low — it is not generally zero. The preferred design must also meet safety, resilience, privacy, and accountability requirements (Week 10). This is the same spirit as Week 8’s $S_{\mathrm{day}}$ screen — now stated as a net figure after transition cost.
+**Example.** The existing service costs HK\$900,000 a year. The digital service costs HK\$450,000 a year plus HK\$120,000 to switch. With equivalent service and no overlap, the first year saves HK\$330,000. The second year saves HK\$450,000 if costs stay the same. At an even rate of saving, the switch pays for itself in 3.2 months.
+
+Check software, communications, security, oversight, maintenance, provider fees and the cost of handling exceptions. If a team pays the switching cost up front in an NPV calculation, do not deduct it again from the first year’s savings. Keep reliability and accountability in the decision.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w12-digital-svg" aria-labelledby="w12-digital-svg-title">
@@ -294,7 +296,7 @@ Include software, communications, cybersecurity, certification, human oversight,
 
 ### Value of better risk evidence (illustrative)
 
-**Assumptions:** annual premium without project-specific evidence HK\$12.5M; evidence collection and risk controls cost HK\$3M.
+**Separate example.** An operator pays HK\$12.5m a year for insurance. It could spend HK\$3m on evidence and risk controls in the first year. Suppose an insurer offers the same cover for HK\$9m as a result.
 
 | | No demonstrated improvement | Improved risk case |
 |--|----------------------------|--------------------|
@@ -302,9 +304,9 @@ Include software, communications, cybersecurity, certification, human oversight,
 | Evidence / control cost | HK\$0 | HK\$3M |
 | **Total** | **HK\$12.5M** | **HK\$12M** (first-year saving HK\$0.5M) |
 
-Better evidence may support underwriting and risk management; premium reductions are **not** automatic. Not an insurance quotation or a measured Sandbox X effect.
+The premium falls by HK\$3.5m. Subtracting the HK\$3m spent on controls leaves a first-year saving of HK\$500,000. A new premium of HK\$9.5m would just cover the change. If the premium stayed at HK\$12.5m, the operator would need another reason to spend the HK\$3m.
 
-**Connecting idea.** An “insurance saving” that never appears in $\mathrm{CF}_{t}$ is theatre. Put evidence cost and any credible premium change in the same $\mathrm{CF}_{t}$ path you used for Week 8 roadmap $\mathrm{NPV}$.
+Ask which records an insurer would accept, confirm equivalent cover and distinguish one-off spending from recurring costs. These figures are assumptions. An actual premium change would need evidence from the insurer.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w12-risk-evidence-svg" aria-labelledby="w12-risk-evidence-svg-title">
@@ -338,16 +340,16 @@ Better evidence may support underwriting and risk management; premium reductions
 
 ---
 
-Digital layers are general. **Hong Kong service roles** (including leasing and supporting services) ask where local capability might sit — sized with Week 9’s funnel, not OHKF totals as bookings.
+The operator produces the records, the insurer reviews them and a third firm might verify them. Who would pay for verification, and why might a Hong Kong firm win the work?
 
 ## 4. Possible Hong Kong service roles
 
-A **2025 Our Hong Kong Foundation** projection assigns a large share of potential **2050** LAE **value added** to **supporting services** ([Week 9](week-09.qmd) · [Readings there](week-09.qmd#readings)). Possible roles include finance, leasing, insurance, legal and professional services, certification support, data assurance, cybersecurity, research, and training.
+A 2025 projection by Our Hong Kong Foundation (OHKF) attributes part of potential Hong Kong industry value added in 2050 to supporting services. See [Week 9](week-09.qmd) and its [readings](week-09.qmd#readings). Choose a specific buyer and test one of the following possibilities.
 
-- Hong Kong’s actual advantage must be tested through capability, cost, regulation, customer demand, access to regional markets, and competition.
-- Manufacturing, operations, infrastructure, and services are **complementary** layers — not mutually exclusive.
-- High value added does **not** imply high margin, low risk, or automatic market leadership.
-- **Classroom lesson:** identify a specific service, customer problem, capability, revenue model, and defensible source of advantage.
+- An operator might lease an aircraft to avoid paying the full purchase price up front.
+- An insurer or lessor might pay for consistent records of inspections and incidents.
+- A partner might need help defining contractual responsibilities, checking data, training staff or preparing evidence.
+- In each case, compare the service with the buyer’s current alternative. Can the firm meet the required standard at an acceptable price and reach that market?
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w12-hk-roles-svg" aria-labelledby="w12-hk-roles-svg-title">
@@ -386,16 +388,16 @@ A **2025 Our Hong Kong Foundation** projection assigns a large share of potentia
 
 ### Leasing appraisal (risk does not disappear)
 
-- $\mathrm{CF}_{L,t}$ — lessor net cash flow in period $t$  
-- $R_{t}$ — lease receipts  
-- $F_{t}$ — financing cost  
-- $M_{t}$ — maintenance  
-- $I_{t}$ — insurance  
-- $L_{t}$ — expected credit (and related) loss accrual for the period  
-- $P_{0}$ — purchase price at $t=0$  
-- $V_{T}$ — residual value at horizon $T$  
-- $r$ — discount rate  
-- $\mathrm{NPV}$ — lessor net present value  
+- $\mathrm{CF}_{L,t}$ is the cash flow to the aircraft owner, or lessor, in period $t$.
+- $R_t$ is contractual rent due before any shortfall.
+- $F_t$ is the financing payment included in this cash-flow example.
+- $M_t$ covers maintenance.
+- $I_t$ covers insurance.
+- $L_t$ is the expected shortfall in collections after any recovery. Count it only if the rent figure has not already been adjusted.
+- $P_0$ is the purchase price today in the outright purchase example.
+- $V_T$ is the net resale value at the end of period $T$.
+- $r$ is the discount rate for one period.
+- $\mathrm{NPV}$ is net present value.
 
 $$
 \begin{aligned}
@@ -409,18 +411,24 @@ $$
 \end{aligned}
 $$
 
-Depreciation is an accounting allocation; residual value and cash expenditures belong in the cash-flow appraisal. The lessor retains asset-value, financing, technology, maintenance, repossession, legal, and lessee-credit risks. Lease receipts are contractual — not risk-free.
+**Cash collected or rent due?** With HK\$300,000 due, HK\$150,000 in other payments and HK\$20,000 expected to go uncollected, expected cash is HK\$130,000. If you start with HK\$280,000 of expected collections, do not deduct the same HK\$20,000 again.
+
+**One-year purchase example.** Buy outright for HK\$10m today. Set the financing payment to zero. Net rent of HK\$2m and resale proceeds of HK\$9m arrive in a year. Discounting the combined HK\$11m at 10% gives HK\$10m today, exactly the price paid. If resale brings only HK\$8m, NPV falls to about −HK\$0.91m.
+
+Count financing consistently. With an outright purchase, use the full price and cash flows before debt service. To look at the owner’s equity instead, use the cash the owner contributes, the payments left after debt service and the corresponding required return. A depreciation entry alone is not a cash payment.
 
 ### Monthly lease scenario
 
-**Illustrative monthly scenario:** lease payment HK\$300k.
+**Monthly cash example.** An operator receives HK\$250,000 from customers and owes HK\$300,000 in rent. The aircraft owner has HK\$150,000 of payments to make. Assume first that the operator uses reserves to pay the full rent.
 
 | | Operator | Lessor |
 |--|----------|--------|
 | Situation | Revenue after disruption HK\$250k; lease HK\$300k | Contractual receipt HK\$300k; financing/asset-management HK\$150k |
 | Result | Shortfall HK\$50k before other costs; bears demand/operating risk | Cash flow HK\$150k before credit loss; **default puts receipt and asset value at risk** |
 
-Leasing **reallocates** risks between parties; it does not create a risk-free margin. Excludes maintenance, insurance, tax, residual value, and recovery cost in this classroom screen.
+**Now pay only HK\$250,000.** The operator has no cash left from customer receipts and still owes HK\$50,000. The owner has HK\$100,000 after paying the bills. In both cases, the two parties together retain HK\$100,000. The transfer between them cancels. The payment shortfall has moved, and whether it becomes a loss depends on what is later recovered.
+
+This monthly calculation leaves out other costs, tax, resale and any cost of recovery. An owner remains exposed to collection, maintenance, financing and resale risks over the full lease.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w12-leasing-svg" aria-labelledby="w12-leasing-svg-title">
@@ -454,23 +462,23 @@ Leasing **reallocates** risks between parties; it does not create a risk-free ma
 
 ### From local evidence to transferable capability
 
-Controlled trials can produce evidence on aircraft performance, communications, navigation, weather, emergency response, infrastructure, simultaneous operations, and user feedback. That evidence may support local policy, procedures, assurance services, and commercial refinement.
+An inspection team has recorded performance, communications coverage, weather interruptions and incidents during a trial. Another city wants to use the same method.
 
-- Moving it to another jurisdiction is **not** automatic — rules, environments, aircraft, routes, and acceptance differ.
-- A credible capability you can export may include testing methods, data governance, assurance, training, technical integration, or professional advice.
-- Claims of a global “gold standard” need outside checks: validation, reproducibility (others can repeat the result), interoperability (systems work together), and recognition by the relevant authorities.
+- Compare the aircraft, route, buildings, weather and procedures in the two settings.
+- Separate the parts of the method that can be repeated from findings that depend on local conditions.
+- Ask another team to reproduce a result. Check whether their equipment can use the same records and whether the relevant reviewer accepts that evidence.
 
 ### Rules and comparators
 
-- **Classroom lesson:** export validated methods and capabilities — not an assumption that one local rulebook will be adopted everywhere.
-- Keep **Sandbox ≠ Sandbox X**; Sandbox X supports controlled testing and evidence collection — it does **not** bypass legal or safety requirements.
-- Mainland air traffic management (ATM) rules drafts (e.g. the Civil Aviation Administration of China (CAAC) consultation on Readings) remain **draft only** until promulgated — do not treat them as in-force Hong Kong or Mainland law.
-- EASA SC-VTOL ([Readings](#readings)) is a **certification** comparator for passenger vertical take-off and landing (VTOL) concepts — not a Hong Kong operating approval.
-- **Connecting idea.** OHKF’s supporting-services share of HK\$350bn value added is a **scenario composition**, not a booking for any one lessor, insurer, or consultancy. Size the service with Week 9’s funnel, then stress-test credit and residual-value risk as above.
+- A testing method may be useful elsewhere. Check what each authority requires before planning the operation.
+- Name the particular programme, Regulatory Sandbox or Sandbox X. Check the scope of any permission before relying on a trial.
+- The Civil Aviation Administration of China (CAAC) document listed below is a consultation draft on air traffic management. To establish what applies, look for the adopted text, jurisdiction and effective date.
+- The European Union Aviation Safety Agency (EASA) special condition for vertical take-off and landing aircraft in the [readings](#readings) concerns certification. Check the operating permission for a particular service separately.
+- The HK\$350bn OHKF projection describes possible industry value added in Hong Kong by 2050. A lessor still needs a forecast of rent collected, operating costs and resale value for its own aircraft.
 
 ---
 
-Roles and networks feed the exam. The **five-step exam method** (define → measure → test constraints → judge → recommend) reapplies the viability test and quantitative toolkit under shocks — timing and probability, not stacked haircuts.
+In an exam answer, the reader should be able to follow the route from the question to a number and then to a decision.
 
 ## 5. Final review: five-step exam method
 
@@ -518,21 +526,21 @@ Roles and networks feed the exam. The **five-step exam method** (define → meas
 
 The aim is not to force every course tool into every answer. Use only the tools that clarify the decision. For an integrated LAE scenario:
 
-1. **Define the decision** — What is being chosen, for whom, over what period, and compared with what alternative?  
-2. **Find served activity** — Compare customer demand with reliable capacity.  
-3. **Calculate viability** — Use price, variable cost, served activity, fixed cost, and any specified charges or payments.  
-4. **Map each constraint once** — Show whether it changes demand, capacity, price, cost, timing, or risk.  
-5. **Recommend conditionally** — Address safety, regulation, sustainability, distribution, uncertainty, and the evidence needed to proceed.  
+1. **Define the decision.** Who is choosing, over what period and against which alternative?
+2. **Count sales.** Compare requests with reliable capacity in the same unit and time period.
+3. **Calculate.** Find the contribution per sale and the total left after fixed costs.
+4. **Change the assumption.** Identify the effect on demand, capacity, price, cost or timing. Recalculate the affected amounts.
+5. **Recommend.** State an action, any unresolved issue and the evidence that could reverse the decision.
 
 ### The viability test (reapplied)
 
-Same symbols as Week 11 — rehearse them until the units are automatic:
+Use the Week 11 notation. In the example below each booking is for one flight.
 
-- $D$ — customer demand  
-- $K$ — reliable capacity (same units)  
-- $D_{\mathrm{served}}$ — served activity  
-- $p, v, F$ — price, variable cost, fixed cost  
-- $\Pi_{\mathrm{op}}$ — operating profit  
+- $D$ is demand in flights per day.
+- $K$ is reliable capacity in flights per day.
+- $D_{\mathrm{served}}$ is the number of flights sold and completed.
+- $p$ is the fare, $v$ the variable cost per flight and $F$ the daily fixed cost.
+- $\Pi_{\mathrm{op}}$ is operating profit per day.
 
 $$
 \begin{aligned}
@@ -545,9 +553,9 @@ $$
 
 ### Adding charges and shocks
 
-- Add any specified tax, fee, subsidy, or committed payment in the correct place (e.g. subtract a per-flight noise charge inside the contribution term, or add $P_{\mathrm{PS}}$ as in Week 10).
-- Recalculate $D_{\mathrm{served}}$ when a shock changes demand or capacity.
-- Then discuss regulation, safety, sustainability, and distributional effects (Week 11).
+- A fee on each completed flight reduces contribution per flight. A fixed daily payment belongs in the daily total once.
+- Recalculate $D_{\mathrm{served}}$ whenever demand or capacity changes. A fee on flights that actually operate does not apply to customers turned away.
+- Check who bears the cost, whether mitigation helps and which conditions still need attention.
 
 ### Quantitative toolkit recap
 
@@ -560,11 +568,13 @@ $$
 | Allocation | Queues, reservations, priority, congestion charges, auctions |
 | Impact | Life-cycle emissions, noise exposure, privacy controls, distribution, KPIs |
 
-Start with the decision and units. Do not begin with an all-purpose “super-formula.”
+Ask what decision the result will support. Then choose the calculation and name the units.
 
 ### Worked illustration (capacity and cost shock)
 
-**Base data (illustrative exam assumptions):** $D = 200$ flights/day; $K = 160$ after disruption; $p =$ HK\$500; $v =$ HK\$100/flight; $F =$ HK\$40,000/day; specified noise charge $c_{\mathrm{noise}} =$ HK\$50/flight.
+**Classroom case.** The operator has 200 requests but only 160 slots after disruption. The fare is HK\$500. Each flight costs HK\$100 before charges. Fixed costs are HK\$40,000 a day. First ignore noise charges. At HK\$400 per flight after variable costs, 160 flights give HK\$64,000 before fixed costs, or HK\$24,000 profit.
+
+Now assume a noise charge of HK\$50 per completed flight. This is a hypothetical input to the exercise.
 
 | Step | Result |
 |------|--------|
@@ -574,12 +584,12 @@ Start with the decision and units. Do not begin with an all-purpose “super-for
 
 ### Reading the exam shock
 
-- In symbols: $\Pi_{\mathrm{op}} = (p - v - c_{\mathrm{noise}})\, D_{\mathrm{served}} - F$.
-- The service remains profitable under the stated assumptions.
-- Compare mitigation cost with the expected reduction in the charge and other benefits.
-- Do **not** recommend visual masking as a noise remedy — privacy and noise require different controls (Week 10).
-- Not a current Hong Kong noise charge or capacity rule.
-- **Connecting idea.** If the examiner adds a regulatory delay, put it in **timing / probability of launch** — do not multiply another arbitrary revenue haircut on top of an already permission-conditioned $D$ (Week 9).
+- With the charge, $\Pi_{\mathrm{op}}=(p-v-c_{\mathrm{noise}})D_{\mathrm{served}}-F$.
+- The charge reduces profit by HK\$8,000. Applying it to 200 requests would overstate the bill by HK\$2,000.
+- **How high could the charge go?** With 160 sales, each flight needs to leave HK\$250 to cover the fixed bill. The HK\$400 contribution before the charge can absorb at most HK\$150 per flight before profit becomes negative.
+- **How few flights could we operate?** Return to HK\$50 per flight. Divide HK\$40,000 by HK\$350. The result is about 114.29, so at least 115 whole flights must sell. At 115, daily profit is HK\$250. At 114, the operator loses HK\$100.
+- Of the original 160 slots, the first 45 can disappear without a loss. The 46th lost sale changes the sign. Test how frequently such a day might occur before investing.
+- If permission arrives late, move the start of operations and check which costs continue. If the operator proposes quieter equipment, compare the cost with reduced charges and other benefits, as in Week 10.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w12-exam-shock-svg" aria-labelledby="w12-exam-shock-svg-title">
@@ -618,28 +628,28 @@ Start with the decision and units. Do not begin with an all-purpose “super-for
 
 ---
 
-Method without judgment fails. **Consistent judgment** keeps units, facts, and conditional recommendations aligned. Then proceed / pause / redesign / stop stays defendable.
+The arithmetic tells us which days cover the bills. It does not tell us how often those days will occur, how soon the service can start or which people bear a loss.
 
 ## 6. Consistent judgment
 
-A strong answer combines correct calculation with a recommendation that respects the operating context:
+Before you submit an answer, ask what would make the recommendation fail.
 
-- Keep units consistent; distinguish demand, capacity, served activity, flights, seats, and passenger-trips.  
-- Do not apply the same constraint twice through separate “haircuts.”  
-- Do not assume Sandbox X bypasses legal or safety requirements.  
-- Do not assume a market mechanism is appropriate where safety or predefined public-service priority governs access.  
-- State which assumptions are provided, which are sourced, and which are analytical scenarios.  
-- Conclude with the condition under which the project should proceed, pause, redesign, or stop.  
+- Did the forecast switch from passenger-trips to flights without allowing for passengers per flight?
+- Was the loss of a departure deducted twice from sales?
+- Does evidence from a trial cover the proposed operation?
+- Is the proposed allocation consistent with the relevant limits and any public-service commitments?
+- Which numbers were given, which have a source and which are assumptions?
+- What result would make you wait, redesign the service or stop?
 
 ### Conclusion: from analysis to decision
 
-The Low Altitude Economy remains an emerging field in which technology, regulation, business models, and public expectations continue to develop.
+Return to the first completed mission. A passenger, a site operator, an aircraft owner and a neighbour may draw different conclusions about repeating it.
 
-- Good analysis separates evidence from assumptions.
-- Good modelling connects demand, reliable capacity, cost, finance, risk, and impact without double counting.
-- Good strategy uses staged commitments and evidence-based decision gates.
-- Good policy considers safety, efficiency, innovation, competition, accessibility, privacy, environmental impact, and distribution.
-- **The objective is not to predict the future with certainty, but to make better decisions as evidence develops.**
+- The passenger cares about the whole journey, including time spent getting to the pad and waiting.
+- The operator needs enough paying customers in the limited hours when it can serve them.
+- The owner needs cash to arrive when bills fall due and the aircraft to hold enough resale value.
+- The neighbour may value a quieter morning more than a faster journey.
+- **Make one recommendation that takes these differences seriously.** Name the decision, its main cost and the next piece of evidence you need.
 
 Exam logistics and timing stay on the teaching platform.
 
@@ -662,11 +672,11 @@ Exam logistics and timing stay on the teaching platform.
 
 ## 7. Putting Week 12 together
 
-Pull the thread. Set the horizon. Screen the network. Keep digital NPV discipline. Weigh Hong Kong service roles. Use the exam method. Give a conditional judgment. Keep absolute facts with issuers. Keep Sandbox ≠ Sandbox X to the end.
+You have four short cases below. Keep them separate. For each one, say what you would do before reading the answer.
 
-- Adding nodes raises possible connections — it does not guarantee viable demand or value. Judge digital coordination by total system cost, reliability, oversight, and governance.
-- Hong Kong roles in services and assurance still carry risk; leasing and similar plays do not make risk disappear. Reapply the viability test before recommending a path.
-- Keep absolute facts with issuers; keep **Sandbox ≠ Sandbox X**.
+- For the network and digital system, ask what can actually operate and which costs really change.
+- For the lease and the flight schedule, identify the cash at risk and the point at which the result turns negative.
+- Finish by naming one assumption a reviewer could challenge.
 
 ---
 
@@ -694,7 +704,7 @@ Pull the thread. Set the horizon. Screen the network. Keep digital NPV disciplin
 
 **Lease.** The operator has a **HK\$50,000 shortfall** before other costs. If paid in full, the lessor retains **HK\$150,000** before credit losses. To estimate investment NPV, specify purchase price, term, payment timing, discount rate, expected default and recovery, other costs and residual value. Use a consistent treatment of financing.
 
-**Exam case.** Cap 200 wanted flights at 160. Contribution per flight is HK\$500 − HK\$100 − HK\$50 = HK\$350. Profit is 160 × HK\$350 − HK\$40,000 = **HK\$16,000 per day**. The screen needs at least 115 whole flights to cover daily fixed cost.
+**Exam case.** Only 160 flights can operate. Each contributes HK\$350. Together they leave HK\$56,000 before fixed costs and **HK\$16,000 per day** after them. The route can lose 45 more flights and still cover the fixed bill. A 46th lost flight would leave 114 sales and a HK\$100 loss.
 
 **Discuss.** Which risks could turn an apparently viable day into an unattractive investment? Name a condition for staging the project.
 
@@ -706,27 +716,27 @@ Pull the thread. Set the horizon. Screen the network. Keep digital NPV disciplin
 
 ## Summary {#summary}
 
-- Adding nodes raises possible connections; it does not guarantee viable demand or value.
-- Judge digital coordination by total system cost, reliability, oversight, and governance.
-- Hong Kong service and assurance roles still carry risk; leasing does not make risk disappear.
-- Reapply the viability test to quantitative scenarios before recommending a path. Keep units and constraints consistent across operational, regulatory, financial, and social questions.
+- Count the links, then test whether people want and can use each journey.
+- Compare the full cost of providing the same service. Check reliability and who acts when something fails.
+- A lease moves cash and risk between two parties. A contract alone cannot ensure collection.
+- Give the decision, the calculation that supports it and the assumption that could reverse it.
 
 **Classroom numbers:** Worked examples use round figures for learning. Sourced programme figures stay on [Key numbers](key-figures.qmd) and [Who decides what?](regulators.qmd#standing-caveats).
 
 ### Study checklist {#study-checklist}
 
-1. Compute $L$ for two values of $N$; say why $L$ is not demand.  
-2. Screen a classroom share of links; refuse to treat the result as a GBA forecast.  
-3. Compute $S_{\mathrm{net}}$ including transition cost; list non-cost pass/fail criteria.  
-4. Explain why a premium cut after “better evidence” is not automatic.  
-5. Write $\mathrm{CF}_{L,t}$ and $\mathrm{NPV}$ for a lessor; name residual and credit risks.  
-6. Attribute OHKF HK\$350bn only as Hong Kong industry **value added** by 2050 (think-tank).  
-7. Keep **Sandbox ≠ Sandbox X**; Sandbox X does not bypass legal/safety requirements.  
-8. Treat CAAC ATM Rules on Readings as **draft consultation** only.  
-9. Recompute $D_{\mathrm{served}}$ and $\Pi_{\mathrm{op}}$ under a capacity + noise-charge shock.  
-10. Map one constraint to a single channel (no multi-haircut).  
-11. Run the five-step exam method on a past Week 11 use case.  
-12. Close with proceed / pause / redesign / stop **and** the evidence that would change the call.
+1. Count distinct pairs for five and twenty sites. Explain why the count tells us little about sales.
+2. Estimate how many pairs pass a first review. Identify which tests remain.
+3. Calculate net savings, including the switch. Compare the first two years.
+4. Find the premium reduction needed to pay for better records and controls.
+5. Calculate the owner’s cash flow and NPV. Test a shortfall in rent or resale proceeds.
+6. Attribute the HK\$350bn projection and identify its place, measure and year.
+7. Distinguish a trial in either Sandbox programme from permission for a regular service.
+8. Explain what a CAAC consultation notice can establish about the proposed rules.
+9. Calculate served flights and profit after a loss of capacity and a per-flight charge.
+10. Check that each loss changes the forecast once.
+11. Apply the five steps to the Week 11 shorter operating day.
+12. Give a recommendation and the evidence that would make you change it.
 
 ---
 

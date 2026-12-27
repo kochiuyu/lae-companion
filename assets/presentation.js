@@ -11,6 +11,9 @@
     !section.closest('section.level3') && (isOrient ? section.id === 'orient-briefing' : !excluded.has(section.id)));
   if (!sections.length) return;
 
+  // An authored screen may open with a short question. Editing the reading
+  // paragraph must not silently merge that screen into its next example.
+  const cues = window.laeProjector?.read() || {};
   const frames = [];
   let copyNumber = 0;
   const clean = node => {
@@ -192,7 +195,7 @@
     const shortProse = lead.nodes.length > 0 && lead.nodes.every(node =>
       node.matches('p:not(.exercise-opening)') && !node.querySelector('.math.display')) &&
       lead.nodes.reduce((length, node) => length + node.textContent.trim().length, 0) <= 450;
-    if (shortProse && (lead.source === next.source || lead.source.contains(next.source))) {
+    if (shortProse && !cues[lead.id] && (lead.source === next.source || lead.source.contains(next.source))) {
       next.nodes.unshift(...lead.nodes);
       frames.splice(index, 1);
     } else index++;
@@ -3733,9 +3736,6 @@
     if (!frame.breakDivider) frame.classNumber = ++classSlideCount;
   });
 
-  // Projection cues live with their source lesson. Keep the full version for
-  // printing, the reading view and the presenter’s notes.
-  const cues = window.laeProjector?.read() || {};
   const slideTitle = frame => !frame.cover && cues[frame.id]?.title || frame.title;
   const launch = document.createElement('button');
   launch.type = 'button';
@@ -3859,13 +3859,97 @@
     }
   }
   const numberLinks = root => {
+    // Give a reading reference a useful destination even with Ctrl-click.
+    for (const link of root.querySelectorAll('a[href^="#"]:not([data-slide-ref])')) {
+      const id = link.getAttribute('href').slice(1);
+      if (!id || !document.getElementById(id) || id.startsWith('lae-present-')) continue;
+      const url = urlFor(null);
+      url.hash = id;
+      link.href = url;
+      if (id === 'readings' && sources && root !== printDeck) {
+        link.dataset.readings = '';
+        link.setAttribute('aria-haspopup','dialog');
+      } else if (root !== printDeck) {
+        link.target = '_blank';
+        link.rel = 'noopener';
+      }
+    }
     for (const link of root.querySelectorAll('a[data-slide-ref]')) {
       const i = indexById.get(link.dataset.slideRef);
       if (i === undefined) continue;
       link.href = urlFor(i);
+      link.dataset.slideNumber = displayNumber(i);
       if (!link.dataset.numbered) link.append(` (slide ${displayNumber(i)})`);
     }
   };
+  // Quarto's disclosure targets use classes that also match the reading
+  // behind this copy. Give each copy independent, keyboard-ready controls.
+  const localDisclosures = root => {
+    for (const toggle of root.querySelectorAll('.callout-header[data-bs-toggle="collapse"]')) {
+      const callout = toggle.closest('.callout');
+      const content = callout?.querySelector('.callout-body');
+      if (!content) continue;
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      details.className = 'lae-reference-note';
+      details.open = toggle.getAttribute('aria-expanded') === 'true';
+      summary.textContent = callout.title || toggle.textContent.trim();
+      details.append(summary,...content.childNodes);
+      callout.replaceWith(details);
+    }
+  };
+  // A bare #readings link would scroll the page behind the open slide.
+  // Show that week's actual sources and keep the current question in place.
+  const sources = page.querySelector('#readings');
+  function openReadings(origin) {
+    if (!sources) return;
+    const popup = document.createElement('dialog');
+    popup.className = 'lae-reading-list';
+    popup.setAttribute('aria-labelledby','lae-sources-title');
+    const head = document.createElement('div');
+    head.className = 'lae-sources-head';
+    const name = document.createElement('h2');
+    name.id = 'lae-sources-title';
+    name.textContent = (week ? 'Week '+parseInt(week[1],10)+' ' : '')+'Readings';
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.textContent = 'Back to slide';
+    back.addEventListener('click', () => popup.close());
+    head.append(name,back);
+    const copy = clean(sources);
+    copy.querySelector(':scope > h2')?.remove();
+    // The opening list is course navigation. Lead with the cited documents.
+    const pages = copy.querySelector(':scope > ul');
+    if (pages && copy.querySelector(':scope > section')) {
+      const extra = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = 'Course links';
+      extra.className = 'lae-reference-note';
+      extra.append(summary,pages);
+      copy.append(extra);
+    }
+    localDisclosures(copy);
+    for (const a of copy.querySelectorAll('a[href]')) {
+      a.target = '_blank';
+      a.rel = 'noopener';
+    }
+    popup.append(head,copy);
+    popup.addEventListener('close', () => {
+      popup.remove();
+      if (dialog.open && origin.isConnected) origin.focus({preventScroll:true});
+    }, {once:true});
+    document.body.append(popup);
+    popup.showModal();
+    back.focus({preventScroll:true});
+  }
+  dialog.addEventListener('click', event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    const link = event.target.closest('a[data-readings]');
+    if (!link || !sources) return;
+    event.preventDefault();
+    openReadings(link);
+  });
+
   // Source paragraphs keep their reading links. Only the projected and printed
   // copies get the slide numbers for this order.
   let returnIndex = null;
@@ -3925,7 +4009,7 @@
     }
   }
 
-  const projection = window.laeProjector?.attach(dialog, prepareTables);
+  const projection = window.laeProjector?.attach(dialog, prepareTables, typesetMath);
   teaching.hidden = !projection;
   function syncNavigation() {
     const next = get('[data-next]'), prev = get('[data-prev]');
@@ -3962,6 +4046,7 @@
     dialog.classList.toggle('is-break', !!frame.breakDivider);
     get('.lae-notes-body').replaceChildren(...frame.notes.map(clean));
     numberLinks(get('.lae-slide-body'));
+    localDisclosures(get('.lae-notes-body'));
     numberLinks(get('.lae-notes-body'));
     projection?.draw(frame, cues[frame.id]);
     typesetMath(get('.lae-slide-body'));

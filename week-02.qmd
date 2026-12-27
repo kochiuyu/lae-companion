@@ -17,58 +17,58 @@ format:
 <script type="application/json" class="lae-projection">
 {
   "title": {"title":"LAE Market Structure and Competition","sub":"Who can enter a market with just one landing pad?"},
-  "learning-objectives": {"title":"Who can compete on this route?","rows":[["Market","Which other services could the customer use?"],["Costs","How many flights will share the rent?"],["Entry","Can another operator get access to a pad?"]]},
-  "why-market-structure-matters-in-lae-visual-1": {"title":"Where does control of a site matter?","path":[["Passenger","A traveller chooses a door-to-door service, including the journey to the pad."],["Operator","More flights on one corridor can spread the cost of a lease."],["Site owner","A scarce landing site can determine which operators enter."],["Entrant","Can a new operator lease space or share an existing site?"]],"scene":"access"},
-  "what-economists-mean-by-market-structure-visual-1": {"title":"Who counts as a competitor?","lead":"Define the service, area and customer first.","rows":[["Monopoly","One supplier faces the market demand curve."],["Oligopoly","A few suppliers anticipate each other’s moves."],["Perfect competition","Many sellers offer the same product and take the market price."]]},
-  "four-segments-four-competitive-logics": {"title":"What would the customer use instead?","table":[["Service","Alternative","Reason to switch"],["Last-mile delivery","Road courier","Cost or speed"],["Passenger travel","Rail or taxi","Time saved"],["Inspection","Aircraft or satellite","Access and reliability"],["Medical response","Helicopter","Time to treatment"]]},
-  "herfindahlhirschman-index-hhi": {"title":"How concentrated is the market?","lead":"The Herfindahl–Hirschman Index uses percentage shares.","equation":true,"close":"A 90% share alone adds 8,100 points. Why does size matter so much?"},
-  "worked-illustration-classroom-shares-visual-1": {"title":"Which market would you enter?","lab":"market","ask":"What is the HHI for these market shares?"},
-  "fixed-cost-marginal-cost-and-average-cost-per-flight": {"title":"Why do more flights reduce average cost?","rows":[["Fixed cost","The rooftop lease still costs money on a quiet day."],["Marginal cost","Each extra flight uses energy and adds wear."]],"equation":true,"close":"This example assumes a constant marginal cost."},
-  "worked-illustration-rooftop-rent-visual-1": {"title":"What does the roof cost per flight?","lab":"rent","ask":"How much roof rent falls on each flight? Add the HK$50 fee."},
-  "entry-barriers-a-nasa-style-checklist": {"title":"What can block entry?","lead":"NASA’s 2018 urban air mobility study","rows":[["Regulation","Can the operator pass the tests and obtain approvals?"],["Infrastructure","Can it secure sites and power?"],["Neighbours","Will noise and privacy concerns limit operations?"]]},
-  "sunk-costs": {"title":"Which costs can a firm recover?","lead":"A sunk cost stays spent even if the operator exits.","rows":[["New entrant","Must fund tests and site works before selling trips."],["Incumbent","Has already paid for those investments."]],"close":"How does this difference affect the fares each can accept?"},
-  "limit-pricing": {"title":"How low would a rival have to price?","lead":"Limit pricing aims to keep the entrant from recovering its costs.","equation":true,"close":"Compare the entrant’s cost with the customer’s fare ceiling."},
-  "worked-illustration-limit-price-and-shared-pads-visual-1": {"title":"What if the entrant can share a pad?","lead":"10,000 flights at HK$200 in marginal cost per flight.","table":[["","Own pad","Shared pad"],["Sunk cost","HK$10m","HK$1m"],["Average cost","HK$1,200","HK$300"],["Example rival fare","HK$1,190","HK$290"]],"close":"Which rival fare would deter entry?"},
-  "hong-kong-experimentation-and-gba-scale": {"title":"What could each side contribute?","rows":[["Greater Bay Area","Aircraft, electronics and battery supply chains."],["Hong Kong","Urban trials, finance, logistics and insurance."],["Cross-boundary routes","Operators must coordinate permissions and height limits."]],"close":"How could a trial reduce the cost of entering later?"},
-  "bertrand-intuition": {"title":"When does price approach marginal cost?","lead":"Bertrand competition between two operators","rows":[["Same service","Customers choose the lower fare."],["Enough capacity","Either firm can serve the whole market."]],"equation":"P = MC","close":"How might reliability or a better landing site change that result?"},
-  "worked-illustration-capacity-vs-price-war-visual-1": {"title":"How does a scarce pad affect fares?","lead":"100 passengers a day. Each flight carries one. Marginal cost is HK$100.","table":[["Capacity","Can one firm serve everyone?","Price pressure"],["Unlimited","Yes","Price can fall to HK$100."],["30 flights each","No. Together they can serve only 60.","A price cut wins fewer extra trips."]],"close":"Can scarcity protect a margin?"},
-  "co-opetition-compete-on-service-share-the-roof": {"title":"Which costs could rivals share?","rows":[["Compete","Earn bookings through reliability, location and service."],["Cooperate","Share landing sites, charging and coordination."],["Entry","Can the next operator get the same access?"]]},
-  "worked-illustration-shared-rooftop-visual-1": {"title":"A shared roof in Kowloon","lead":"HK$100,000 daily rent. Each operator flies 100 times a day.","bars":[["One operator","1000","HK$1,000"],["Four sharing","250","HK$250"]],"close":"Sharing cuts rent by HK$750 per flight if all four can use the site."},
-  "five-forces-as-a-closing-organiser": {"title":"Who has bargaining power?","rows":[["Rivals","Can one operator undercut the others?"],["Entrants","How much would it cost to enter?"],["Suppliers","Who controls the pad and aircraft?"],["Buyers","Can a hospital negotiate a lower price?"],["Substitutes","Could a road courier do the job?"]]},
-  "in-class-exercise-one-corridor-one-chain-visual-1": {"title":"One corridor, one scarce pad","lead":"Two operators share a Northern Metropolis pad. Choose a service.","rows":[["Market","Define the customer, location and supplier."],["Costs","Test concentration, site sharing and entry."],["Five forces","Which force matters most, and why?"]],"close":"Next class, allow one slide and one minute each. Then submit up to half a page individually."},
-  "summary": {"title":"Is this market worth entering?","rows":[["Competition","Define the market before calculating HHI."],["Cost","More flights can spread rent across more customers."],["Access","A shared pad can cut costs or exclude rivals."]],"close":"What would a new operator need to know about the site?"},
-  "why-market-structure-matters-in-lae": {"title":"What changes on an urban route?","lead":"Start with [1].","rows":[["Aircraft","Small cabins mean fewer fares per departure."],["Location","The best landing sites can be scarce."],["Competition","A traveller can choose a road or rail service."]],"close":"Who controls the most difficult input to replace?"},
-  "link-back-to-week-1": {"title":"Follow the fixed cost","lead":"An aircraft can fly fewer times when operating hours shrink.","close":"What happens to average cost if flights halve and rent stays the same?","check":[["Rent per flight","The fixed share doubles."],["Total average cost","Add unchanged variable cost per flight. Total unit cost rises by less than double."]]},
-  "what-economists-mean-by-market-structure-visual-2": {"title":"Identify the market before measuring it","path":[["Service","Is the buyer choosing a passenger trip, delivery or inspection?"],["Geography","Which providers serve the same origin and destination?"],["Buyer","Could this customer realistically switch?"],["Layer","Are we comparing aircraft makers, operators or owners of sites?"]]},
-  "who-might-compete": {"title":"Who competes with whom?","rows":[["Manufacturers","Supply competing aircraft or components."],["Operators","Bid for customers or contracts."],["Site owners","Offer landing and charging access."],["Substitutes","Rail, road or other aircraft may solve the same problem."]]},
-  "four-segments-four-competitive-logics-visual-1": {"title":"What wins a contract?","path":[["Delivery","Can a parcel arrive faster than a road courier at a price the buyer accepts?"],["Passengers","Do time savings survive the transfers?"],["Inspection","Will the evidence meet the client’s specification?"],["Emergency","Can the provider stay ready between calls?"]]},
-  "competitive-logic-by-segment-textbook-table-visual-1": {"title":"Why competition differs across services","table":[["Service","Buyer compares","Possible barrier"],["Delivery","Cost and speed","Route density"],["Passenger","Door-to-door value","Scarce urban sites"],["Inspection","Quality of evidence","Specialist skills"],["Medical","Reliability","Standby capability"]]},
-  "worked-illustration-classroom-shares-visual-2": {"title":"What do uneven market shares do?","lead":"Illustrative route shares, measured in percentage points.","bars":[["Four firms at 25%","2500","2,500"],["Two firms at 80% and 20%","6800","6,800"]],"close":"Why can’t we compute this index from a list of trial participants?"},
-  "connecting-idea-what-hhi-does-not-tell-you": {"title":"What is missing from an HHI score?","rows":[["Reveals","How concentrated shares are in the market we defined."],["Leaves open","Whether entry is easy, fares are regulated or operators have spare capacity."]],"close":"What would you need to observe before predicting a price rise?"},
-  "worked-illustration-rooftop-rent-visual-2": {"title":"A quiet rooftop is expensive","lead":"HK$1m rent over 30 days, plus HK$50 per flight.","table":[["Flights per day","Rent per flight","Average cost"],["20","HK$1,667","HK$1,717"],["100","HK$333","HK$383"],["200","HK$167","HK$217"]],"close":"How many flights can the pad reliably handle?"},
-  "connection-to-week-1-and-to-hhi": {"title":"Can a small operator match the fare?","path":[["Restriction","Residents object to evening flights and operating hours shrink."],["Volume","The operator flies fewer trips on the same lease."],["Cost","Each flight must carry a larger share of the rent."],["Market","If an operator exits, how will the remaining market shares change?"]]},
-  "economies-of-density-not-bigger-vehicles-equation-1": {"title":"Can a small aircraft benefit from scale?","lead":"Concentrate more trips along one route while sharing facilities.","equation":true,"close":"What limits aircraft size? See [1] and [2]."},
-  "economies-of-density-not-bigger-vehicles-visual-1": {"title":"How can density reinforce itself?","path":[["Volume","More flights use the same site."],["Cost","Each flight carries less of the daily rent."],["Fare","The operator may be able to cut prices."],["Response","Will enough additional customers book before capacity runs out?"]]},
-  "worked-illustration-density-trap-visual-1": {"title":"What is the cost of low volume?","lead":"Pad cost HK$50,000 a day plus HK$100 per flight.","table":[["","Operator A","Operator B"],["Daily flights","20","500"],["Rent per flight","HK$2,500","HK$100"],["Total per flight","*HK$2,600*","*HK$200*"]],"close":"What evidence would make 500 flights credible?"},
-  "worked-illustration-density-trap-visual-2": {"title":"Can a rival survive at HK$200?","lead":"A flies 20 times, B flies 500 times. Each pays HK$50,000 daily plus HK$100 per flight.","bars":[["A’s unit cost","2600","HK$2,600"],["B’s unit cost","200","HK$200"]],"close":"Compute A’s daily shortfall at the proposed price.","check":[["Loss per flight","HK$2,600 − HK$200 = HK$2,400."],["Daily loss","20 × HK$2,400 = *HK$48,000*."]]},
-  "entry-barriers-a-nasa-style-checklist-visual-1": {"title":"Before the first paying flight","path":[["Approval","Finance testing and evidence before receipts begin."],["Infrastructure","Secure a site, charging and ground systems."],["Community","Assess whether noise and privacy concerns could shorten operating hours."]]},
-  "worked-illustration-limit-price-and-shared-pads-visual-2": {"title":"Can sharing change the entry decision?","lead":"Assume 10,000 flights, HK$200 marginal cost and a rival fare of HK$1,190.","bars":[["Own pad","1200","HK$1,200"],["Shared site","300","HK$300"]],"close":"Which entrant could cover average cost at that fare?"},
-  "absolute-programme-facts-do-not-invent-shares-visual-1": {"title":"Does a selected trial represent market share?","rows":[["First batch","38 selected from 72 applications. Check [1]."],["Sandbox X","Check selections by module in [2] and [3]."],["Testing","The count that began trials is a different milestone. [4]"]],"close":"What data would show actual trading? [5]"},
-  "absolute-programme-facts-do-not-invent-shares-visual-2": {"title":"What can partners bring to the region?","rows":[["Hong Kong","Urban settings, finance, insurance and logistics services."],["Regional partners","Production, components and operating experience."],["Joint task","Show that a specific mission can meet both jurisdictions’ requirements."]]},
-  "price-competition-when-capacity-is-scarce": {"title":"When would you start a price war?","lead":"Two firms sell the same service.","close":"If you undercut your rival, how many of its customers can you actually carry?","check":[["Plenty of space","The lower fare could attract the whole market."],["No spare slots","A fare cut may sacrifice margin without adding sales."]]},
-  "why-scarce-pads-change-the-story": {"title":"What if there is no spare pad?","rows":[["Full schedule","An operator cannot serve extra customers just by lowering its price."],["Spare schedule","A discount may bring in customers from its rival."]],"close":"Check capacity at the requested time, not just the daily total."},
-  "worked-illustration-capacity-vs-price-war-visual-2": {"title":"Count the passengers left behind","lead":"100 requests a day, one passenger per flight. Each firm can fly 30 times.","numbers":[["60","Maximum passengers served"],["40","Requests left over"]],"close":"How would adding 20 slots to each operator affect the incentive to cut prices?"},
-  "connecting-idea-bertrand-atc-and-hhi": {"title":"Connect cost, capacity and competition","rows":[["Price","At HK$50 the low-volume case on [1] cannot cover average cost."],["Capacity","Compare the scarce-pad example on [2]."],["Sharing","[3] can reduce rent and intensify rivalry at the same time."]],"close":"Can HHI alone tell us the outcome?"},
-  "co-opetition-compete-on-service-share-the-roof-equation-1": {"title":"How much does a shared lease save?","lead":"N operators divide a fixed cost equally.","equation":"\\text{Saving per firm}=\\text{Fixed cost}\\times\\frac{N-1}{N}","close":"Assume every operator could otherwise lease the entire facility."},
-  "co-opetition-compete-on-service-share-the-roof-visual-1": {"title":"Share the roof, compete for passengers","path":[["Facility","Divide site, charging and coordination costs."],["Access","Agree how operators reserve time and how newcomers apply."],["Service","Compete on reliability, timing and the quality of the trip."]]},
-  "worked-illustration-shared-rooftop-visual-2": {"title":"Four operators on one roof","lead":"Rent is HK$100,000 a day. Each operator flies 100 times.","table":[["","Alone","Four sharing"],["Rent per operator","HK$100,000","HK$25,000"],["Rent per flight","HK$1,000","HK$250"]],"close":"Which assumption would fail if the roof held only 200 flights?"},
-  "global-comparators-not-hong-kong-law": {"title":"Can an entry strategy travel?","rows":[["Approvals","Compare the specific route and activity each permission covers."],["Infrastructure","Check local rules for landing, charging and data."],["Timing","Which step must finish before sales start?"]],"close":"Consult [1] and [2]."},
-  "putting-week-2-together": {"title":"Recommend an entry strategy","path":[["Market","Define customers and substitutes."],["Shares","Measure concentration using actual trading data."],["Costs","Test how many flights the site can handle and what each costs."],["Decision","Build, share or defer. Identify a condition that would change the choice."]]},
+  "learning-objectives": {"title":"Would you enter a one-pad market?","rows":[["Alternatives","Could customers take the train or use a road courier?"],["Cost","How many flights can share the rent?"],["Access","Who controls the pad at the times customers want?"]],"lead":"Two companies want to serve the same corridor."},
+  "why-market-structure-matters-in-lae-visual-1": {"title":"Who controls the trip?","path":[["Passenger","A traveller can choose rail, road or air. The journey to the pad counts."],["Operator","The operator needs paying passengers and a slot at the right time."],["Site owner","Two competing operators may both depend on one landlord."],["Entrant","If the morning slots are taken, can a new firm compete by charging less?"]],"scene":"access"},
+  "what-economists-mean-by-market-structure-visual-1": {"title":"How much choice does the buyer have?","lead":"Choose the service, location and buyer before counting sellers.","rows":[["Monopoly","One seller serves the defined market."],["Oligopoly","A few sellers watch how rivals respond to a fare change."],["Perfect competition","Many sellers offer the same service. Each takes the market price."]]},
+  "four-segments-four-competitive-logics": {"title":"What would the customer use instead?","table":[["Customer’s job","Alternative","What might change the choice?"],["Deliver a parcel","Road courier","Price and delivery time"],["Reach the airport","Rail or taxi","Door-to-door time"],["Inspect a site","Crewed aircraft","Cost and image quality"],["Move a patient","Helicopter","Time to treatment"]],"close":"Could the pad have one owner while passengers have several choices?"},
+  "herfindahlhirschman-index-hhi": {"title":"How concentrated is the market?","lead":"The Herfindahl–Hirschman Index (HHI) adds the squared market shares of all firms.","equation":"\\mathrm{HHI}=\\sum_i s_i^2","close":"Use percentage points for each share *s*. If one firm has 90% and the other 10%, what is the HHI?","work":["Compare two pairs of market shares. Each firm contributes its share squared.","90^2+10^2=8{,}200","Both markets have two firms. With 90% of the market, Firm A contributes 8,100 points on its own."],"account":[["Points","Firm A","Firm B","HHI"],["50 / 50",2500,2500],["90 / 10",8100,100]]},
+  "worked-illustration-classroom-shares-visual-1": {"title":"Does counting firms tell us enough?","lab":"market","ask":"What is the HHI here? Compare two equal firms with an 80/20 split. Why does the score change?"},
+  "fixed-cost-marginal-cost-and-average-cost-per-flight": {"title":"Why is the next flight cheaper than the average?","equation":"\\mathrm{ATC}=\\frac{\\text{Daily rent}}{\\text{Flights per day}}+\\mathrm{MC}","close":"Spreading the rent cuts average total cost (ATC). Does the cost of one more flight also fall?","lead":"Rent is fixed for the day. Each flight adds the same marginal cost (MC) for energy and wear.","check":[["Rent","The same bill is shared by more flights. Rent per flight falls."],["Next flight","One more departure still uses the same energy and wear. Its marginal cost stays fixed in this example."]]},
+  "worked-illustration-rooftop-rent-visual-1": {"title":"How much rent does each flight carry?","lab":"rent","ask":"Estimate each flight’s share of monthly rent. Add HK$50, then compare 20 flights a day with 200."},
+  "entry-barriers-a-nasa-style-checklist": {"title":"Can a low-cost entrant get off the ground?","lead":"Three questions adapted from NASA’s 2018 urban air mobility study.","rows":[["Approval","Can the firm demonstrate it meets the requirements?"],["Infrastructure","Can it secure a landing slot and power when needed?"],["Neighbours","Could noise or privacy concerns limit operating hours?"]],"close":"Which of these would a cheaper aircraft solve?"},
+  "sunk-costs": {"title":"Which costs would you get back if you left?","lead":"A *sunk cost* cannot be recovered on exit.","rows":[["Vehicle","If the firm can resell it, part of the purchase price is recoverable."],["Site tests","If no one else can use the work, that money stays spent."]],"close":"Why count the tests before entering, then ignore their past cost when deciding on the next flight?","check":[["Before entry","The firm can still avoid paying for the tests. Expected revenue needs to justify them."],["After payment","Cancelling the next flight brings none of that money back. Compare the fare with the costs still avoidable."]]},
+  "limit-pricing": {"title":"How can a low price deter entry?","lead":"With *limit pricing*, an incumbent tries to make entry unprofitable. The entrant spreads a site cost over *Q* flights.","equation":"\\mathrm{AC}_{\\text{entrant}}=\\frac{\\text{Entry cost}}{Q}+\\mathrm{MC}","close":"A site costs HK$10m. Expect 10,000 flights at a marginal cost (MC) of HK$200 each. Can the entrant match HK$1,190?","work":["Each of 10,000 flights must recover HK$1,000 of site cost plus its own HK$200.","\\frac{10{,}000{,}000}{10{,}000}+200=1{,}200","Matching HK$1,190 loses HK$10 per flight on average. That could deter entry if the incumbent can keep its fare low."]},
+  "worked-illustration-limit-price-and-shared-pads-visual-1": {"title":"Can sharing a pad change the decision?","lead":"Compare two ways to serve 10,000 flights. Running each flight costs HK$200.","table":[["Per entrant","Own pad","Shared pad"],["Entry cost","HK$10m","HK$1m"],["Average cost per flight","HK$1,200","HK$300"]],"close":"An incumbent charges HK$1,190 per flight. Which site choice pays for itself if the entrant matches that price?","check":[["Own pad","`1,190 − 1,200 = −HK$10` per flight. Entry costs go unrecovered."],["Shared pad","`1,190 − 300 = HK$890` per flight above average cost."],["Lower limit","At HK$290, even the shared option falls HK$10 short per flight."]]},
+  "hong-kong-experimentation-and-gba-scale": {"title":"What could partners bring to a route?","rows":[["Other GBA cities","Aircraft, components and battery supply chains."],["Hong Kong","Urban trials, finance, logistics and insurance."],["Joint task","Agree how the route would meet requirements on both sides."]],"close":"What could a trial settle before a firm commits to a new site?"},
+  "bertrand-intuition": {"title":"When does price approach marginal cost?","lead":"Two firms have the same constant marginal cost (MC). When would the Bertrand model predict this price?","rows":[["Same service","Buyers choose the cheaper operator."],["Spare capacity","Either firm can serve the whole market."]],"equation":"P=\\mathrm{MC}","close":"At a price above MC, a rival can win buyers by charging a little less. What if it is already full?","check":[["No room","Cutting the price attracts no additional sales if every place is already sold."],["Consequence","The incentive to undercut is weaker. The simple two-firm result no longer sets the fare."]]},
+  "worked-illustration-capacity-vs-price-war-visual-1": {"title":"Why cut the fare if every flight is full?","lead":"100 passengers a day. One per flight. Each flight costs an extra HK$100.","table":[["Capacity","Can one firm serve 100?","Why cut the fare?"],["Unlimited","Yes","Win all 100 buyers."],["30 per firm","No. Together they serve 60.","If both sell out, a cut wins no extra trips."]],"close":"One full operator cuts its fare by HK$10. What does it lose?","work":["All 30 flights remain sold. Revenue falls by HK$10 on each and operating costs stay the same.","30\\times10=300","The operator loses HK$300 a day in contribution. The capacity limit alone cannot tell us the fare."]},
+  "co-opetition-compete-on-service-share-the-roof": {"title":"Where can rivals share costs?","rows":[["Share","Pay jointly for the pad, charging and traffic coordination."],["Compete","Win bookings through fares, timing and reliability."]],"lead":"Two operators can compete for passengers while sharing the roof. This is *co-opetition*.","close":"Who gets the 8 a.m. slot if both operators need it?"},
+  "worked-illustration-shared-rooftop-visual-1": {"title":"How much rent falls on each flight?","lead":"Kowloon example. Rent is HK$100,000 a day. Each operator wants 100 flights.","bars":[["One operator","1000","HK$1,000"],["Four sharing","250","HK$250"]],"close":"Each flight saves HK$750 in rent. What must be true for this to work?","check":[["Alone","`100,000 ÷ 100 = HK$1,000` per flight."],["Sharing","`100,000 ÷ 400 = HK$250` per flight."],["Condition","The site must handle 400 flights at times customers will use. Add any costs of coordinating access."]]},
+  "five-forces-as-a-closing-organiser": {"title":"Who has bargaining power on a medical route?","rows":[["Rivalry","Can another operator undercut the price?"],["Entry","Could a newcomer secure a slot?"],["Suppliers","Can the pad owner raise the rent?"],["Buyers","Can a hospital negotiate a lower fee?"],["Substitutes","Could a road courier still meet the deadline?"]]},
+  "in-class-exercise-one-corridor-one-chain-visual-1": {"title":"Group exercise · one corridor, one pad","lead":"Two rivals share a Northern Metropolis pad. Choose one service.","rows":[["Market","Name the buyer, area and best alternative."],["Entry","How do market shares, flight numbers and site access affect entry?"],["Five forces","Which pressure matters most, and why?"]],"close":"Next class, about one slide and one minute each. Then submit an individual comment of up to half a page."},
+  "summary": {"title":"Would you sign the lease?","rows":[["Buyer","When do customers need the flight?"],["Volume","Which afternoon slots could you sell?"],["Rivals","Can a competitor with morning slots offer a better trip?"]],"close":"Name one piece of evidence that would change your decision.","lead":"A landlord offers a low rent but can promise only afternoon slots.","check":[["Example","Ask for bookings by time of day. A cheap afternoon slot is worth little if samples must reach the lab by noon."],["Possible decision","Seek morning access before signing, or find a buyer who can use the afternoon service."]]},
+  "why-market-structure-matters-in-lae": {"title":"What changes on an urban route?","lead":"A route that works for a large airline may struggle with a four-seat cabin.","rows":[["Aircraft","Small cabins mean fewer fares per departure."],["Location","The best landing sites can be scarce."],["Competition","A traveller can choose a road or rail service."]],"close":"Who controls the most difficult input to replace?","refs":[[1,"Compare with Week 1"]]},
+  "link-back-to-week-1": {"title":"Follow the fixed cost","lead":"Daily rent is HK$10,000. A new timetable cuts flights from 50 to 25 per day. Each flight still costs HK$50 to run.","close":"Do both rent per flight and total cost per flight double?","check":[["Rent","A daily HK$10,000 lease rises from HK$200 per flight at 50 flights to HK$400 at 25."],["Total cost","Add HK$50 per flight in both cases. Average cost rises from HK$250 to HK$450, less than double."]]},
+  "what-economists-mean-by-market-structure-visual-2": {"title":"What are we measuring?","path":[["Service","Are we counting deliveries or passenger trips?"],["Geography","Could another firm serve the same starting point and destination?"],["Buyer","Would a hospital accept the same delay as an online shopper?"],["Layer","Two operators might use the same pad. Are we measuring flights or access to the roof?"]]},
+  "who-might-compete": {"title":"Who competes with whom?","rows":[["Aircraft","Two manufacturers offer different vehicles."],["Flights","Two operators bid for the same contract."],["Site","One owner controls landing and charging."],["Alternative","A road courier can still meet the deadline."]],"lead":"A hospital needs samples delivered on time. Which businesses could replace one another?","close":"Would a new aircraft supplier give the hospital another choice of courier?"},
+  "four-segments-four-competitive-logics-visual-1": {"title":"What wins a contract?","path":[["Delivery","Can a parcel arrive faster than a road courier at a price the buyer accepts?"],["Passengers","Do time savings survive the transfers?"],["Inspection","Will the evidence meet the client’s specification?"],["Emergency","Can the provider stay ready between calls?"]],"lead":"A company can offer the fastest aircraft and still lose the contract.","close":"Which performance measure would you put in the agreement?"},
+  "competitive-logic-by-segment-textbook-table-visual-1": {"title":"Why competition differs across services","table":[["Service","Buyer compares","Possible barrier"],["Delivery","Cost and speed","Route density"],["Passenger","Door-to-door value","Scarce urban sites"],["Inspection","Quality of evidence","Specialist skills"],["Medical","Reliability","Standby capability"]],"close":"Which buyer would pay even if the aircraft stayed on the ground all day?","check":[["Medical response","A buyer might pay to keep a crew and aircraft ready between calls."],["Competition","Look for rivals that can maintain the required response time. A cheaper flight alone may miss the service requirement."]]},
+  "worked-illustration-classroom-shares-visual-2": {"title":"What do uneven market shares do?","lead":"Two possible markets for delivery flights. The bars show HHI.","bars":[["Four firms at 25%","2500","2,500"],["Two firms at 80% and 20%","6800","6,800"]],"close":"Why can’t we compute this index from a list of trial participants?","check":[["Needed","Count flights by each operator in the same market and period. Divide by all flights in that market."],["Missing","Selection for a trial tells us who may test an idea. It supplies no share of commercial deliveries."]]},
+  "connecting-idea-what-hhi-does-not-tell-you": {"title":"What is missing from an HHI score?","rows":[["Reveals","How much of the defined market is concentrated in a few firms."],["Leaves open","Whether customers can switch, a new firm can enter or operators have spare slots."]],"close":"Two firms each fly half the trips. One holds the only rooftop lease. What does HHI miss?","check":[["Same score","The index is 5,000 whether the site is neutral or belongs to one operator."],["Different access","Check lease terms, peak slots and the right to refuse a competing flight. Equal shares today can hide unequal power over entry."]]},
+  "worked-illustration-rooftop-rent-visual-2": {"title":"A quiet rooftop is expensive","lead":"HK$1m rent over 30 days, plus HK$50 per flight. Round to whole dollars.","table":[["Flights per day","Rent per flight","Average cost"],["20","HK$1,667","HK$1,717"],["100","HK$333","HK$383"],["200","HK$167","HK$217"]],"close":"At HK$400 per flight, would 100 daily sales cover both bills?","work":["At 100 flights a day for 30 days, the operator sells 3,000 flights. Each leaves HK$350 after variable cost.","3{,}000\\times350-1{,}000{,}000=50{,}000","HK$50,000 remains for the month. Working from the rounded average cost would overstate the result."]},
+  "connection-to-week-1-and-to-hhi": {"title":"How could shorter hours affect competition?","path":[["Restriction","A site closes earlier after complaints about noise."],["Volume","An evening operator loses flights. A daytime rival keeps its schedule."],["Cost","The evening operator pays the same rent over fewer flights."],["Market","Would the evening operator stay? What else could those customers use?"]]},
+  "economies-of-density-not-bigger-vehicles-equation-1": {"title":"Can small aircraft benefit from density?","lead":"Fixed cost *F* is HK$50,000 a day. Each flight adds HK$100 (MC). Start with 20 flights (*Q*).","equation":"\\text{Average cost}=\\frac{F}{Qd}+\\mathrm{MC}","close":"Double traffic on this route (density factor *d* of 2). Which cost halves? See [1] and [2].","work":["Apply the density factor once. Divide the same lease by 40 flights, then add HK$100.","\\frac{50{,}000}{20\\times 2}+100=1{,}350","Rent per flight halves from HK$2,500 to HK$1,250. The HK$100 running cost stays put."]},
+  "economies-of-density-not-bigger-vehicles-visual-1": {"title":"Can volume attract still more customers?","path":[["Volume","More departures use the same site."],["Cost","Each flight carries less rent."],["Fare","The operator can pass some of the saving to customers."],["Response","Can the pad handle the extra demand a lower fare might attract?"]]},
+  "worked-illustration-density-trap-visual-1": {"title":"What is the cost of low volume?","lead":"Pad cost HK$50,000 a day plus HK$100 per flight.","table":[["","Operator A","Operator B"],["Daily flights","20","500"],["Rent per flight","HK$2,500","HK$100"],["Total per flight","*HK$2,600*","*HK$200*"]],"close":"Can both sites actually support the proposed schedules? How many flights per hour would B need over ten hours?","check":[["Operator B","`500 ÷ 10 = 50` flights an hour on average."],["Timing","Check turnaround, site capacity and customer demand in the busiest hour. A low average cost depends on operating at that volume."]]},
+  "worked-illustration-density-trap-visual-2": {"title":"Can a rival survive at HK$200?","lead":"A flies 20 times, B flies 500 times. Each pays HK$50,000 daily plus HK$100 per flight.","bars":[["A’s unit cost","2600","HK$2,600"],["B’s unit cost","200","HK$200"]],"close":"Compute A’s daily shortfall at the proposed price.","check":[["Loss per flight","`2,600 − 200 = HK$2,400`"],["Daily loss","`20 × 2,400 = HK$48,000`"],["Implication","The fare covers B’s average cost. A would need far more flights to match it."]]},
+  "entry-barriers-a-nasa-style-checklist-visual-1": {"title":"What must happen before the first sale?","path":[["Approval","Finance testing and evidence before receipts begin."],["Infrastructure","Secure a site, charging and ground systems."],["Community","Assess whether noise and privacy concerns could shorten operating hours."]]},
+  "worked-illustration-limit-price-and-shared-pads-visual-2": {"title":"Can sharing change the entry decision?","lead":"Pay HK$10m alone or HK$1m to share. Add HK$200 per flight. Compare 10,000 flights with a rival charging HK$1,190.","bars":[["Own pad","1200","HK$1,200"],["Shared site","300","HK$300"]],"close":"What if each entrant expects only 5,000 flights?","check":[["Own pad","`10,000,000 ÷ 5,000 + 200 = 2,200` per flight in HK$."],["Shared pad","`1,000,000 ÷ 5,000 + 200 = 400` per flight in HK$."],["Entry","Only the shared site still covers its average cost at HK$1,190."]]},
+  "absolute-programme-facts-do-not-invent-shares-visual-1": {"title":"Does a selected trial represent market share?","rows":[["First batch","38 projects selected. Proposals came from 72 applicants."],["Sandbox X","Count the projects selected in each group."],["Testing","How many projects had actually begun testing by the date in question?"]],"close":"What sales figures would you need to measure one firm’s share?","refs":[[2,"First batch"],[3,"Sandbox X"],[4,"Official status"],[6,"Regulator roles"]]},
+  "absolute-programme-facts-do-not-invent-shares-visual-2": {"title":"What can partners bring to the region?","rows":[["Hong Kong","Which finance, insurance or logistics services could a partner provide?"],["Regional partner","Who could supply components and operating experience?"],["Joint task","How would the partners demonstrate that this mission meets the requirements on both sides?"]],"lead":"A cross-boundary parcel service needs more than an aircraft."},
+  "price-competition-when-capacity-is-scarce": {"title":"Can a full schedule earn less?","lead":"You sell 25 flights for HK$150 each. Each flight costs HK$100 to run. Five slots remain.","close":"Compare the contribution before and after the cut.","check":[["Original sales","`25 × 50 = HK$1,250` towards fixed costs."],["After the cut","`30 × 40 = HK$1,200`. The full schedule earns HK$50 less."],["Why?","The five new sales earn HK$200. The first 25 give up HK$250."],["Capacity","At HK$40 each, 32 sales would beat the old result. Only 30 fit."]],"rows":[["Offer","Cut every fare to HK$140. All 30 flights sell."],["Question","Can the five new sales pay for the discount on the first 25?"]]},
+  "why-scarce-pads-change-the-story": {"title":"What if there is no spare pad?","rows":[["Morning","Would a lower price let another traveller board if every seat is taken?"],["Afternoon","Which customers could move to 3 pm without missing their onward trip?"]],"close":"Should we measure spare capacity by the day or by the departure window?","lead":"A traveller needs the 8 am connection. The operator has spare slots at 3 pm."},
+  "worked-illustration-capacity-vs-price-war-visual-2": {"title":"Count the passengers left behind","lead":"100 requests a day, one passenger per flight. Each firm can fly 30 times.","numbers":[["60","Maximum passengers served"],["40","Requests left over"]],"close":"How would adding 20 slots to each operator affect the incentive to cut prices?","check":[["Both together","`2 × (30 + 20) = 100` seats. The 40 unserved passengers can now fly."],["One firm","Each still fills all 50 seats if demand splits equally. A price cut would reduce the fare without adding passengers."],["When that changes","If one firm has empty seats, a discount could win a passenger from its rival."]]},
+  "connecting-idea-bertrand-atc-and-hhi": {"title":"Connect cost, capacity and competition","rows":[["Price","At HK$50 per flight, how much rent can the operator cover?"],["Capacity","Would a lower fare win more sales at a full site?"],["Sharing","Can [3] reduce rent and intensify rivalry at the same time?"]],"close":"Can HHI alone tell us the outcome?","refs":[[1,"Rooftop costs"],[2,"Sharing a pad"]]},
+  "co-opetition-compete-on-service-share-the-roof-equation-1": {"title":"How much does a shared lease save?","lead":"A firm can pay the whole lease *F* or split it equally among *N* operators.","equation":"\\text{Saving per firm}=F-\\frac{F}{N}","close":"Four firms share a HK$100,000 daily lease. How much does one firm save?","work":["Each operator would otherwise pay HK$100,000 a day for its own site.","100{,}000-\\frac{100{,}000}{4}=75{,}000","Each saves HK$75,000 a day before sharing costs. Can four operators get the slots they need?"]},
+  "co-opetition-compete-on-service-share-the-roof-visual-1": {"title":"Share the roof, compete for passengers","path":[["Facility","Divide site, charging and coordination costs."],["Access","Agree how operators reserve time and how newcomers apply."],["Service","Compete on reliability, timing and the quality of the trip."]],"lead":"Four rivals want the same rooftop. The owner offers a single lease.","close":"Who decides what happens when all four request 8 am?"},
+  "worked-illustration-shared-rooftop-visual-2": {"title":"Four operators on one roof","lead":"Rent is HK$100,000 a day. Each operator flies 100 times.","table":[["","Alone","Four sharing"],["Rent per operator","HK$100,000","HK$25,000"],["Rent per flight","HK$1,000","HK$250"]],"close":"Which assumption would fail if the roof held only 200 flights?","check":[["Access","Dividing 200 slots equally leaves each firm 50, half the planned schedule."],["Rent","`25,000 ÷ 50 = HK$500` per flight. The saving shrinks from HK$750 to HK$500."]]},
+  "global-comparators-not-hong-kong-law": {"title":"Can an entry strategy travel?","rows":[["Approvals","Compare the specific route and activity each permission covers."],["Infrastructure","Check local rules for landing, charging and data."],["Timing","Which step must finish before sales start?"]],"close":"Which item would you verify before paying a non-refundable deposit?","lead":"An operator wants to copy a successful delivery service in another city.","refs":[[1,"Airspace terms"],[2,"Readings"]]},
+  "putting-week-2-together": {"title":"Recommend an entry strategy","path":[["Market","Define customers and substitutes."],["Shares","Measure concentration using actual trading data."],["Costs","Test how many flights the site can handle and what each costs."],["Decision","Build, share or defer. Identify a condition that would change the choice."]],"lead":"A landlord has offered you the afternoon slots on the only local pad.","close":"Which fact could overturn your first recommendation?"},
   "in-class-market-simulation": {"title":"Optional exercise on pricing","lead":"Teams of 4–5. Take 15 minutes to decide, 5 to discuss.","rows":[["Corridor","Two operators serve a hypothetical Northern Metropolis route."],["Decision","Choose a high or low price. What if the other firm undercuts?"]],"close":"Repeat with just one pad. Can a lower fare win extra trips?"},
-  "in-class-market-simulation-visual-1": {"title":"How would the rival respond?","lead":"Choose the prices for A and B. Consider one outcome at a time.","path":[["Both high","If demand is shared, both may retain healthier margins. Who is tempted to undercut?"],["A cuts","A could win more demand. Can it carry the extra trips profitably?"],["B cuts","B could win more demand. Is the pad already full?"],["Both low","Both face thinner margins. Which operator can withstand the cut?"]]},
-  "study-checklist": {"title":"Review the market definition","rows":[["Buyer","What service and area matter to this customer?"],["Rivals","Include realistic substitutes and identify the supply layer."],["Shares","Compute [1] and explain what it misses."],["Density","Show how flights per site change average cost."]]},
-  "study-checklist-points-7": {"title":"Review the entry decision","rows":[["Sunk cost","Find the fare that would just cover an entrant’s cost."],["Pricing","State when price can approach marginal cost."],["Capacity","Explain how scarce pads weaken the incentive to undercut."],["Access","Compare a shared site with an exclusive lease."]]},
-  "looking-ahead-to-week-3": {"title":"Which cost must the fare cover?","lead":"One operator buys the aircraft. Another leases it and pays a partner per flight.","close":"Which bills would still arrive if neither operator flew this month?"}
+  "in-class-market-simulation-visual-1": {"title":"How would the rival respond?","lead":"A and B each choose a high or low fare. Try each outcome first with spare capacity, then with one busy pad.","path":[["Both high","If demand is shared, both may retain healthier margins. Who is tempted to undercut?"],["A cuts","A could win more demand. Can it carry the extra trips profitably?"],["B cuts","B could win more demand. Is the pad already full?"],["Both low","Both face thinner margins. Which operator can withstand the cut?"]],"close":"Which conclusion depends on the ability to carry more passengers?"},
+  "study-checklist": {"title":"Does the market end at the pad?","rows":[["Air only","Calculate [1] for the two operators."],["Include rail","What shares and index would you get if rail belonged in the same market?"]],"lead":"Two operators split passenger flights equally. A rail service carries twice as many passengers as both operators together.","close":"Which passengers would switch when the fare rises?","check":[["Air only","`50² + 50² = 5,000`"],["With rail","Airlines carry one sixth each. Rail carries two thirds. Squaring the three percentage shares again gives 5,000."],["Interpretation","Identical scores can describe very different buyers and rivals. Check whether rail is a realistic substitute."]]},
+  "study-checklist-points-7": {"title":"Review the entry decision","rows":[["Entry cost","What fare covers the entrant’s costs? Which bills become sunk once paid?"],["Pricing","When can price approach marginal cost?"],["Capacity","Why might a full pad discourage fare cuts?"],["Access","Compare a shared site with an exclusive lease."]]},
+  "looking-ahead-to-week-3": {"title":"Which cost must the fare cover?","lead":"Every departure is cancelled for a month. The aircraft lease is due in full. A separate departure fee is due only if a flight operates.","close":"What is the bill for the month? Can we calculate the cost per flight?","check":[["Payment","The operator owes the lease in full and pays no departure fees."],["Unit cost","You cannot divide by zero flights. Report the monthly lease payment."]]}
 }
 </script>
 ```
@@ -80,7 +80,7 @@ format:
 [Self-check](#self-check)
 :::
 
-**This week:** start from traditional aviation markets students may already know, then map who competes in a specific LAE market and follow one decision chain — concentration, site cost and density, entry, pricing, and sharing. Start with [§1](#why-market-structure-matters-in-lae); use the [summary](#summary) and [self-check](#self-check) after reading.
+**Two operators, one landing pad.** The passenger sees a choice of flights. Both operators may face the same landlord. Would a third firm enter, and would a lower price help it win customers? Start with [the market](#why-market-structure-matters-in-lae), then check your answer against the [summary](#summary) and [self-check](#self-check).
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
@@ -113,19 +113,19 @@ By the end of Week 2 you should be able to:
 1. **Explain** how market structure shapes competition in different LAE services (and why LAE is not one single market).  
 2. **Explain** how utilization and route density can reduce average cost when fixed costs are large.  
 3. **Identify** main barriers that make entry costly or difficult (including NASA-style categories used in class).  
-4. **Connect** the week's tools in one argument: define the market, screen concentration with HHI, trace how site costs and density change average cost, test entry barriers and limit pricing, examine price competition when capacity is scarce, and decide whether sharing reduces cost.  
+4. **Judge** whether a newcomer could match the incumbent’s price, given the expected number of flights, costs and available slots.
 5. **Evaluate** how Hong Kong and the wider GBA may contribute complementary capabilities without treating trial participation as proof of market dominance.
 
 ---
 
 ## 1. Why market structure matters in LAE
 
-**Review: traditional aviation.** Traditional scheduled aviation typically uses large, expensive aircraft, large centralized airports, and long high-altitude flights. It is organised as an **airline network**, and a large jet spreads aircraft cost across many seats ([Week 1 §2](week-01.qmd#how-lae-differs-from-traditional-aviation)).
+**Start with the seat.** A large jet can spread the cost of one departure over many fares ([Week 1 §2](week-01.qmd#how-lae-differs-from-traditional-aviation)). A four-seat shuttle needs frequent departures to put a similar number of passengers through a site.
 
-- **Then LAE.** LAE is not a mini-airline. Operations are short-distance and high-frequency, inside or between cities. The business is an **entire ecosystem** — sites, charging, digital coordination, insurance, and maintenance — not only an airframe. Sites, charging, and digital coordination can claim a large slice of a short-trip fare.
-- **Week 2 question.** Week 1 asked whether a service might create value and cover cost. Week 2 asks: in this corridor or segment, who has bargaining power, and why? In a dense city, operators compete for customers and for scarce landing and handling space — rooftops, pads, and charging.
+- **For the operator,** more flights can spread rent over more sales. The operator also needs landing slots, charging, coordination, insurance and maintenance.
+- **For the site owner,** two rival operators mean two potential tenants. Whoever controls the scarce morning slots may have more bargaining power than either airline.
 
-Competition may differ by **service type**, **corridor**, and **infrastructure layer** (aircraft vs sites vs digital coordination vs supporting services — the same layers as Week 1’s [value chain](week-01.qmd#the-lae-value-chain-who-creates-value-and-who-gets-paid)). This week follows one **decision chain** along those layers — the map below. Roles and firm lists for Hong Kong / GBA sit on [How does LAE work?](business-overview.qmd) and [Companies & sectors](landscape.qmd).
+A market for rides differs from a market for access to a roof. Use the [Week 1 value chain](week-01.qmd#the-lae-value-chain-who-creates-value-and-who-gets-paid) to locate the transaction. [How does LAE work?](business-overview.qmd) and [Companies & sectors](landscape.qmd) identify roles and possible suppliers.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w02-concept-map-svg" aria-labelledby="w02-concept-map-svg-title">
@@ -212,9 +212,9 @@ Competition may differ by **service type**, **corridor**, and **infrastructure l
 
 ### Link back to Week 1
 
-Week 1’s empty-seat / utilization arithmetic already hinted that **fixed site cost ÷ flights** can dominate unit cost. Week 2 explains why that arithmetic becomes a **competitive** weapon: whoever controls scarce pads and dense routes may keep a lower average cost — and may try to stop rivals from matching that density.
+**One lease, two volumes.** Two firms each pay HK\$10,000 a day. With 50 departures one pays HK\$200 in rent per flight. With 25 the other pays HK\$400. They can face the same rent and very different costs per flight.
 
-- **Week 1’s preview question:** if a landing site can handle only a few movements at once, who gets access — and who is pushed out? §§7–10 (entry barriers, scarce pads, co-opetition) build the answer.
+Would the second firm be able to double its departures if it wanted to? Check both access to the site and customers’ willingness to travel at the times available.
 
 ::: {.callout-note appearance="simple"}
 **Classroom numbers.** Worked prices, shares, costs, and capacity are illustrations, not Hong Kong market data. Sandbox selection is not market share. See [§8](#hong-kong-experimentation-and-gba-scale) for the separate programme counts.
@@ -222,11 +222,11 @@ Week 1’s empty-seat / utilization arithmetic already hinted that **fixed site 
 
 ---
 
-Section 1 asked why structure matters for LAE. Economists start with **market structure**: how many rivals there are, how different the products are, and how hard it is for new firms to enter. Only then does talk of “dominance” make sense.
+First decide which suppliers a buyer could realistically switch between.
 
 ## 2. What economists mean by “market structure”
 
-Before you analyse flying taxis or drone corridors, name how competition is organised in a **defined market** (product + geography + customer type — for example “premium passenger trips on a named corridor,” not “all of LAE”).
+**Define the transaction.** For a hospital sending a sample across town, ask which couriers can make the lab deadline. For a flight operator renting a pad, ask which sites can offer the right location and slot. Those questions produce different lists of rivals.
 
 Three classic structures (simplified):
 
@@ -356,27 +356,27 @@ Dated trial and operating examples (not market-share claims): [Use cases](usecas
 
 ---
 
-Four segments, four logics. Concentration tools come next. The **HHI screen** is a classroom way to summarise how uneven shares look. Use it only after the market definition in §§2–3 is clear.
+Within the chosen market, two operators might split the work equally or one might carry nearly everything. What difference does that make to a measure of concentration?
 
 ## 4. Market concentration and the HHI screen
 
-**Concentration** asks how much of a defined market’s activity sits with the largest players. If one operator uniquely controls a corridor’s usable landing access, pricing pressure from rivals is weak. If several operators can use the same scarce site under clear rules, prices are more contested.
+Measure all firms using the same activity, geography and period. For example, count completed paid deliveries on one corridor in the same month. A count of companies or a list of trial participants cannot supply those shares.
 
 ### Herfindahl–Hirschman Index (HHI)
 
-**HHI** is a concentration score. You build it from each firm’s market share. A higher HHI means shares are more uneven (more concentrated).
+The **HHI** compresses the share distribution into one number. The score rises if you transfer business from a smaller firm to a larger one while holding the market total fixed.
 
-A common screening measure is:
+Square each share and add the results.
 
 $$
 HHI = \sum_{i=1}^{N} s_i^2
 $$
 
 - $s_i$ is firm $i$’s market share **in percent** in the defined market (so a pure monopoly scores $100^2 = 10{,}000$).
-- Squaring **amplifies** large shares: a firm with 90% contributes $8{,}100$; four equal 25% firms contribute $4 \times 625 = 2{,}500$.
+- With two equal firms the score is $50^2+50^2=5{,}000$. Give one firm 90% and the other 10%. Now $90^2+10^2=8{,}200$. The number of firms stayed the same, but the larger firm alone contributes 8,100 points.
 - **Policy use in this course:** HHI is a **screen**. A high score may justify a closer look at entry conditions and conduct. It does **not** by itself prove illegal market power or dictate a regulatory response.
 
-Course glossary entry: [HHI](glossary.qmd#hhi) (course term).
+[HHI in the glossary](glossary.qmd#hhi)
 
 ### Worked illustration (classroom shares)
 
@@ -387,7 +387,7 @@ Course glossary entry: [HHI](glossary.qmd#hhi) (course term).
 | Shares | 25%, 25%, 25%, 25% | 80%, 20% |
 | HHI | $4 \times 25^2 = \mathbf{2{,}500}$ | $80^2 + 20^2 = 6{,}400 + 400 = \mathbf{6{,}800}$ |
 
-Case B is far more concentrated and may warrant closer examination of **entry** and **access to sites** — still without claiming that any real Hong Kong corridor has these shares. (Case B is a classroom story — Sandbox selection does **not** equal market share.)
+Case B has fewer operators and more unequal shares. To separate those effects, compare two equal firms with the 80/20 case. Keeping the firm count at two, the HHI rises from 5,000 to 6,800. These shares are hypothetical.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w02-hhi-screen" aria-labelledby="w02-hhi-screen-title">
@@ -436,32 +436,32 @@ Case B is far more concentrated and may warrant closer examination of **entry** 
 
 ### Connecting idea: what HHI does *not* tell you
 
-- It does not identify whether the “pie” is seats, flights, revenue, or pad movements — you must define the metric.  
-- It does not prove that high concentration came from exclusionary conduct rather than superior density or early site leases.  
-- It ignores **substitutes** outside the defined market (road delivery, Airport Express, manned inspection). Week 1’s generalized-cost logic still bounds pricing power.
+- **What did you count?** Seats, completed flights and revenue can give a firm different shares.
+- **Why did one firm grow?** It may run a dense schedule at a low cost, or it may control a scarce site. Ask who can get a slot.
+- **Who can switch?** A road courier may meet the same deadline. Use the Week 1 comparison to decide which alternatives belong in this market.
 
 ---
 
-HHI describes shares. Cost structure explains why those shares might stick: when [**fixed cost**](glossary.qmd#fixed-cost) is large relative to marginal cost, average cost falls with volume and scale / density start to look like a moat.
+Cost differences can help explain why the shares persist. Start with a [fixed cost](glossary.qmd#fixed-cost) that the firm pays even on a quiet day.
 
 ## 5. Fixed cost, marginal cost, and average cost per flight
 
-To see why landing pads and utilization dominate LAE competition, separate two cost ideas:
+Imagine adding one flight to today’s schedule. Which bills change?
 
-- **Fixed costs** — paid even if you fly zero customers (for example a long lease on a rooftop site).  
-- **Marginal (variable) cost** — the extra cost of one more flight (energy, minor wear, and similar).
+- **Fixed cost.** The daily rooftop lease stays the same within the agreed capacity.
+- **Marginal cost (MC).** The extra energy and wear caused by one more flight. Here every flight adds the same amount.
 
-Average total cost per flight (simple teaching form):
+With a constant marginal cost and at least one flight, average total cost (ATC) per flight is
 
 $$
 \text{ATC} = \frac{\text{Fixed costs}}{\text{Number of flights}} + \text{Marginal cost}
 $$
 
-More flights **spread** the fixed charge. Low utilization makes each flight look extremely expensive even if energy is cheap.
+The rent and the flight count must cover the same period. Use monthly rent with monthly flights, or convert both to daily amounts. At zero flights the operator still pays the lease, but cost per flight is undefined.
 
 ### Worked illustration (rooftop rent)
 
-**Assumptions (illustrative):** rooftop pad lease **HK$1,000,000 per month** ≈ **HK$33,333 per day**; marginal cost **HK$50 per flight**.
+**Example.** The rooftop lease costs HK\$1,000,000 for a 30-day month, about HK\$33,333 per day. Every flight adds HK\$50.
 
 | | Low utilization (20 flights/day) | High utilization (200 flights/day) |
 |--|----------------------------------|--------------------------------------|
@@ -517,11 +517,11 @@ More flights **spread** the fixed charge. Low utilization makes each flight look
 
 ### Connection to Week 1 and to HHI
 
-Week 1’s operating-restriction example (same fixed lease, fewer flights) is the same ATC logic under a **noise window** shock. Week 2 adds the competitive twist: if only one firm can reach 200 flights/day because it alone has pad access, ATC gaps can **look like** a moat — and HHI may later rise on that corridor. Causation runs from **scarce sites → density → ATC → possible concentration**, not from “HHI causes low cost.”
+In the [rooftop example](#worked-illustration-rooftop-rent), moving from 20 flights to 200 cuts average cost by HK\$1,500. The next flight still costs HK\$50. If one firm alone can secure 200 slots, a rival may struggle to match its fare. An HHI score will not tell us how the slots were assigned.
 
 ---
 
-Fixed vs marginal cost sets the shape of ATC. **Economies of density** ask a related question: does packing more activity onto the *same* corridor or pad cut unit cost — without needing a bigger vehicle?
+Can an operator lower cost by running more flights through one pad, while keeping the aircraft exactly the same size?
 
 ## 6. Economies of density (not bigger vehicles)
 
@@ -560,17 +560,17 @@ Fixed vs marginal cost sets the shape of ATC. **Economies of density** ask a rel
 
 Traditional airlines often chase **economies of scale** with larger aircraft. Many LAE concepts cannot “go bigger” the same way: passenger eVTOL ideas may have only a handful of seats; delivery drones carry limited payload. Hong Kong has **no dedicated eVTOL statute yet**; treat eVTOL as an industry concept pending rules ([Week 1](week-01.qmd); [Glossary · vehicles](glossary.qmd#vehicles-and-operations)).
 
-Instead, LAE economics leans on **economies of density**: running **more volume through the same corridor and sites** so fixed route and pad costs are spread thinly. Achievable density is limited by demand, pad capacity, congestion, weather, and rules — density is not a free lunch ([Glossary · economies of density](glossary.qmd#economies-of-density)).
+[**Economies of density**](glossary.qmd#economies-of-density) arise here when more flights use the same corridor and pad. The daily lease is spread across those flights. Once the pad is full, extra departures may require a second facility or more staff.
 
-A teaching form that highlights density in the denominator:
+Start with a baseline flight count. A density factor of 2 means twice as many flights through the same site.
 
 $$
 \text{Average cost per flight} = \frac{\text{Fixed route costs}}{\text{Flights} \times \text{Density factor}} + \text{Marginal cost}
 $$
 
-(In the simplest classroom cases, “density” is just higher flight count on the same fixed pad.)
+For example, 20 flights multiplied by 2 gives 40. If you already counted 40 actual flights, use a factor of 1. Multiplying by 2 again would count the increase twice.
 
-**Incumbent angle:** an operator that already has volume and site access may sustain a lower average cost than a thin entrant — one reason early control of scarce pads can look like a competitive moat. [**Network effects**](glossary.qmd#network-effects) (a wider network is more useful to customers) are related but conceptually distinct from density on one corridor (Week 8 / Week 12 return to networks).
+**Two ways a network can help.** A busier route can lower the operator’s average cost. A new destination can make a network more useful to travellers, even when the original route’s costs stay the same. The latter is an example of [network effects](glossary.qmd#network-effects).
 
 ### Worked illustration (density trap)
 
@@ -582,9 +582,9 @@ $$
 | + MC | HK$100 | HK$100 |
 | **Cost per flight** | **HK$2,600** | **HK$200** |
 
-Under these assumptions B has a much lower average cost. Whether 500 flights/day is operationally or commercially feasible is a separate evidence question — Week 5 throughput and Week 8 congestion tools test that claim.
+Operator B needs customers for 500 departures and a pad that can handle them. Check these separately using the capacity questions in Weeks 5 and 8.
 
-**Connecting idea.** Do not treat “500 flights/day” as a Hong Kong forecast. Use it only to see how steeply ATC falls with density *if* demand and pad rules allow it.
+**Could A match HK\$200?** At 20 flights A collects HK\$4,000 a day. Rent and flight costs total HK\$52,000. The HK\$48,000 shortfall explains why a new firm might need shared access before it can compete.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w02-density-trap-svg" aria-labelledby="w02-density-trap-svg-title">
@@ -622,11 +622,11 @@ Density can lower ATC *if* volume is allowed. **Entry barriers** ask why rivals 
 
 ## 7. Entry barriers: a NASA-style checklist
 
-NASA’s UAM market work (2018; see [Readings](readings.qmd)) is used in this course as a **practical checklist** of why new entrants struggle — not as Hong Kong law. Three barriers emphasised in class:
+Use NASA’s 2018 urban air mobility study ([Readings](readings.qmd)) to organise three questions about entry. Apply Hong Kong’s own rules when evaluating a local case.
 
-1. **Regulatory / certification** — years of testing, documentation, and approvals before routine paying operations (the “valley of death” for capital).  
-2. **Infrastructure availability** — scarce sites, power, and related ground systems in a land-constrained city.  
-3. **Public perception** — noise, privacy, or visual concerns that can shrink operating windows or close corridors.
+1. **Testing and approval.** How long must the business fund tests, documentation and staff before it earns revenue?
+2. **Infrastructure.** Can it get a site, electricity and ground support when customers need them?
+3. **Public acceptance.** Would noise, privacy or visual concerns constrain routes or hours?
 
 Importance varies by application and over time. Hong Kong’s institutional map (Working Group, TLB, CAD, OFCA) is on [Who decides what?](regulators.qmd); citeable programme status is on [Official status](tracker.qmd). Cap. **448G** risk-based SUA regulation and advanced-ops permissions (Week 7) are the local legal frame for light unmanned craft — distinct from US “Part 25”-style manned-aviation stories used only as comparators in Week 1.
 
@@ -668,13 +668,13 @@ Importance varies by application and over time. Hong Kong’s institutional map 
 
 ### Sunk costs
 
-A **sunk cost** is expenditure you cannot recover if you exit (for example much of the spend on a one-off approval process that cannot be resold). High sunk entry costs deter startups; incumbents may benefit because rivals must “pay to show up” before competing on price.
+A **sunk cost** is money the firm cannot recover. Before paying for corridor-specific tests, a potential entrant should ask whether future earnings will cover them. After payment, cancelling tomorrow’s flight cannot recover the testing bill.
 
-**Contrast with recoverable assets.** A van you can resell is not fully sunk. A corridor-specific safety case or a pad build-out with no alternative tenant may be largely sunk.
+**Fixed and sunk are different.** A van can cost the same whether it makes one delivery or ten, yet have resale value if you exit. Only the unrecoverable amount is sunk.
 
 ### Limit pricing
 
-If an incumbent could charge a very high monopoly price, that profit signal might attract entry. **Limit pricing** means charging low enough that a potential entrant’s expected average cost (including amortised sunk entry cost) is not covered — a teaching strategy, not a guarantee that entry is blocked.
+An established operator may try to discourage entry by charging a price at which a newcomer expects to lose money. This is **limit pricing**. Use the entrant’s break-even cost as a reference. What matters to the newcomer is the price it expects **after entry**.
 
 $$
 P_{\text{Limit}} \approx AC_{\text{Entrant}} = \frac{\text{Sunk entry cost}}{\text{Expected volume } Q} + MC
@@ -682,7 +682,7 @@ $$
 
 ### Worked illustration (limit price and shared pads)
 
-**Assumptions (illustrative):** entrant expects $Q = 10{,}000$ flights; $MC =$ HK$200.
+**Example.** The entrant expects 10,000 flights over the life of the investment. Each costs HK\$200 to run. Compare prices per flight on the same basis.
 
 | | High sunk entry (own pad build-out) | Lower sunk entry (shared pad access) |
 |--|--------------------------------------|--------------------------------------|
@@ -690,9 +690,9 @@ $$
 | $AC_{\text{Entrant}}$ | $1{,}000 + 200 =$ **HK$1,200** | $100 + 200 =$ **HK$300** |
 | Example limit-style price | ~**HK$1,190** | ~**HK$290** |
 
-When policy or contracts force **sharing** of scarce pads, the incumbent’s “moat” from sunk infrastructure shrinks and limit prices fall. The arithmetic estimates a break-even screen — it does not prove that limit pricing always deters entry.
+**Hold the price fixed first.** At HK\$1,190 per flight, building the pad leaves a HK\$10 loss per flight, or HK\$100,000 over the expected volume. Sharing leaves HK\$890 per flight above average cost. At HK\$290 even the shared option falls short.
 
-**Tool chain.** High sunk pad costs raise $AC_{\text{Entrant}}$ → higher possible $P_{\text{Limit}}$ → incumbent can charge more *while* watching entry. Shared-pad policy reverses that. Co-opetition ([§10](#co-opetition-compete-on-service-share-the-roof)) is one institutional way to lower sunk entry — if governance works.
+**Now change one assumption.** If sales fall to 5,000 flights, the cost per flight rises to HK\$2,200 for the dedicated pad and HK\$400 for the shared one. Ask what evidence supports the sales assumption and whether [access rules](#co-opetition-compete-on-service-share-the-roof) allow the necessary departures.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w02-limit-price-svg" aria-labelledby="w02-limit-price-svg-title">
@@ -743,7 +743,7 @@ Competitive strategy in this course is HK-first but GBA-aware:
 
 | Fact | Issuer-backed reading on this site |
 |------|-------------------------------------|
-| First Regulatory Sandbox batch **38 of 72** | [Key numbers](key-figures.qmd) · GIA 20 Mar 2025 |
+| First Regulatory Sandbox batch **38 projects** following proposals from **72 applicants** | [Key numbers](key-figures.qmd) · [Government announcement, 20 March 2025](https://www.info.gov.hk/gia/general/202503/20/P2025032000179.htm) |
 | Sandbox X **38 selected pilot projects** across the reported modules (UTM 15 + unconventional 4 + shared platform 6 + others 13) | [TLB's Sandbox X list](https://www.tlb.gov.hk/eng/highlights/transport/low-altitude.html) · unchanged as of 19 Nov 2026 ([Official status](tracker.qmd)) |
 | “~10” Sandbox X projects that had begun testing | Policy Address snapshot ([Key numbers](key-figures.qmd)) — **not** the same as the 38 selected projects |
 | Trial ≠ dominance | [Who decides what?](regulators.qmd#standing-caveats) |
@@ -756,10 +756,10 @@ Hong Kong’s service-layer role is a **strategy to build**, not an automatic ou
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w02-hk-gba-svg" aria-labelledby="w02-hk-gba-svg-title">
-<p class="wdiag-cap" id="w02-hk-gba-svg-title"><strong>HK service-layer + GBA supply</strong> — HK: dense urban testing + finance / insurance / logistics / legal / professional services. GBA: aircraft, electronics, batteries, supply chains. Programme facts: first Sandbox <strong>38 of 72</strong>; Sandbox X <strong>38 selected projects</strong> (“~10” begun testing is a separate snapshot).</p>
+<p class="wdiag-cap" id="w02-hk-gba-svg-title"><strong>How could firms work together?</strong> Hong Kong firms might test routes and arrange finance, insurance and logistics. GBA manufacturers could supply aircraft, electronics and batteries. The first Sandbox selected 38 projects. In October 2026, four Sandbox X groups also listed 38 projects. Neither count measures sales.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="t5-title t5-desc">
-  <title id="t5-title">Hong Kong service layer plus GBA supply chain; Sandbox X trials are not dominance</title>
-  <desc id="t5-desc">Hong Kong may contribute dense urban testing plus finance, insurance, logistics, legal, and professional services. GBA strengths often sit in aircraft, electronics, batteries, and supply chains. First Regulatory Sandbox batch thirty-eight of seventy-two. Sandbox X has thirty-eight selected pilot projects across the reported modules: fifteen plus four plus six plus thirteen. A Policy Address snapshot of about ten projects that had begun testing is a separate measure. Sandbox X trials are not dominance and not automatic commercial approval. A cross-boundary corridor in policy discussion is not day-to-day operating service. Sandbox is not Sandbox X. Do not invent corridor capacity. OHKF supporting-services framing is a think-tank hypothesis, not government GDP.</desc>
+  <title id="t5-title">Business roles in Hong Kong and the Greater Bay Area</title>
+  <desc id="t5-desc">A manufacturer could supply aircraft while a local firm arranges testing, finance and insurance. The first Regulatory Sandbox selected 38 projects after proposals from 72 applicants. Four Sandbox X groups listed 38 projects in October 2026. An earlier count of projects testing is a different measure. Selection alone cannot establish market dominance.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
   <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">HK service-layer + GBA supply</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Strategy to build · not an automatic outcome</text>
@@ -774,8 +774,8 @@ Hong Kong’s service-layer role is a **strategy to build**, not an automatic ou
   <text x="529" y="136" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Batteries · supply chains</text>
   <text x="529" y="156" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Manufacturing scale</text>
   <rect x="28" y="192" width="210" height="52" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="133" y="214" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Sandbox 38 of 72</text>
-  <text x="133" y="232" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">First Regulatory batch</text>
+  <text x="133" y="214" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">First Sandbox · 38 projects</text>
+  <text x="133" y="232" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Proposals from 72 applicants</text>
   <rect x="255" y="192" width="210" height="52" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="214" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Sandbox X · 38 selected projects</text>
   <text x="360" y="232" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">“~10” begun testing ≠ 38 selected</text>
@@ -793,13 +793,17 @@ Hong Kong’s service-layer role is a **strategy to build**, not an automatic ou
 
 ---
 
-Place and programmes set the institutional stage. When **capacity is scarce**, price competition need not look like textbook Bertrand — pad limits and average total cost (ATC, §5) reshape who can undercut whom.
+A firm may have permission to enter the market and still have nowhere to land at the time its customers want. How does that affect the price it can offer?
 
 ## 9. Price competition when capacity is scarce
 
+**Can more sales leave the operator worse off?** Consider a separate example. You sell 25 flights at HK\$150 each. Each costs HK\$100 to run. You have five spare slots. If you cut the fare to HK\$140 for everyone, suppose you sell all 30.
+
+At the original fare, 25 flights each contribute HK\$50 towards fixed costs, a total of HK\$1,250. The lower fare brings HK\$40 on each of 30 sales, or HK\$1,200. You gain HK\$200 on the extra flights but give up HK\$250 on the first 25. The discount would need 32 sales to beat the original result. Can the site handle them?
+
 ### Bertrand intuition
 
-If two operators offer a homogeneous service with **unconstrained** capacity, price undercutting can drive price down toward **marginal cost** — a “race to the bottom” where margins vanish (Bertrand-style teaching model):
+In the simple **Bertrand model** two firms sell an identical service at the same constant marginal cost. Both can serve the entire market. At any common price above MC either seller could win all the buyers by charging slightly less. At MC a further cut would lose money on each sale.
 
 $$
 P = MC \quad \text{(unconstrained capacity, homogeneous product)}
@@ -807,9 +811,9 @@ $$
 
 ### Why scarce pads change the story
 
-In land-scarce settings, vertiport or pad rules may cap how many movements each operator can run. If **total capacity is below demand**, neither firm can serve the whole market by cutting price alone. Capacity constraints **may soften** price wars. Reliability, schedule, access quality, and brand can also differentiate services.
+If an operator already sells every available seat, a fare cut brings in no extra sales. At 30 passengers a day, cutting the fare by HK\$10 sacrifices HK\$300 of daily contribution. A firm with spare capacity faces a different calculation.
 
-Capacity limits do **not** guarantee high prices or profits: allocation rules, regulation, demand shocks, and quality still matter. Week 8 returns to congestion and slot logic.
+Even if the firms can serve all 100 people **together**, a single firm may be unable to take the whole market. Check each operator’s spare capacity at the requested time before predicting a price response. Week 8 returns to slot allocation.
 
 ### Worked illustration (capacity vs price war)
 
@@ -849,13 +853,13 @@ Capacity limits do **not** guarantee high prices or profits: allocation rules, r
 
 ### Connecting idea: Bertrand, ATC and HHI
 
-- If ATC is HK$1,717 at low utilization ([§5](#worked-illustration-rooftop-rent)), a Bertrand outcome at $P=MC=\text{HK\$50}$ is **financially ruinous** — firms will exit or seek pad scarcity / differentiation.  
-- If pads are shared and capacity expands, Bertrand pressure can return — which is why co-opetition needs **access rules**, not only a lower rent bill ([§10](#co-opetition-compete-on-service-share-the-roof)).  
-- High HHI on a pad-constrained corridor may coexist with soft price competition — or with regulated access prices. HHI alone cannot tell which.
+- **Can the fare pay the rent?** In the [quiet rooftop case](#worked-illustration-rooftop-rent){data-slide-ref="worked-illustration-rooftop-rent-visual-2"}, charging HK\$50 covers each flight’s extra cost but leaves the entire lease unpaid.
+- **Can a discount win customers?** [Sharing a pad](#co-opetition-compete-on-service-share-the-roof){data-slide-ref="co-opetition-compete-on-service-share-the-roof"} may free slots for a rival and make undercutting easier.
+- **Can HHI tell us?** Two firms with equal shares can both have spare capacity, or both be full. Their HHI is identical.
 
 ---
 
-Scarce pads can support margins *or* invite sharing. [**Co-opetition**](glossary.qmd#co-opetition) asks whether rivals can share the roof while still competing on service — and what governance that requires.
+[**Co-opetition**](glossary.qmd#co-opetition) describes firms that cooperate on some activities and compete on others. Where should the boundary lie for a shared site?
 
 ## 10. Co-opetition: compete on service, share the roof
 
@@ -864,7 +868,7 @@ Airlines sometimes compete for passengers while sharing lounges or codeshares. E
 - **Compete** on vehicle, app experience, reliability, and brand.  
 - **Cooperate** on scarce landing sites, charging, or digital traffic coordination where duplication is ruinously expensive.
 
-**Co-opetition** only lowers unit cost if rules for **access, investment, control, congestion, data, liability, and competition law** are clear. Sharing without governance can recreate conflict. Week 6 deepens PPP / payment design; Week 8 deepens shared facility cost per movement.
+A shared lease raises practical questions. Who pays for the charger? Who gets the 8 a.m. slot? What data do operators need to exchange, and how will they resolve delays or damage? Include the costs of administering the agreement. Weeks 6 and 8 return to payment terms and site capacity.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w02-coop-svg" aria-labelledby="w02-coop-svg-title">
@@ -911,9 +915,9 @@ $$
 | Fixed cost per operator | HK$100,000 | HK$25,000 |
 | If each flies 100 times/day | HK$1,000 rent/flight | HK$250 rent/flight |
 
-Sharing is one of the fastest ways to survive extreme land costs — if the access rules work.
+**Check the denominator.** Four firms can each fly 100 times only if the site can accommodate 400 departures. If access falls to 50 each, the rent per flight doubles from HK\$250 to HK\$500 even though each firm still pays HK\$25,000.
 
-**Link to limit pricing.** Shared pads cut sunk entry ([§7](#worked-illustration-limit-price-and-shared-pads)) and can raise Bertrand pressure ([§9](#price-competition-when-capacity-is-scarce)). Co-opetition is not “free money”: it trades a lower cost floor for harder price competition and governance cost.
+With better access, an entrant may need less [up-front investment](#worked-illustration-limit-price-and-shared-pads). More room on the pad may also make [fare cuts](#price-competition-when-capacity-is-scarce) more attractive. Test both effects before recommending a common lease.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w02-shared-roof-svg" aria-labelledby="w02-shared-roof-svg-title">
@@ -966,18 +970,18 @@ Pull the thread. Define the market. Use segment logic. Apply HHI with eyes open.
 
 ## 12. Putting Week 2 together
 
-**Decision chain** — use the separate sandbox counts as programme context, never as market shares or proof of commercial service:
+**Would you sign?** Imagine the rent looks attractive but the site owner can offer only afternoon slots. Work through these questions before signing.
 
-1. Define the market.
-2. Screen concentration with HHI.
-3. Trace site costs and density.
-4. Test entry barriers.
-5. Examine price and capacity.
-6. Decide whether sharing reduces cost.
+1. Which customers would actually travel in the afternoon?
+2. Whose sales belong in the HHI calculation for this market?
+3. How much rent falls on each departure the firm could sell?
+4. What would it cost to secure morning access instead?
+5. Could a competitor with spare capacity win the same buyers by cutting the fare?
+6. Could a shared lease reduce costs enough to change the answer?
 
 ### Five forces as a closing organiser
 
-After you walk the Week 2 decision chain for one defined market, sort what you found into five pressures. The chain is the story; these five forces are a **closing checklist** — not a new set of facts. Classroom tools only. Sandbox selection is not market share; keep **Sandbox ≠ Sandbox X**.
+Consider a hospital that needs samples delivered by noon. A low afternoon rent is little help. Sort the evidence into the five pressures below, then choose the one most likely to change your recommendation.
 
 - **Rivalry among operators.** HHI as a screen; Bertrand undercutting; scarce pads may soften a price war.
 - **Threat of new entrants.** Entry-barrier checklist, sunk costs, limit pricing, and shared pads.
@@ -1018,7 +1022,7 @@ Two operators do not establish their market shares. The landing pad may give its
 
 ### In-class market simulation
 
-Run a **high-price / low-price** game in groups of four or five. Two teams act as operators on a hypothetical Northern Metropolis delivery corridor. Each team chooses a price, asks what happens if the other team undercuts, then discusses how a single scarce landing pad changes the result. Suggested timing: about 15 minutes of group work and five minutes of discussion. There are no numerical payoffs — use the **qualitative** prompt below and do not invent numbers.
+**Optional extension.** In groups of four or five, form two teams of operators on a hypothetical Northern Metropolis delivery corridor. Each team chooses a high or low price. Describe what happens if a rival undercuts, then repeat with a single scarce pad. Use qualitative outcomes. Allow 15 minutes for the decisions and five to discuss.
 
 | Team A / Team B | B chooses high price | B chooses low price |
 |-----------------|----------------------|---------------------|
@@ -1047,7 +1051,7 @@ This is a discussion matrix, not a numerical profit forecast. If only one landin
 7. Compute a teaching **limit price** and show how shared pads change it.  
 8. State Bertrand $P=MC$ under unconstrained capacity — and why **pad caps** may soften wars.  
 9. Explain **co-opetition**: what is shared, what stays competitive, what governance is required.  
-10. Keep **Sandbox ≠ Sandbox X**; cite **38 of 72** and Sandbox X **38 selected projects** (15+4+6+13) separately, without inventing shares.  
+10. The first Sandbox included **38 projects** in its first batch. Proposals came from 72 applicants. The October 2026 Sandbox X lists recorded **38 selections** across four groups (15, 4, 6 and 13). Why can’t we read market shares from these figures?
 11. State the **corridor caveat**: policy / trial ≠ day-to-day operating service.  
 12. Connect the chain: scarce pads → density → ATC → entry / limit price → Bertrand or co-opetition.
 

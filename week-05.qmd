@@ -16,51 +16,51 @@ format:
 ```{=html}
 <script type="application/json" class="lae-projection">
 {
-  "title": {"title":"Infrastructure economics","sub":"Where should the landing site go, and who gets to use it?"},
-  "learning-objectives": {"title":"Can a landing site earn its keep?","rows":[["Location","How much access time does the site save?"],["Throughput","How many paid movements cover daily cost?"],["Access","Who gets the last slot?"],["Network","Would more sites justify their extra cost?"]]},
-  "the-infrastructure-bottleneck-visual-1": {"title":"Why is an aircraft waiting on the ground?","path":[["Pad","A landing cannot proceed while the pad is occupied."],["Charge","A slow charger can hold up the next departure."],["People","Passengers, cargo or ground staff may be late."],["Airspace","A clear pad still needs an available route and clearance."]],"scene":"pad"},
-  "three-classroom-vertiport-archetypes-visual-1": {"title":"Three ways to build a vertiport","lead":"Classroom examples. See [1] for design references.","table":[["Site","Advantage","Constraint"],["Rooftop","Close to customers","Structure, access and power"],["Integrated hub","Multiple pads and services","Cost and complexity"],["Ground site","Room to expand","Journey to the site"]]},
-  "site-selection-as-a-multi-criteria-decision": {"title":"What could rule out a site?","rows":[["Safety","Check obstacles, nearby uses and emergency access."],["Operations","Check power, charging, staffing and expansion space."],["Customers","Measure door-to-door travel time."],["Community","Who experiences noise or disruption?"]]},
-  "generalized-site-cost-screening": {"title":"What does the site cost everyone?","lead":"Compare sites over the same period.","rows":[["Facility","Spread construction costs over time and add operating costs."],["Users","Value the extra minutes spent reaching the site."],["Disruption","Include expected delays and interruptions."]],"close":"Which items appear on the operator’s bill?"},
-  "worked-illustration-two-archetypes": {"title":"Put a price on access time","lead":"Example with 100 passengers a day, each valuing time at HK$15 per minute.","numbers":[["8 min","Extra rooftop access"],["3 min","Extra ground access"]],"close":"What does the extra walking and waiting cost per day?","check":[["Rooftop","8 × 15 × 100 = *HK$12,000*."],["Ground","3 × 15 × 100 = *HK$4,500*."],["Difference","Five minutes per passenger add HK$7,500 a day."]]},
-  "worked-illustration-two-archetypes-visual-1": {"title":"Add the time cost to the site cost","lead":"Illustrative daily costs in HK$","table":[["","Rooftop","Ground"],["Infrastructure","5,000","1,000"],["Operations","8,000","2,000"],["Access time","12,000","4,500"],["Total","*25,000*","*7,500*"]],"close":"Could a different location reverse the ranking?"},
-  "throughput-reliability-and-breakeven-capacity-use": {"title":"How much traffic can the site handle?","lead":"[1] counts movements, missions or passengers per period.","rows":[["Design capacity","How many movements fit under ideal conditions?"],["Reliable capacity","How many can we count on after delays and downtime?"]],"close":"Which number should support a revenue forecast?"},
-  "breakeven-capacity-use": {"title":"What share of capacity must sell?","lead":"Each movement contributes its fee less its variable cost.","equation":"\\text{Required share}=\\frac{\\text{Daily fixed cost}}{\\text{Reliable movements per day}\\times\\text{contribution per movement}}","close":"What would a share above 100% mean?"},
-  "worked-illustration-visual-1": {"title":"How many movements pay for the site?","lab":"site","ask":"Daily site costs are HK$15,000 and HK$4,000. Which sites cover cost?"},
-  "staged-ramp-up-and-liquidity": {"title":"How long before bookings build up?","path":[["Opening","Fixed costs start even when bookings are scarce."],["Growth","Aircraft availability, approvals and network coverage constrain sales."],["Maturity","Test whether expected use can cover recurring costs."],["Funding","Budget for early shortfalls and a margin for delays."]]},
-  "worked-illustration-funding-the-ramp-up-visual-1": {"title":"How much cash does the first year need?","lead":"HK$10m investment. Annual fixed operating cost HK$2m. Other costs omitted.","table":[["","First year","Mature year"],["Utilisation","20%","80%"],["Revenue","HK$1m","HK$4m"],["Operating result","−HK$1m","+HK$2m"]],"close":"Who will cover the HK$1m gap?"},
-  "reliability-scenarios-simple-return-screen": {"title":"How much does the investment earn?","lead":"Use the operating result for the year under each scenario.","equation":true,"close":"A simple annual return leaves out the timing of future cash flows."},
-  "worked-illustration-downtime-stress-visual-1": {"title":"What does downtime cost the investor?","lab":"downtime","ask":"Do receipts still cover annual costs? What return does the investor earn?"},
-  "daily-infrastructure-cost-economic-sketch": {"title":"What must each operating day recover?","lead":"Deduct expected resale value, then spread the balance over useful days.","equation":"\\text{Daily cost}=\\frac{\\text{Investment}-\\text{resale value}}{\\text{Useful operating days}}+\\text{daily OPEX}","close":"Why does the number of operating days matter?"},
-  "daily-infrastructure-cost-economic-sketch-visual-1": {"title":"Two sites, two daily cost targets","lead":"3,650 operating days and no resale value.","table":[["","Larger investment","Smaller investment"],["Capital outlay","HK$18.25m","HK$3.65m"],["Daily allocation","HK$5,000","HK$1,000"],["Daily OPEX","HK$10,000","HK$3,000"],["Daily cost","*HK$15,000*","*HK$4,000*"]]},
-  "allocating-scarce-slots": {"title":"Who gets the last landing slot?","rows":[["Schedule","Reserve regular times or rotate access."],["Price","Charge more at peak times or auction slots."],["Priority","Protect emergency and public-service missions."]],"close":"Which rule would a new operator consider fair?"},
-  "illustrative-peak-pricing-rule-design-choice-not-a-regulation": {"title":"How could a peak fee work?","lead":"Illustrative pricing rule. For regulatory roles see [1].","equation":"\\text{Fee}=\\text{base fee}+\\text{charge}\\times\\frac{\\text{Requests}}{\\text{Available slots}}","close":"If requests double and slots stay fixed, which part of the fee doubles?"},
-  "illustrative-peak-pricing-rule-design-choice-not-a-regulation-visual-1": {"title":"What is the fee for a scarce slot?","lab":"peak","ask":"How many requests compete for each slot? What fee follows?"},
-  "network-design-hub-distributed-hybrid-visual-2": {"title":"One hub or a network of local sites?","lab":"topology","ask":"Which customers travel farthest? Who loses access if one site closes?"},
-  "generalized-cost-per-served-trip": {"title":"What does the network cost per trip?","lead":"Add fixed, operating and disruption costs for all sites.","equation":"\\text{Cost per trip}=\\frac{\\text{Network cost}}{\\text{Trips served}}+\\text{access cost per trip}","close":"What if the local sites save time but serve fewer people?"},
-  "generalized-cost-per-served-trip-visual-1": {"title":"Could more sites cost less per traveller?","lead":"4,000 daily trips. Each minute of access time is worth HK$15.","table":[["","One hub","Local sites"],["Network per day","HK$15,000","HK$45,000"],["Network per trip","HK$3.75","HK$11.25"],["Access per trip","8 min × HK$15","2 min × HK$15"],["Total per trip","*HK$123.75*","*HK$41.25*"]]},
-  "hong-kong-and-gba-infrastructure-hypotheses-activity-1": {"title":"Can two pads cover their costs?","lead":"15 minutes in groups, 5 to discuss. Earn HK$200 per movement, no variable cost.","rows":[["Today","100 daily slots. Use the [1] and the higher [2]."],["Shock","80 slots, 5 unpaid. Find annual surplus and return as in the [3]."],["One more slot lost","Compare a service payment with [4]."]],"check":[["Breakeven","HK$15,000 ÷ HK$200 = *75 paid movements*."],["After the shock","All 75 commercial slots must sell. This leaves HK$5,000 a day before capital costs."],["Return","HK$1.825m ÷ HK$18.25m = *10%* per year."],["At 74 sales","The gap is HK$200 a day. Who covers it?"]]},
-  "summary": {"title":"Which infrastructure decision would you defend?","rows":[["Site","Check safety and cost, including passengers’ time."],["Capacity","Test what the site can deliver on a bad day."],["Allocation","Explain who keeps access when slots run short."]],"close":"Would a different network change the answer?"},
-  "the-infrastructure-bottleneck": {"title":"The aircraft is ready. What else must be free?","lead":"A passenger wants the next departure.","rows":[["Ground","Check pads, stands and charging equipment."],["Air","Check route capacity and operating conditions."],["People","Check staff, screening and passenger access."]],"close":"Which resource sets the earliest departure?"},
-  "link-back-to-weeks-24": {"title":"How does a site affect the business case?","rows":[["Competition","A scarce pad can make entry difficult."],["Cost","Rent per movement falls with site use."],["Demand","Poor access can eliminate the time saving."]],"close":"Check project announcements against [1] and the [2]."},
-  "three-classroom-vertiport-archetypes-visual-2": {"title":"Which kind of site would you choose?","path":[["Roof","Shorter surface journeys may justify structural upgrades."],["Hub","Multiple pads and maintenance services support transfers at a higher fixed cost."],["Ground","A site with more land may expand more easily but put users farther away."]]},
-  "archetypes-are-classroom-labels": {"title":"What does “vertiport” tell us?","rows":[["Design","It suggests a place for vertical take-off and landing services."],["Scope","The design depends on aircraft, passenger handling and activity."]],"close":"Which planning, operational and safety questions remain unanswered?"},
-  "site-selection-as-a-multi-criteria-decision-visual-1": {"title":"Five checks before pricing a site","rows":[["Safety","Surrounding buildings and emergency access."],["Journey","Time from door to destination."],["Services","Power, charging and site handling."],["Economics","Construction cost, rent and expansion."],["Community","Noise, privacy and who benefits."]]},
-  "worked-illustration-two-archetypes-visual-2": {"title":"Does access time change the ranking?","lead":"100 daily trips. One minute is worth HK$15 per traveller.","bars":[["Roof, 8 min access","25000","HK$25,000"],["Ground, 3 min access","7500","HK$7,500"]],"close":"Daily totals include capital, operations and access. Which cost falls on travellers?"},
-  "worked-illustration-visual-2": {"title":"Compare two breakeven targets","lead":"A site can reliably serve 100 movements per day. Each contributes HK$200.","bars":[["HK$15,000 fixed cost","75","75% needed"],["HK$4,000 fixed cost","20","20% needed"]],"close":"At 60 bookings, which site covers cost?"},
-  "worked-illustration-funding-the-ramp-up-visual-2": {"title":"Who finances the opening year?","path":[["Invest","Spend HK$10m upfront. Annual fixed operations cost HK$2m."],["Open","At 20% use, receipts of HK$1m leave a HK$1m gap before other costs."],["Mature","At 80% use, receipts of HK$4m leave a HK$2m surplus before other costs."],["Decide","What reserve covers the gap if adoption takes longer?"]]},
-  "worked-illustration-downtime-stress-visual-2": {"title":"A 20% revenue loss cuts the return","lead":"HK$10m investment and HK$2.5m annual cost.","table":[["","Normal year","Disrupted year"],["Revenue","HK$4m","HK$3.2m"],["Surplus","HK$1.5m","HK$0.7m"],["Simple return","15%","7%"]],"close":"Why does the percentage change in surplus exceed the revenue loss?"},
-  "infrastructure-capex-and-opex": {"title":"What does the site owner pay for?","rows":[["Upfront","Site works, structures, charging and safety equipment."],["Recurring","Staff, inspection, maintenance, power and insurance."],["Replacement","Check the lives of equipment and batteries separately."]],"close":"Which costs continue during a shutdown?"},
-  "daily-infrastructure-cost-economic-sketch-visual-2": {"title":"Recover the cost of a landing site","lead":"No resale value. Allocate both sites over 3,650 days.","table":[["","Larger site","Smaller site"],["Daily capital cost","HK$5,000","HK$1,000"],["Daily spending","HK$10,000","HK$3,000"],["Daily total","HK$15,000","HK$4,000"]],"close":"Test a shorter operating life."},
-  "illustrative-peak-pricing-rule-design-choice-not-a-regulation-visual-2": {"title":"Can price clear a queue?","lead":"Two slots. Fee = HK$100 plus HK$200 per request per slot.","bars":[["2 requests","300","HK$300"],["8 requests","900","HK$900"]],"close":"Who can reschedule? Which trips might need protected access?"},
-  "network-design-hub-distributed-hybrid-visual-1": {"title":"Compare three networks","table":[["Design","Benefit","Risk"],["One hub","Share equipment and staff","Single point of disruption"],["Local sites","Shorter access trips","Duplicated costs"],["Hybrid","Connect local sites to a hub","Transfer delays and coordination"]]},
-  "hong-kong-and-gba-infrastructure-hypotheses-visual-1": {"title":"What should the network optimise?","rows":[["Hong Kong example","How much value does a central site create on scarce land?"],["Wider GBA example","Can connected sites attract enough volume to support the network?"]],"close":"Which local data would put those assumptions at risk?"},
-  "one-page-tool-map-from-site-choice-to-slots-visual-1": {"title":"From site selection to a daily fee","table":[["Decision","Evidence or calculation"],["Location","Access time, site cost and operating permissions"],["Capacity","Test pads, charging and operating hours"],["Funding","Compare breakeven use with early sales"],["Slots","Price, schedule and priority rules"]]},
-  "one-page-tool-map-from-site-choice-to-slots-visual-2": {"title":"Which assumption breaks first?","path":[["Site","Can travellers reach a feasible site quickly enough?"],["Throughput","What limits movements in a reliable operating hour?"],["Cost","Can paid movements cover daily economic cost?"],["Priority","How many paid movements remain after public-service reservations?"]]},
-  "putting-week-5-together": {"title":"Recommend a site in one minute","rows":[["Name","Customer, origin, destination and alternative."],["Compare","Two sites using the same unit and time period."],["Test","A loss of capacity and a slower first year."],["Decide","State the rule for allocating the last slot."]]},
-  "study-checklist": {"title":"Review the location decision","rows":[["Site type","What might justify a roof, a hub or a ground site?"],["Time","Put a money value on the access journey."],["Capacity","Separate theoretical throughput from reliable throughput."],["Cost","Compute daily cost and the required paid share."]]},
-  "study-checklist-points-7": {"title":"Review operating risk","rows":[["Funding","Estimate the opening shortfall and the effect of downtime."],["Access","Compare rotation, priority and peak fees."],["Network","Calculate cost per served trip including the user’s time."]],"close":"Which assumption would reverse the ranking?"},
-  "looking-ahead-to-week-6": {"title":"Who should own the landing site?","lead":"The preferred site looks viable only if several operators share the roof.","close":"Who invests first, guarantees access and pays if traffic falls short?"}
+  "title": {"title":"Infrastructure economics","sub":"A site has 80 reliable slots and needs 75 sales. Can it reserve five for public service?"},
+  "learning-objectives": {"title":"What is a landing site worth?","rows":[["Location","How much time do passengers spend getting to the pad?"],["Throughput","How many paid movements would cover the day?"],["Access","Which request gets the last slot?"],["Network","Would another site save enough time to justify its cost?"]]},
+  "the-infrastructure-bottleneck-visual-1": {"title":"The aircraft is ready. Why are we waiting?","path":[["Pad","Another aircraft is still on the pad. Adding an aircraft would lengthen the queue."],["Charge","A stand is free but the only charger is in use. Would a second pad help?"],["People","The aircraft has power. The transfer bus has not arrived."],["Airspace","Passengers are on board. A free pad still does not guarantee a route or departure time."]],"scene":"pad"},
+  "three-classroom-vertiport-archetypes-visual-1": {"title":"Which site would shorten the journey?","lead":"Three classroom designs. Check [1] before applying them to a real project.","table":[["Site","What can it offer?","What might offset the gain?"],["Rooftop","Close to customers","Lifts, access and structural work"],["Integrated hub","More pads and shared staff","Complex transfers and high cost"],["Ground site","Room to expand","A longer trip to reach it"]]},
+  "site-selection-as-a-multi-criteria-decision": {"title":"What would rule out a site?","rows":[["Feasibility","Check obstacles, nearby uses and emergency access."],["Operations","Can the site support charging, staff and the required traffic?"],["Customer","Measure the whole journey, including lifts and walking."],["Community","Who would experience noise or disruption?"]],"close":"Which concerns could a lower rent resolve?"},
+  "generalized-site-cost-screening": {"title":"Whose time goes into the site comparison?","lead":"Compare only feasible sites. Use the same day and the same number of trips.","rows":[["Owner","Allocate construction costs over time. Add daily running costs."],["Travellers","Count the extra minutes needed to reach the pad."],["Disruption","Allow for delays and interruptions."]],"close":"A lease appears on the owner’s bill. Where does the lift queue appear?"},
+  "worked-illustration-two-archetypes": {"title":"What are five minutes of access time worth?","lead":"100 passenger trips a day. Each minute of access time is worth HK$15 per traveller.","numbers":[["8 min","To the roof"],["3 min","To the ground site"]],"close":"How much time would the ground site save in money terms?","check":[["Rooftop","`8 × 15 × 100 = HK$12,000` a day."],["Ground","`3 × 15 × 100 = HK$4,500` a day."],["Saving","500 minutes a day are worth HK$7,500 to the passengers. The owner receives none of that automatically."]]},
+  "worked-illustration-two-archetypes-visual-1": {"title":"Can walking time overturn the ranking?","lead":"Daily costs for 100 trips, in HK$. Passengers value each minute at HK$15.","table":[["","Rooftop","Ground"],["Infrastructure","5,000","1,000"],["Operations","8,000","2,000"],["Access time","12,000","4,500"],["Total","*25,000*","*7,500*"]],"close":"Only the ground site moves. Which site costs less if reaching it now takes 15 minutes?","work":["At 15 minutes per person, access now costs passengers HK$22,500 a day.","3{,}000+100\\times15\\times15=25{,}500","The roof now wins by HK$500 a day. Its own bills have not changed."],"account":[["HK$","Site","Time","Total"],["Roof",13000,12000],["Ground",3000,22500]]},
+  "throughput-reliability-and-breakeven-capacity-use": {"title":"Which capacity number can you sell?","lead":"[1] counts movements over time. Each arrival or departure counts once.","rows":[["Design","How many movements fit in an ideal hour?"],["Reliable","How many fit after delays and downtime?"],["Paid","How many usable slots actually sell?"]],"close":"Four passengers land. The aircraft leaves empty. Count movements and passenger trips.","check":[["Movements","Two. The site handles an arrival and a departure."],["Passenger trips","Four on the arrival. The empty departure adds none."],["Revenue","The site earns per movement only under the fee arrangement assumed."]]},
+  "breakeven-capacity-use": {"title":"What share of slots must sell?","lead":"Fixed cost *F* is HK$15,000 a day. There are `*K* = 100` reliable slots. Each sale contributes `*c* = HK$200`.","equation":"\\text{Required share}=\\frac{F}{K\\times c}","close":"How many slots can sit empty? What if only 60 remain available?","work":["Selling every slot would contribute HK$20,000. Compare that with daily fixed cost.","\\frac{15{,}000}{100\\times200}=75\\%","The site can leave 25 slots empty. With only 60 available, even a full day leaves HK$3,000 unpaid."]},
+  "worked-illustration-visual-1": {"title":"How many movements pay for the site?","lab":"site","ask":"Which site can cover its fixed costs at this level of use? Find the point at which each breaks even."},
+  "staged-ramp-up-and-liquidity": {"title":"How do we pay the bills before demand grows?","path":[["Opening","The lease and staff bills start as soon as the site opens."],["Growth","Which limits sales first, demand, aircraft availability or missing connections?"],["Maturity","Test whether realistic bookings can cover running costs at the planned fee."],["Funding","Estimate the shortfall until then. What could we delay if sales take longer to grow?"]]},
+  "worked-illustration-funding-the-ramp-up-visual-1": {"title":"Does HK$10m cover the opening year?","lead":"The build costs HK$10m. Operating costs are HK$2m a year. Ignore other costs.","table":[["","First year","Mature year"],["Utilisation","20%","80%"],["Revenue","HK$1m","HK$4m"],["Operating result","−HK$1m","+HK$2m"]],"close":"How much cash must be available for the build and the first year combined?","work":["The site receives HK$1m in its first year. The operating bill is HK$2m. Amounts in HK$ millions.","10+(2-1)=11","HK$11m covers the build and the first year’s net gap. Earlier bills or slower growth could require more cash in hand."]},
+  "reliability-scenarios-simple-return-screen": {"title":"What does one year return on the investment?","lead":"In a separate example the site costs HK$10m to build. Revenue is HK$4m a year and running costs are HK$2.5m.","equation":"\\text{Simple return}=\\frac{\\text{Operating surplus}}{\\text{Initial investment}}","close":"How much does the site earn in a normal year?","work":["Subtract operating costs before comparing the surplus with the investment. Amounts in HK$ millions.","\\frac{4-2.5}{10}=15\\%","A normal year leaves HK$1.5m. This simple return leaves out the timing of future cash flows."]},
+  "worked-illustration-downtime-stress-visual-1": {"title":"What does downtime cost the investor?","lab":"downtime","ask":"If annual costs stay fixed and receipts fall, what happens to the return? How much revenue could the site lose before it earns nothing?"},
+  "daily-infrastructure-cost-economic-sketch": {"title":"How much cost belongs to one day?","lead":"A site costs HK$18.25m. It will last 3,650 operating days with no resale value.","equation":"\\text{Daily cost}=\\frac{\\text{Price}-\\text{resale}}{\\text{Operating days}}+\\text{OPEX}","close":"Running expenses (OPEX) are HK$10,000 per day. How much daily revenue covers those and the investment?","work":["Divide the cost of the site by its useful days. Add one day of running costs.","\\frac{18{,}250{,}000}{3{,}650}+10{,}000=15{,}000","HK$5,000 a day recovers the investment. Including OPEX, the daily target is HK$15,000."]},
+  "daily-infrastructure-cost-economic-sketch-visual-1": {"title":"Two sites, two daily cost targets","lead":"Both sites last 3,650 days with no resale value. Each paid movement contributes HK$200.","table":[["","Larger investment","Smaller investment"],["Capital outlay","HK$18.25m","HK$3.65m"],["Daily allocation","HK$5,000","HK$1,000"],["Daily OPEX","HK$10,000","HK$3,000"],["Daily cost","*HK$15,000*","*HK$4,000*"]],"close":"How many paid movements does the smaller site need? What if it sells only 18?","work":["Twenty movements cover HK$4,000. The site sells two fewer.","18\\times200-4{,}000=-400","It falls HK$400 short of its daily target even though HK$3,600 in fees still covers HK$3,000 of operating costs."]},
+  "allocating-scarce-slots": {"title":"Who gets the last slot at 8 am?","rows":[["Schedule","Reserve regular times or rotate access."],["Price","Charge more at peak times or auction a slot."],["Priority","Set aside access for defined public needs."]],"close":"State the rule before you know which operator applies.","lead":"A regular operator, a new entrant and a public service all want the same time."},
+  "illustrative-peak-pricing-rule-design-choice-not-a-regulation": {"title":"Do twice as many requests double the fee?","lead":"A proposed fee adds a charge *a* for each request per slot to a fixed base.","equation":"\\text{Fee}=\\text{Base}+a\\times\\frac{\\text{Requests}}{\\text{Slots}}","close":"Two slots, a HK$100 base and HK$200 per request per slot. Compare two and four requests.","work":["Two requests give one per slot and a fee of HK$300. Four requests give two per slot.","100+200\\times\\frac{4}{2}=500","Only the congestion charge doubles. The base stays HK$100. A higher fee still leaves only two slots."],"refs":[[1,"Regulator roles"]]},
+  "illustrative-peak-pricing-rule-design-choice-not-a-regulation-visual-1": {"title":"Can the fee move trips to another hour?","lab":"peak","ask":"Predict the fee. If neither operator can change the time of travel, what else must decide who gets a slot?"},
+  "network-design-hub-distributed-hybrid-visual-2": {"title":"Where would you put the next site?","lab":"topology","ask":"Which neighbourhood has the longest trip to a pad? If one site closes, which neighbourhoods still have an alternative?"},
+  "generalized-cost-per-served-trip": {"title":"What does the network cost per trip?","lead":"Include daily capital, operating and disruption costs once across all sites. Then add one traveller’s access time in money.","equation":"\\text{Cost per trip}=\\frac{\\text{Site costs}}{\\text{Trips}}+\\text{Access cost}","close":"If we divide by 4,200 requests when only 960 can fly, will the estimate be too high or too low?","check":[["Denominator","Use passengers served over the same period as the costs."],["Bias","For a positive site cost, dividing by more people than actually travel makes each trip look too cheap."]]},
+  "generalized-cost-per-served-trip-visual-1": {"title":"How much time must the extra sites save?","lead":"4,000 trips served each day. Value a minute of access time at HK$15 per trip.","table":[["Cost","One hub","Local sites"],["Network per day","HK$15,000","HK$45,000"],["Network per trip","HK$3.75","HK$11.25"],["Access per trip","`8 min × HK$15`","`2 min × HK$15`"],["Total per trip","*HK$123.75*","*HK$41.25*"]],"close":"The local network costs HK$7.50 more per trip to run. How long must it save just to tie?","work":["Divide the extra site cost per trip by the value of a minute.","\\frac{7.50}{15}=0.5\\ \\text{minute}","Saving 30 seconds would be enough. Six minutes save HK$90, leaving a net gain of HK$82.50 per trip."],"account":[["HK$","Site","Time","Total"],["One hub",3.75,120],["Local",11.25,30]]},
+  "hong-kong-and-gba-infrastructure-hypotheses-activity-1": {"title":"Can we protect five slots and still break even?","lead":"Two pads share 100 daily slots. Each sale contributes HK$200. Investment is HK$18.25m.","rows":[["Daily target","Cover HK$10,000 to operate and HK$5,000 for capital."],["Disruption","80 slots remain. Reserve five unpaid. Find the simple return over 365 days."],["At 74 sales","What public payment or fee increase closes the gap?"]],"check":[["Daily target","`15,000 ÷ 200 = 75` paid movements."],["Five protected","Sell all 75 remaining slots. HK$5,000 a day is left before capital allocation. It exactly covers that allocation."],["365 days","`1.825m ÷ 18.25m = 10%` simple return."],["At 74 sales","Cover the daily HK$200 gap with a public payment or raise the fee to at least HK$202.71 if all 74 still sell."]],"close":"15 minutes to decide, 5 to compare.","refs":[[1,"Breakeven"],[2,"Site costs"],[3,"Downtime"],[4,"Peak fees"]]},
+  "summary": {"title":"Who should cover the last HK$200?","rows":[["Raise the fee","Would all 74 still buy at HK$202.71?"],["Pay for access","Which public benefit justifies the payment? Who checks delivery?"],["Share the site","Could another operator use spare time without displacing priority trips?"]],"close":"Week 6 asks who should build the site and who should bear a shortfall.","lead":"One more unpaid priority movement leaves 74 paying customers."},
+  "the-infrastructure-bottleneck": {"title":"The aircraft is ready. What else must be free?","lead":"The pad clears in five minutes. Passengers arrive in eight. Charging finishes in twelve. Assume the tasks run together.","rows":[["Ground","Check pads, stands and charging equipment."],["Air","Check route capacity and operating conditions."],["People","Check staff, screening and passenger access."]],"close":"How soon could the aircraft leave if the route stays available?","check":[["Earliest time","Twelve minutes. The three tasks overlap. Waiting times do not add."],["Shorter charge","If charging takes only six minutes, passengers become the constraint. The wait falls to eight minutes."]]},
+  "link-back-to-weeks-24": {"title":"How does a site affect the business case?","rows":[["Competition","Who controls the peak slots?"],["Cost","How many movements will share the rent?"],["Demand","Will the access trip use up the time saved in flight?"]],"close":"Which of those questions does an announcement answer?","lead":"The developer announces a new landing site. The operator forecasts a profitable route.","refs":[[1,"Official status"],[2,"Timeline"]]},
+  "three-classroom-vertiport-archetypes-visual-2": {"title":"Under what conditions would each site win?","path":[["Roof","Shorter surface journeys may justify structural upgrades."],["Hub","Multiple pads and maintenance services support transfers at a higher fixed cost."],["Ground","A site with more land may expand more easily but put users farther away."]]},
+  "archetypes-are-classroom-labels": {"title":"What does the word “vertiport” settle?","rows":[["Design","It suggests a place for vertical take-off and landing services."],["Scope","The design depends on aircraft, passenger handling and activity."]],"close":"Which planning, operational and safety questions remain unanswered?"},
+  "site-selection-as-a-multi-criteria-decision-visual-1": {"title":"Which site check comes first?","rows":[["Feasibility","Check surrounding buildings and emergency access."],["Journey","Time the whole transfer."],["Operations","Check power, charging and handling."],["Economics","Price upgrades and expansion."],["Community","Identify who benefits and who hears the flights."]],"lead":"Two sites offer the same rent. One is near the station. The other has room for a second pad.","close":"Name a reason to rule out a site before comparing cost."},
+  "worked-illustration-two-archetypes-visual-2": {"title":"Does access time change the ranking?","lead":"100 daily trips. One minute is worth HK$15 per traveller.","bars":[["Roof, 8 min access","25000","HK$25,000"],["Ground, 3 min access","7500","HK$7,500"]],"close":"How much of each total represents actual site cost before we count travellers’ time?","check":[["Rooftop","`25,000 − 12,000 = HK$13,000` a day."],["Ground","`7,500 − 4,500 = HK$3,000` a day."],["Travellers","The time burden falls on users even when the owner pays every facility bill."]]},
+  "worked-illustration-visual-2": {"title":"Compare two breakeven targets","lead":"A site can reliably serve 100 movements per day. Each contributes HK$200.","bars":[["HK$15,000 fixed cost","75","75% needed"],["HK$4,000 fixed cost","20","20% needed"]],"close":"At 60 bookings, which site covers cost?","work":["60 paid movements bring in HK$12,000, enough for the cheaper site.","60\\times200-15{,}000=-3{,}000","The more expensive site falls HK$3,000 short. The cheaper one clears its cost by HK$8,000."]},
+  "worked-illustration-funding-the-ramp-up-visual-2": {"title":"Who finances the opening year?","path":[["Invest","Spend HK$10m upfront. Annual fixed operations cost HK$2m."],["Open","At 20% use, receipts of HK$1m leave a HK$1m gap before other costs."],["Mature","At 80% use, receipts of HK$4m leave a HK$2m surplus before other costs."],["Decide","What reserve covers the gap if adoption takes longer?"]],"lead":"A busy third year cannot pay today’s wages.","close":"If use stays at 20% for two years, how much extra funding will operations alone need?","work":["Yearly receipts are HK$1m. Fixed operating costs are HK$2m. Use HK$ millions.","2\\times(2-1)=2","Allow another HK$2m for those two years on top of the HK$10m investment, before any variable costs."]},
+  "worked-illustration-downtime-stress-visual-2": {"title":"A 20% revenue loss cuts the return","lead":"HK$10m investment and HK$2.5m annual cost.","table":[["","Normal year","Disrupted year"],["Revenue","HK$4m","HK$3.2m"],["Surplus","HK$1.5m","HK$0.7m"],["Simple return","15%","7%"]],"close":"The site loses 20% of sales revenue. Why does more than half of its surplus disappear?","check":[["Revenue","Losing HK$800,000 is 20% of HK$4m."],["Surplus","Costs stay fixed. The same HK$800,000 loss removes over half of the HK$1.5m surplus."],["Return","The fall from 15% to 7% is eight percentage points."]]},
+  "infrastructure-capex-and-opex": {"title":"What does the site owner pay for?","rows":[["Paid already","Site works, structures and installed equipment."],["Still due","Lease payments, staff on contract and insurance."],["Depends on use","Power, handling and some maintenance."]],"close":"Who pays for the replacement charger? Does it last as long as the site?","lead":"A charging fault closes the site for a week."},
+  "daily-infrastructure-cost-economic-sketch-visual-2": {"title":"Recover the cost of a landing site","lead":"The larger site costs HK$18.25m to build. Both have 3,650 working days and no resale value.","table":[["","Larger site","Smaller site"],["Daily capital cost","HK$5,000","HK$1,000"],["Daily spending","HK$10,000","HK$3,000"],["Daily total","HK$15,000","HK$4,000"]],"close":"If the larger site lasts half as long, what must each working day recover?","work":["Spreading HK$18.25m over 1,825 days doubles the daily capital cost. Running costs stay at HK$10,000.","\\frac{18{,}250{,}000}{1{,}825}+10{,}000=20{,}000","The daily bill rises to HK$20,000. At HK$200 per paid movement the site needs 100 such movements a day, up from 75."]},
+  "illustrative-peak-pricing-rule-design-choice-not-a-regulation-visual-2": {"title":"Can price clear a queue?","lead":"Two slots. Charge a base HK$100 plus HK$200 for each request per slot.","bars":[["2 requests","300","HK$300"],["8 requests","900","HK$900"]],"close":"Does charging HK$900 prove that only two people will apply?","check":[["Response","The formula converts requests into a price. It tells us nothing about how requests respond."],["Allocation","If eight still apply, we need a rule for the remaining queue and any protected missions."]]},
+  "network-design-hub-distributed-hybrid-visual-1": {"title":"Compare three networks","table":[["Design","Benefit","Risk"],["One hub","Share equipment and staff","Single point of disruption"],["Local sites","Shorter access trips","Duplicated costs"],["Hybrid","Connect local sites to a hub","Transfer delays and coordination"]],"close":"Which design could keep serving some customers after the busiest site closes?"},
+  "hong-kong-and-gba-infrastructure-hypotheses-visual-1": {"title":"What should the network optimise?","rows":[["Hong Kong case","How much access time might a central site save on scarce land?"],["Wider GBA case","Can connected sites attract enough passengers to pay for repeated facilities?"]],"close":"Which local measurements would you need before transferring an answer from one city to the other?","lead":"Two cities are choosing between one busy hub and several local sites."},
+  "one-page-tool-map-from-site-choice-to-slots-visual-1": {"title":"From site selection to a daily fee","table":[["Decision","Evidence or calculation"],["Location","Access time, site cost and operating permissions"],["Capacity","Test pads, charging and operating hours"],["Funding","Compare breakeven use with early sales"],["Slots","Price, schedule and priority rules"]],"close":"Which of these decisions could a higher fee solve? Which would still limit service?"},
+  "one-page-tool-map-from-site-choice-to-slots-visual-2": {"title":"Which assumption breaks first?","path":[["Site","Can travellers reach a feasible site quickly enough?"],["Throughput","What limits movements in a reliable operating hour?"],["Cost","Can paid movements cover daily economic cost?"],["Priority","How many paid movements remain after public-service reservations?"]],"lead":"A site can serve 80 movements. Five must remain free. The investment needs 75 paid movements.","close":"What happens to the investment case if the operator promises a sixth free slot?","check":[["Before","All 75 commercial slots have to sell."],["After","Only 74 remain. At HK$200 contribution each, the site falls HK$200 short even if every slot is used."]]},
+  "putting-week-5-together": {"title":"Recommend a site in one minute","rows":[["Name","Customer, origin, destination and alternative."],["Compare","Two sites using the same unit and time period."],["Test","A loss of capacity and a slower first year."],["Decide","State the rule for allocating the last slot."]],"lead":"A buyer asks for a rooftop shuttle. A cheaper ground site is also available.","close":"End with one reason to reverse your choice."},
+  "study-checklist": {"title":"How far away can the cheaper site be?","rows":[["Time","Each person values a minute at HK$15."],["Decision","How many minutes of ground access would make the two sites tie?"]],"lead":"A rooftop costs HK$25,000 a day including access time. The ground site costs HK$3,000 before access. Both serve 100 people.","close":"Assume the same reliability at both sites.","work":["Up to HK$22,000 of access time fits between the two daily totals.","\\frac{25{,}000-3{,}000}{100\\times15}=14\\tfrac{2}{3}","The tie is at 14 minutes 40 seconds. At 15 minutes the ground site costs HK$500 more per day."]},
+  "study-checklist-points-7": {"title":"What could overturn the network choice?","rows":[["Volume","What happens if half the expected passengers buy?"],["Reliability","How many trips are lost if the largest site closes?"],["Priority","Could a public service use the last peak slots?"]],"close":"Recalculate cost per served trip. Include passengers’ time.","lead":"Local sites save access time. A single hub saves on equipment."},
+  "looking-ahead-to-week-6": {"title":"Who should pay for a shared roof?","lead":"The roof needs 75 paid movements a day. Operator A wants 45 and B wants 35.","close":"How many requests must shift to the afternoon for the site to break even?","rows":[["Morning","Both want all their slots before noon. Only 60 fit."],["Afternoon","There is room for all the flights that move."]],"work":["At most 60 morning sales count towards the 75-sale target. Both operators together request 80.","75-60=15","At least 15 of the 20 displaced flights must move. Five could be lost and the site would still break even."]}
 }
 </script>
 ```
@@ -72,7 +72,7 @@ format:
 [Self-check](#self-check)
 :::
 
-**This week:** test whether sites and reliable capacity can serve the demand estimated in Week 4, then decide how to allocate scarce slots. Start with [§1](#the-infrastructure-bottleneck); use the [summary](#summary) and [self-check](#self-check) after reading.
+**A site has 80 slots a day and needs 75 sales. Can it protect five slots for public service?** Begin with [the limiting resource](#the-infrastructure-bottleneck), then use the [summary](#summary) and [self-check](#self-check) to test your recommendation.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
@@ -111,8 +111,8 @@ By the end of Week 5 you should be able to:
 
 ## 1. The infrastructure bottleneck
 
-- Imagine planning a new LAE service in Hong Kong. Aircraft may be available, but the service also needs a safe operating site, power, communications, passenger or cargo access, maintenance support, and enough **throughput**. A shortage of suitable infrastructure can constrain the whole network.
-- **Classroom question:** which resource is most likely to bind — aircraft, landing capacity, charging, airspace access, or customer access? Week 4 demand forecasts only matter if sites can serve them.
+- The aircraft is ready. The pad clears in five minutes, passengers arrive in eight and the battery finishes charging in twelve. If these tasks run in parallel and all other requirements are met, the earliest departure is in **twelve minutes**.
+- **Which investment would help?** A second pad makes no difference to this departure. A faster charger could help until passenger access becomes the next constraint. If charging takes six minutes, the wait falls to eight.
 
 ::: {.callout-note appearance="simple"}
 **Classroom numbers.** Worked examples use round figures for learning, not current Hong Kong market data. Sourced programme figures stay on [Key numbers](key-figures.qmd) · [Who decides what?](regulators.qmd#standing-caveats).
@@ -164,7 +164,7 @@ By the end of Week 5 you should be able to:
 
 ### Link back to Weeks 2–4
 
-- Week 2 treated scarce pads as a source of competitive advantage and co-opetition pressure. Week 3 put site fees and charging into the cost stack. Week 4 showed **potential** demand can far exceed **served** trips once capacity binds. Week 5 asks how to choose, size, stage, and allocate that capacity without confusing planning language with operating facilities.
+- Week 2 asked who controls a scarce pad. Week 3 measured the cost of using it. Week 4 found 140 ticket requests for 120 places. Before investing to close the gap, check what actually limits service. Twenty extra passengers need not mean twenty more aircraft movements.
 - Policy language in Hong Kong already names planning of facilities such as vertiports alongside spectrum, air route networks, and a smart low-altitude traffic-management system (Policy Address framing; status on [Official status](tracker.qmd) / [Timeline](dates.qmd)). That is **planning language**, not proof that a dedicated vertiport statute exists, and not proof that named corridors already operate as day-to-day commercial sites.
 
 ::: {.callout-note appearance="simple"}
@@ -173,11 +173,11 @@ By the end of Week 5 you should be able to:
 
 ---
 
-Section 1 named infrastructure as the bottleneck that can bind before aircraft do. **Vertiport archetypes** are classroom labels for site types. They are **not** an official Hong Kong classification.
+First compare possible locations. A roof close to the customer may still take longer to reach than a ground site if queues form at the lifts.
 
 ## 2. Three classroom vertiport archetypes
 
-For classroom comparison (not an official Hong Kong classification):
+Use three classroom designs to compare access, cost and room to grow. These labels do not define official Hong Kong categories.
 
 | Archetype | Plain idea | Typical trade-off |
 |-----------|------------|-------------------|
@@ -238,16 +238,16 @@ Actual design depends on aircraft, operations, safety requirements, and local ap
 ### Archetypes are classroom labels
 
 - Calling a site a “vertiport” in class does not create a Cap. 448G category or a zoning entitlement.
-- Use the archetype labels to organise **cost / access / expandability** trade-offs.
+- Test what each design offers a particular mission. A service carrying passengers may value access differently from one repositioning equipment.
 - For regulation and land use, stay with current SUA / aviation / planning instruments and issuer documents — not imported EU labels as if they were local statutes.
 
 ---
 
-Archetypes frame trade-offs. **Site selection** turns them into a multi-criteria screen: safety, access, cost, and demand catchment on one page.
+Ask whether a site can support the proposed service before comparing its cost with other sites.
 
 ## 3. Site selection as a multi-criteria decision
 
-A workable site balances:
+For each candidate, record the evidence on five points.
 
 - **Safety and obstacles** — approach/departure, separation, downwash/outwash, emergency response, surrounding uses.  
 - **Customer access** — door-to-door time, transfers, elevators, walking, accessibility (ties to Week 4 generalized cost).  
@@ -300,7 +300,7 @@ A workable site balances:
 
 ### Generalized site cost (screening)
 
-In words: add annualized infrastructure cost, annual operating spend, the monetized burden of extra access time for users, and expected disruption cost — then treat the sum as a **screen**, not a safety verdict.
+Put each item on the same time basis. The formula uses a year. The example below uses a day. For access time, count the people who make the journey and the extra minutes each of them spends.
 
 $$
 \begin{aligned}
@@ -312,12 +312,12 @@ $$
 \end{aligned}
 $$
 
-- Lower generalized cost is **not** automatically better if the site fails safety, capacity, or service requirements.
+- A low total cannot compensate for a site that fails a safety, capacity or service requirement.
 
 ### Worked illustration (two archetypes)
 
-- **Assumptions (illustrative):** 100 passenger-trips/day; value of access time HK$15/minute.
-- Actual choice still depends on demand, safety, capacity, network value, and feasible access.
+- Suppose there are 100 passenger-trips each day. Value a minute of access time at HK\$15 per traveller.
+- Hold demand and disruption costs equal across the two feasible sites. The example compares the remaining costs.
 
 | | Building-based | Ground-based |
 |--|----------------|--------------|
@@ -327,9 +327,9 @@ $$
 | Access burden | $8 \times 15 \times 100 =$ HK$12,000 | $3 \times 15 \times 100 =$ HK$4,500 |
 | **Generalized site cost/day** | **HK$25,000** | **HK$7,500** |
 
-Under these assumptions the ground site looks cheaper. A cheap site with weak customer access can raise door-to-door GC enough to destroy Week 4 mode share — the “cheap land, empty pads” trap.
+**Why does the ground site win?** It saves HK\$10,000 in daily site bills. Travellers save 500 minutes worth another HK\$7,500. Only the first saving appears directly in the site owner’s accounts.
 
-**Connecting idea.** Access burden is paid by **passengers or cargo shippers**, not automatically by the site owner. If you omit it from the site screen, you systematically favour remote cheap land and then wonder why demand fails to materialise.
+**Move the ground site.** Suppose reaching it takes 15 minutes per person. Access now costs HK\$22,500 a day in travellers’ time. Add HK\$3,000 in site costs and the total is HK\$25,500. The rooftop now wins by HK\$500. If the move also discourages customers from travelling, revisit Week 4’s demand estimate.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w05-site-cost-svg" aria-labelledby="w05-site-cost-svg-title">
@@ -365,17 +365,17 @@ Under these assumptions the ground site looks cheaper. A cheap site with weak cu
 
 ---
 
-A chosen site still needs **throughput and reliability**. Breakeven capacity use asks how full the facility must run before infrastructure cost is covered.
+A suitable location still needs enough movements at the times customers want. Convert the timetable into a count of slots the site can sell.
 
 ## 4. Throughput, reliability, and breakeven capacity use
 
-- [**Throughput**](glossary.qmd#throughput) — movements, passengers, or missions a facility can process in a period. It depends on pads, stands, turnaround, charging, processing, staffing, airspace, and procedures.
-- **Reliability** — ability to deliver planned capacity when needed. Downtime cuts usable capacity and can create delays, diversions, refunds, or lost demand.
-- **Classroom lesson:** prefer **reliable, serviceable capacity** over theoretical maximum throughput.
+- [**Throughput**](glossary.qmd#throughput) counts movements, passengers or missions processed in a period. State the unit. Here an aircraft that lands with four people and departs empty creates two movements and four passenger arrivals.
+- **Design capacity** counts the movements that fit under ideal conditions. **Reliable capacity** counts the ones the site can plan to deliver after realistic delays and downtime.
+- **Paid capacity** can be lower still. Subtract unpaid reservations before checking how many commercial slots can be sold.
 
 ### Breakeven capacity use
 
-In words: take fixed daily facility cost and divide by (reliable daily capacity times contribution earned per movement). The result is the **share of reliable capacity** that must be sold to cover fixed facility cost.
+How many paid movements would cover the daily bill? Divide that number by the reliable slots available. This is the share of all reliable movements that must earn a fee.
 
 $$
 \begin{aligned}
@@ -387,20 +387,20 @@ $$
 \end{aligned}
 $$
 
-- Contribution per movement ≈ facility fee − variable facility cost for that movement.
-- Reliable capacity should reflect hours, turnaround, maintenance, weather, and priority access.
-- This is **not** “percent of hours in the day the facility must be open.”
+- Each paid movement contributes the fee less the variable facility cost of that movement. The calculation requires a positive contribution.
+- Use a consistent denominator. If 80 movements are reliable and five are reserved without payment, 75 sales mean 93.75% of all reliable movements or 100% of the commercial slots.
+- A target over 100% means the site cannot cover its fixed costs from these fees alone. Longer opening hours help only if they add sales.
 
 ### Worked illustration
 
-**Assumptions (illustrative):** reliable capacity 100 movements/day; fee HK$200/movement; variable facility cost omitted → max fee revenue HK$20,000/day.
+**Two candidate sites.** Each can offer 100 reliable movements per day at HK\$200 each. Ignore variable facility cost. The highest possible fee revenue is HK\$20,000 per day.
 
 | | Higher-cost site | Lower-cost site |
 |--|------------------|-----------------|
 | Fixed cost/day | HK$15,000 | HK$4,000 |
 | Breakeven use | $15{,}000/20{,}000 =$ **75%** | $4{,}000/20{,}000 =$ **20%** |
 
-A higher-cost site needs more activity, higher contribution per movement, or complementary revenue. Confront the 75% figure with Week 4 **served** demand after acceptance and weather — not with unconstrained funnel headlines.
+**Test 60 bookings.** They contribute HK\$12,000. That is HK\$3,000 short at the higher-cost site and HK\$8,000 above target at the other. Before relying on 75 sales a day, check whether the requests arrive at different times and whether the aircraft can use those slots.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w05-reliable-k-svg" aria-labelledby="w05-reliable-k-svg-title">
@@ -437,12 +437,12 @@ A higher-cost site needs more activity, higher contribution per movement, or com
 
 ---
 
-Mature throughput is rarely ready on day one. **Staged ramp-up** protects cash on hand (liquidity) when demand is uncertain — real-options thinking applied to pads and fit-out.
+Even if a mature site could cover every bill, how would the business get through the first year?
 
 ## 5. Staged ramp-up and liquidity
 
-- New infrastructure rarely reaches mature demand at once. Early use may be limited by adoption, aircraft availability, approvals, operating experience, and network coverage. A **staged plan** links investment to evidence and milestones (temporary or modular site, limited hours, selected users, later expansion). The financial plan needs working capital for early losses and contingencies.
-- **Question:** which investment is reversible or expandable if demand differs from forecast?
+- A new site may pay for staff and equipment before many operators use it. Demand can grow slowly as aircraft and connecting services become available.
+- Separate the costs needed to open from upgrades that can wait for a reliable booking record.
 
 ### Worked illustration (funding the ramp-up)
 
@@ -454,7 +454,7 @@ Mature throughput is rarely ready on day one. **Staged ramp-up** protects cash o
 | Fixed operating cost | HK$2M | HK$2M |
 | **Operating result before other costs** | **Surplus HK$2M** | **Shortfall HK$1M** |
 
-Financing must cover the expected ramp-up shortfall **plus** contingency.
+**Follow the cash.** The HK\$10m build and HK\$1m opening-year shortfall need HK\$11m in total, before any reserve. Bills may fall due before fees arrive. If the second year also runs at 20%, set aside another HK\$1m under the same assumptions.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w05-ramp-svg" aria-labelledby="w05-ramp-svg-title">
@@ -488,11 +488,11 @@ Financing must cover the expected ramp-up shortfall **plus** contingency.
 
 ---
 
-Staging changes when cash goes out. **Reliability scenarios** ask how downtime cuts revenue and return — a simple screen, not a Hong Kong weather forecast.
+A site that normally sells enough slots can also lose money after closures. For the next example we change the annual cost assumption.
 
 ## 6. Reliability scenarios (simple return screen)
 
-In words: take scenario-adjusted revenue minus scenario-adjusted operating cost, then divide by initial investment — a rough screen, not a full NPV.
+Subtract the operating costs of a given year from its revenue. Divide that surplus by the original investment. The answer compares one year’s earnings with the amount invested.
 
 $$
 \begin{aligned}
@@ -502,21 +502,21 @@ $$
 \end{aligned}
 $$
 
-- Adjusted revenue should reflect serviceable capacity, demand, cancellations, and pricing under the scenario.
-- Some costs fall in downtime; fixed cost, recovery, refunds, and credits may remain or rise.
-- Weather should be modelled from route- and aircraft-specific assumptions — **not** a universal annual percentage.
-- This simple return is **not** full ROI or NPV (timing, financing, tax, residual value omitted).
+- Explain which cancellations result in lost receipts and which are rebooked.
+- Check whether lower energy use offsets any refunds, credits or extra work to reopen the site.
+- Base any estimate of lost capacity on the route, aircraft and conditions being studied.
+- A simple return leaves out the timing of other years’ earnings, financing, tax and resale. Use discounted cash flows for the investment decision.
 
 ### Worked illustration (downtime stress)
 
-**Assumptions (illustrative):** investment HK$10M; revenue without disruption HK$4M; annual cost HK$2.5M.
+**Separate example.** Keep the HK\$10m investment and HK\$4m normal annual revenue. This site has HK\$2.5m in annual costs. Assume those costs stay fixed through a closure.
 
 | | No downtime | 20% revenue reduction |
 |--|-------------|------------------------|
 | Operating surplus | HK$1.5M | HK$0.7M |
 | **Simple return** | **15%** | **7%** |
 
-The 20% cut is an **illustrative stress scenario**, not a claim about Hong Kong’s annual weather downtime. A better model separates capacity loss, demand loss, variable-cost savings, and recovery cost (Week 3–4 logic).
+**A loss of 20% of revenue cuts the return by eight percentage points.** The HK\$800,000 loss comes entirely out of the HK\$1.5m surplus. A 37.5% revenue loss removes all of it. These percentages test a business case. They do not estimate Hong Kong weather downtime.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w05-return-svg" aria-labelledby="w05-return-svg-title">
@@ -548,13 +548,13 @@ The 20% cut is an **illustrative stress scenario**, not a claim about Hong Kong�
 
 ---
 
-Return screens need cost inputs. **Infrastructure CAPEX and OPEX** separate building the site from running it — then feed daily economic cost and slot math.
+Now build the daily cost target from the initial investment and the annual operating budget.
 
 ## 7. Infrastructure CAPEX and OPEX
 
 - **Investment** may include site acquisition/adaptation; touchdown/lift-off and safety areas; parking and passenger/cargo processing; charging and energy storage; communications, lighting, security, fire protection; access and ground-transport integration; design, testing, approval, and contingency.
 - **Recurring OPEX** may include staffing and security; electricity, communications, software; inspection and maintenance reserves; lease, insurance, professional services, compliance; disruption recovery and service-level obligations.
-- **Lesson:** do not assume electricity dominates OPEX — the mix depends on site and operating model (same CAPEX/OPEX discipline as Week 3).
+- Test the biggest cost in the actual budget. A large electricity bill and an expensive lease would call for different responses.
 
 ### Daily infrastructure cost (economic sketch)
 
@@ -568,7 +568,7 @@ $$
 \end{aligned}
 $$
 
-- Useful for unit-cost screening; not identical to cash flow, accounting depreciation, mortgage payment, ROI, or NPV.
+- This allocation spreads asset cost over its working life. In a cash forecast, use the actual payment dates. Do not count both the purchase and the daily allocation as cash spent.
 - **Assumptions (illustrative):** ten-year life; no residual value ($10 \times 365 = 3{,}650$ days).
 
 | | Higher-investment | Lower-investment |
@@ -578,7 +578,7 @@ $$
 | Daily OPEX | HK$10,000 | HK$3,000 |
 | **Daily economic cost** | **HK$15,000** | **HK$4,000** |
 
-A higher-cost site must create enough extra demand, price, reliability, network value, or complementary revenue to justify the gap.
+**Can the operator pay today’s bills while failing to recover its investment?** The smaller site needs 20 sales at HK\$200. At 18 sales it collects HK\$3,600. That leaves HK\$600 after operating costs, which falls HK\$400 short of the daily capital allocation.
 
 **Connecting idea.** Hong Kong public materials already discuss **spatial data / CSDI / data-sharing** as enabling infrastructure for LAE (HKSAR LCQ on [Readings](#readings)). That is evidence that **digital and data layers** sit beside physical pads — not evidence that physical vertiport CAPEX is already funded or that a dedicated vertiport statute exists. Shenzhen’s statute Chapter 2 ([Readings](#readings)) assigns planning / build / run roles for physical and digital low-altitude infrastructure in Shenzhen — **GBA comparator governance**, not Cap. 448G text.
 
@@ -620,17 +620,17 @@ When pads bind, [**slot allocation**](glossary.qmd#slot) decides who flies. Peak
 
 ## 8. Allocating scarce slots
 
-When requests exceed safe, reliable capacity, managers need a **transparent** rule:
+A new entrant and a regular operator want the same morning slot. A public service may need to use it too. Agree on a rule before seeing who applies.
 
 - **Administrative** — fixed schedules, permits, historic rights, rotation, first-come-first-served.  
 - **Market-based** — posted peak pricing or auctions where appropriate.  
 - **Priority rules** — emergency, public-service, or other protected operations under predefined procedures.  
 - **Operational controls** — reservations, buffers, delay management, diversions, cancellations.  
-- **Objective:** balance safety, efficiency, predictability, access, competition, and public-service obligations. Week 8 returns to airspace congestion in more depth.
+- **Test the rule.** Who can still enter, who can plan ahead, and what happens when a priority request arrives? Week 8 returns to congestion.
 
 ### Illustrative peak-pricing rule (design choice, not a regulation)
 
-In words: start from a base fee, then add a congestion term that rises with how many requests compete for each available slot.
+In this example, divide requests by available slots and multiply by a charge per request per slot. Add the fixed base fee last.
 
 $$
 \begin{aligned}
@@ -644,10 +644,10 @@ $$
 \end{aligned}
 $$
 
-- Peak charges may shift flexible demand only if operators can change timing, route, or facility.
-- Pricing must sit with safety limits, priority rules, competition policy, transparency, and access obligations. **Revenue maximisation alone is not the goal** of scarce infrastructure allocation.
+- A higher price can shift flexible demand if operators can change place or time.
+- A posted fee cannot create a slot. Set the capacity and priority rules first, then decide how to allocate the remaining slots.
 - Sandbox / Sandbox X participation does **not** create a permanent commercial slot right ([Who decides what?](regulators.qmd#standing-caveats)).
-- **Connecting idea.** Peak pricing without priority rules can price out emergency or contracted public missions — or force them into side deals that destroy transparency. Peak pricing without competition safeguards can entrench the pad owner from Week 2’s scarcity story. Treat the formula as a **teaching design**, not a proposed Hong Kong tariff.
+- Define which public missions have priority, who authorises their use and how the cost is covered.
 - **Assumptions (illustrative):** base fee HK$100; congestion parameter HK$200.
 
 | | 2 requests / 2 slots | 8 requests / 2 slots |
@@ -655,7 +655,7 @@ $$
 | Ratio | 1 | 4 |
 | **Fee** | $100 + 1(200) =$ **HK$300** | $100 + 4(200) =$ **HK$900** |
 
-Higher fees may shift flexible trips; estimate response. Price alone does not identify which missions create the greatest social value.
+**Do twice as many requests double the price?** With two slots, raising requests from two to four doubles the congestion charge from HK\$200 to HK\$400. The fixed HK\$100 base takes the fee from HK\$300 to HK\$500. If four operators still want to pay, the site needs a rule for the two it cannot accommodate.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w05-slots-svg" aria-labelledby="w05-slots-svg-title">
@@ -700,7 +700,7 @@ Slots are local; networks are not. **Hub, distributed, or hybrid** design change
 
 ## 9. Network design: hub, distributed, hybrid
 
-There is **no** universal “Hong Kong strategy” or “GBA strategy.” Configuration depends on demand, geography, capacity, and service purpose.
+Draw a map of the neighbourhoods served. Mark the longest trip to a facility, then close the busiest site. Who could still travel?
 
 | Design | Possible strengths | Possible weaknesses |
 |--------|--------------------|---------------------|
@@ -780,7 +780,7 @@ There is **no** universal “Hong Kong strategy” or “GBA strategy.” Config
 
 ### Generalized cost per served trip
 
-In words: first bundle network fixed cost, OPEX, and disruption cost; divide that bundle by **served** trips; then add access burden per trip.
+Total daily costs across the network. Keep the fixed allocation, operating bills and disruption costs separate to avoid counting a fixed bill twice. Divide by the number of passenger-trips actually served, then add access time in money per passenger-trip.
 
 $$
 \begin{aligned}
@@ -794,9 +794,9 @@ $$
 \end{aligned}
 $$
 
-- Use **served** trips (after capacity), not unconstrained forecast demand (Week 4).
-- **Assumptions (illustrative):** 4,000 served passenger-trips/day; value of travel time (VOT) HK$15/minute.
-- The ranking can reverse if demand, reliability, sites, or network cost change.
+- Dividing by all requests when only some can travel would make each served trip look too cheap.
+- Suppose 4,000 passenger-trips are served daily. Each minute of access time is worth HK\$15 per traveller.
+- Hold daily network costs fixed and assume each design can handle these trips.
 
 | | Concentrated | Distributed |
 |--|--------------|-------------|
@@ -805,7 +805,9 @@ $$
 | Access burden/trip | $8 \times 15 =$ HK$120 | $2 \times 15 =$ HK$30 |
 | **GC per trip** | **HK$123.75** | **HK$41.25** |
 
-Distributed wins under these assumed volumes and access times. (4,000 refers to passenger-trips, not flights.) If served trips fall to 800 because pads bind, the fixed-cost-per-trip term explodes — network design and Week 4 capacity checks are the same problem at different scales.
+**At 4,000 trips.** The local sites cost HK\$7.50 more per trip to operate. Saving 30 seconds of access time would cover this. The six-minute saving is worth HK\$90, so the gain is HK\$82.50 per traveller.
+
+**At lower demand.** The extra daily network cost is HK\$30,000. With 800 trips it adds HK\$37.50 per trip, still less than the time saving. With 300 trips it adds HK\$100 per trip and the hub wins by HK\$10. The local sites need at least 334 trips a day for the HK\$90 saving to outweigh that extra cost.
 
 ### Hong Kong and GBA infrastructure hypotheses
 
@@ -837,9 +839,9 @@ Route-specific analysis beats predetermined templates. OHKF *Taking Flight* (inf
 
 **Breakeven.** Daily capital allocation is HK\$18.25M ÷ 3,650 = HK\$5,000. Economic cost is HK\$15,000 a day. At HK\$200 contribution per movement the site needs **75 paid movements**, or 75% of its initial reliable capacity.
 
-**After the shock.** All 75 commercial slots must sell. That uses 93.75% of the 80 available movements for paying traffic and leaves five for priority use. Daily operating surplus before capital allocation is HK\$15,000 − HK\$10,000 = HK\$5,000. At the same volume every day, HK\$1.825M a year ÷ HK\$18.25M gives a **10% simple return**. The surplus exactly covers the allocation. The separate HK\$10M downtime case supplies only the method.
+**After the shock.** The site must sell all 75 commercial slots. Paying traffic uses 93.75% of the 80 reliable movements. The other five are protected. Deduct HK\$10,000 operating costs from HK\$15,000 daily fees. The HK\$5,000 surplus is exactly the daily capital allocation. Over 365 days the operating surplus is HK\$1.825m. Divide this by the original HK\$18.25m to get a **10% simple return**. Using the HK\$10m investment from the earlier downtime example would give the wrong answer.
 
-**Discuss.** With 74 paid movements, the daily gap is HK\$200. A public-service payment of HK\$200 a day would close it. A uniform fee would need to rise to at least HK\$202.71 per paid movement. Who would bear each cost, and how could demand respond?
+**At 74 sales.** The daily gap is HK\$200. A public-service payment of HK\$200 a day could close it. Alternatively divide HK\$15,000 by 74. Rounding up to the next cent gives HK\$202.71 per paid movement. Would all 74 still sell at that fee? Who benefits from the extra unpaid movement?
 
 </details>
 
@@ -847,7 +849,7 @@ Route-specific analysis beats predetermined templates. OHKF *Taking Flight* (inf
 
 ---
 
-Network choice needs a sequence. The **tool map** walks site screen → throughput → ramp-up → slots so “build it and they will come” cannot skip cash and capacity.
+Use this sequence to check a proposed site before recommending investment.
 
 ## 10. One-page tool map (from site choice to slots)
 
@@ -924,11 +926,11 @@ Network choice needs a sequence. The **tool map** walks site screen → throughp
 
 ## 11. Putting Week 5 together
 
-Pull the thread. Diagnose the bottleneck. Compare archetypes. Measure site cost. Plan throughput and staging. Check reliability. Separate CAPEX and OPEX. Allocate slots and think in network terms. Then refuse sandbox counts as vertiport capacity.
+Start with a decision about one site. Would you open it now, change the design or postpone it?
 
-- Infrastructure strategy balances safety, access, utilities, **reliable** capacity, cost, expandability, and community impact. Breakeven uses reliable capacity and contribution per movement — not paper maximums.
-- Stage investment and fund the ramp-up. Model weather and maintenance through explicit capacity / demand / cost / recovery channels. Allocate scarce slots with clear rules; peak pricing is one tool among several.
-- Keep classroom “vertiport” language separate from Hong Kong statute, and Sandbox learning separate from permanent slot rights.
+- Identify one resource that limits service. Explain whether a second pad would actually remove that constraint.
+- Use a daily sales target and an opening-year budget. Test a disruption and say which movements keep priority.
+- Check what a trial demonstrated. A successful trial does not settle future access to a commercial slot.
 
 ---
 
@@ -936,7 +938,7 @@ Pull the thread. Diagnose the bottleneck. Compare archetypes. Measure site cost.
 
 - Balance safety, access, utilities, reliable capacity, cost, expansion, and community impact in site decisions.
 - Use reliable capacity and contribution per movement for breakeven, not a theoretical maximum.
-- Stage investment and plan liquidity while demand ramps up; model downtime explicitly.
+- Work out how to finance the early shortfall and which costs continue during a closure.
 - State clear slot allocation and priority rules; peak pricing is one possible tool.
 - Compare hub, distributed, and hybrid networks on facility cost, access, resilience, and connectivity.
 
@@ -944,24 +946,26 @@ Pull the thread. Diagnose the bottleneck. Compare archetypes. Measure site cost.
 
 ### Study checklist {#study-checklist}
 
-1. Name the likely **binding bottleneck** for a named mission (pads vs aircraft vs charging vs access).  
-2. Compare three **classroom archetypes** without treating them as HK statutory classes.  
-3. List multi-criteria site factors; compute **generalized site cost** including access burden.  
-4. Explain why cheap remote land can still destroy Week 4 mode share.  
+1. Identify what sets the earliest departure for a particular mission.
+2. Compare a rooftop, an integrated hub and a ground site as classroom designs.
+3. List the site requirements and calculate the **generalized site cost**, including passengers’ time.
+4. Explain how moving to cheaper land could cost a service its customers.
 5. Separate theoretical throughput from **reliable** capacity.  
-6. Compute **breakeven capacity use** and confront it with Week 4 served demand.  
-7. Sketch a **staged ramp-up** and the Year-1 liquidity shortfall.  
-8. Run a downtime **simple-return** stress without calling 20% “HK weather fact.”  
-9. Split infrastructure **CAPEX vs OPEX**; compute daily economic cost for two CAPEX levels.  
-10. Design a scarce-slot rule set (admin / market / priority / ops) and state peak-pricing limits.  
-11. Compare hub vs distributed **GC per served trip**; say when the ranking reverses.  
-12. Keep **no dedicated HK vertiport statute**; **Sandbox ≠ Sandbox X**; OHKF / EASA / Shenzhen Chapter 2 as **comparators / think-tank / GBA law**, not Cap. 448G.
+6. Calculate the share of movements needed to break even. Compare the target with likely sales.
+7. Identify an investment that can wait and work out the opening-year cash shortfall.
+8. Recalculate the simple return after a hypothetical 20% fall in revenue.
+9. Separate investment and operating expenses, then calculate daily cost at two sites.
+10. Defend a rule for the last slot. Explain when a fee increase would leave a queue.
+11. Compare the network cost per served trip and find a traffic level where the ranking changes.
+12. Distinguish Hong Kong rules, local trial results, think-tank projections and overseas design references. Explain what each can establish.
 
 ### Looking ahead to Week 6
 
-Week 6 turns to **strategic partnerships and business models**. Asset-heavy vs service vs platform designs; when a public–private partnership might help; usage vs availability payments; and co-opetition on shared facilities.
+Week 6 examines agreements between the firms that use and own the site. It asks which party should invest and who should cover the cost of keeping a service ready.
 
-- **Preview question:** who pays for the chargers?
+**Preview question.** The roof needs 75 paid movements to cover daily costs. Two operators request 45 and 35 movements respectively, all before noon. Only 60 fit. How many requests must move to the afternoon?
+
+If the morning sells out, the site needs 15 more sales. Of the 20 displaced flights, at most five can be lost. Check that the operators and their customers will accept the new times. Then ask who pays for the charger they share and who gets access first.
 
 Continue: [Week 6](week-06.qmd) · [Course overview](overview.qmd).
 

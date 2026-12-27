@@ -17,49 +17,49 @@ format:
 <script type="application/json" class="lae-projection">
 {
   "title": {"title":"Airspace access and integration","sub":"Two flights want the 8 am window. Who gets it?"},
-  "learning-objectives": {"title":"How should a scarce slot be allocated?","rows":[["Capacity","What limits the route at 8 am?"],["Delay","Who bears the cost of one extra flight?"],["Rules","What should take priority over a bid?"],["Coordination","Does sharing data release any physical capacity?"]]},
-  "the-800-am-capacity-conflict": {"title":"Two requests, one window","lead":"A public delivery and a commercial flight need the same corridor at 8 am.","rows":[["Public mission","What harm would a delay cause?"],["Commercial flight","What is this time slot worth to the operator?"]],"close":"What would you need to know before allocating the slot?"},
-  "the-airspace-bottleneck": {"title":"How many flights actually fit?","rows":[["Route","Check geometry, separation and aircraft performance."],["Conditions","Weather, communications and surveillance affect capacity."],["Ground","Find a landing pad, charging and a feasible turnaround."]],"close":"Measure one route in one time window."},
-  "the-airspace-bottleneck-visual-2": {"title":"Which part of the system sets capacity?","path":[["Departure","Is a pad free at the starting time?"],["Corridor","Can the flight use the route within approved limits?"],["Arrival","Can the destination receive it at that time?"],["Turnaround","Can it unload, charge and leave in time for the next flight?"]],"scene":"corridor"},
-  "diagnose-before-you-allocate": {"title":"Diagnose the queue before setting a price","lead":"An aircraft waits at the pad.","rows":[["Site congestion","Will extra charging equipment release it sooner?"],["Airspace congestion","Could a new charger help if the route is full?"]],"close":"Who else waits? Put a value on the [1]."},
-  "congestion-externalities": {"title":"What cost does the extra flight impose?","rows":[["Private cost","The operator pays its own crew and energy bills."],["External cost","Other flights wait longer and their passengers lose time."]],"close":"Would the operator choose the same time if it paid for both?"},
-  "marginal-congestion-cost-illustrative": {"title":"What is the marginal congestion cost?","lead":"For each affected flight, multiply added minutes by the cost per minute.","equation":true,"close":"Add only the other costs caused by admitting this flight."},
-  "worked-delay-screen": {"title":"One extra flight delays three others","lead":"Each flight waits five minutes. Their costs per minute differ.","numbers":[["HK$100","Flight 1"],["HK$60","Flight 2"],["HK$40","Flight 3"]],"close":"What is the total cost of admitting one more flight?","check":[["Per minute","HK$100 + HK$60 + HK$40 = HK$200."],["Five minutes","5 × HK$200 = *HK$1,000* in delay to others."]]},
-  "worked-delay-screen-visual-1": {"title":"What if the delay lasts longer?","lab":"delay","ask":"What does the delay cost all three flights together?"},
-  "mechanism-design-and-slot-allocation": {"title":"Which rule would operators respond to?","rows":[["Incentives","Would a user overbook, hold or release an unused slot?"],["Fairness","Could a small entrant obtain access?"],["Accountability","Could users verify why a request won?"]],"close":"Start with the safe operating limit."},
-  "mechanism-design-and-slot-allocation-visual-1": {"title":"Try an allocation rule","path":[["Queue","First request wins. What if the winner cannot use the slot?"],["Priority","Reserve access for a defined mission. Who checks eligibility?"],["Price","Offer a lower off-peak price. Which users can move?"],["Auction","Invite bids for the remaining slots. Who might be excluded?"]]},
-  "mechanism-design-and-slot-allocation-visual-2": {"title":"Can a corridor slot stand alone?","lead":"An operator wins a corridor booking at 8 am.","rows":[["Departure","Can it leave on time?"],["Arrival","Is a destination pad free?"],["Next flight","Can it charge before departure?"]],"close":"A package can allocate these linked reservations together."},
-  "maximum-affordable-slot-payment": {"title":"How high can an operator bid?","lead":"Start with the extra revenue from winning the slot.","equation":true,"close":"Deduct the extra operating cost and the contribution the operator needs to retain."},
-  "what-a-bidder-can-afford": {"title":"Which costs belong in a bid?","rows":[["Include","Revenue earned and costs incurred only if the flight operates."],["Leave aside","Company income and expenses that stay the same either way."],["Protect","Keep the required contribution after paying the slot fee."]]},
-  "what-a-bidder-can-afford-activity-1": {"title":"One slot left after public obligations","lead":"Commercial bidding exercise. Take 15 minutes in roles, then discuss for 5. Amounts in HK$.","table":[["Flight","Revenue","Extra cost","Target"],["Cargo","800","400","100"],["Passenger","2,000","600","400"]],"close":"Find both maximum bids. How should the losing flight rebook?","check":[["Cargo","800 − 400 − 100 = *HK$300*."],["Passenger","2,000 − 600 − 400 = *HK$1,000*."],["Allocation","These are ceilings. The rule sets the price. A higher bid alone says little about public benefit."]]},
-  "what-a-bidder-can-afford-visual-1": {"title":"Which operators can afford the slot?","lab":"bid","ask":"Which operators still earn at least HK$300 after paying the fee?"},
-  "what-a-bidder-can-afford-visual-2": {"title":"What can a winning bid tell us?","lead":"Separate example. A can pay up to HK$500. B can pay HK$1,100.","rows":[["Commercial value","B can afford a higher fee and still meet the target."],["Public value","The bid excludes benefits to people outside the transaction."]],"close":"Should a binding public-service priority ever go to auction?"},
-  "network-effects-and-shared-information": {"title":"When does one more user help everyone?","lead":"A network effect occurs when joining increases the value for existing users.","rows":[["New operator","Shares compatible schedules and intentions."],["Existing users","Can anticipate more conflicts and coordinate earlier."]],"close":"What if one participant sends unreliable data?"},
-  "digital-coordination-and-interoperability": {"title":"Can different systems work together?","lead":"[1] means services can exchange and use information consistently.","rows":[["Data","Agree identifiers, timing and message formats."],["Operations","Define who acts on conflicts and failures."]],"close":"Compare the European U-space framework with the broader UTM concept."},
-  "coordination-cost-savings": {"title":"What does coordination save?","lead":"Compare costs at the same traffic volume and service quality.","equation":true,"close":"Include software, integration, oversight and fallback costs on the digital side."},
-  "what-to-count-visual-1": {"title":"When is shared coordination cheaper?","lab":"coordination","ask":"Which system costs less today? How much would you save in 30 days?"},
-  "spectrum-and-cross-boundary-access-absolute-facts": {"title":"Two separate permissions to check","rows":[["Radio spectrum","Check OFCA’s 1430–1444 MHz licence conditions and the original Sandbox scope in [1]."],["Cross-boundary flights","Check CAD AC-017 for Sandbox X procedures and route permissions in [2]."]],"close":"Which evidence would show that a specific flight can go ahead?"},
-  "airspace-integration-roadmap-visual-1": {"title":"When should the network expand?","table":[["Stage","What changes?","Evidence needed"],["Trial","Limited route and time","Safety and reliability records"],["Extension","More operating conditions","Repeated results and approved review"],["Network","Wider service","Monitoring and periodic review"]]},
-  "reading-the-roadmap-npv-visual-1": {"title":"Is the phased investment worthwhile?","lead":"Example in HK$ millions at a 10% discount rate.","table":[["Year","Cash flow","Present value"],["0","−50","−50.00"],["1","10","9.09"],["2","40","33.06"],["3","50","37.57"]],"close":"Net present value is about HK$29.72m. What if expansion slips?"},
-  "week-8-closing-exercise": {"title":"Who gets the 8 am window?","lead":"One corridor slot. The public delivery meets the priority rule.","rows":[["Allocate","If released, use the [1]."],["Delay","Apply the [2] to five minutes per flight."],["Capacity","Use the [3] at 1,000 operations a day. Does the saving justify the next [4]?"]],"check":[["Window","Reserve it for the public delivery. Apply the rebooking rule to the displaced operator."],["Delay","5 × (100 + 60 + 40) = *HK$1,000*. Avoid charging twice."],["Coordination","Save *HK$15,000* daily. A cheaper process alone cannot add a slot."],["Review","Check reliability, displacement and complaints before expanding."]]},
-  "summary": {"title":"What makes access defensible?","rows":[["Capacity","Identify the scarce resource and time period."],["Cost","Count the delay imposed on others."],["Rule","Specify priority and how a displaced flight can rebook."]],"close":"Check local facts in [1] and [2]."},
-  "link-back-to-weeks-57": {"title":"How do site access and flight permission interact?","rows":[["Site","A landing slot reserves a facility."],["Operation","Approval defines what the operator can do."],["Corridor","The time window still needs available route capacity."]],"close":"What if only two of these conditions are met?"},
-  "the-airspace-bottleneck-visual-1": {"title":"Find the bottleneck","path":[["Routes","Check the available time window and required separation."],["Systems","Check communications, monitoring and staff."],["Ground","Check pad availability, turnaround and charging."],["Decision","Which single improvement would let the next flight operate?"]]},
-  "summing-delay-across-users": {"title":"How much delay should we count?","lead":"One extra operation can delay several existing flights.","rows":[["Include","Each affected user’s additional time and its value."],["Exclude","Delays that would have occurred anyway."]],"close":"When would counting both a fee and the measured harm duplicate the cost?"},
-  "summing-delay-across-users-visual-1": {"title":"Build marginal congestion cost","path":[["Extra time","Record the additional minutes for each affected flight."],["Value","Multiply those minutes by the cost per minute for that user."],["Sum","Add the amounts across affected users."],["Other effects","Include other extra costs only if they are missing from the delay values."]]},
-  "worked-delay-screen-visual-2": {"title":"Who bears the HK$1,000 delay?","lead":"Five minutes of additional waiting per flight.","bars":[["Flight 1","500","HK$500"],["Flight 2","300","HK$300"],["Flight 3","200","HK$200"]],"close":"Which flight loses most if the delay doubles?"},
-  "network-effects-and-shared-information-visual-1": {"title":"Does a bigger network always help?","rows":[["Shared data","Compatible plans can help users anticipate conflicts."],["More traffic","An additional flight can delay other users."],["Oversight","Checking information quality has a cost."]],"close":"How could information improve while physical congestion rises?"},
-  "what-to-count": {"title":"What does a digital service really cost?","rows":[["Fixed","Software, communications and integration."],["Per flight","Usage charges and transaction processing."],["Oversight","Monitoring, security and exception handling."]],"close":"Compare costs only at the same service quality."},
-  "spectrum-and-cross-boundary-access-absolute-facts-visual-1": {"title":"Check the monthly saving","lead":"1,000 operations daily for 30 days.","table":[["","Existing","Interoperable"],["Activity cost per day","HK$30,000","HK$3,000"],["Added fixed cost","HK$0","HK$12,000"],["Monthly total","HK$900,000","HK$450,000"]],"close":"Does the HK$450,000 difference cover switching costs?"},
-  "phased-roadmap-value": {"title":"When should we pay for expansion?","lead":"Subtract outflows O from inflows I for each period, starting at year zero.","equation":true,"close":"Does the forecast include the cost of meeting each review condition?"},
-  "reading-the-roadmap-npv": {"title":"Where should a delay enter NPV?","rows":[["Construction","Record each payment when it occurs."],["Launch","Shift the start of sales to the achievable date."],["Operations","Update serviceable days, staffing and recovery costs."]],"close":"Check that the cost of the same delay appears only once."},
-  "reading-the-roadmap-npv-visual-2": {"title":"What does the discount rate change?","lab":"discountRate","ask":"What are the three receipts worth today? Would you invest?"},
-  "one-page-tool-map-from-bottleneck-to-roadmap-visual-1": {"title":"What must an allocation plan specify?","table":[["Question","Output"],["What is scarce?","Resource and time window"],["Who waits?","Added delay and cost"],["Who goes first?","Rule, exception and appeal"],["What could change?","Evidence for expansion"]]},
-  "one-page-tool-map-from-bottleneck-to-roadmap-visual-2": {"title":"Connect a route decision to an investment","path":[["Constraint","Find the resource that limits flights in the peak hour."],["Allocation","Apply eligibility and priority before comparing commercial bids."],["System","Compare the full cost of coordinating those flights."],["Investment","Discount the cash flows from a feasible expansion."]]},
-  "putting-week-8-together": {"title":"Defend one 8 am booking","rows":[["Capacity","Show why only one flight fits."],["Rule","Name the criterion that selects the winner."],["Cost","Explain who funds displacement, delay or rebooking."]],"close":"What would make another flight possible next year?"},
-  "study-checklist": {"title":"Review the peak-hour calculation","rows":[["Delay","Calculate marginal congestion cost across affected users."],["Allocation","Compare queues, posted fees, auctions and priority."],["Bid","Deduct the incremental costs and required contribution."]]},
-  "study-checklist-points-7": {"title":"Review the operating system","rows":[["Linked slots","Explain why a missing reservation can block the trip."],["Information","Separate network effects from traffic congestion."],["Money","Compare coordination costs and the NPV of staged expansion."]]},
-  "looking-ahead-to-week-9": {"title":"Who benefits from another corridor?","lead":"A new link could help travellers, operators and public services.","close":"Whose costs would be missing if we measured success only by bookings?"}
+  "learning-objectives": {"title":"Can the highest bidder have the slot?","rows":[["Capacity","Which part of the journey limits flights at 8 am?"],["Delay","Who loses time if we admit one more flight?"],["Allocation","Which obligations come before a bid?"],["Coordination","Can better information free the missing slot?"]]},
+  "the-800-am-capacity-conflict": {"title":"Two requests, one window","lead":"Both operators meet the conditions for this route. Only one flight fits at 8 am.","rows":[["Public delivery","A time-sensitive delivery requests the slot."],["Passenger flight","A scheduled operator has paying customers waiting."]],"close":"Vote now. Give one reason for your choice and one fact that would change it."},
+  "the-airspace-bottleneck": {"title":"Does an empty corridor mean a flight fits?","rows":[["In the air","Check the route, separation, weather and communications."],["On the ground","Check both pads, unloading, charging and turnaround."]],"close":"Where would you spend money to make the second flight possible?","lead":"At 8 am the route could take two flights. The destination can receive only one."},
+  "the-airspace-bottleneck-visual-2": {"title":"Follow the flight through four checks","path":[["Departure","Check whether the aircraft can use its departure pad at 8 am."],["Corridor","The route has room under the assumed conditions. Has the operator secured the right window?"],["Arrival","The destination can receive one flight. A second booking in the air would leave a flight without a pad."],["Turnaround","When can this aircraft unload, charge and leave? A late departure may hold up the next arrival."]],"scene":"corridor"},
+  "diagnose-before-you-allocate": {"title":"Why is the aircraft waiting?","lead":"The same queue can have two causes.","rows":[["Charger busy","The aircraft cannot leave until charged. Would a second charger help?"],["Route full","A charged aircraft has no available departure window. Would the same purchase help?"]],"close":"Who else waits? Put a value on the [1]."},
+  "congestion-externalities": {"title":"Who pays for a busy arrival?","rows":[["Private cost","The new operator pays for its own crew and energy."],["External cost","Other operators and their customers lose time."]],"close":"Would the operator still choose 8 am if it had to pay for the delays it caused?","lead":"Suppose one extra operation makes three other flights wait."},
+  "marginal-congestion-cost-illustrative": {"title":"What does one more flight cost others?","lead":"Marginal congestion cost (MCC) counts the delay an extra flight causes others. For each flight, value extra minutes *D* at *v* per minute.","equation":"\\mathrm{MCC}=\\sum_j D_j v_j+C_{\\text{other}}","close":"One flight waits 12 minutes instead of 7. At HK$100 per minute, how much delay cost did the extra flight cause?","work":["Assume there are no other effects. Count only the change in waiting time.","(12-7)\\times100=500","The extra flight costs another operator HK$500. The first seven minutes would have been lost anyway."]},
+  "worked-delay-screen": {"title":"One extra flight delays three others","lead":"The new flight adds five minutes to each wait. Each affected flight values a minute differently.","numbers":[["HK$100","Flight 1"],["HK$60","Flight 2"],["HK$40","Flight 3"]],"close":"How much delay cost does the extra flight impose on the others?","check":[["Per minute","`100 + 60 + 40 = HK$200` across the three flights."],["Five minutes","`5 × 200 = HK$1,000` in added delay cost to others."]]},
+  "worked-delay-screen-visual-1": {"title":"What if the delay lasts longer?","lab":"delay","ask":"If each extra minute costs the group HK$200, what would reducing the delay from five minutes to one save?"},
+  "mechanism-design-and-slot-allocation": {"title":"Could a rule make the queue worse?","rows":[["Incentive","Would you book before your trip was certain?"],["Access","Could a new operator still find a slot?"],["Accountability","How would you know the rule had been applied fairly?"]],"close":"Propose a rule for releasing a booking that will go unused.","lead":"Suppose early requests win. Operators can hold an unused slot at no cost."},
+  "mechanism-design-and-slot-allocation-visual-1": {"title":"Try four rules on the 8 am conflict","path":[["Queue","The passenger service applied first. What if the public delivery cannot wait?"],["Priority","Reserve the slot for an eligible public mission. Who verifies urgency and releases an unused slot?"],["Price","Offer a lower fee at 9 am. Which customer can change time?"],["Auction","Invite bids for slots left after priority claims. Could anyone win without a destination pad?"]]},
+  "mechanism-design-and-slot-allocation-visual-2": {"title":"What should come with the slot?","lead":"A firm wins a corridor booking but cannot land at the destination.","rows":[["One reservation","An 8 am window alone leaves the trip incomplete."],["Linked reservations","Allocate the departure, route, arrival and any necessary charging slot together."]],"close":"If a linked reservation fails, how should we release or reschedule the others?"},
+  "maximum-affordable-slot-payment": {"title":"How high can an operator bid?","lead":"One more flight earns HK$2,000 in revenue (ΔR) and adds HK$1,200 in operating costs (ΔC).","equation":"B_{\\max}=\\Delta R-\\Delta C-\\text{Target}","close":"The operator needs to keep HK$300 after paying for the slot. What is its maximum bid?","work":["HK$800 remains before the slot fee. Set aside the operator’s target first.","2{,}000-1{,}200-300=500","The operator can bid up to HK$500. The auction rules determine what it actually pays."]},
+  "what-a-bidder-can-afford": {"title":"What if the passenger can fly later?","rows":[["No alternative","The operator must keep at least HK$300."],["9 am option","The same aircraft could earn HK$600 after costs and fees at 9 am instead."]],"lead":"At 8 am, the flight earns HK$2,000 and costs HK$1,200 before the slot fee.","close":"How much should the operator now pay at most for 8 am?","work":["The operation leaves HK$800 before the slot fee. The later departure would earn HK$600 net.","2{,}000-1{,}200-600=200","A fee above HK$200 makes waiting more attractive, even if the flight would still earn the original HK$300 target."],"account":[["HK$","Keep","Max fee","Available"],["No option",300,500],["9 am option",600,200]]},
+  "what-a-bidder-can-afford-activity-1": {"title":"One slot left after public obligations","lead":"Public obligations are met. No alternative earns a contribution. Take 15 minutes to bid in roles and 5 to discuss. Amounts in HK$.","table":[["Flight","Revenue","Extra cost","Target"],["Cargo","800","400","100"],["Passenger","2,000","600","400"]],"close":"Find each ceiling. Set the rule for allocating the slot and rebooking the loser.","check":[["Cargo","`800 − 400 − 100 = HK$300`"],["Passenger","`2,000 − 600 − 400 = HK$1,000`"],["Allocation","The passenger flight has the higher ceiling. Apply the allocation and rebooking rules before deciding who flies."]]},
+  "what-a-bidder-can-afford-visual-1": {"title":"A new pair of bidders","lab":"bid","ask":"Both need to keep HK$300. Set the fee to HK$800. Who can still afford to fly? What happens above HK$1,100?"},
+  "what-a-bidder-can-afford-visual-2": {"title":"Would B actually pay HK$1,100?","lead":"A can pay up to HK$500. B can pay up to HK$1,100.","rows":[["Posted price","The fee is HK$800. Who qualifies?"],["Auction","The bidders submit offers. Which rule sets the winner’s bill?"],["Public value","Whose benefits are missing from both offers?"]],"close":"Would the highest commercial ceiling settle our public delivery case?","check":[["Price","At HK$800, B keeps HK$600. A would keep nothing."],["Auction","A ceiling is a limit. The actual price depends on offers and the payment rule."],["Priority","Check the public obligation before offering this slot to commercial bidders."]]},
+  "network-effects-and-shared-information": {"title":"One new operator, two opposite effects","lead":"A new firm shares its schedule and adds a flight.","rows":[["Information","Existing operators can now anticipate a conflict. This benefit from another participant is a network effect."],["Congestion","The additional flight can still delay a landing."]],"close":"Would a second firm sharing late or inaccurate data create the same benefit?"},
+  "digital-coordination-and-interoperability": {"title":"Can the two systems read the same booking?","lead":"[3] means both systems can use the same message and agree on its meaning.","rows":[["Data","One system sends 08:00. Does it mean local time or UTC? Is this departure or arrival?"],["Responsibility","Who checks a mismatch, and who can change the booking?"]],"close":"What else must the parties agree before relying on the message?"},
+  "coordination-cost-savings": {"title":"What does coordination save?","lead":"Compare the old process with the shared service at the same volume and quality. A positive difference is a saving.","equation":"S_{\\text{day}}=C_{\\text{old}}-C_{\\text{shared}}","close":"Each flight saves HK$27 in processing. How many are needed to cover the HK$12,000 daily fixed cost?","work":["Divide the extra daily bill by the saving on each flight. A fraction of a flight cannot pay the shortfall.","\\left\\lceil\\frac{12{,}000}{27}\\right\\rceil=445","At 444 flights the system costs HK$12 more per day. At 445 it saves HK$15. Round up to a whole flight."]},
+  "what-to-count-visual-1": {"title":"When is shared coordination cheaper?","lab":"coordination","ask":"Compare 444 operations with 445. Now try 1,000. What changes over 30 days?"},
+  "spectrum-and-cross-boundary-access-absolute-facts": {"title":"What does each document cover?","rows":[["Radio spectrum","Check OFCA’s conditions for use of the 1430–1444 MHz band."],["Cross-boundary flight","Check which Sandbox X operation CAD AC-017 covers."]],"close":"Would a licence to use a radio frequency give the operator a flight slot?","refs":[[1,"Week 8 readings"]]},
+  "airspace-integration-roadmap-visual-1": {"title":"Would lower processing costs justify more flights?","table":[["Stage","Proposed change","Evidence needed"],["Trial","One route and time","Safety and reliability records"],["Extension","Additional conditions","Repeated results and review"],["Network","More linked routes","Monitoring and reassessment"]],"close":"Which limit from the 8 am case remains even if bookings become cheaper?"},
+  "reading-the-roadmap-npv-visual-1": {"title":"What if every receipt arrives a year late?","lead":"Pay HK$50m today. Discount at 10% a year. Amounts in HK$ millions.","table":[["Year","Cash flow","Present value"],["0","−50","−50.00"],["1","10","9.09"],["2","40","33.06"],["3","50","37.57"]],"close":"Using unrounded figures, NPV is HK$29.71m. How much value is lost if only the receipts move back one year?","work":["The receipts are worth HK$79.7145m today. Discount each by one more year. The initial cost stays put.","79.7145/1.10-50\\approx22.47","NPV falls by about HK$7.25m. Only the receipts lose value. The HK$50m is still due today."]},
+  "week-8-closing-exercise": {"title":"Return to the 8 am vote","lead":"One 8 am slot. The public delivery qualifies for priority under a binding rule.","rows":[["Allocate","Who flies? What if the delivery releases the slot at a fee of HK$800?"],["Delay","Price five extra minutes for each affected flight."],["Expansion","At 1,000 flights a day, does cheaper coordination justify expansion?"]],"check":[["Window","Give the delivery priority. If it releases the slot, only B meets its target at HK$800."],["Delay","`5 × (100 + 60 + 40) = HK$1,000`. Count the delay once."],["Coordination","Save HK$15,000 a day. Cheaper booking cannot create a slot."],["Review","Check reliability, displacement and complaints before expanding."]],"refs":[[1,"Bidders"],[2,"Delay"],[3,"Costs"],[4,"Stages"]]},
+  "summary": {"title":"Could you defend the booking?","rows":[["Capacity","Which resource is scarce at 8 am?"],["Rule","Who gets priority? What happens to a released slot?"],["Cost","Who waits, for how long and at whose expense?"]],"close":"What evidence would make you change the rule next month?","refs":[[1,"Key numbers"],[2,"Regulator roles"]]},
+  "link-back-to-weeks-57": {"title":"How do site access and flight permission interact?","rows":[["Site","A landing slot reserves a facility."],["Operation","Approval defines what the operator can do."],["Corridor","The time window still needs available route capacity."]],"close":"Which other records would you request before confirming the trip?","lead":"A buyer has paid a landing fee and received a booking reference."},
+  "the-airspace-bottleneck-visual-1": {"title":"Find the bottleneck","path":[["Routes","Check the available time window and required separation."],["Systems","Check communications, monitoring and staff."],["Ground","Check pad availability, turnaround and charging."],["Decision","Which single improvement would let the next flight operate?"]],"lead":"The destination can take four arrivals an hour. The corridor can take three. A charger can serve two. Each trip needs one charge.","close":"Would adding another pad change the answer?","check":[["Now","At most two complete trips an hour can use this chain. A fourth or fifth landing slot cannot supply power."],["After a second charger","Charging could handle four. The corridor would then limit trips to three an hour. Check whether the timings also line up."]]},
+  "summing-delay-across-users": {"title":"How much delay should we count?","lead":"One extra operation can delay several existing flights.","rows":[["Include","Each affected user’s additional time and its value."],["Exclude","Delays that would have occurred anyway."]],"close":"When would counting both a fee and the measured harm duplicate the cost?","check":[["Time","The waiting time is a real loss."],["Charge","Within a group that includes both the payer and recipient, the fee changes who holds money. It does not add a second hour of waiting."]]},
+  "summing-delay-across-users-visual-1": {"title":"What belongs on the extra flight’s bill?","path":[["Extra time","Record the additional minutes for each affected flight."],["Value","Multiply those minutes by the cost per minute for that user."],["Sum","Add the amounts across affected users."],["Other effects","Include other extra costs only if they are missing from the delay values."]],"lead":"An extra service adds five minutes to each of three flights. A separate HK$100 handling bill also arises.","close":"The added waits cost HK$1,000. Should we include the handling bill?","check":[["Other users","Include the extra HK$100 if others incur it because of congestion and the waiting estimate excludes it."],["New flight","If the operator already pays for its own handling, include it in the private cost. Keep it out of the cost imposed on others."]]},
+  "worked-delay-screen-visual-2": {"title":"Who bears the HK$1,000 delay?","lead":"Five minutes of additional waiting per flight.","bars":[["Flight 1","500","HK$500"],["Flight 2","300","HK$300"],["Flight 3","200","HK$200"]],"close":"Which flight loses most if the delay doubles?","check":[["Flight 1","Another five minutes adds HK$500, the largest increase."],["All three","Ten minutes of additional delay per flight costs HK$2,000 in total."]]},
+  "network-effects-and-shared-information-visual-1": {"title":"Does a bigger network always help?","rows":[["Shared data","Compatible plans can help users anticipate conflicts."],["More traffic","An additional flight can delay other users."],["Oversight","Checking information quality has a cost."]],"close":"The number of bookings doubles while the same information platform is used. Which benefit comes from sharing a fixed bill and which comes from another participant?"},
+  "what-to-count": {"title":"What does a digital service really cost?","rows":[["Fixed","Software, communications and integration."],["Per flight","Usage charges and transaction processing."],["Oversight","Monitoring, security and exception handling."]],"close":"Does that mean the whole budget falls by 90%?","lead":"The quoted processing fee drops from HK$30 to HK$3 per flight.","check":[["Unit fee","The charge per flight falls by 90%."],["Whole bill","With 1,000 operations and HK$12,000 extra fixed cost a day, the total falls from HK$30,000 to HK$15,000. That is a 50% saving at equal quality."]]},
+  "spectrum-and-cross-boundary-access-absolute-facts-visual-1": {"title":"Check the monthly saving","lead":"1,000 operations daily for 30 days.","table":[["","Existing","Interoperable"],["Activity cost per day","HK$30,000","HK$3,000"],["Added fixed cost","HK$0","HK$12,000"],["Monthly total","HK$900,000","HK$450,000"]],"close":"If switching costs HK$900,000 once, how many full months would recover that bill?","work":["Assume the volume stays at 1,000 a day and ignore discounting.","900{,}000/450{,}000=2","Two months of savings cover the initial switch. The answer changes if migration disrupts service."]},
+  "phased-roadmap-value": {"title":"What is a future receipt worth today?","lead":"For each period *t*, subtract cash outflows *O* from inflows *I*. Include today’s investment at time zero.","equation":"\\mathrm{NPV}=\\sum_{t=0}^{T}\\frac{I_t-O_t}{(1+r)^t}","close":"At a yearly discount rate *r* of 10%, how much does HK$50m in year three add to today’s value?","work":["The receipt is net of all costs at the end of year three. Apply the discount three times.","50/(1.10)^3\\approx37.57","Include HK$37.57m in the investment decision. Deduct the full amount of any payment due today."]},
+  "reading-the-roadmap-npv": {"title":"Where should a delay enter NPV?","rows":[["Construction","Record each payment when it occurs."],["Launch","Shift the start of sales to the achievable date."],["Operations","Update serviceable days, staffing and recovery costs."]],"close":"Which costs should we still enter?","lead":"The revenue forecast already starts a year later. The analyst also proposes a deduction for the first year’s missing sales.","check":[["Receipts","Trace the actual dates. If the delay is already in the forecast, deducting those lost sales again would double count."],["New bills","Add any extra staffing or storage costs incurred during the delay if the forecast leaves them out."]]},
+  "reading-the-roadmap-npv-visual-2": {"title":"What does the discount rate change?","lab":"discountRate","ask":"Keep the outlay fixed. Does the timing of the three receipts matter more at 0% or 10%?"},
+  "one-page-tool-map-from-bottleneck-to-roadmap-visual-1": {"title":"What must an allocation plan specify?","table":[["Question","Output"],["What is scarce?","Resource and time window"],["Who waits?","Added delay and cost"],["Who goes first?","Rule, exception and appeal"],["What could change?","Evidence for expansion"]],"lead":"Two operators apply for the same 8 am slot. One can leave at 9 am.","close":"What information would the operator that lost the slot need to check your decision?"},
+  "one-page-tool-map-from-bottleneck-to-roadmap-visual-2": {"title":"Connect a route decision to an investment","path":[["Constraint","Find the resource that limits flights in the peak hour."],["Allocation","Apply eligibility and priority before comparing commercial bids."],["System","Compare the full cost of coordinating those flights."],["Investment","Discount the cash flows from a feasible expansion."]],"lead":"A new booking service costs less to run. The destination still has one landing pad.","close":"How many extra flights could the owner count in a revenue forecast?"},
+  "putting-week-8-together": {"title":"Defend one 8 am booking","rows":[["Capacity","Show why only one flight fits."],["Rule","Name the criterion that selects the winner."],["Cost","Explain who funds displacement, delay or rebooking."]],"close":"What would you need to know about the two road journeys to defend the choice?","lead":"A clinic and a commuter service each request the last window. An alternative road journey exists for both."},
+  "study-checklist": {"title":"Review the peak-hour calculation","rows":[["Delay","Calculate marginal congestion cost across affected users."],["Allocation","Compare queues, posted fees, auctions and priority."],["Bid","Deduct the incremental costs and required contribution."]],"close":"If a later slot is available, does that change what the operator can afford to bid now?"},
+  "study-checklist-points-7": {"title":"What if the shared system loses a major user?","rows":[["Cash","Does the service still save money?"],["Information","Which useful data might disappear when the user leaves?"]],"lead":"Daily volume drops from 1,000 flights to 400. Each flight avoids HK$27 of processing. The new service still costs HK$12,000 a day to maintain.","close":"Keep the two effects separate.","work":["Use only daily processing costs. Set the value of shared data aside.","400\\times27-12{,}000=-1{,}200","The service now costs HK$1,200 extra a day. Its other benefits would have to cover that gap."]},
+  "looking-ahead-to-week-9": {"title":"Whose journey changed?","lead":"A new corridor cuts travel time for the people on board. The operator sells out.","close":"Week 9 asks who gains and who bears a cost even without buying a ticket.","rows":[["Other flights","Did anyone wait longer for a shared pad?"],["Residents","Which homes are under the new route?"],["Public services","Could a clinic use the same capacity?"]]}
 }
 </script>
 ```
@@ -71,7 +71,7 @@ format:
 [Self-check](#self-check)
 :::
 
-**This week:** identify which part of the operating system limits safe capacity, then compare ways to allocate scarce slots and coordinate more flights. Start with [§1](#the-800-am-capacity-conflict); use the [summary](#summary) and [self-check](#self-check) after reading. Worked numbers are classroom examples, not published Hong Kong corridor capacities.
+**Two flights qualify for one slot. Who should go first?** Start with the [8 am decision](#the-800-am-capacity-conflict). Revisit your vote before the [summary](#summary) and [self-check](#self-check). All figures in the exercise are classroom examples.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
@@ -110,16 +110,16 @@ By the end of Week 8 you should be able to:
 
 ## 1. The 8:00 AM capacity conflict
 
-- Imagine that two operations request the same constrained corridor and time window. One is a time-sensitive public-service delivery; the other is a scheduled commercial passenger or cargo operation. Only one request can be served safely within the available window.
-- Should priority depend on arrival time, reservation, social value, price, or a predefined public-service rule? Every rule solves one problem and creates another — queues favour early requesters, prices favour high willingness to pay, priority rules protect designated missions but need clear triggers.
+A time-sensitive public delivery and a scheduled passenger flight need the same corridor at 8 am. Suppose both meet the conditions for the route. The destination can receive only one of them.
+Make a provisional choice. Which consideration matters most to you, the order of requests, the value of the service, a price or a public obligation? Write down one new fact that would change your decision.
 
 ### Link back to Weeks 5–7
 
-Week 5 treated scarce **site** slots. Week 7 showed that advanced operations need Cap. 448G permission and that Sandbox evidence is not a commercial franchise. Week 8 treats scarce **airspace** access as a related allocation problem: even with permission and a pad, the corridor–time pair may still bind.
+Week 5 asked whether a site was available. Week 7 asked whether the proposed operation was permitted. Now suppose both boxes are ticked. The aircraft still needs a place in the air at a time that works for both sites.
 
 ---
 
-Section 1 opened with an 8:00 AM conflict. Zoom out: the **airspace bottleneck** is a whole-system capacity problem. Pads, procedures, spectrum, and rules can bind before aircraft do.
+Start by tracing one flight from departure to its next turnaround.
 
 ## 2. The airspace bottleneck
 
@@ -221,7 +221,7 @@ Section 1 opened with an 8:00 AM conflict. Zoom out: the **airspace bottleneck**
 </figure>
 ```
 
-Airspace capacity is **not** simply a fixed number of drones per minute. Safe capacity depends on route geometry, separation, aircraft performance, surveillance, communications, weather, contingency routes, human oversight, and interactions with other airspace users. Vertiport capacity, charging, passenger processing, and available stands may bind **before** the corridor itself. Demand above reliable capacity creates delay, displacement, cancellation, or the need for another route or time.
+Suppose there is room for two flights on the route but only one can land. Another corridor booking cannot create a second landing. Route design, separation, aircraft performance, weather, communications, surveillance, contingency plans, staffing and other users all affect capacity in the air. On the ground the limit may be the number of pads, stands or chargers, or the time needed to handle passengers. A request that cannot fit may be delayed, moved or cancelled.
 
 Hong Kong facts to keep straight ([Key numbers](key-figures.qmd) · [Glossary](glossary.qmd)):
 
@@ -232,35 +232,35 @@ Hong Kong facts to keep straight ([Key numbers](key-figures.qmd) · [Glossary](g
 
 ### Diagnose before you allocate
 
-- **Classroom lesson:** define the constrained resource and the time interval **before** you design an allocation mechanism.
-- **Connecting idea.** If pads bind first, a sophisticated corridor auction allocates the wrong scarce resource. Diagnose the bottleneck (airspace vs vertiport vs charging vs communications) the way Week 5 diagnosed site bottlenecks — then pick the mechanism.
+- Name the resource, place and time interval. A free pad at 9 am may do little for an urgent delivery at 8 am.
+- Test a proposed remedy. A charger could shorten a queue of aircraft waiting for power. A charged aircraft waiting for a corridor window would still have to wait.
 
 ::: {.callout-note appearance="simple"}
-**Capacity discipline.** Do not invent “drones per minute” for Harbour or GBA corridors. Classroom delay and bid numbers below are teaching screens, not published CAD capacities.
+**Classroom assumption.** One flight fits the example window. This tells us nothing about the published capacity of any Hong Kong corridor.
 :::
 
 ---
 
-When capacity binds, delay spills onto other users. A **[congestion externality](glossary.qmd#congestion-externality)** is that spillover cost. In class we put a price on it as an appraisal aid — not as a published Hong Kong charge.
+What happens to the rest of the queue when one flight moves to the front? The cost it imposes on others is a [congestion externality](glossary.qmd#congestion-externality).
 
 ## 3. [Congestion externalities](glossary.qmd#congestion-externality)
 
-A **congestion externality** is the extra delay (and related cost) you impose on others when you use scarce airspace or pad capacity. Your private decision may ignore that cost — so total delay can rise too far.
+An operator usually sees its own crew and energy bills. It may have little reason to count the extra minutes lost by other operators and their customers. A peak slot can therefore look attractive to the operator even when moving it would save the group money.
 
-- It arises when one more operation increases delay, risk-management effort, or disruption for other users, and you do not bear the full resulting cost.
-- A congestion charge aims to reflect that extra cost imposed on others.
-- Relevant costs may include aircraft operating cost, passenger or cargo delay, schedule disruption, and extra coordination effort.
-- Pricing is only one response. Reservations, quotas, priority rules, rerouting, and capacity investment may also fit.
-- Some public-service missions should follow **explicit priority rules** rather than willingness to pay.
+- Compare other users’ waiting times with and without the extra flight.
+- A congestion charge can bring part of the delay imposed on others into the operator’s decision.
+- Value the time of people, aircraft and cargo. Add schedule recovery and coordination costs only to the extent they are missing from the time values.
+- Compare a charge with reservations, quotas, priority, another route or more capacity.
+- Identify any binding public obligation before offering a commercial slot.
 
 ### Marginal congestion cost (illustrative)
 
-In words: sum additional delay times value of delay across affected users, then add other incremental costs. Compact symbols:
+Multiply each user’s additional wait by what a minute costs that user. Sum those amounts and add any other extra costs.
 
-- $D_j$ — additional delay for user $j$  
-- $v_j$ — value of delay for user $j$  
-- $C_{\mathrm{other}}$ — other incremental costs  
-- $\mathrm{MCC}$ — marginal congestion cost  
+- $D_j$ measures extra minutes of waiting for flight $j$.
+- $v_j$ is the cost of one minute for that flight, in HK\$ per minute.
+- $C_{\mathrm{other}}$ covers other costs caused by the extra flight and still uncounted.
+- $\mathrm{MCC}$ is marginal congestion cost in HK\$ per extra flight.
 
 $$
 \begin{aligned}
@@ -271,9 +271,9 @@ $$
 
 ### Summing delay across users
 
-- Sum the extra delay imposed on **all** affected users, not only the next aircraft.
-- Values may differ across passengers, cargo, aircraft, public services, and schedule commitments.
-- In theory, the right charge equals the marginal external cost. That cost is hard to observe precisely in real time, so a practical peak charge may use estimated bands and periodic review.
+- If a wait rises from 7 to 12 minutes, count 5 minutes. At HK\$100 a minute that adds HK\$500.
+- Repeat the comparison for each affected flight. The value of time can differ by crew, passenger, cargo or delivery deadline.
+- A charge equal to the extra cost would make the operator face it in full. Since the cost varies, a system might use price bands and update estimates after reviewing actual delays.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-mcc-svg" aria-labelledby="w08-mcc-svg-title">
@@ -317,10 +317,10 @@ $$
 
 ### Worked delay screen
 
-- **Scenario (illustrative):** one additional operation delays three other flights by five minutes each.
-- A peak charge near this amount may encourage a flexible operation to move; response is not guaranteed.
-- Excludes safety, environmental, and schedule-recovery costs in this classroom screen.
-- **Connecting idea.** A charge that ignores public-service priority will look “efficient” on willingness-to-pay and still violate Week 6 / Week 7 service obligations. Mechanism choice is not only price versus queue — it is which missions are allowed to bid at all.
+- **Example.** One more flight adds five minutes to each of three other waits.
+- A peak fee might move a flexible flight to a later slot. A time-sensitive service may have fewer options.
+- Here we leave out safety, environmental effects and recovery costs.
+- Assume that public obligations still apply. A commercial fee cannot decide whether a mission qualifies for priority.
 
 | Affected user | Delay value |
 |---------------|-------------|
@@ -329,7 +329,9 @@ $$
 | Flight 3 | HK$40/min |
 | **Total** | **HK$200/min** |
 
-External delay cost ≈ $5 \times 200$ = **HK$1,000** (here $C_{\mathrm{other}}=0$).
+The three delays cost HK\$500, HK\$300 and HK\$200. With no other cost in this example, the total is $5(100+60+40)=$ **HK\$1,000**. Reducing the extra wait from five minutes to one saves HK\$800 across the three flights.
+
+**Who pays?** If the new operator pays the airport a congestion fee, the fee affects its private calculation. In a social account covering both parties, the payment is a transfer. The people waiting still lose time. Counting both their lost time and the fee as separate resource costs would overstate the loss.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-mcc-delay-svg" aria-labelledby="w08-mcc-delay-svg-title">
@@ -368,7 +370,7 @@ External delay cost ≈ $5 \times 200$ = **HK$1,000** (here $C_{\mathrm{other}}=
 
 ---
 
-Externalities are why the rules matter. **Mechanism design and slot allocation** ask how queues, prices, or auctions assign scarce movements — and what a bidder can afford to pay.
+Suppose unused reservations are free to keep. Would you book a slot before you knew whether you needed it?
 
 ## 4. Mechanism design and slot allocation
 
@@ -410,7 +412,7 @@ Externalities are why the rules matter. **Mechanism design and slot allocation**
 </figure>
 ```
 
-Mechanism design asks how the rules shape what participants know, what they want to do, and what outcomes follow:
+**Mechanism design** asks how people will respond to a rule. In a first-come system, booking early can protect a firm’s position while preventing someone else from using a slot that may go unused.
 
 | Family | Examples |
 |--------|----------|
@@ -419,18 +421,18 @@ Mechanism design asks how the rules shape what participants know, what they want
 | **Auctions** | Bids for scarce time windows or route access |
 | **Package allocation** | Linked departure, corridor, arrival, and charging reservations allocated together |
 
-- **Design criteria:** safety, efficiency, fairness, competition, transparency, reliability, simplicity, and access for new entrants.
-- Failure to obtain a linked slot should lead to **rejection or rescheduling**, not an unsafe flight.
-- Week 5’s scarce-slot logic at sites applies again in the corridor.
+- Describe one behaviour each rule could encourage. Can a new operator get access? Can a disappointed applicant verify the result?
+- If a flight cannot secure a necessary reservation, the request has to be declined or rescheduled.
+- In the 8 am case, linking the corridor booking and arrival pad prevents the firm from winning half a journey. Specify when an unused booking returns to the pool.
 
 ### Maximum affordable slot payment
 
-In words: incremental revenue from the slot, minus incremental operating cost, minus required contribution. Compact symbols:
+Start with the extra revenue the slot brings in. After paying the additional costs of operating, how much must the firm keep? What remains is its ceiling for the slot payment.
 
-- $R_{\Delta}$ — incremental revenue  
-- $C_{\Delta}$ — incremental operating cost  
-- $\pi_{\mathrm{req}}$ — required contribution  
-- $B_{\max}$ — maximum affordable payment  
+- $R_{\Delta}$ is the extra revenue, also written $\Delta R$ on the slide.
+- $C_{\Delta}$ is the extra operating cost, also written $\Delta C$.
+- $\pi_{\mathrm{req}}$ is the contribution the firm needs to retain.
+- $B_{\max}$ is the most the firm can pay and still meet that target.
 
 $$
 B_{\max} = R_{\Delta} - C_{\Delta} - \pi_{\mathrm{req}}
@@ -438,11 +440,11 @@ $$
 
 ### What a bidder can afford
 
-- Use incremental values associated with obtaining the slot — not total company revenue and OPEX.
-- Required contribution may cover fixed cost, risk, or a target return.
-- The rational bid also depends on auction rules, expected rival bids, alternative slots, and the risk that linked resources are unavailable.
-- A high bid does **not** automatically imply high social value or justify excluding smaller operators.
-- **Scenario (illustrative):** two operators value the same commercial slot.
+- Subtract only costs that change when the firm wins the slot.
+- The target may help cover fixed commitments or a required return.
+- Compare the best alternative use of the aircraft and check that all linked reservations can be honoured.
+- A commercial bid can leave out the benefits of a public delivery and the delay imposed on others.
+- **Example.** Operators A and B need different amounts to fly the same service. Start with no profitable alternative slot.
 
 | | Operator A | Operator B |
 |--|------------|------------|
@@ -451,7 +453,9 @@ $$
 | Required contribution | HK$300 | HK$300 |
 | **Maximum affordable payment** | **HK$500** | **HK$1,100** |
 
-Operator B can afford a higher bid under these assumptions. Actual payment depends on auction design and competing bids — not necessarily “one dollar above A.” Commercial slots remain subject to safety, priority, and competition rules.
+**Posted fee.** At HK\$800, A has nothing left after paying the fee. B retains HK\$600. Only B meets the HK\$300 target. At HK\$1,100 B just meets it. A higher fee excludes both. In an auction, what B pays depends on the submitted bids and the payment rule.
+
+**A later flight becomes possible.** Suppose A could earn HK\$600 after all costs and fees at 9 am instead. The 8 am flight earns HK\$800 before its slot payment. A can now pay only HK\$200 at 8 am to do as well as waiting. The later flight already meets the HK\$300 target, so we do not subtract the target again.
 
 :::: {#commercial-bid-exercise .lesson-exercise .exercise-inline data-slide-id="what-a-bidder-can-afford-activity-1"}
 
@@ -459,7 +463,7 @@ Operator B can afford a higher bid under these assumptions. Actual payment depen
 
 ::: {.exercise-prompt}
 
-**Commercial bidding practice.** Disruption leaves one commercial slot. Assume public-service obligations have already been met. Allow 15 minutes in roles and 5 minutes to discuss.
+**Commercial bidding practice with different figures.** A disruption leaves one commercial slot. Public-service obligations have been met and there is no profitable alternative. Allow 15 minutes in roles and 5 minutes to discuss.
 
 - Cargo earns HK\$800, incurs HK\$400 in extra cost and needs HK\$100 of contribution.
 - The passenger service earns HK\$2,000, incurs HK\$600 in extra cost and needs HK\$400 of contribution.
@@ -518,14 +522,14 @@ These are ceilings. The auction rule determines the actual charge. A reserve pri
 
 ---
 
-Slots allocate a facility. [**Network effects**](glossary.qmd#network-effects) ask whether shared information and coordination raise value as more users join — or lock everyone into a poor standard.
+So far, extra users have competed for a slot. Could adding an operator also help the people already using the network? See [network effects](glossary.qmd#network-effects).
 
 ## 5. Network effects and shared information
 
-A **network effect** exists when participation by additional compatible users increases the value of the network to existing users. Common interfaces and timely information may improve route planning, conflict detection, situational awareness, and coordination. More participants can also increase congestion, cybersecurity exposure, monitoring needs, and system complexity.
+Suppose a new operator shares its schedule in a format the other firms understand. They can now spot conflicts that were invisible yesterday. This gain to existing users from another participant is a **positive network effect**. The new flight may still increase congestion at the destination.
 
-- Shared data does **not** automatically make a system safer — data quality, latency, coverage, governance, and operational use matter. Some benefits are network effects; others are economies of scale or standardization. Do not treat them as identical.
-- **Connecting idea.** Network effects can lock in a coordination platform the way Week 2 density locked in pad advantage. Interoperability standards and open interfaces are therefore competition policy as well as engineering — not only “IT efficiency.”
+- If more users simply divide the bill for the same software, that is a saving from scale. The network effect comes from the extra information the new participant contributes.
+- Late or misleading data can defeat the benefit. If everyone uses one platform, a new entrant may struggle to switch. Common standards can make changing suppliers easier.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-network-svg" aria-labelledby="w08-network-svg-title">
@@ -566,26 +570,26 @@ A **network effect** exists when participation by additional compatible users in
 
 ---
 
-Network value needs working pipes. **Digital coordination and interoperability** cover data, spectrum, and cross-boundary access — with absolute OFCA / Sandbox facts kept distinct from U-space.
+A booking arrives marked 08:00. Is that local time or UTC? Does it refer to take-off or arrival?
 
 ## 6. Digital coordination and interoperability
 
-Week 7 introduced U-space (EU framework) and UTM as broader traffic-management labels. **U-space is not Hong Kong law** — do not write that Hong Kong “has U-space” ([Glossary · U-space](glossary.qmd#airspace-and-traffic)). Hong Kong’s traffic-management system remains a technical study / development topic on official pages; Sandbox X UTM demonstration modules are selected batches on [Key numbers](key-figures.qmd), not a published city-wide capacity.
+Week 7 distinguished the European [U-space framework](glossary.qmd#airspace-and-traffic) from the broader idea of unmanned traffic management. Check the scope of Hong Kong demonstrations in [Key numbers](key-figures.qmd). A demonstration tells us what was tested on that occasion.
 
 - **[Interoperability](glossary.qmd#interoperability)** is the ability of authorized systems and organizations to exchange, interpret, and use information consistently.
-- It may rely on common data models, interfaces, identity and access controls, service levels, and conformance testing.
-- Shared standards can have public-good characteristics, but systems, operations, cybersecurity, and assurance remain costly.
-- Open standards do **not** require unrestricted public access to operational data.
-- Governance must address data minimization, confidentiality, liability, competition, resilience, vendor dependence, and incident response.
-- **Classroom lesson:** technical compatibility is necessary but not sufficient; institutions and incentives must also align.
+- Agree on identifiers, time zones, message formats and what each status means. Test how the receiving system interprets a changed booking.
+- Shared standards may benefit many users. Reliable operations, testing and security still cost money.
+- Decide which participants need to read or change a record. An open standard can carry confidential data.
+- Plan for disputes, interruptions, privacy, competition and the cost of changing providers.
+- If two operators think they hold the same slot, who checks the record and resolves the conflict?
 
 ### Coordination-cost savings
 
-In words: subtract the cost of the interoperable process from the cost of the less-integrated process. Compact symbols:
+Compare the cost of coordinating the same number of operations to the same standard under the old process and the shared system.
 
-- $C_{\mathrm{legacy}}$ — cost of the less-integrated process  
-- $C_{\mathrm{interop}}$ — cost of the interoperable process  
-- $S_{\mathrm{day}}$ — daily net saving  
+- $C_{\mathrm{legacy}}$ is the cost per day under the existing process.
+- $C_{\mathrm{interop}}$ is the cost per day under the shared system.
+- $S_{\mathrm{day}}$ is the daily saving, which may be negative.
 
 $$
 S_{\mathrm{day}} = C_{\mathrm{legacy}} - C_{\mathrm{interop}}
@@ -593,23 +597,25 @@ $$
 
 ### What to count
 
-- Include fixed systems, usage fees, communications, human oversight, cybersecurity, integration, certification, and exception handling.
-- Interoperability can reduce duplicate interfaces and repeated manual data entry — and may create migration cost, common dependencies, governance disputes, and switching risks.
-- Do not assume API or digital-services cost is near zero.
-- **Assumptions (illustrative):** 1,000 operations/day; 30 operating days/month.
+- Include software, communications, usage charges, human oversight, security, integration, certification and exception handling.
+- A common system can save repeated data entry while exposing many users to the same disruption.
+- Estimate switching costs separately if they are paid once.
+- **New cost assumptions.** Keep Week 7’s 1,000 operations a day for 30 days. This time, separate the daily fixed bill from the cost per operation. The two examples have the same total at this one volume.
 
 | | Less-integrated | Interoperable digital |
 |--|-----------------|------------------------|
 | Daily cost | HK$30/op → HK$30,000 | Fixed/oversight HK$12,000 + HK$3/op → HK$15,000 |
 | **Monthly cost** | **HK$900,000** | **HK$450,000** |
 
-Illustrative monthly saving HK$450,000 — only if reliability, security, and service quality meet requirements. Not a Hong Kong UTM or European U-space cost estimate.
+**At what volume is the change worthwhile?** Each operation saves HK\$27 before paying the new HK\$12,000 daily fixed bill. At 444 operations the saving falls HK\$12 short. At 445 it exceeds the bill by HK\$15. Try both volumes on the slide.
+
+**At 1,000 operations**, the saving is HK\$450,000 over 30 days. A one-off switching cost of HK\$900,000 would take two such months to recover before discounting. Check that security, reliability and service quality are comparable.
 
 ### Spectrum and cross-boundary access (absolute facts)
 
 - The Office of the Communications Authority (**OFCA**) has made the **1430–1444 MHz** (1.4 GHz) band available for UAS under a dedicated licence; at present the band is confined to projects under the LAE **Regulatory Sandbox** launched by the Government ([Readings](#readings)). Do not treat it as open commercial spectrum.  
 - **CAD AC-017** covers cross-boundary SUA permission **inside Regulatory Sandbox X** ([Readings](#readings)). Time-slot and path approvals follow that circular — not a general corridor licence.
-- **Connecting idea.** Mixing OFCA’s Sandbox-confined 1.4 GHz fact with AC-017’s Sandbox X cross-boundary pathway is the same category error as merging AC-013 and AC-017 in Week 7. Keep programmes and circulars separate when you design allocation and communications assumptions.
+- A radio licence answers a different question from flight permission. Identify the programme, purpose, decision maker and limits of each document before assuming the flight can proceed.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-interop-svg" aria-labelledby="w08-interop-svg-title">
@@ -645,11 +651,11 @@ Illustrative monthly saving HK$450,000 — only if reliability, security, and se
 
 ---
 
-Digital pieces mature over time. An **airspace-integration roadmap** stages evidence and investment — NPV of phasing, not a claim of corridor capacity.
+Cheaper processing could help operators handle requests. It cannot supply the missing landing pad. Which investment would actually allow a second flight?
 
 ## 7. Airspace-integration roadmap
 
-Integration should proceed through evidence-based stages rather than fixed promises of full scale by a particular year:
+At each stage state the proposed change, what evidence would justify it and who reviews that evidence.
 
 | Stage | Scope | Gate idea |
 |-------|-------|-----------|
@@ -661,13 +667,13 @@ Cross-boundary development also requires coordination on customs, immigration, q
 
 ### Phased roadmap value
 
-In words: form year-$t$ net cash flow as inflow minus outflow, then discount and sum. Symbols:
+Calculate the extra cash received in each year less the extra cash paid. Discount each net amount to today and include the initial outlay.
 
-- $I_{t}$ — incremental cash inflow in year $t$  
-- $O_{t}$ — incremental cash outflow in year $t$  
-- $\mathrm{CF}_{t}$ — incremental net cash flow ($I_{t}-O_{t}$)  
-- $r$ — discount rate  
-- $\mathrm{NPV}$ — roadmap net present value  
+- $I_t$ and $O_t$ are the cash received and paid in year $t$.
+- The first outlay occurs today at $t=0$.
+- $\mathrm{CF}_t$ is the difference between that year’s receipts and payments.
+- $r$ is the annual discount rate.
+- $\mathrm{NPV}$ is net present value.
 
 $$
 \begin{aligned}
@@ -681,12 +687,12 @@ $$
 
 ### Reading the roadmap NPV
 
-- Include implementation cost in the year it occurs.
-- Cash flows should reflect probability of reaching each phase, operating limits, demand, cost, and possible abandonment.
-- Decision gates preserve flexibility to pause, redesign, or expand when evidence changes (Week 6 staging).
-- A positive NPV under assumptions does **not** prove that the wider market is viable.
-- **Assumptions (illustrative):** discount rate 10%; net cash flows already combine phase revenue and implementation/operating cost.
-- Probabilities, decision gates, terminal value, and cross-boundary dependencies still require analysis. Not a forecast of Hong Kong–GBA operations.
+- Put implementation costs in the year they are paid.
+- Check whether the expected receipts allow for delays, conditions on use, low demand and possible abandonment.
+- Use the Week 6 option to stop or redesign if the evidence no longer supports the next stage.
+- A positive NPV is a result for the cash flows entered. It cannot tell us whether the proposed flights will fit.
+- **Example.** Discount annual net cash flows at 10%. Each already includes operating costs and implementation payments for that period.
+- For simplicity assume all three stages go ahead. No resale value is included. The figures are hypothetical.
 
 | Year | Net cash flow | Present value (approx.) |
 |------|---------------|-------------------------|
@@ -697,7 +703,7 @@ $$
 | **PV of future nets** | | **≈ HK$79.7M** |
 | **Roadmap NPV** | | **≈ HK$29.7M** |
 
-Attractive under these assumed cash flows.
+**Delay the receipts by one year.** The three future cash flows together are worth about HK\$79.7145m today. Leave the HK\$50m outlay where it is. One more year of discounting gives $79.7145/1.10-50\approx22.47$ million HK dollars. The delay reduces NPV by about HK\$7.25m. At a zero discount rate the dates would make no difference here. Totals use unrounded values.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-roadmap-svg" aria-labelledby="w08-roadmap-svg-title">
@@ -738,7 +744,7 @@ Attractive under these assumed cash flows.
 
 ---
 
-Roadmaps need a sequence. The **tool map** walks bottleneck → congestion cost → allocation mechanism → network/digital layers → phased value so pad limits cannot be ignored.
+Use the table to check whether the proposed spending would resolve the constraint you identified at the start.
 
 ## 8. One-page tool map (from bottleneck to roadmap)
 
@@ -816,13 +822,13 @@ Roadmaps need a sequence. The **tool map** walks bottleneck → congestion cost 
 
 ## 9. Putting Week 8 together
 
-Pull the thread. Start from the capacity conflict. Find the system bottleneck. Price congestion carefully. Allocate slots. Weigh network effects. Keep digital facts straight. Write the roadmap. Then refuse mixing Sandbox spectrum notes with invented corridor throughput.
+Return to your first vote. Did you decide who deserved the flight before checking why only one would fit?
 
-- Airspace capacity depends on the **complete operating system**, not an unsupported “drones per minute” number. Queues, reservations, priority rules, and auctions serve different objectives; auctions need safeguards for safety, competition, and public-service access.
-- Interoperability and network participation may reduce duplicate coordination — they do not make digital services free or automatically safe. A credible roadmap links each capacity expansion to evidence, review, and a financially consistent gate.
-- Keep **Sandbox ≠ Sandbox X**; **U-space ≠ Hong Kong law**; keep **OFCA Sandbox spectrum** separate from **AC-017 Sandbox X** cross-boundary permission.
+- Name the missing resource. Compare queues, reservations, priority and bids while keeping that constraint in place.
+- Put a price on the delay others face. Distinguish the cost of processing a booking from the cost of supplying another landing.
+- Verify what each programme and licence covers. Record which evidence would justify a change in capacity.
 
-Short checklist: [Summary](#summary).
+Use the [summary](#summary) to check your recommendation.
 
 ---
 
@@ -834,7 +840,7 @@ Short checklist: [Summary](#summary).
 
 **Decision exercise.** A priority public delivery and a commercial flight both need the same corridor at 8 am. One window is available. In this scenario the priority condition is met.
 
-1. What binds? Use the [operator A and B comparison](#what-a-bidder-can-afford){data-slide-ref="what-a-bidder-can-afford-visual-1"} only if the window is released for commercial use. Who bears the cost of rescheduling?
+1. What binds? Use the [operator A and B comparison](#what-a-bidder-can-afford){data-slide-ref="what-a-bidder-can-afford-visual-1"} only if the window is released for commercial use. At a posted fee of HK\$800, who could take the booking and still meet their target? Who bears the cost of rescheduling?
 2. If admitting an extra operation delays three flights by five minutes each, use the [delay values](#worked-delay-screen){data-slide-ref="worked-delay-screen-visual-1"} of HK\$100, HK\$60 and HK\$40 per minute to find the external cost.
 3. At 1,000 operations a day, compare HK\$30 each with HK\$12,000 a day plus HK\$3 each. Use the [coordination table](#what-to-count){data-slide-ref="what-to-count-visual-1"}. Does a saving create another slot?
 4. Give a decision and an evidence requirement for the next [expansion stage](#airspace-integration-roadmap){data-slide-ref="airspace-integration-roadmap-visual-1"}.
@@ -844,7 +850,7 @@ Short checklist: [Summary](#summary).
 <details class="exercise-debrief">
 <summary>Debrief and discussion</summary>
 
-**Allocation.** Reserve the window for the qualifying public mission. Rebook or cancel the displaced operation under the stated rules. If the window were released, operators A and B could afford HK\$500 and HK\$1,100 respectively. Their bids cannot override a binding priority rule.
+**Allocation.** Reserve the window for the qualifying public mission. Rebook or cancel the displaced operation under the stated rules. If the window were released, operators A and B could afford HK\$500 and HK\$1,100 respectively. At HK\$800, only B can meet its target. Their bids cannot override a binding priority rule.
 
 **Delay.** The extra operation would impose 5 × (100 + 60 + 40) = **HK\$1,000** on others. This is a hypothetical delay cost. Do not add it again to a charge that already reflects it.
 
@@ -860,11 +866,11 @@ Short checklist: [Summary](#summary).
 
 ## Summary {#summary}
 
-- Safe airspace capacity depends on routes, separation, communications, weather, sites, charging, permissions, and dispatch together; an unsupported “drones per minute” claim cannot stand in for that system.
-- Congestion calculations estimate delay imposed on others. Queues, reservations, priority rules, prices, auctions, and linked-slot packages serve different aims.
-- A maximum affordable bid is an operator’s private limit, not proof of social priority. Protect safety, public-service access, competition, and new entrants in the allocation rule.
-- Network participation and interoperable digital coordination can lower duplicate work, but they also need data quality, oversight, cybersecurity, and governance.
-- Expand an airspace network through evidence and review gates, with cash flows that reflect each stage. The classroom NPV is not a Hong Kong–GBA forecast.
+- Capacity depends on the whole journey, including the destination and the time of arrival.
+- Count the additional wait imposed on others. A rule for distributing scarce slots can change who waits and how long.
+- A commercial bid measures what the operator can afford. Check public obligations, safety and competition separately.
+- Useful data from a new participant can help the whole network. Maintaining reliable shared systems has a cost.
+- Test each expansion against the evidence, timing of expenses and value of future receipts.
 
 For sourced programme figures and status, use [Key numbers](key-figures.qmd) and [Who decides what?](regulators.qmd#standing-caveats).
 
@@ -872,24 +878,24 @@ For sourced programme figures and status, use [Key numbers](key-figures.qmd) and
 
 ### Study checklist {#study-checklist}
 
-1. State why capacity is a **whole-system** concept, not drones-per-minute.  
-2. Separate Cap. **448G** height bands from the ~**1,000 m** policy working description.  
-3. Keep **Sandbox ≠ Sandbox X**; no invented Harbour corridor capacity.  
-4. Compute $S_{\mathrm{delay}}$ and $\mathrm{MCC}$ for a three-flight delay scenario.  
-5. Compare queue / posted price / auction / package / priority on design criteria.  
-6. Compute $B_{\max}$ for two operators; say why high bid ≠ high social value.  
-7. Explain linked-slot failure → reject/reschedule, not unsafe flight.  
-8. Distinguish network effects from scale / standardization.  
-9. State **U-space ≠ HK law**; compute $S_{\mathrm{day}}$ for two coordination processes.  
-10. Cite OFCA **1.4 GHz Sandbox confinement** and **AC-017** Sandbox X scope correctly.  
-11. Build a three-stage roadmap with evidence gates and $\mathrm{NPV}$ from $\mathrm{CF}_{t}$.  
-12. Connect Week 5 site slots and Week 7 permissions to this week’s airspace allocation.
+1. Locate the constraint in a case where two flights want one window.
+2. Distinguish a policy description of low altitude from an operating limit.
+3. Explain what each Sandbox programme tested and why that cannot establish a capacity for the whole harbour.
+4. Calculate delay cost for three affected flights and check for other costs.
+5. Compare queues, fees, auctions, linked reservations and priority using a common objective.
+6. Find two commercial bid limits and identify a public benefit both leave out.
+7. Explain how a missing arrival reservation affects a corridor booking.
+8. Distinguish the benefit of a new participant’s data from sharing the cost of software.
+9. Identify where U-space applies and calculate a daily coordination saving.
+10. Distinguish OFCA’s spectrum arrangements from the scope of CAD AC-017.
+11. Build a three-stage plan with review conditions and calculate NPV from annual cash flows.
+12. Explain why permission, a site booking and a corridor window are separate requirements.
 
 ### Looking ahead to Week 9
 
-Week 9 turns to the **economic and social impact of LAE**: jobs, productivity, who gains or bears costs, the environment, and public acceptance. The question is whether low-altitude services improve everyday life — not only whether operators earn a contribution margin.
+Week 9 asks whose gains and losses count in a social assessment.
 
-- **Preview question:** after eight weeks on commercial models, does LAE actually make life better for citizens?
+**Preview question.** A delivery route earns a profit. Who could still be worse off?
 
 Continue: [Week 9](week-09.qmd) · [Course overview](overview.qmd).
 

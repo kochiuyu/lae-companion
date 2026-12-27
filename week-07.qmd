@@ -16,53 +16,53 @@ format:
 ```{=html}
 <script type="application/json" class="lae-projection">
 {
-  "title": {"title":"Policy and regulation","sub":"What would justify expanding a trial?"},
-  "learning-objectives": {"title":"Can we move beyond a trial?","rows":[["Permission","Which authority can approve this operation?"],["Evidence","What would demonstrate control of [1] risk?"],["Value","Is earlier entry worth the additional expense?"],["Expansion","Which results would make us stop or proceed?"]]},
-  "the-regulatory-strategy-meeting": {"title":"A proposed delivery route in Hong Kong","lead":"Prepare for a review of one proposed service.","rows":[["The operator","Name the aircraft, crew, route and limits."],["The reviewer","Ask what happens if the communications link fails."],["The community","Ask who records disruption and handles complaints."]]},
-  "regulation-and-competitive-readiness": {"title":"How much is earlier readiness worth?","rows":[["Advantage","An operator with credible records may be ready sooner."],["Cost","Evidence, testing and staff time use real resources."],["Risk","A competitor may enter early too."]],"close":"Check programme dates in [1]. Which months could actually earn revenue?"},
-  "value-of-earlier-market-readiness-visual-1": {"title":"How long must the head start last?","lab":"lead","ask":"Do the extra months cover the compliance investment? By how much?"},
-  "hong-kongs-risk-based-sua-frame-and-sandbox-x": {"title":"Which Hong Kong rules apply?","lead":"Start with the [1], [2] and [3].","rows":[["Scope","Check the aircraft category and operating risk under Cap. 448G."],["Permission","Advanced operations need prior CAD permission. See [4]."]],"close":"Check the specific trial programme separately. [5]"},
-  "hong-kongs-risk-based-sua-frame-and-sandbox-x-visual-1": {"title":"Which sandbox is the source describing?","table":[["Reference","Scope to check"],["First Regulatory Sandbox","Controlled trials. AC-013 concerns its advanced or BVLOS pathway."],["Sandbox X","Later, more complex trials under specified conditions."],["AC-017","Separate circular on cross-boundary operations."]],"close":"A trial selection gives no general right to sell flights."},
-  "hong-kongs-risk-based-sua-frame-and-sandbox-x-visual-2": {"title":"What do the trial counts measure?","rows":[["First Sandbox","38 projects selected from 72 applications in the first batch."],["Sandbox X","Check the totals across modules separately from the number that began testing."]],"close":"Use [1]. Why might the two programmes have similar figures?"},
-  "what-sandbox-x-is-and-is-not": {"title":"What can Sandbox X establish?","path":[["Define","Choose a route and the operating conditions to test."],["Observe","Record flight performance, communications and emergency response."],["Review","Identify gaps in the evidence or controls."],["Apply","Which permissions would the proposed service still require?"]],"scene":"trial"},
-  "value-of-a-controlled-trial": {"title":"Should the operator fund a trial?","rows":[["Avoided cost","Estimate redesign and delays the trial could prevent."],["Information","What decision would better evidence change?"],["Expense","Subtract the cost of the trial."]],"close":"Avoid counting the same benefit twice."},
-  "value-of-a-controlled-trial-visual-1": {"title":"How likely must a costly redesign be?","lab":"trial","ask":"What is the expected loss without a trial? Does avoiding it justify the trial?"},
-  "bvlos-and-advanced-operations": {"title":"Who can see the aircraft?","lead":"[1] means beyond visual line of sight. The remote pilot cannot see the aircraft directly.","rows":[["Evidence","How will the operator monitor the aircraft and detect hazards?"],["Failure","What happens if the link fails?"]],"close":"Check the exact operating conditions covered by permission."},
-  "approval-permission-and-certification-do-not-conflate-visual-1": {"title":"What does each approval cover?","rows":[["Operation","Aircraft category, route and conditions."],["People","Operator and pilot qualifications and records."],["Aircraft","Certification or airworthiness for the relevant aircraft."],["Site","Land, building and other local approvals."]],"close":"Which of these could change for passenger service?"},
-  "compliance-investment-appraisal": {"title":"Put a value on the approval decision","lead":"Start with project value if approved. Weight it by the chance of approval.","equation":true,"close":"Deduct compliance costs and the cost of delay."},
-  "reading-the-compliance-screen": {"title":"What could the appraisal be missing?","rows":[["Permission","Approval may cover fewer flights than planned."],["Demand","Customers may choose existing alternatives."],["Competition","A rival may enter at the same time."]],"close":"Which item changes the value of the approved project?"},
-  "reading-the-compliance-screen-visual-1": {"title":"Is HK$15m of compliance spending justified?","lead":"The approved project is worth HK$30m. Ignore delay for now.","table":[["Approval chance","Expected value before cost","Net value"],["70%","HK$21m","*HK$6m*"],["40%","HK$12m","*−HK$3m*"]],"close":"What approval probability would cover the cost?","check":[["Threshold","HK$15m ÷ HK$30m = *50%*."],["Delay","Any additional delay cost raises the required probability."]]},
-  "the-safety-case-and-risk-cost": {"title":"What does a safety case need to prove?","lead":"Identify the hazards, the controls and evidence that those controls work.","equation":true,"close":"A low expected financial loss alone cannot establish safety."},
-  "the-safety-case-and-risk-cost-visual-1": {"title":"Is the extra control worth its cost?","lead":"Three-year example, in HK$ millions. Ignore discounting.","table":[["","Without control","With control"],["Annual expected loss","2.0","0.5"],["Three-year loss","6.0","1.5"],["Control cost","0","3.0"],["Total","*6.0*","*4.5*"]],"close":"What evidence would support the assumed risk reduction?"},
-  "u-space-utm-and-coordination-cost": {"title":"Who coordinates unmanned traffic?","rows":[["European framework","[1] covers digital services in designated airspace."],["Traffic management","UTM describes coordination functions such as sharing flight information."],["Hong Kong","Check local responsibilities in [2]."]],"close":"Use the [3] and [4] to distinguish proposals from operating services."},
-  "u-space-utm-and-coordination-cost-visual-2": {"title":"What might digital coordination save?","lead":"Illustrative daily costs. A month has 30 days.","bars":[["100 hours × HK$300","30000","HK$30,000"],["System + oversight","15000","HK$15,000"]],"close":"Compute monthly savings before integration costs.","check":[["Manual","30 × HK$30,000 = HK$900,000."],["Digital","30 × (HK$8,000 + HK$7,000) = HK$450,000."],["Difference","*HK$450,000* per month. What could erode it?"]]},
-  "comparing-regulatory-pathways-without-false-rankings": {"title":"Can we compare two approval routes?","rows":[["Scope","Are the aircraft and missions comparable?"],["Evidence","Do both processes test the same risks?"],["Transfer","What would need local review before a result carries over?"]],"close":"Use [1] to test a claim about approval speed."},
-  "regulatory-pathway-scorecard-visual-1": {"title":"How would you assess a regulatory process?","rows":[["Clarity","Can applicants identify the decision points?"],["Proportionality","Do controls match the risk?"],["Evidence","Can reviewers verify the results?"],["Predictability","Which uncertainties affect cost and timing?"]]},
-  "phased-regulatory-roadmap": {"title":"Should the Sha Tin trial expand?","lead":"15 minutes to prepare, 5 to discuss. Represent the operator, regulator, public customer or community.","rows":[["Benefit and risk","Who gains and who faces disruption?"],["Limits","Set route, time, payload and weather limits using the [1] and [2]."]],"close":"Who monitors, pauses and authorises a restart?","check":[["Example only","Review one daytime route after 50 flights with a 5 kg limit. This gives no permission."],["Pause","Loss of monitoring triggers review. Name who can approve a restart."],["Evidence","Include cancellations, incidents and complaints. What can fair-weather flights prove?"]]},
-  "phased-regulatory-roadmap-visual-1": {"title":"Build a phased approval plan","table":[["Phase","Evidence","Next decision"],["Controlled test","Link, navigation and weather records","Did controls work?"],["Extended trial","Repeated results and public feedback","Can scope safely expand?"],["Wider service","Incidents and compliance","Continue, change or pause?"]]},
-  "phased-regulatory-roadmap-visual-2": {"title":"What changes after each review?","path":[["Test","Start with limited scope and record failures as well as successes."],["Review","Check the agreed thresholds. Revise controls and seek required approvals."],["Extend","Update capacity estimates and contract targets before adding flights."],["Monitor","Keep reporting incidents and reassess performance as conditions change."]]},
-  "summary": {"title":"What would justify more flights?","rows":[["Permission","Name the activity, authority and conditions."],["Evidence","Connect each risk to a control and test result."],["Economics","Deduct compliance and delay costs from expected value."]],"close":"Check [1] and [2] before making a claim."},
-  "link-back-to-week-6": {"title":"A contract meets an approval delay","lead":"The provider has promised availability from the first day of a new route.","rows":[["Authority","What conditions allow the start date to move?"],["Provider","Which approval milestones can it control?"]],"close":"Who pays staff while the parties wait?"},
-  "value-of-earlier-market-readiness": {"title":"What is early readiness worth?","lead":"Count only the period in which the operator can use the lead.","equation":"\\text{Net value}=\\text{extra contribution during lead}-\\text{extra costs}","close":"Which costs would the operator have incurred anyway?"},
-  "value-of-earlier-market-readiness-visual-2": {"title":"The cost of losing six months","lead":"Extra spending HK$15m. Monthly contribution HK$2m.","table":[["Useful lead","Contribution","Net value"],["12 months","HK$24m","HK$9m"],["6 months","HK$12m","−HK$3m"]],"close":"How many whole months are needed to recover the spending?"},
-  "value-of-a-controlled-trial-visual-2": {"title":"A HK$5m trial before committing","lead":"A redesign costs HK$20m with a 40% chance of being needed.","bars":[["Expected redesign cost","8","HK$8m"],["Trial cost","5","HK$5m"]],"close":"The HK$3m expected saving assumes the trial prevents every costly redesign. What if it detects only half?","check":[["Expected avoided loss","Half of HK$8m is HK$4m."],["Net value","HK$4m − HK$5m = *−HK$1m* before other benefits."]]},
-  "bvlos-and-advanced-operations-visual-1": {"title":"Which circular fits the proposal?","rows":[["AC-013","Check the beyond-visual-line-of-sight pathway in the first Regulatory Sandbox."],["AC-017","Check the cross-boundary pathway in Sandbox X."]],"close":"Confirm the aircraft, operation and programme before using either reference."},
-  "approval-permission-and-certification-do-not-conflate-visual-2": {"title":"One flight can raise several approval questions","path":[["Mission","What route, payload and conditions will the operator use?"],["People","Which operator and pilot requirements apply?"],["Aircraft","What evidence supports the aircraft’s intended use?"],["Site","Which authority reviews the landing facility?"]]},
-  "reading-the-compliance-screen-visual-2": {"title":"Does the compliance case survive a delay?","lead":"Project value HK$30m, compliance cost HK$15m. Assume an extra HK$3m of delay cost.","table":[["Approval chance","Before delay","After delay"],["70%","HK$6m","HK$3m"],["40%","−HK$3m","−HK$6m"]],"close":"Which assumption matters most to this proposal?"},
-  "the-safety-case-and-risk-cost-equation-1": {"title":"Who bears the remaining loss?","lead":"Start with the cost of controls and transfer only the covered exposure.","equation":true,"close":"Which losses remain after insurance? Check the [1]."},
-  "the-safety-case-and-risk-cost-visual-2": {"title":"Counting expected losses once","path":[["Hazard","Identify the event and estimate its probability and financial consequence."],["Control","Update the probability or loss after prevention."],["Insurance","Separate covered losses from the amount the operator retains."],["Total","Add prevention, the premium and expected retained losses."]]},
-  "u-space-utm-and-coordination-cost-equation-1": {"title":"Does a digital system save money?","lead":"Use q operations per day and h staff-hours of oversight.","equation":true,"close":"Include the staff who handle exceptions and failures."},
-  "u-space-utm-and-coordination-cost-visual-1": {"title":"Two terms for digital coordination","rows":[["UTM","A broad term for managing unmanned aircraft traffic."],["U-space","The European framework for services in designated airspace."]],"close":"For a Hong Kong route, which local requirements would you verify?"},
-  "comparing-regulatory-pathways-without-false-rankings-visual-1": {"title":"Compare institutions by function","table":[["Setting","What to investigate"],["Hong Kong","Risk category, permission and trial scope"],["European Union","Common rules and designated U-space services"],["United States","Certification and airspace integration"],["Mainland and GBA","Local rules and route-specific coordination"]]},
-  "regulatory-pathway-scorecard": {"title":"What drives a scorecard result?","lead":"Give each criterion a weight w and an evidence-based score s.","equation":true,"close":"Publish the weights. Which change would reverse the ranking?"},
-  "regulatory-pathway-scorecard-visual-2": {"title":"Can a fast process score poorly?","rows":[["Clarity","Can applicants identify the required evidence?"],["Risk","Do controls match the operation?"],["Review","Can others verify the decision and its limits?"]],"close":"Change the weight on speed. Does the recommendation still hold?"},
-  "coordination-and-harmonisation": {"title":"What crosses the boundary with the aircraft?","rows":[["Harmonisation","Authorities align selected rules or standards."],["Recognition","One authority accepts specific evidence from another."],["Separate requirements","Customs, data, spectrum and emergency arrangements can remain."]],"close":"Which step still needs its own approval?"},
-  "one-page-tool-map-from-cap.-448g-to-roadmap-visual-1": {"title":"Plan the evidence for a route","table":[["Question","Output"],["What is proposed?","Aircraft, route and scope"],["Which rules apply?","List of decisions and authorities"],["What can go wrong?","Hazards, controls and residual risks"],["What must change?","Evidence needed for the next phase"]]},
-  "one-page-tool-map-from-cap.-448g-to-roadmap-visual-2": {"title":"From application to review","path":[["Define","Record category, mission and operating limits."],["Assess","Estimate compliance cost, delay and the value of a trial."],["Test","Document results, near misses and exceptions."],["Review","Seek a decision on a specific change in scope."]]},
-  "putting-week-7-together": {"title":"Would you invest before permission?","rows":[["Upside","Estimate contribution from a usable lead."],["Downside","Count testing costs, redesign and delay."],["Condition","Name the evidence and authority needed before committing."]]},
-  "study-checklist": {"title":"Review the regulatory case","rows":[["Readiness","Estimate the value of a lead and how a delay changes it."],["Local scope","Distinguish the two trial programmes and the relevant circulars."],["Trial","Price the information gained and state which decisions it affects."]]},
-  "study-checklist-points-7": {"title":"Review the evidence","rows":[["Risk","Estimate expected losses before and after controls."],["Coordination","Include digital costs and oversight."],["Comparison","Test a different set of scorecard weights."]],"close":"Which evidence supports the next phase?"},
-  "looking-ahead-to-week-8": {"title":"Permission meets scarcity","lead":"Two approved operators ask for the same time window.","close":"If only one flight fits, who should go first and why?"}
+  "title": {"title":"Policy and regulation","sub":"Fifty flights arrived. Ten requests were cancelled. What has the trial proved?"},
+  "learning-objectives": {"title":"Should a delivery trial expand?","rows":[["Permission","What exactly may the operator test?"],["Evidence","What would show that [1] risks are controlled?"],["Value","Could the trial reveal a costly mistake in time?"],["Expansion","Would another route face the same conditions?"]]},
+  "the-regulatory-strategy-meeting": {"title":"A delivery proposal for Sha Tin","lead":"Classroom example. All 50 flights completed in fair weather. Ten other requests were cancelled.","rows":[["Operator","We delivered every parcel we flew."],["Customer","I placed 60 orders. How many arrived?"],["Resident","How would I report a problem?"]],"close":"Which number belongs in the Week 6 service contract?","check":[["Flights","50 completions out of 50 departures is 100%."],["Requests","`50 ÷ 60 ≈ 83.3%` of requested deliveries arrived."],["Decision","The buyer can care about both. Agree which cancellations count before measuring performance."]]},
+  "regulation-and-competitive-readiness": {"title":"When does a head start begin?","rows":[["Benefit","Count the extra months in which sales are possible."],["Cost","Count only the extra spending needed to start early."]],"close":"How many months can earn money? Why can’t a trial date in [1] settle that?","lead":"Suppose approval comes 12 months before a rival’s. The landing site takes another six months to open.","check":[["Usable lead","Only six months remain. Customers must also be willing to buy."],["Timing","Check permission for the service, site readiness and the date a rival could offer the same service."]]},
+  "value-of-earlier-market-readiness-visual-1": {"title":"How long must the head start last?","lab":"lead","ask":"Compare a 12-month lead with six usable months. Which is the first whole month that pays back the extra cost?"},
+  "hong-kongs-risk-based-sua-frame-and-sandbox-x": {"title":"Where would you check the proposed route?","rows":[["Scope","Check the aircraft’s weight and the risk of this operation under Cap. 448G."],["Permission","Advanced operations require prior permission from the Civil Aviation Department."]],"close":"Which conditions apply to this particular trial?","refs":[[1,"CAD guidance"],[2,"Readings"],[3,"Key numbers"],[4,"Regulator roles"],[5,"Limits"]]},
+  "hong-kongs-risk-based-sua-frame-and-sandbox-x-visual-1": {"title":"Which programme does the circular cover?","table":[["Programme","What to check"],["First Regulatory Sandbox","AC-013 covers permission for flights beyond visual line of sight within this programme."],["Sandbox X","AC-017 covers cross-boundary operations within this later programme."]],"close":"Neither a circular nor selection for a trial grants a general right to sell flights."},
+  "hong-kongs-risk-based-sua-frame-and-sandbox-x-visual-2": {"title":"Selected, tested or open for business?","rows":[["First Sandbox","38 projects in the first batch. Proposals came from 72 applicants."],["Sandbox X","Use [1] to distinguish projects across modules from those that have started testing."]],"close":"Could we treat 38 out of 72 as this operator’s chance of commercial approval?","check":[["Different decision","The count concerns selection for the first trial programme."],["Different evidence","It gives no probability of commercial approval for the proposed route. Check project scope, date and decision separately."]]},
+  "what-sandbox-x-is-and-is-not": {"title":"What can a trial tell us?","path":[["Define","Which proposed service will the trial test? Specify the route, time and conditions."],["Observe","Log requests, departures, cancellations and exceptions. Include the reasons for missing flights."],["Review","Fifty fair-weather flights leave a gap. What evidence covers the conditions under which the other ten were cancelled?"],["Apply","Ask for a decision on the proposed change. Which new evidence and permissions might it require?"]],"scene":"trial"},
+  "value-of-a-controlled-trial": {"title":"Which mistake could a trial prevent?","rows":[["Before building","A test could expose the problem while the plan can still change."],["After building","A redesign would cost HK$20m. How likely is it?"]],"close":"If we count the redesign saving, can we count that same information a second time?","lead":"The operator might discover that the chosen site needs an expensive redesign."},
+  "value-of-a-controlled-trial-visual-1": {"title":"How likely must a costly redesign be?","lab":"trial","ask":"At 40% risk, what changes when the trial catches only half the problems? Compare the two thresholds."},
+  "bvlos-and-advanced-operations": {"title":"What changes beyond the pilot’s view?","lead":"[1] means beyond visual line of sight. The remote pilot cannot see the aircraft directly.","rows":[["Evidence","How would the operator demonstrate monitoring and hazard detection?"],["Failure","What evidence covers the loss of a communications link?"]],"close":"Would a record from a route kept in sight answer those questions?"},
+  "approval-permission-and-certification-do-not-conflate-visual-1": {"title":"Does permission travel with the business?","rows":[["Operation","Which aircraft, locations and conditions were covered?"],["People","Who is qualified and responsible?"],["Aircraft","What evidence establishes airworthiness for this use?"],["Site","Which planning, building and land decisions apply?"]],"close":"Which of these could change for passenger service?","lead":"The delivery firm wants to carry people on another route. Recheck four questions."},
+  "compliance-investment-appraisal": {"title":"Should we pay for the application?","lead":"Approval has probability *p*. The project is worth *V* if approved and zero if refused. Testing and delay costs apply either way.","equation":"\\text{Net value}=pV-C_{\\text{compliance}}-C_{\\text{delay}}","close":"A 70% chance of approval. Project value HK$30m if approved. Would you spend HK$15m on compliance and HK$3m on delay?","work":["Multiply the approved value by 70%. Subtract both costs in full. Use HK$ millions.","0.70\\times30-15-3=3","The expected surplus is HK$3m. Refusal still costs HK$18m in this example."]},
+  "reading-the-compliance-screen": {"title":"What could shrink the HK$30m project?","rows":[["Permission","The authority allows fewer deliveries than planned."],["Demand","A customer switches to a road courier."],["Competition","A rival launches at the same time."]],"close":"Suppose these changes cut the approved value to HK$20m. Is a 70% chance enough to cover HK$15m before delay?","check":[["Expected value","`0.70 × 20 = HK$14m` before costs."],["Decision","The expected shortfall is HK$1m before any delay. Revisit projected sales as well as the chance of approval."]]},
+  "reading-the-compliance-screen-visual-1": {"title":"Is HK$15m of compliance spending justified?","lead":"Return to a project worth HK$30m if approved. Set delay costs aside.","table":[["Approval chance","Expected value before cost","Net value"],["70%","HK$21m","*HK$6m*"],["40%","HK$12m","*−HK$3m*"]],"close":"What approval probability would cover the cost?","check":[["Threshold","`15 ÷ 30 = 50%`. At that chance, expected project value just covers the cost."],["Delay","With another HK$3m of unavoidable delay cost, the threshold rises to 60%."]]},
+  "the-safety-case-and-risk-cost": {"title":"Can a loss estimate establish safety?","lead":"For each event *j*, multiply its annual probability *p* by its loss *L*. Add the results.","equation":"\\text{Expected loss}=\\sum_j p_j L_j","close":"A 2% annual chance of losing HK$100m. Otherwise nothing is lost. What does the average leave out?","work":["Consider one possible loss in a year. Its probability is 0.02.","0.02\\times100{,}000{,}000=2{,}000{,}000","The average is HK$2m. The adverse case still costs HK$100m. A safety case needs evidence that the controls address the hazard."]},
+  "the-safety-case-and-risk-cost-visual-1": {"title":"How much loss does the control have to prevent?","lead":"Three years, HK$ millions. Ignore discounting. Hold other costs fixed.","table":[["","Without control","With control"],["Annual expected loss","2.0","0.5"],["Three-year loss","6.0","1.5"],["Control cost","0","3.0"],["Total","*6.0*","*4.5*"]],"close":"Would the investment still save money if annual expected loss only fell to HK$1m?","work":["The control costs HK$3m upfront. Add three years of expected losses in HK$ millions.","3+3(1)=6","At HK$1m of annual loss the totals tie. This calculation cannot decide what safety controls are needed."],"account":[["HK$m","Control","Losses","Total"],["No change",0,6],["Original",3,1.5],["Revised",3,3]]},
+  "u-space-utm-and-coordination-cost": {"title":"Who coordinates the flights?","rows":[["Traffic management","UTM covers tasks such as sharing flight information."],["Europe","[1] sets a framework for services in designated airspace."],["Hong Kong","Check local responsibilities in [2]."]],"close":"Which services are being tested? Which can an operator use today?","refs":[[3,"Glossary"],[4,"Official status"]]},
+  "u-space-utm-and-coordination-cost-visual-2": {"title":"What might digital coordination save?","lead":"For 1,000 operations a day, compare 100 staff-hours at HK$300 an hour with a system costing HK$8,000 plus HK$7,000 for oversight.","bars":[["Manual",30000,"HK$30,000"],["Digital",15000,"HK$15,000"]],"close":"How much does switching save over 30 days, before integration?","check":[["Manual","`30 × 30,000 = HK$900,000`"],["Digital","`30 × 15,000 = HK$450,000`"],["Saving","HK$450,000 a month before integration. Oversight is already in the digital cost."]]},
+  "comparing-regulatory-pathways-without-false-rankings": {"title":"Does a shorter review mean an easier entry?","rows":[["Scope","Do both requests cover the same activities?"],["Evidence","Did the clocks start before or after testing?"]],"close":"What must you hold constant to compare waiting times?","lead":"One firm quotes a quick review of a local trial. A rival quotes the time to approve a wider service.","refs":[[1,"Readings"]]},
+  "regulatory-pathway-scorecard-visual-1": {"title":"Which review would you trust?","rows":[["Clarity","Can the applicant plan tests and staff time?"],["Proportionality","Do the controls reflect the risks?"],["Evidence","Can another reviewer verify the result?"]],"lead":"One reviewer promises a quick answer. Another lists the evidence required and when they will decide.","close":"How would your choice change if a month of delay cost HK$2m?"},
+  "phased-regulatory-roadmap": {"title":"Should this hypothetical Sha Tin trial expand?","lead":"Sha Tin example. 50 flights completed in fair weather. Ten other orders cancelled.","rows":[["Roles","Speak for the operator, regulator, buyer or residents."],["15 minutes","Propose a scope and a benefit. Identify an unresolved risk."],["5 minutes","Defend extending, repeating or pausing. Who can authorise a restart?"]],"check":[["Repeat","One answer is to repeat within the permitted scope. Find out why orders were cancelled and review complaints."],["Pause","In this example a loss of monitoring triggers a review. Agree who documents the remedy and decides on restart."],["Extend","The 50 flights cannot establish performance in untested conditions. Identify any further permissions first."]],"refs":[[1,"Trial stages"],[2,"Service promise"]]},
+  "phased-regulatory-roadmap-visual-1": {"title":"What decision comes after each test?","table":[["Stage","Evidence","Review question"],["Controlled test","Route, weather and link records","What conditions did we test?"],["Extended trial","Exceptions and resident feedback","What must change?"],["Wider service","Incidents, cancellations and responses","Should service continue?"]]},
+  "phased-regulatory-roadmap-visual-2": {"title":"Turn the evidence into a service promise","path":[["Test","Fifty deliveries from 60 requests. Record why ten orders were cancelled."],["Review","Would the same causes recur on the new route? Identify the authority and evidence needed for a decision."],["Extend","Revise the capacity estimate and the delivery target in the buyer’s contract before adding flights."],["Monitor","Keep the same definitions of requests and completions. Review exceptions when conditions change."]]},
+  "summary": {"title":"What would justify more flights?","rows":[["Permission","What operation is covered? Check [1] and [2]."],["Evidence","What risk remains after the trial? Who checks the controls?"],["Economics","Would the project still pay if approval came late?"]],"close":"Next week, two operators have permission. Only one slot is available."},
+  "link-back-to-week-6": {"title":"A contract meets an approval delay","lead":"The provider has hired a crew. Its first operating date moves back a month.","rows":[["Buyer","What evidence lets the provider move the promised date?"],["Provider","Which steps were within its control? Which depended on a decision by someone else?"]],"close":"Who pays the crew while the parties wait? What would settle a dispute?"},
+  "value-of-earlier-market-readiness": {"title":"What is early readiness worth?","lead":"Multiply extra monthly contribution *m* by the months of usable lead *t*. Deduct costs incurred only to start earlier.","equation":"\\text{Net gain}=mt-C_{\\text{extra}}","close":"Pay HK$15m extra to start eight months ahead. Each month adds HK$2m. How many months of delay can you afford?","work":["Count only months when the site can serve customers. Use HK$ millions.","8\\times2-15=1","With eight months you gain HK$1m. Lose even one month and you fall HK$1m short."]},
+  "value-of-earlier-market-readiness-visual-2": {"title":"The cost of losing six months","lead":"Extra spending HK$15m. Monthly contribution HK$2m.","table":[["Useful lead","Contribution","Net value"],["12 months","HK$24m","HK$9m"],["6 months","HK$12m","−HK$3m"]],"close":"How many whole months are needed to recover the spending?","check":[["Threshold","`15 ÷ 2 = 7.5` months to recover the extra cost."],["Whole months","Eight months leave HK$1m. At seven months the project is HK$1m short."]]},
+  "value-of-a-controlled-trial-visual-2": {"title":"A HK$5m trial before committing","lead":"A redesign costs HK$20m with a 40% chance of being needed.","bars":[["Expected redesign cost","8","HK$8m"],["Trial cost","5","HK$5m"]],"close":"Perfect detection saves HK$3m on average. What if the trial prevents only half the losses?","check":[["Avoided loss","Detecting half the problems saves half of HK$8m in expectation."],["Net value","`4m − 5m = −HK$1m` before other benefits."]]},
+  "bvlos-and-advanced-operations-visual-1": {"title":"Which circular fits the proposal?","rows":[["AC-013","Check the beyond-visual-line-of-sight pathway in the first Regulatory Sandbox."],["AC-017","Check the cross-boundary pathway in Sandbox X."]],"close":"Check the aircraft, operation and programme in the current guidance. What, exactly, is the applicant seeking?","lead":"A proposal says only that the operator wants a trial. Which detail would you ask for first?"},
+  "approval-permission-and-certification-do-not-conflate-visual-2": {"title":"One flight can raise several approval questions","path":[["Mission","What route, payload and conditions will the operator use?"],["People","Which operator and pilot requirements apply?"],["Aircraft","What evidence supports the aircraft’s intended use?"],["Site","Which authority reviews the landing facility?"]],"lead":"One pilot plans to deliver samples between two buildings.","close":"What might change if the aircraft carries another payload or flies to a third building?"},
+  "reading-the-compliance-screen-visual-2": {"title":"Does the compliance case survive a delay?","lead":"Project value HK$30m, compliance cost HK$15m. Assume an extra HK$3m of delay cost.","table":[["Approval chance","Before delay","After delay"],["70%","HK$6m","HK$3m"],["40%","−HK$3m","−HK$6m"]],"close":"Does delay matter more when the initial margin is small? Which cost should you avoid counting twice?","check":[["Effect","An unavoidable HK$3m delay bill reduces both results by HK$3m."],["Check","If HK$30m already reflects the lost trading months, do not deduct the same lost earnings again."]]},
+  "the-safety-case-and-risk-cost-equation-1": {"title":"Who bears the remaining loss?","lead":"Annual prevention costs HK$300,000. The premium costs HK$100,000. Expected losses left with the operator are HK$50,000.","equation":"C_{\\text{risk}}=C_{\\text{controls}}+\\text{Premium}+E[L_{\\text{kept}}]","close":"Which costs belong in the budget? Check the [1] for exclusions and limits.","work":["Add prevention, premium and expected uninsured losses. Use HK$ thousands.","300+100+50=450","The operator expects to bear HK$450,000. The insurer covers its share of any claim, so leave that share out."]},
+  "the-safety-case-and-risk-cost-visual-2": {"title":"Whose loss enters the operator’s budget?","path":[["Hazard","Identify the event and estimate its probability and financial consequence."],["Control","Update the probability or loss after prevention."],["Insurance","Separate covered losses from the amount the operator retains."],["Total","Add prevention, the premium and expected retained losses."]]},
+  "u-space-utm-and-coordination-cost-equation-1": {"title":"How much does one day of processing cost?","lead":"Pay HK$5,000 a day (*F*) and HK$3 per operation (*v*). The wage (*w*) is HK$350 per staff-hour.","equation":"C_{\\text{day}}=F+vq+wh","close":"Count 1,000 operations (*q*) and 20 hours (*h*). What is the daily bill? Where could automation save money?","work":["Multiply the fee by operations and the wage by staff-hours. Both bills sit on top of the fixed cost.","5{,}000+3(1{,}000)+350(20)=15{,}000","HK$15 per operation. Saving one staff-hour would cut the daily bill by HK$350 if the wage cost falls too."]},
+  "u-space-utm-and-coordination-cost-visual-1": {"title":"Two terms for digital coordination","rows":[["UTM","A broad term for managing unmanned aircraft traffic."],["U-space","The European framework for services in designated airspace."]],"close":"What can the buyer learn from the overseas deployment? What local decision is still missing?","lead":"A supplier offers traffic software that it says already works in Europe."},
+  "comparing-regulatory-pathways-without-false-rankings-visual-1": {"title":"Compare institutions by function","table":[["Setting","What to investigate"],["Hong Kong","Risk category, permission and trial scope"],["European Union","Common rules and designated U-space services"],["United States","Certification and airspace integration"],["Mainland and GBA","Local rules and route-specific coordination"]],"lead":"Choose one decision, such as who reviews a route change. Trace who makes it in each setting.","close":"Are you comparing the same type of operation each time?"},
+  "regulatory-pathway-scorecard": {"title":"What drives a scorecard result?","lead":"Clarity scores 4 and speed scores 2 on a five-point scale. Weight each score *s* by its share *w* of the total.","equation":"\\text{Score}=\\sum_k w_k s_k","close":"Give clarity 75% of the weight. What changes if we give speed that weight instead?","work":["Weights sum to one. With clarity at 75%, speed gets the remaining 25%.","0.75\\times4+0.25\\times2=3.5","The result is 3.5 out of 5. Giving speed the larger weight instead brings it down to 2.5."]},
+  "regulatory-pathway-scorecard-visual-2": {"title":"Can a different priority reverse the choice?","close":"Give clarity 75% of the weight. Then give speed 75%. Who wins?","lead":"Two fictional reviews scored from 1 to 5. Higher is better.","table":[["Review","Clarity","Speed"],["A","4","2"],["B","3","4"]],"check":[["Clarity first","A scores 3.50 and B scores 3.25. A leads."],["Speed first","A scores 2.50 and B scores 3.75. B leads."],["Evidence","Explain why one criterion deserves priority and which records support each score."]]},
+  "coordination-and-harmonisation": {"title":"What crosses the boundary with the aircraft?","rows":[["Harmonisation","Authorities align selected rules or standards."],["Recognition","One authority accepts specific evidence from another."],["Separate requirements","Customs, data, spectrum and emergency arrangements can remain."]],"close":"Which of the three arrangements would settle the evidence question?","lead":"Two authorities use the same test standard. Does the operator have to submit evidence twice?","check":[["Standard","A shared standard tells the operator what to test."],["Acceptance","Check whether each reviewer accepts the other’s report for this purpose. Even then, each may require a submission."]]},
+  "one-page-tool-map-from-cap.-448g-to-roadmap-visual-1": {"title":"Plan the evidence for a route","table":[["Question","Output"],["What is proposed?","Aircraft, route and scope"],["Which rules apply?","List of decisions and authorities"],["What can go wrong?","Hazards, controls and residual risks"],["What must change?","Evidence needed for the next phase"]],"lead":"The operator wants to accept parcels after dark. So far it has tested in daylight.","close":"Which part of the daytime record would you reuse? Where would you need new evidence?"},
+  "one-page-tool-map-from-cap.-448g-to-roadmap-visual-2": {"title":"From application to review","path":[["Define","Record category, mission and operating limits."],["Assess","Estimate compliance cost, delay and the value of a trial."],["Test","Document results, near misses and exceptions."],["Review","Seek a decision on a specific change in scope."]],"lead":"The business wants to advertise the service as soon as the first trial ends.","close":"Which result would lead you to postpone the announcement?"},
+  "putting-week-7-together": {"title":"Would you invest before permission?","rows":[["Upside","Estimate contribution from a usable lead."],["Downside","Count testing costs, redesign and delay."],["Condition","Name the evidence and authority needed before committing."]],"close":"The site is unavailable for the entire head start. Would you still pay extra to be ready early?"},
+  "study-checklist": {"title":"Do earlier tests always pay?","rows":[["Timing","Assume the rival’s start date stays fixed."],["Risk","The delay has a 50% chance. Would you pay for the early work?"]],"lead":"Early work costs HK$15m. Each month ahead earns HK$2m. A 12-month lead is possible. The site may open six months late.","close":"Include only months when you can actually trade.","work":["The 12-month lead earns HK$9m net. The six-month lead loses HK$3m. Use HK$ millions.","0.5(9)+0.5(-3)=3","The expected gain is HK$3m. At a 75% chance of delay the expected gain disappears. Check the site schedule first."]},
+  "study-checklist-points-7": {"title":"Would a perfect flight record settle the case?","rows":[["Performance","Which orders did the promise cover?"],["Evidence","Why were the ten requests cancelled? What conditions are still untested?"],["Decision","Give one reason to repeat the test and one reason to pause."]],"close":"Which decision could the operator make alone?","lead":"All 50 flights delivered, but ten other orders were cancelled. None of the flights took place in bad weather."},
+  "looking-ahead-to-week-8": {"title":"Permission for two flights, room for one","lead":"Both flights meet the conditions for 8 am. Only one can use the landing site.","close":"Which fact would you need before putting these flights in order?","rows":[["Delivery","A public buyer has a deadline."],["Passengers","A full flight has paying customers."]],"check":[["Obligation","A binding priority rule could settle the decision before you consider price."],["Timing","If either flight can move, ask what the delay costs and who pays for it."],["Week 8","An approval establishes eligibility. A booking allocates scarce capacity."]]}
 }
 </script>
 ```
@@ -74,7 +74,7 @@ format:
 [Self-check](#self-check)
 :::
 
-**This week:** trace how a proposed operation moves from regulatory readiness to permission, safety evidence, and a phased route to scale. Start with [§1](#the-regulatory-strategy-meeting); use the [summary](#summary) and [self-check](#self-check) after reading. Worked numbers are classroom examples, not current Hong Kong market data.
+**Fifty successful flights. Would you approve a larger trial?** Start with the [operator’s proposal](#the-regulatory-strategy-meeting). Use the [summary](#summary) and [self-check](#self-check) after deciding. The proposed route and financial figures are classroom examples.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
@@ -114,31 +114,32 @@ By the end of Week 7 you should be able to:
 
 ## 1. The regulatory strategy meeting
 
-- Imagine an operator preparing to test a complex drone route in Hong Kong. The operating team must explain the aircraft, route, people, procedures, communications, contingency measures, and data to be collected. The regulator must decide whether the proposed controls are **proportionate** (matched in strength) to the operational risk.
-- Regulation can increase cost and delay — but it can also build safety, trust, predictable market access, and credible evidence. For an early operator, the trade-off is often among faster approval, clearer requirements, and permission to test a more complex operation.
+A delivery firm wants to expand a trial in Sha Tin. In this classroom example customers placed 60 orders. The operator flew 50 times, all in fair weather, and delivered every parcel it flew. It cancelled ten other orders.
+- **For the operator**, 50 successes in 50 departures looks like 100% completion. **For the buyer**, only 50 of 60 requested deliveries arrived, about 83%. The two rates answer different questions.
+- **For the reviewer**, neither rate tells us enough. What conditions did the operator test? What caused the cancellations? Which risks might a second route introduce?
 
 ### Link back to Week 6
 
-Week 6’s availability payments, KPIs, and change-in-law clauses **assume** some operating privilege already exists. This week maps how that privilege is earned: Cap. 448G permission, Sandbox evidence, safety cases, and — for scale — digital coordination. A neat PPP term sheet does not replace prior Civil Aviation Department (CAD) permission for advanced operations.
+A Week 6 contract can specify a target and who pays for a missed delivery. It cannot grant permission for a flight. Before committing to a start date, identify the aircraft, route, crew, conditions and required decisions. In Hong Kong, advanced operations require prior Civil Aviation Department (CAD) permission.
 
 ---
 
-Section 1 framed regulation as strategy, not paperwork. **Competitive readiness** asks two questions: what is earlier clearance (permission to operate) worth, and what compliance capability must you build to earn it?
+Suppose a firm could be ready before a rival. Would paying to get there earlier earn a return?
 
 ## 2. Regulation and competitive readiness
 
-Regulatory capability may become a competitive advantage when a firm can show safe, reliable, and compliant operations more effectively than rivals:
+A firm that can document its procedures, training and test results may be ready to start earlier. Work out where that could create value.
 
-- Approval can require investment in people, procedures, engineering, testing, documentation, and monitoring.  
-- Evidence and operating experience may reduce uncertainty and improve credibility with customers, partners, investors, and insurers.  
-- Regulation does **not** grant an automatic monopoly, and approvals should not be treated as tools for shutting out efficient competitors.  
-- Clear, transparent, proportionate pathways can also **promote** entry.  
-- **Classroom lesson:** build a **compliance capability**, not a strategy based on presumed regulatory protection.
-- **Connecting idea.** Readiness is not the same as Sandbox selection. Being one of the first-batch **38 of 72** (or later Sandbox X modules) is evidence about *trial participation* — not a commercial licence, exclusive route right, or permanent slot ([Key numbers](key-figures.qmd); Week 6 Readings issuer).
+- Count the staff time, tests, equipment, monitoring and records needed to support the proposal.
+- Buyers, partners and insurers may also use the records to judge whether the firm can deliver.
+- Ask what a rival would have to do to enter. A clearer process can help several firms qualify.
+- A buyer may use a road courier while both firms wait.
+- An earlier approval matters commercially only for the time during which the firm can actually serve paying customers.
+- Check the decision described in the [programme figures](key-figures.qmd). The [first announcement](https://www.info.gov.hk/gia/general/202503/20/P2025032000179.htm) records 38 projects in the first batch and proposals from 72 applicants. Those counts concern selection for trials. They cannot tell us the chance of commercial approval for a particular route.
 
 ### Value of earlier market readiness
 
-In words: take contribution earned while you alone (or early) can operate commercially, then subtract the extra compliance and launch cost that bought that lead.
+Multiply the number of extra trading months by the monthly **contribution** earned in them. Subtract the additional cost of starting early.
 
 $$
 \begin{aligned}
@@ -148,11 +149,11 @@ $$
 \end{aligned}
 $$
 
-- The lead period begins only when revenue-generating operation is **actually permitted** and demand exists.
-- Use contribution (not revenue alone).
-- Faster readiness may create learning, reputation, and partnership benefits — competitors and substitutes can still enter.
-- Include probability of approval, delay, unsuccessful trials, and possible expiry of the lead.
-- **Illustrative assumptions:** monthly contribution after approval = HK$2M; additional compliance cost = HK$15M.
+- Start the clock when sales are permitted, customers are ready and the route and site are usable. End it when the advantage disappears.
+- Deduct the cost of providing those extra services from the extra sales receipts. That leaves contribution.
+- Exclude testing costs the firm would pay even on the slower timetable. We are comparing two ways to launch the same service.
+- Test the effect of a delay, an unsuccessful trial or a rival catching up. Record any learning or reputation benefits separately.
+- **Example.** A month of earlier sales contributes HK\$2m. Being ready early costs an extra HK\$15m.
 
 | | Twelve-month lead | Six-month lead |
 |--|-------------------|----------------|
@@ -160,7 +161,7 @@ $$
 | Additional compliance cost | HK$15M | HK$15M |
 | **Net readiness value** | **HK$9M** | **−HK$3M** |
 
-Early readiness has value only if the lead is long enough and commercially useful. It does **not** imply monopoly protection.
+**The site opens late.** Suppose the operator gains approval a year before a rival but waits six months for the facility. The lead shrinks from twelve usable months to six. That costs HK\$12m of contribution and turns a HK\$9m gain into a HK\$3m loss. The cost is recovered after $15/2=7.5$ months, so at least eight whole trading months are needed.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w07-readiness-svg" aria-labelledby="w07-readiness-svg-title">
@@ -194,7 +195,7 @@ Early readiness has value only if the lead is long enough and commercially usefu
 
 ---
 
-Readiness value is abstract until Hong Kong rules appear. Cap. 448G, the risk-based SUA frame, and **Sandbox vs Sandbox X** are absolute programme facts — keep them separate.
+Which date would start the clock for the Sha Tin firm? First identify the decision and the activities it covers.
 
 ## 3. Hong Kong’s risk-based SUA frame and Sandbox X
 
@@ -250,15 +251,15 @@ Readiness value is abstract until Hong Kong rules appear. Cap. 448G, the risk-ba
 - Government and participants can collect evidence on safety, reliability, resilience, technical feasibility, and commercial viability.
 - Cross-boundary trials may also examine coordination and customs, immigration, and quarantine procedures.
 - Projects proceed progressively — routes, parameters, and timing subject to approved conditions.
-- **Sandbox X is not** a legal safe space, a waiver of safety obligations, or automatic authorization for commercial service. Treat **Sandbox ≠ Sandbox X**.
+- A successful trial can supply evidence for a later application. It does not waive safety duties or grant automatic commercial approval.
 
 ::: {.callout-note appearance="simple"}
-**Corridor language.** Planned or trial corridors are not day-to-day operating service — see [Who decides what?](regulators.qmd#standing-caveats).
+**Reading a corridor announcement.** Look for the route, date and stage. A plan or test cannot establish that customers can book a regular service. See [Who decides what?](regulators.qmd#standing-caveats).
 :::
 
 ### Value of a controlled trial
 
-In words: expected redesign and delay you avoid, plus the value of better information, minus what the trial costs.
+Which decision could change after a trial? Add the expected cost of redesign and delay it could prevent, plus any other distinct benefit of learning. Subtract the price of the trial.
 
 $$
 \begin{aligned}
@@ -269,18 +270,18 @@ $$
 \end{aligned}
 $$
 
-- A trial can reveal whether routes, communications, infrastructure, procedures, and demand work as expected.
-- Evidence may support later approval or investment — timing and outcome are not guaranteed.
-- Trial flights and commercial operations are different stages.
-- The principal benefit is earlier, lower-cost **learning**, not presumed early monopoly profit — the same real-options intuition as Week 6 staging.
-- **Illustrative assumptions:** controlled trial costs HK$5M; without a trial, 40% chance a HK$20M redesign is discovered after investment.
+- A trial might reveal a communications or site problem while the design is still cheap to change.
+- If its value comes from avoiding a redesign, count that saving once. Calling it the value of information as well would count it twice.
+- Evidence may help a later application. Whether it succeeds and how long that takes remain uncertain.
+- This is the investment choice from Week 6. The value of learning depends on what the firm can still change.
+- **Example.** An early trial costs HK\$5m. Without it there is a 40% chance the firm will need a HK\$20m redesign.
 
 | | No early trial | Controlled trial |
 |--|----------------|------------------|
 | Expected redesign / net | $0.40 \times 20$ = **HK$8M** expected redesign | Trial HK$5M; assume issue found before full investment → **illustrative net avoided cost HK$3M** |
 | Information timing | After larger commitment | Before scale-up |
 
-Value depends on whether the trial is **informative**. These are not official Sandbox X costs or timelines.
+**What if the trial misses half the problems?** At perfect detection the expected saving before the trial fee is HK\$8m. At half detection only HK\$4m is saved. The fee now exceeds the saving by HK\$1m. The chance of redesign would have to reach 50% for the trial to pay for itself, twice the threshold with perfect detection. Assume the firm can avoid the entire loss on each problem it detects. These amounts are classroom inputs.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w07-trial-value-svg" aria-labelledby="w07-trial-value-svg-title">
@@ -316,7 +317,7 @@ Value depends on whether the trial is **informative**. These are not official Sa
 
 ---
 
-Sandbox learning is controlled. **BVLOS and advanced operations** raise the permission bar — and AC-013 vs AC-017 must not be merged into one “drone approval.”
+Now change one feature of the route. Part of the proposed extension would take the aircraft beyond the remote pilot’s view.
 
 ## 4. BVLOS and advanced operations
 
@@ -325,7 +326,7 @@ Sandbox learning is controlled. **BVLOS and advanced operations** raise the perm
 - It can extend range and reduce the need for observers, but usually increases operational complexity and risk.
 - A safety case may need to address command and control, navigation, surveillance, airspace conflict, lost-link procedures, weather, emergency response, and human oversight.
 - Under Hong Kong’s risk-based SUA regime, higher-risk advanced operations require prior permission from CAD and may be subject to additional requirements. Sandbox testing can generate evidence for **defined** operations — it does **not** create a general right to conduct BVLOS flights anywhere.
-- **Connecting idea.** Do **not** merge AC-013’s Sandbox BVLOS pathway with AC-017’s Sandbox X cross-boundary procedures. A Week 6 availability contract that assumes “BVLOS anywhere in the GBA” is writing fiction unless the permission map matches Cap. 448G + the relevant circular + approved conditions.
+- Match the circular to the activity. [AC-013](https://www.cad.gov.hk/documents/AC-013_E.pdf) addresses BVLOS operations within the Regulatory Sandbox. [AC-017](https://www.cad.gov.hk/documents/AC-017.pdf) addresses cross-boundary operations within Sandbox X. Identify the scope and conditions actually granted before promising a buyer the service.
 
 **Document map (issuer links on Readings / Glossary):**
 
@@ -390,7 +391,7 @@ Advanced operations need clear language. **Approval, permission, and certificati
 | **Aircraft certification / airworthiness** | Passenger-carrying or larger unconventional aircraft may need a substantially different framework (trials for unconventional aircraft discussed under Cap. 448C provisions in official replies — see Glossary / regulators) |
 | **Infrastructure / site approval** | Landing sites and supporting facilities may involve planning, building, fire, land, environmental, and other requirements |
 
-**Classroom lesson:** build a regulatory map for the **specific** aircraft, mission, route, and business model — not one generic “licence.” Week 5’s “no dedicated HK vertiport statute” caveat still applies here: site approvals may sit outside Cap. 448G alone.
+**Change the mission.** Suppose the firm wants to carry passengers from another site. Revisit each row. What is specific to the aircraft or operator, and what depends on the route or site? Week 5 explains why separate site decisions matter.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w07-four-gates" aria-labelledby="w07-four-gates-title">
@@ -437,14 +438,14 @@ Advanced operations need clear language. **Approval, permission, and certificati
 
 ### Compliance investment appraisal
 
-In words: form expected approved value, then peel off compliance cost and delay cost. Compact symbols (same meaning as the English labels in the table below):
+Suppose approval makes the project worth $V_{\mathrm{proj}}$ after operating costs. Refusal leaves no project value. Testing and delay costs are incurred either way. Weight the project value by the chance of approval, then deduct the costs.
 
-- $V_{\mathrm{appr}}$ — expected approved value  
-- $V_{\mathrm{proj}}$ — project value if approved  
-- $C_{\mathrm{comp}}$ — compliance cost  
-- $C_{\mathrm{delay}}$ — expected delay cost  
-- $V_{\mathrm{net}}$ — net after compliance cost  
-- $V_{\mathrm{comp}}$ — expected compliance value  
+- $V_{\mathrm{appr}}$ is the probability-weighted value before compliance and delay costs.
+- $V_{\mathrm{proj}}$ is the value conditional on approval.
+- $C_{\mathrm{comp}}$ is what the firm spends on compliance.
+- $C_{\mathrm{delay}}$ is the expected cost of waiting.
+- $V_{\mathrm{net}}$ is what remains after compliance spending.
+- $V_{\mathrm{comp}}$ is what remains after both costs.
 
 $$
 \begin{aligned}
@@ -456,10 +457,10 @@ $$
 
 ### Reading the compliance screen
 
-- Compliance spend may be necessary for market access; it does not automatically create additional revenue.
-- Project value depends on demand, capacity, competition, operating conditions, and how long any advantage lasts.
-- Measure delay as foregone **contribution** or project value. Use staged gates where evidence can change the continue/stop decision (Week 6 real-options logic).
-- **Illustrative assumptions:** compliance programme HK$15M; project value if approved = HK$30M after operating costs.
+- The proposed service might receive permission for fewer flights than the financial model assumes. That lowers the approved project’s value.
+- A cheaper road service or an earlier rival can also reduce that value without changing the chance of approval.
+- Measure lost trading time using foregone contribution. If the project value already reflects the later opening date, exclude the same loss from the separate delay bill.
+- **New example.** Here HK\$15m is the total cost of seeking approval. The project is worth HK\$30m if approved. The probabilities below are assumptions.
 
 | | 70% approval probability | 40% approval probability |
 |--|--------------------------|--------------------------|
@@ -467,7 +468,9 @@ $$
 | Less compliance cost | HK$15M | HK$15M |
 | **Expected value before delay cost** | **HK$6M** | **−HK$3M** |
 
-Assess compliance together with approval probability and project economics — not presumed monopoly revenue.
+**Find the threshold.** With no delay cost, a 50% chance of approval makes expected value equal to the HK\$15m outlay. A further HK\$3m of certain delay cost raises the threshold to $18/30=60\%$.
+
+**Change the project instead.** Suppose limits on the number of flights reduce the approved value to HK\$20m. At 70% the expected value before costs is just HK\$14m. That is HK\$1m short even without delay.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w07-compliance-ev-svg" aria-labelledby="w07-compliance-ev-svg-title">
@@ -507,9 +510,9 @@ Gates need evidence. The **safety case** and risk-cost framing turn “how safe?
 
 A **safety case** is a structured argument, supported by evidence, that the risks of a **defined** operation are understood and adequately controlled. It identifies hazards, consequences, preventive controls, mitigations, responsibilities, and evidence. It should match the actual aircraft, route, environment, operating concept, and emergency procedures. It does **not** claim to identify every failure or prove risk is zero, and it must stay current as operations change.
 
-- **Business relevance:** a credible safety case can support approval, operational discipline, partner confidence, and insurance discussions — without guaranteeing cheaper premiums.
+- For the Sha Tin example, ask what the flight records say about conditions when the firm cancelled. Which claim is supported by the records, and what information is missing? A reviewer or insurer may need further evidence.
 
-In words: expected loss sums probability times financial consequence across events. Risk cost adds prevention/mitigation spend, insurance premiums, and retained expected loss.
+To estimate a financial loss, multiply the probability of each event by its cost and sum over the same period. A 2% annual chance of a single HK\$100m loss, with no loss otherwise, gives an expected loss of HK\$2m a year. If the event occurs the loss is still HK\$100m. The average is a poor description of either individual outcome.
 
 $$
 \begin{aligned}
@@ -528,10 +531,10 @@ $$
 \end{aligned}
 $$
 
-- Safety investment may reduce event probability or consequence.
+- A control may reduce how often an event occurs or how costly it would be. Reassess the remaining exposure after the control.
 - Premiums also depend on limits, deductibles, exclusions, exposure, claims history, market conditions, and insurer assessment.
-- Policy language that the insurance industry may develop LAE products using Sandbox data ([Glossary](glossary.qmd)) is evidence of an **active theme** — not a quote for your safety case.
-- **Illustrative assumptions:** a proposed control costs HK$3M and reduces annual expected loss from HK$2M to HK$0.5M over three years.
+- **Whose loss?** For the operator’s budget count prevention, the premium and expected losses it must still pay. For example, HK\$300,000 on prevention, HK\$100,000 in premiums and HK\$50,000 of expected uninsured losses total HK\$450,000. Check the actual policy terms. The [glossary](glossary.qmd) explains the insurance terms.
+- **Separate example.** A one-off control costs HK\$3m. Assume it lowers annual expected losses from HK\$2m to HK\$0.5m for three years. Ignore discounting and hold other costs fixed.
 
 | | Without control | With control |
 |--|-----------------|--------------|
@@ -539,7 +542,7 @@ $$
 | Control cost | — | HK$3M |
 | **Total / comparison** | HK$6M | HK$4.5M → **illustrative expected saving HK$1.5M** |
 
-Safety investment can create economic value when it reduces expected loss or enables operation; non-financial safety obligations remain binding. This is not an insurance quotation or an acceptable-risk threshold.
+**How much reduction is needed?** Recovering HK\$3m over three years requires a reduction of HK\$1m a year on average. If expected losses fall only to HK\$1m a year, both financial totals equal HK\$6m. A financial comparison cannot determine whether a control is required or whether the remaining risk is acceptable.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w07-risk-cost-svg" aria-labelledby="w07-risk-cost-svg-title">
@@ -582,12 +585,12 @@ Safety cases are local; digital traffic ideas are often foreign. **U-space / UTM
 
 ## 7. U-space, UTM, and coordination cost
 
-[**U-space**](glossary.qmd#u-space) (EU / industry — **not** Hong Kong law) is the European regulatory framework for digital services supporting unmanned-aircraft operations in designated airspace. Mandatory services commonly discussed include flight authorization, geo-awareness, network identification, and traffic information. **UTM** (unmanned traffic management) is a broader term for systems and services supporting unmanned traffic management in other contexts ([Who decides what?](regulators.qmd) · EASA comparator).
+[**U-space**](glossary.qmd#u-space) is the European framework for digital services in designated airspace. Examples include network identification, geo-awareness, flight authorisation and traffic information. **UTM**, or unmanned traffic management, is the broader term for coordinating unmanned aircraft. For local responsibilities see [Who decides what?](regulators.qmd).
 
-- **Connecting idea.** **U-space ≠ Hong Kong law.**
-- Hong Kong’s smart low-altitude traffic-management system appears in planning language (Policy Address / Sandbox X UTM demos) — treat it as **planned / trial infrastructure**, not as a completed local U-space statute ([Glossary](glossary.qmd); [Official status](tracker.qmd)).
-- Digital services can standardize information exchange and support higher volumes — they do **not** eliminate human oversight, certification, cybersecurity, infrastructure, or service-provider costs.
-- Transaction costs include planning, authorization, coordination, information exchange, monitoring, and handling exceptions.
+- Use the European example to ask who would provide each service locally. Hong Kong’s requirements must be checked separately.
+- For Hong Kong, distinguish a proposed system, a trial demonstration and an operational service. Check the scope and date in the [Glossary](glossary.qmd) and [Official status](tracker.qmd).
+- A digital service can automate routine exchanges. Who resolves a conflicting request, and who pays for systems, communications, security and oversight?
+- Include the time spent planning, obtaining authorisations, exchanging information, monitoring and dealing with exceptions.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w07-uspace-svg" aria-labelledby="w07-uspace-svg-title">
@@ -617,7 +620,7 @@ Safety cases are local; digital traffic ideas are often foreign. **U-space / UTM
 </figure>
 ```
 
-In words: daily coordination cost is fixed system cost plus variable digital cost per operation plus human-oversight cost.
+Add the daily fixed cost of the system, its fee per operation multiplied by the number of operations, and staff time for oversight.
 
 $$
 \begin{aligned}
@@ -628,18 +631,18 @@ $$
 \end{aligned}
 $$
 
-- Here $q$ is the number of operations and $h$ is required human-oversight effort.
-- Digitalization may cut repetitive manual work while adding software, communications, cybersecurity, certification, and provider fees.
-- Exceptions and emergencies may still need substantial human intervention.
-- Scale is viable only if total system capacity and safety performance also increase.
-- **Assumptions (illustrative):** 1,000 operations/day; 30 operating days/month.
+- Use $q$ for operations per day and $h$ for hours of oversight per day.
+- For example, HK\$5,000 a day plus HK\$3 on each of 1,000 operations gives an HK\$8,000 system bill.
+- A further 20 hours of human oversight at HK\$350 per hour costs HK\$7,000. That puts the daily total at HK\$15,000.
+- Compare the same volume and service quality under both methods. Check that exceptions and emergencies are covered.
+- Assume 30 operating days in a month.
 
 | | Mostly manual | Digital system with oversight |
 |--|---------------|-------------------------------|
 | Daily cost | 100 staff-hours × HK$300 = HK$30,000 | System HK$8,000 + oversight HK$7,000 = HK$15,000 |
 | **Monthly cost** | **HK$900,000** | **HK$450,000** |
 
-Savings depend on system cost, oversight, reliability, integration, and scale — not a U-space or Hong Kong UTM cost estimate.
+**What could undo the saving?** At this volume the monthly difference is HK\$450,000. Extra integration, support or oversight costs could use up that margin. The figures describe a fictional comparison.
 
 ---
 
@@ -647,7 +650,7 @@ With tools named, **compare pathways** without false rankings: score readiness, 
 
 ## 8. Comparing regulatory pathways (without false rankings)
 
-International comparison should focus on **functions**, not unsupported rankings of speed:
+A firm quotes the time it took to review a local trial. A competitor quotes the time needed to authorise a wider service. Before comparing their experience, ask which activities each decision covered and whether both clocks started before testing.
 
 | Setting | Flavour (simplified) |
 |---------|----------------------|
@@ -656,9 +659,9 @@ International comparison should focus on **functions**, not unsupported rankings
 | **United States** | Certification, operational approvals, airspace integration, infrastructure, and implementation planning under FAA / interagency programmes |
 | **Mainland China and the GBA** | Distinct national and local regulatory environment; route-specific and cross-boundary coordination |
 
-- Compare requirements, evidence, scope, transferability, cost, and predictability — not only nominal approval time.
-- Cross-boundary corridors remain **not** day-to-day operating service on the evidence tracked here.
-- 国令761 and EASA SC-VTOL on [Readings](#readings) are **comparators**, not Cap. 448G substitutes.
+- Compare the evidence required, how far it can be reused and the cost and predictability of the process.
+- Check whether a corridor announcement concerns a plan, a trial or regular service.
+- Use 国令761 and EASA SC-VTOL in the [readings](#readings) for comparison. Check Hong Kong requirements in the local sources.
 
 ### Regulatory-pathway scorecard
 
@@ -671,7 +674,7 @@ International comparison should focus on **functions**, not unsupported rankings
 | Scalability | Can the approval support expansion or repetition? |
 | Interoperability | Can evidence or approvals support other markets? |
 
-A single ratio of “approval time ÷ invented stringency” is **not** a reliable international comparison. Teams may score pathways 1–5 with documented weights (e.g. clarity 25%, trial pathway 20%, time/effort 20%, scalability 20%, transferability 15%):
+Give each criterion a score from 1 to 5, with 5 best. Record the evidence behind it. Choose weights that sum to 100%. For example, a team might assign 25% to clarity, 20% each to the testing process, time and scalability, and 15% to transferability.
 
 $$
 \begin{aligned}
@@ -680,7 +683,7 @@ $$
 \end{aligned}
 $$
 
-- The scorecard makes assumptions visible; it supports judgment rather than claiming one jurisdiction is universally fastest or best.
+**Try two priorities.** Consider two fictional reviews. A scores 4 for clarity and 2 for speed. B scores 3 for clarity and 4 for speed. Give clarity 75% of the weight and speed 25%. A wins by 3.50 to 3.25. Reverse those weights and B wins by 3.75 to 2.50. A useful recommendation explains the choice of weights as well as the scores.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w07-pathway-svg" aria-labelledby="w07-pathway-svg-title">
@@ -735,7 +738,7 @@ Cross-boundary operations may require coordination across multiple legal and ope
 
 ---
 
-Comparison needs sequencing. A **phased regulatory roadmap** stages evidence and spend so Week 6 options and Week 8 capacity gates stay aligned.
+Put the decisions in order. What would have to be true before the operator adds a route or the buyer raises the delivery target?
 
 ## 9. Phased regulatory roadmap
 
@@ -745,7 +748,7 @@ Comparison needs sequencing. A **phased regulatory roadmap** stages evidence and
 
 ::: {.exercise-prompt}
 
-**Classroom proposal.** A delivery operator wants to serve a residential area in Sha Tin. Represent the operator, regulator, public customer or community. Take 15 minutes to prepare and 5 minutes to discuss.
+**Return to Sha Tin.** Fifty deliveries arrived from 60 orders. Ten orders were cancelled. All flights were in fair weather. Speak for the operator, regulator, public customer or community. Take 15 minutes to prepare and 5 minutes to discuss.
 
 1. Name the service benefit and the people who could bear risk or disruption.
 2. Use the [three-phase roadmap](#phased-regulatory-roadmap){data-slide-ref="phased-regulatory-roadmap-visual-1"} and [diagram](#phased-regulatory-roadmap){data-slide-ref="phased-regulatory-roadmap-visual-2"} to propose route, time, payload and weather limits for a controlled trial. Who monitors the operation and responds to incidents?
@@ -758,9 +761,9 @@ Comparison needs sequencing. A **phased regulatory roadmap** stages evidence and
 
 **Example for discussion.** Consider one daytime route, a payload cap of 5 kg and a review after 50 flights. These are hypothetical planning inputs. They confer no permission and do not establish that a route is safe.
 
-**Decision.** A review should examine the full operating record, including cancelled missions, exceptions, complaints and the response to each. A loss of monitoring capability would trigger a pause and documented review in this example. Name who can authorise a restart and what must be verified first.
+**One defensible answer.** Repeat within the permitted scope while investigating the cancellations. Examine exceptions, complaints and the response to each. In this example a loss of monitoring would trigger a pause and a documented review. Specify who can decide on a restart and what evidence they need.
 
-**Discuss.** If the sample contains only fair-weather flights, what could it tell us about a proposed extension to other conditions? Which approval or consultation would still be outstanding?
+**Discuss.** Which claims would the 50 completed flights support? What evidence is missing for other conditions? Which permission or consultation would still be needed? Would you accept an on-time delivery promise based on those 50 flights alone?
 
 </details>
 
@@ -772,7 +775,7 @@ Comparison needs sequencing. A **phased regulatory roadmap** stages evidence and
 | 2. Extended trial | More operating conditions or users | Repeated performance and stakeholder feedback | Approved review and updated controls |
 | 3. Scaled operation | Wider route, frequency, or fleet | Ongoing monitoring and incident reporting | Continued compliance and periodic review |
 
-Data sharing should be necessary, proportionate, secure, and governed by clear rules — **not** offered as an informal exchange for faster approval. Each gate should rewrite Week 6 KPIs and Week 5 capacity assumptions if the evidence changes what you are allowed to fly.
+Use clear rules for sharing only necessary data and protecting them. If the evidence changes how much can be delivered, update the Week 5 capacity estimate and the Week 6 contract before promising more.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w07-roadmap-svg" aria-labelledby="w07-roadmap-svg-title">
@@ -891,13 +894,13 @@ Roadmaps need a sequence on one page. The **tool map** walks Cap. 448G facts →
 
 ## 11. Putting Week 7 together
 
-Pull the thread. Measure readiness value. Keep Hong Kong programme facts straight. Treat BVLOS without conflation. Build the safety case. Use UTM only as a comparator. Use the pathway scorecard. Keep Sandbox ≠ Sandbox X.
+Write a recommendation on the proposed expansion. Open with your decision, then name one piece of evidence that could change it.
 
-- Cap. 448G is risk-based for SUA; advanced operations need prior permission. **Sandbox X** supports controlled testing and evidence — not a waiver or automatic commercial approval. Keep **Sandbox ≠ Sandbox X** and **AC-013 ≠ AC-017**.
-- Compliance capability creates value through readiness, learning, reliability, and credibility — not guaranteed monopoly protection. A safety case may support approval and insurability without guaranteeing lower premiums.
-- Digital traffic-management may cut coordination cost, but **U-space ≠ Hong Kong law**. A strong roadmap ties each expansion in privilege to evidence, review, and risk controls — and feeds Week 6 contracts.
+- Specify the aircraft, activity, authority and conditions. Separate selection for a trial from permission to deliver the proposed service.
+- Compare the value of a useful lead with the costs of early preparation. Identify the remaining hazard and how the operator would demonstrate that its controls work.
+- Test the cost of coordination, including people who handle exceptions. State who reviews each change in scope and how the decision affects the buyer.
 
-Short checklist: [Summary](#summary).
+Check your reasoning against the [summary](#summary).
 
 ---
 
@@ -915,24 +918,24 @@ For sourced programme figures and status, use [Key numbers](key-figures.qmd) and
 
 ### Study checklist {#study-checklist}
 
-1. Explain why regulation can raise cost **and** create readiness value.  
-2. Compute **net readiness value**; say when a shorter lead destroys it.  
+1. Give an example of a cost that could improve a firm’s readiness.
+2. Find the first whole month in which a head start repays the extra spending.
 3. State Cap. **448G** risk-based SUA facts (full effect **1 Dec 2022**; Category C, above 25 kg up to 150 kg, from **July 2025**).  
-4. Keep **Sandbox ≠ Sandbox X**; cite first-batch **38 of 72** without inventing commercial rights.  
-5. Separate **AC-013** (BVLOS in first Sandbox) from **AC-017** (Sandbox X cross-boundary).  
-6. Map permission vs operator/pilot vs airworthiness vs site approval for one mission.  
-7. Compute **expected compliance value** at two approval probabilities.  
-8. Define a safety case for a **defined** operation; compute risk cost with a control.  
-9. Write daily coordination cost; state **U-space ≠ HK law**.  
-10. Score two pathways with transparent weights — no “fastest jurisdiction” claim.  
-11. Draft a three-phase roadmap with evidence gates that rewrite contracts.  
-12. Keep corridor **not** day-to-day operating service on tracked evidence.
+4. Explain what the 38 first-batch projects and 72 applicants refer to. Distinguish the two Sandbox programmes.
+5. Match AC-013 and AC-017 to the operation and programme each covers.
+6. Separate decisions about the operation, people, aircraft and site for one mission.
+7. Recalculate the approval threshold when the cost of delay changes.
+8. Explain what evidence a safety case needs and estimate the net saving from a control.
+9. Calculate daily coordination costs. Identify the role of U-space as a European comparison.
+10. Show how a different set of weights can reverse a comparison between two fictional reviews.
+11. Specify the evidence for three successive decisions and the effect each has on the contract.
+12. Identify the stage of a corridor proposal before making a claim about available flights.
 
 ### Looking ahead to Week 8
 
-Week 8 turns to **airspace access and integration**. Scarce low-altitude capacity must be allocated and shared safely; digital services and procedures support that coexistence.
+Week 8 considers a different constraint. Two operators meet the conditions for a route. Both want the same time window, but only one flight fits.
 
-- **Preview question:** what do managers need before planning a route that shares airspace with other users?
+**Preview question.** A time-sensitive public delivery and a passenger flight both request 8 am. Is there a priority rule? If either can move, what is the cost of making it wait and who bears that cost?
 
 **Preview readings** (verify on the teaching platform): CAD AC-013 / Safety Requirements Document material and EASA Easy Access Rules for U-space.
 

@@ -92,7 +92,7 @@
     return root;
   }
 
-  function attach(dialog, prepareTables) {
+  function attach(dialog, prepareTables, typesetMath) {
     const get = sel => dialog.querySelector(sel);
     const slide = get('.lae-slide'), title = get('.lae-slide-title');
     const space = get('.lae-slide-space'), body = get('.lae-slide-body');
@@ -148,23 +148,49 @@
       if (groups.length>1) {visiblePart(groups.length-1); resizeBody();}
     }
 
-    // Text can emphasise a word, or refer to the nth existing lesson link.
+    // *Emphasis*, [n]th lesson link, or a short piece of inline arithmetic
+    // between backticks. Keep a calculation and its answer on one line.
     // Never interpret cue strings as HTML. Anchors retain the live slide number.
     function write(target, text) {
-      for (const part of String(text ?? '').replace(/(\d) (ft|kg|m|km|h|min|kWh|g|hr|km²|kt)\b/g,'$1\u00a0$2').split(/(\*[^*]+\*|\[\d+\])/g)) {
+      for (const part of String(text ?? '').replace(/(\d) (ft|kg|m|km|h|min|kWh|g|hr|km²|kt)\b/g,'$1\u00a0$2').split(/(\x60[^\x60]+\x60|\*[^*]+\*|\[\d+\])/g)) {
         if (!part) continue;
         const ref = part.match(/^\[(\d+)\]$/);
         if (ref && links[+ref[1] - 1]) {
           const link = links[+ref[1]-1].cloneNode(true);
+          // A question as a link title reads awkwardly mid-sentence.
+          if (link.textContent === 'Who decides what?') link.textContent = 'Regulator roles';
+          if (link.textContent === 'How does LAE work?') link.textContent = 'Business map';
+          if (link.textContent === 'What is LAE?') link.textContent = 'LAE primer';
           if (link.dataset.slideRef && /^(breakeven|coordination) table\b/i.test(link.textContent)) {
             link.textContent = link.textContent.replace(' table',' example');
           }
           target.append(link);
         }
+        else if (part.startsWith('`') && part.endsWith('`')) target.append(write(el('span','lae-run'),part.slice(1,-1)));
         else if (part.startsWith('*') && part.endsWith('*')) target.append(el('strong', '', part.slice(1, -1)));
         else target.append(part);
       }
       return target;
+    }
+    // A task may point back to several examples. Keep these shortcuts out
+    // of the question itself. Addresses and numbers come from the lesson.
+    function related(refs) {
+      const nav = el('div','lae-related');
+      nav.setAttribute('role','navigation');
+      nav.setAttribute('aria-label','Related examples and sources');
+      for (const [index,caption] of refs) {
+        const item = links[index-1]?.cloneNode(true);
+        if (!item) continue;
+        const number = item.dataset.slideNumber;
+        item.textContent = '';
+        if (number) {
+          item.append(el('span','lae-ref-number',number));
+          item.setAttribute('aria-label',caption+' (slide '+number+')');
+        }
+        item.append(document.createTextNode((number ? ' ' : '')+caption));
+        nav.append(item);
+      }
+      return nav;
     }
     const line = (cls, text) => write(el('p', cls), text);
     function list(rows) {
@@ -213,6 +239,39 @@
         row.append(write(el('span'), label), slot, write(el('b'), text || n));
         chart.append(row);
       }
+      return chart;
+    }
+    // Compare the parts and the total on one shared scale. The values and
+    // their labels remain readable even when a segment is too thin for text.
+    function breakdown([head, ...rows]) {
+      const chart = el('div','lae-breakdown');
+      chart.setAttribute('role','table');
+      chart.setAttribute('aria-label',head[1]+' and '+head[2]+' in '+head[0]);
+      const highest = Math.max(...rows.map(([,a,b])=>a+b), 1e-9);
+      const digits = Math.max(...rows.flatMap(row=>row.slice(1).map(n=>(String(n).split('.')[1] || '').length)));
+      const fmt = new Intl.NumberFormat('en-HK',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+      const append = (labels, parts) => {
+        const row = el('div','lae-account');
+        row.setAttribute('role','row');
+        labels.forEach((label,i)=>{
+          const node = el('span','',label);
+          node.setAttribute('role',!parts?'columnheader':i?'cell':'rowheader');
+          row.append(node);
+        });
+        if (parts) {
+          const track = el('div','lae-account-track');
+          track.setAttribute('aria-hidden','true');
+          for (const n of parts) {
+            const fill = el('span');
+            fill.style.width = n / highest * 100 + '%';
+            track.append(fill);
+          }
+          row.append(track);
+        }
+        chart.append(row);
+      };
+      append(head);
+      for (const [name,a,b] of rows) append([name,...[a,b,a+b].map(x=>fmt.format(x))],[a,b]);
       return chart;
     }
     function pathway(stages, state, scene) {
@@ -309,6 +368,7 @@
         if (table) out.append(table);
       }
       if (cue.bars) out.append(bars(cue.bars));
+      if (cue.breakdown) out.append(breakdown(cue.breakdown));
       if (cue.equation) {
         const block = el('div','lae-formula');
         if (cue.equation === true) block.append(...body.querySelectorAll('.math.display'));
@@ -322,20 +382,35 @@
         if (lab) out.append(lab);
       }
       if (cue.close) out.append(line('lae-key',cue.close));
+      if (cue.refs) out.append(related(cue.refs));
       if (!out.childNodes.length) return;
       if (drawing && !cue.figure) figure.replaceChildren(drawing);
       body.replaceChildren(out);
       body.classList.add('lae-curated');
-      if (cue.check || cue.solution) {
+      if (cue.check || cue.solution || cue.work) {
         const reply = document.createDocumentFragment();
         if (cue.solution) reply.append(matrix(cue.solution));
         if (cue.check) reply.append(list(cue.check));
+        if (cue.work) {
+          // Keep the same rule visible as its numbers are substituted. As with
+          // an exercise, A toggles the answer and a clicker works in Teach.
+          const [given, calculation, result] = cue.work;
+          const applied = el('div', 'lae-formula lae-applied');
+          applied.append(el('span','math display',calculation));
+          reply.append(line('lae-lead',given), applied);
+          if (cue.account) reply.append(breakdown(cue.account));
+          reply.append(line('lae-key',result));
+          typesetMath?.(reply);
+        }
         prepareTables?.(reply);
         answer = [...reply.children];
         original = [...body.children];
+        const rule = body.querySelector('.lae-formula');
+        if (cue.work && rule) answer.splice(1,0,rule);
         actions.hidden = check.hidden = false;
         check.setAttribute('aria-pressed','false');
-        check.textContent = 'Show answer';
+        check.dataset.label = cue.work ? 'Show working' : 'Show answer';
+        check.textContent = check.dataset.label;
       }
     }
 
@@ -343,7 +418,7 @@
       if (!answer) return;
       const on = check.getAttribute('aria-pressed') === 'false';
       check.setAttribute('aria-pressed',String(on));
-      check.textContent = on ? 'Back to question' : 'Show answer';
+      check.textContent = on ? 'Back to question' : check.dataset.label;
       body.replaceChildren(...(on ? answer : original));
       page = 0;
       fit();
@@ -425,6 +500,23 @@
         });
       }
     }
+    // Screen equations have short, complete forms in the lesson cues.
+    // Measure the unbroken row itself, never the reader's wrapped copy.
+    // Scale just the expression when needed, keeping the prose at full size.
+    function fitFormula(display) {
+      const row = display.querySelector(':scope > .katex, :scope > .lae-live-sum:not([hidden])');
+      if (!row || !display.clientWidth) return;
+      if (display.classList.contains('lae-flowing')) {
+        display.classList.remove('lae-flowing');
+        display.style.removeProperty('--math-scale');
+      }
+      row.style.removeProperty('--lae-ratio');
+      const available = display.clientWidth - 4;
+      const natural = row.offsetWidth;
+      if (natural > available && available > 0) {
+        row.style.setProperty('--lae-ratio',String(available / natural));
+      }
+    }
     function sizing() {
       const w = space.clientWidth, h = space.clientHeight;
       const small = w < 700 || h < 360;
@@ -435,11 +527,11 @@
       if (current.cover) max = Math.min(w < 700 || portrait ? w*.068 : w*.036,h*.096);
       if (body.querySelector('.lae-experiment')) max = Math.min(w < 700 || portrait ? w*.057 : w*.032,h*.071);
       const svg = body.querySelector('.wdiag svg');
-      const math = !!body.querySelector('.math.display');
-      const blocks = body.querySelectorAll('.lae-stop, dt, .lae-bar > span:first-child, .lae-quantity b, .lae-reading strong, .lae-knob, .lae-case-value, .lae-case-name, .lae-assumption strong, .lae-measure, .lae-setting, .lae-case-caption');
+      const formulas = body.querySelectorAll('.math.display > .katex-display, .lae-reading');
+      const blocks = body.querySelectorAll('.lae-account, .lae-stop, dt, .lae-bar > span:first-child, .lae-quantity b, .lae-reading strong, .lae-knob, .lae-case-value, .lae-case-name, .lae-assumption strong, .lae-measure, .lae-setting, .lae-case-caption');
       const fits = n => {
         body.style.fontSize = n+'px';
-        if (math) window.laeFitEquations?.(body);
+        for (const display of formulas) fitFormula(display);
         if (svg) {
           const art = svg.closest('.wdiag');
           svg.style.setProperty('--diagram-height',h-3+'px');
@@ -451,10 +543,8 @@
         for (const stop of blocks) {
           if (stop.scrollWidth > stop.clientWidth+1) return false;
         }
-        if (math) {
-          for (const m of body.querySelectorAll('.katex-display')) {
-            if (m.scrollWidth > m.clientWidth+1) return false;
-          }
+        for (const m of formulas) {
+          if (m.scrollWidth > m.clientWidth+1) return false;
         }
         return true;
       };
@@ -561,3 +651,4 @@
   }
   window.laeProjector = {read, attach};
 })();
+

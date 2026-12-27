@@ -1,7 +1,7 @@
 ---
 title: "Formulas"
-subtitle: "Teaching identities from the week notes"
-as_of: "2026-11-08"
+subtitle: "65 formulas with classroom examples"
+as_of: "2026-12-27"
 page-layout: article
 toc: true
 toc-location: right
@@ -10,21 +10,21 @@ toc-depth: 2
 format:
   html:
     html-math-method: katex
-    body-classes: "page-prose"
+    body-classes: "page-prose lae-formulas"
 ---
 
-Named teaching formulas from the week notes. Worked numeric examples stay on the week pages.
+Choose an example and predict the result. Use the slide controls to step through the reasoning or press **A** to reveal an answer. Use your browser’s **Back** button to return here.
 
 <p class="hub-card-title">Jump by theme</p>
 
-- [Scope / entry](#week-01) · [Competition](#week-02) · [Cost](#week-03)
-- [Demand / GC](#week-04) · [Infrastructure](#week-05) · [Partnerships](#week-06)
-- [Regulation / readiness](#week-07) · [Airspace / slots](#week-08) · [Market sizing / social](#week-09)
-- [Risk & sustainability](#week-10) · [Investment / viability](#week-11) · [Networks / leasing](#week-12)
+- [Time and entry](#week-01) · [Competition](#week-02) · [Cost](#week-03)
+- [Demand and travel costs](#week-04) · [Sites and capacity](#week-05) · [Partnerships](#week-06)
+- [Regulation / readiness](#week-07) · [Airspace / slots](#week-08) · [Market size and scenarios](#week-09)
+- [Risk & sustainability](#week-10) · [Viability](#week-11) · [Networks / leasing](#week-12)
 
-## Week 1 — Value, GC, and entry {#week-01}
+## Week 1 · Value of time, travel costs and entry {#week-01}
 
-Full notes: [Week 1](week-01.qmd) · 8 identities below.
+[Full Week 1 notes](week-01.qmd) · 8 formulas
 
 ### Value of time saved {#w01-vot}
 
@@ -32,15 +32,19 @@ $$
 \text{Value of time saved per trip} = \text{VOT} \times \Delta T
 $$
 
-Time saved on a trip valued at the customer’s value of time (VOT). [Value of time (VOT)](week-01.qmd#value-of-time-vot)
+Match the units first. If the traveller’s value of time (VOT) is in dollars per hour, divide the minutes saved by 60 to get $\Delta T$ in hours.
+
+[[Value a 30-minute saving](week-01.html?present=1&teach=1&slide=value-of-time-vot){.lae-try} [Read the section](week-01.qmd#value-of-time-vot){.lae-formula-note aria-label="Read the section in Week 1 on Value of time saved"}]{.lae-formula-links}
 
 ### Net present value (NPV) {#w01-npv}
 
 $$
-\text{NPV} = -\text{Initial investment} + \text{Present value of future profits}
+\text{NPV} = \text{PV of future net cash flows} - \text{Initial investment}
 $$
 
-Whether future cash, after costs and risk, justifies what must be spent today. [Net present value (NPV)](week-01.qmd#net-present-value-npv)
+PV means present value. Discount future receipts and payments to today. Zero NPV means the investment just earns the required return.
+
+[[Discount a future receipt](week-01.html?present=1&teach=1&slide=net-present-value-npv){.lae-try} [Read the section](week-01.qmd#net-present-value-npv){.lae-formula-note aria-label="Read the section in Week 1 on Net present value (NPV)"}]{.lae-formula-links}
 
 ### Annual operating profit {#w01-op-profit}
 
@@ -48,7 +52,9 @@ $$
 \text{Annual operating profit} = \text{Annual revenue} - \text{Annual operating cost}
 $$
 
-Simple operating screen before discounting into NPV. [A three-step viability screen](week-01.qmd#a-three-step-viability-screen)
+A route can cover its annual bills and still earn too little to justify buying an aircraft. Check the investment separately.
+
+[[Test the airport link for a year](week-01.html?present=1&teach=1&slide=a-three-step-viability-screen-visual-1){.lae-try} [Read the section](week-01.qmd#a-three-step-viability-screen){.lae-formula-note aria-label="Read the section in Week 1 on Annual operating profit"}]{.lae-formula-links}
 
 ### Generalized cost (short form) {#w01-gc}
 
@@ -56,7 +62,9 @@ $$
 \text{Generalized cost} = \text{Ticket price} + \text{VOT} \times \text{Travel time}
 $$
 
-Money plus time in one comparable burden for mode choice. [7. Generalized cost and mode choice](week-01.qmd#generalized-cost-and-mode-choice)
+Value of time (VOT) converts minutes into money. Include waiting and transfers on both trips when comparing them door to door.
+
+[[Change the waiting time](week-01.html?present=1&teach=1&slide=door-to-door-friction-destroys-value-visual-1){.lae-try} [Read the section](week-01.qmd#generalized-cost-and-mode-choice){.lae-formula-note aria-label="Read the section in Week 1 on Generalized cost (short form)"}]{.lae-formula-links}
 
 ### Maximum fare against an alternative {#w01-pmax}
 
@@ -64,7 +72,9 @@ $$
 P_{\max} = GC_A - \text{VOT}\times T_{\text{air}}
 $$
 
-Fare ceiling so air matches the alternative’s generalized cost. [How GC connects to VOT and to fare caps](week-01.qmd#how-gc-connects-to-vot-and-to-fare-caps)
+Start with the full cost of alternative $A$, including time. Deduct the value of the time spent flying, waiting and travelling to and from the aircraft. A negative ceiling means even a free flight loses on this comparison.
+
+[[Find the fare that matches the train](week-01.html?present=1&teach=1&slide=how-gc-connects-to-vot-and-to-fare-caps){.lae-try} [Read the section](week-01.qmd#how-gc-connects-to-vot-and-to-fare-caps){.lae-formula-note aria-label="Read the section in Week 1 on Maximum fare against an alternative"}]{.lae-formula-links}
 
 ### Ticket-price decomposition {#w01-ticket-share}
 
@@ -76,7 +86,9 @@ $$
 \end{aligned}
 $$
 
-Teaching split of who gets paid inside one fare — not a tariff schedule. [How a ticket price might be shared](week-01.qmd#how-a-ticket-price-might-be-shared)
+List each payment once. If all other costs stay fixed, a fare cut comes straight out of the operator’s margin. These classroom amounts are illustrative.
+
+[[Follow a HK\$300 ticket](week-01.html?present=1&teach=1&slide=illustrative-unit-economics-not-market-data-visual-1){.lae-try} [Read the section](week-01.qmd#how-a-ticket-price-might-be-shared){.lae-formula-note aria-label="Read the section in Week 1 on Ticket-price decomposition"}]{.lae-formula-links}
 
 ### Entry-barrier sum {#w01-entry}
 
@@ -87,7 +99,9 @@ $$
 \end{aligned}
 $$
 
-What a sandbox can change economically: cost, delay, and uncertainty — not a waiver of safety. Keep Sandbox ≠ Sandbox X. [Entry barriers as a simple sum](week-01.qmd#entry-barriers-as-a-simple-sum)
+Count a delay cost once. For example, leave rent already in the budget out of the allowance for uncertainty. Distinguish Sandbox from Sandbox X. A trial can reveal a cost without removing a safety obligation.
+
+[[Check a delayed launch budget](week-01.html?present=1&teach=1&slide=entry-barriers-as-a-simple-sum){.lae-try} [Read the section](week-01.qmd#entry-barriers-as-a-simple-sum){.lae-formula-note aria-label="Read the section in Week 1 on Entry-barrier sum"}]{.lae-formula-links}
 
 ### Cost per passenger (unit cost) {#w01-unit-cost}
 
@@ -99,11 +113,13 @@ $$
 \end{aligned}
 $$
 
-Fixed cost spread over filled seats; empty seats raise unit cost. [13. The empty-seat problem and unit cost](week-01.qmd#the-empty-seat-problem-and-unit-cost)
+The denominator counts paying passengers. If a cost arises on every flight regardless of seats sold, first spread it across that flight’s passengers.
 
-## Week 2 — Competition, cost, and co-opetition {#week-02}
+[[Fill the empty seats](week-01.html?present=1&teach=1&slide=illustrative-comparison-visual-1){.lae-try} [Read the section](week-01.qmd#the-empty-seat-problem-and-unit-cost){.lae-formula-note aria-label="Read the section in Week 1 on Cost per passenger (unit cost)"}]{.lae-formula-links}
 
-Full notes: [Week 2](week-02.qmd) · 6 identities below.
+## Week 2 · Competition, costs and sharing {#week-02}
+
+[Full Week 2 notes](week-02.qmd) · 6 formulas
 
 ### Herfindahl–Hirschman Index (HHI) {#w02-hhi}
 
@@ -111,7 +127,9 @@ $$
 HHI = \sum_{i=1}^{N} s_i^2
 $$
 
-Concentration score from market shares; higher means more uneven. [Herfindahl–Hirschman Index (HHI)](week-02.qmd#herfindahlhirschman-index-hhi)
+Define the market first. Square each firm’s percentage share $s_i$ and add across all $N$ firms. A single firm with 100% scores 10,000.
+
+[[Change the market shares](week-02.html?present=1&teach=1&slide=worked-illustration-classroom-shares-visual-1){.lae-try} [Read the section](week-02.qmd#herfindahlhirschman-index-hhi){.lae-formula-note aria-label="Read the section in Week 2 on Herfindahl–Hirschman Index (HHI)"}]{.lae-formula-links}
 
 ### Average total cost per flight (ATC) {#w02-atc}
 
@@ -119,7 +137,9 @@ $$
 \text{ATC} = \frac{\text{Fixed costs}}{\text{Number of flights}} + \text{Marginal cost}
 $$
 
-Fixed site cost spread over flights, plus marginal cost. [5. Fixed cost, marginal cost, and average cost per flight](week-02.qmd#fixed-cost-marginal-cost-and-average-cost-per-flight)
+Match the rent period to the flight count. Each extra flight can reduce the rent per flight while still costing the same amount to run.
+
+[[Spread one lease over more flights](week-02.html?present=1&teach=1&slide=worked-illustration-rooftop-rent-visual-1){.lae-try} [Read the section](week-02.qmd#fixed-cost-marginal-cost-and-average-cost-per-flight){.lae-formula-note aria-label="Read the section in Week 2 on Average total cost per flight (ATC)"}]{.lae-formula-links}
 
 ### Average cost with density {#w02-density}
 
@@ -127,7 +147,9 @@ $$
 \text{Average cost per flight} = \frac{\text{Fixed route costs}}{\text{Flights} \times \text{Density factor}} + \text{Marginal cost}
 $$
 
-More volume through the same corridor and sites spreads fixed route cost. [6. Economies of density (not bigger vehicles)](week-02.qmd#economies-of-density-not-bigger-vehicles)
+Multiply the original flight count by the density factor once. More traffic lowers the fixed cost per flight only while the same facilities can handle it.
+
+[[Double traffic on one route](week-02.html?present=1&teach=1&slide=economies-of-density-not-bigger-vehicles-equation-1){.lae-try} [Read the section](week-02.qmd#economies-of-density-not-bigger-vehicles){.lae-formula-note aria-label="Read the section in Week 2 on Average cost with density"}]{.lae-formula-links}
 
 ### Limit price / entrant average cost {#w02-limit}
 
@@ -135,7 +157,9 @@ $$
 P_{\text{Limit}} \approx AC_{\text{Entrant}} = \frac{\text{Sunk entry cost}}{\text{Expected volume } Q} + MC
 $$
 
-Incumbent price low enough that entry looks unprofitable given sunk entry cost. [Limit pricing](week-02.qmd#limit-pricing)
+Compare the fare with the entrant’s average cost at expected sales $Q$. A price below that cost can deter entry if the entrant expects it to last.
+
+[[Test the incumbent’s low fare](week-02.html?present=1&teach=1&slide=limit-pricing){.lae-try} [Read the section](week-02.qmd#limit-pricing){.lae-formula-note aria-label="Read the section in Week 2 on Limit price / entrant average cost"}]{.lae-formula-links}
 
 ### Bertrand price under unconstrained capacity {#w02-bertrand}
 
@@ -143,7 +167,9 @@ $$
 P = MC \quad \text{(unconstrained capacity, homogeneous product)}
 $$
 
-With homogeneous service and spare capacity, undercutting can push price toward marginal cost. [Bertrand intuition](week-02.qmd#bertrand-intuition)
+Assume identical services and the same constant marginal cost (MC). Either firm must be able to serve the whole market. An operator with no free seats gains little from cutting its price.
+
+[[Give one rival a full schedule](week-02.html?present=1&teach=1&slide=bertrand-intuition){.lae-try} [Read the section](week-02.qmd#bertrand-intuition){.lae-formula-note aria-label="Read the section in Week 2 on Bertrand price under unconstrained capacity"}]{.lae-formula-links}
 
 ### Savings from sharing fixed infrastructure {#w02-share}
 
@@ -151,11 +177,13 @@ $$
 \text{Savings per operator relative to going alone} = \frac{\text{Fixed infrastructure cost} \times (N-1)}{N}
 $$
 
-Split a shared fixed site cost among $N$ operators — only if access rules work. [10. Co-opetition: compete on service, share the roof](week-02.qmd#co-opetition-compete-on-service-share-the-roof)
+Each of $N$ firms replaces a separate site with an equal share of one site. Check access rights and any additional investment before counting the saving.
 
-## Week 3 — Unit cost, revenue, and breakeven {#week-03}
+[[Divide the cost of a shared site](week-02.html?present=1&teach=1&slide=co-opetition-compete-on-service-share-the-roof-equation-1){.lae-try} [Read the section](week-02.qmd#co-opetition-compete-on-service-share-the-roof){.lae-formula-note aria-label="Read the section in Week 2 on Savings from sharing fixed infrastructure"}]{.lae-formula-links}
 
-Full notes: [Week 3](week-03.qmd) · 7 identities below.
+## Week 3 · Unit cost, revenue, and breakeven {#week-03}
+
+[Full Week 3 notes](week-03.qmd) · 7 formulas
 
 ### Daily economic cost {#w03-daily-econ}
 
@@ -166,7 +194,9 @@ $$
 + \text{Daily OPEX}
 $$
 
-Net asset cost spread over useful days, plus that day’s operating spend. [A simple daily economic-cost approximation](week-03.qmd#a-simple-daily-economic-cost-approximation)
+Spread the fall in the aircraft’s value over the days it can work. A smaller number of days raises the daily cost even if running costs are unchanged.
+
+[[Price one operating day](week-03.html?present=1&teach=1&slide=a-simple-daily-economic-cost-approximation){.lae-try} [Read the section](week-03.qmd#a-simple-daily-economic-cost-approximation){.lae-formula-note aria-label="Read the section in Week 3 on Daily economic cost"}]{.lae-formula-links}
 
 ### CASK (cost per available seat-kilometre) {#w03-cask}
 
@@ -174,7 +204,9 @@ $$
 CASK = \frac{\text{Operating cost for the period}}{\text{Available seats} \times \text{Kilometres flown}}
 $$
 
-Operating cost divided by seat-kilometres offered (sold or empty). [CASK (cost per available seat-kilometre)](week-03.qmd#cask-cost-per-available-seat-kilometre)
+Count all seats offered, including empty ones. If routes differ in length, sum the seat-kilometres of the individual flights.
+
+[[Change how often the aircraft flies](week-03.html?present=1&teach=1&slide=worked-illustration-utilization-and-cask-visual-1){.lae-try} [Read the section](week-03.qmd#cask-cost-per-available-seat-kilometre){.lae-formula-note aria-label="Read the section in Week 3 on CASK (cost per available seat-kilometre)"}]{.lae-formula-links}
 
 ### Cost per mission-kilometre {#w03-mission-km}
 
@@ -184,7 +216,9 @@ $$
 \frac{\text{Operating cost for the period}}{\text{Total mission-kilometres}}
 $$
 
-Unit cost for cargo, inspection, emergency, or public-service missions. [Cost per mission-kilometre](week-03.qmd#cost-per-mission-kilometre)
+Flying farther can make cost per kilometre fall while total cost rises. Also compare cost per completed delivery at a similar payload.
+
+[[Check a longer parcel route](week-03.html?present=1&teach=1&slide=cost-per-mission-kilometre){.lae-try} [Read the section](week-03.qmd#cost-per-mission-kilometre){.lae-formula-note aria-label="Read the section in Week 3 on Cost per mission-kilometre"}]{.lae-formula-links}
 
 ### Revenue per flight {#w03-rev-flight}
 
@@ -194,7 +228,9 @@ $$
 \text{Seats} \times \text{Load factor} \times \text{Average fare}
 $$
 
-Seats offered times share occupied times average fare — not “fill every seat.” [6. Revenue management (not “fill every seat”)](week-03.qmd#revenue-management-not-fill-every-seat)
+Use the average fare actually collected. Filling a seat can raise revenue, but cutting the price for existing buyers can undo that gain.
+
+[[Discount the last seat or all four](week-03.html?present=1&teach=1&slide=revenue-management-not-fill-every-seat-equation-1){.lae-try} [Read the section](week-03.qmd#revenue-management-not-fill-every-seat){.lae-formula-note aria-label="Read the section in Week 3 on Revenue per flight"}]{.lae-formula-links}
 
 ### Breakeven units {#w03-be}
 
@@ -204,7 +240,9 @@ $$
 \frac{\text{Fixed cost}}{\text{Revenue per unit} - \text{Variable cost per unit}}
 $$
 
-Volume needed before contribution covers fixed cost. [7. Breakeven volume](week-03.qmd#breakeven-volume)
+Subtract the variable cost of one sale from its price. If that leaves zero or less, even a full schedule cannot cover a positive fixed bill.
+
+[[Test whether more sales can help](week-03.html?present=1&teach=1&slide=breakeven-volume){.lae-try} [Read the section](week-03.qmd#breakeven-volume){.lae-formula-note aria-label="Read the section in Week 3 on Breakeven units"}]{.lae-formula-links}
 
 ### Required missions per day {#w03-missions-day}
 
@@ -214,7 +252,9 @@ $$
 \frac{\text{Fixed daily cost}}{\text{Contribution margin per mission}}
 $$
 
-Daily activity target from fixed daily cost and contribution per mission. [7. Breakeven volume](week-03.qmd#breakeven-volume)
+Use fixed cost per day and contribution per mission. Round the quotient up, then check whether the site can actually deliver that many missions.
+
+[[Round up to a whole flight](week-03.html?present=1&teach=1&slide=breakeven-volume-equation-1){.lae-try} [Read the section](week-03.qmd#breakeven-volume){.lae-formula-note aria-label="Read the section in Week 3 on Required missions per day"}]{.lae-formula-links}
 
 ### Profit under a mixed-revenue sketch {#w03-mixed-profit}
 
@@ -225,11 +265,13 @@ $$
 \end{aligned}
 $$
 
-Committed + usage + insurance cash, minus fixed/variable cost and premiums/credits. [Profit under a mixed-revenue sketch](week-03.qmd#profit-under-a-mixed-revenue-sketch)
+Separate lost usage fees from costs saved on cancelled missions. Check whether readiness payments, insurance or service credits change the result.
 
-## Week 4 — Demand, GC, and elasticity {#week-04}
+[[Change the number of flying days](week-03.html?present=1&teach=1&slide=worked-illustration-five-grounded-days-visual-1){.lae-try} [Read the section](week-03.qmd#profit-under-a-mixed-revenue-sketch){.lae-formula-note aria-label="Read the section in Week 3 on Profit under a mixed-revenue sketch"}]{.lae-formula-links}
 
-Full notes: [Week 4](week-04.qmd) · 9 identities below.
+## Week 4 · Demand, travel costs and elasticity {#week-04}
+
+[Full Week 4 notes](week-04.qmd) · 9 formulas
 
 ### Linear demand (classroom) {#w04-linear}
 
@@ -237,7 +279,9 @@ $$
 Q = a - bP
 $$
 
-Expected quantity falls linearly as price rises. [Linear demand (classroom form)](week-04.qmd#linear-demand-classroom-form)
+At a zero fare the model predicts $a$ requests. Each one-dollar increase in fare $P$ reduces requests by $b$. Stop at zero trips.
+
+[[Try two fares with equal revenue](week-04.html?present=1&teach=1&slide=worked-illustration-airport-service-prices-visual-2){.lae-try} [Read the section](week-04.qmd#linear-demand-classroom-form){.lae-formula-note aria-label="Read the section in Week 4 on Linear demand (classroom)"}]{.lae-formula-links}
 
 ### Potential LAE passenger-trips {#w04-funnel}
 
@@ -247,7 +291,9 @@ $$
 \text{Relevant trips} \times \text{Corridor share} \times \text{Mode share}
 $$
 
-Relevant trips × corridor share × mode share — still before capacity. [Managerial demand funnel](week-04.qmd#managerial-demand-funnel)
+Start with relevant journeys, counting a return trip as two. Apply the share choosing air only to the journeys on the corridor. Seats may run out before everyone can travel.
+
+[[Trace a day’s passenger trips](week-04.html?present=1&teach=1&slide=a-four-step-travel-demand-frame-and-a-simple-funnel){.lae-try} [Read the section](week-04.qmd#managerial-demand-funnel){.lae-formula-note aria-label="Read the section in Week 4 on Potential LAE passenger-trips"}]{.lae-formula-links}
 
 ### Served passenger-trips (capacity screen) {#w04-served-funnel}
 
@@ -257,7 +303,9 @@ $$
 \min\{\text{Potential demand},\ \text{Available capacity}\}
 $$
 
-Served trips cannot exceed available capacity. [Managerial demand funnel](week-04.qmd#managerial-demand-funnel)
+Match demand and seats for the same direction and time. An empty return seat cannot serve a passenger waiting on the outbound leg.
+
+[[Change the flight schedule](week-04.html?present=1&teach=1&slide=worked-illustration-demand-vs-capacity-visual-2){.lae-try} [Read the section](week-04.qmd#managerial-demand-funnel){.lae-formula-note aria-label="Read the section in Week 4 on Served passenger-trips (capacity screen)"}]{.lae-formula-links}
 
 ### Generalized cost (door-to-door) {#w04-gc}
 
@@ -265,7 +313,9 @@ $$
 GC = \text{Fare} + VOT \times \text{Door-to-door time} + \text{Other monetized burdens}
 $$
 
-Fare plus VOT × full door-to-door time, plus other monetized burdens. [5. Generalized cost and door-to-door comparison](week-04.qmd#generalized-cost-and-door-to-door-comparison)
+Use the same start and end points for both journeys. Include access, transfers and waiting, and avoid adding a charge already in the fare.
+
+[[Add a wait to the air taxi](week-04.html?present=1&teach=1&slide=worked-illustration-taxi-vs-air-mobility-visual-2){.lae-try} [Read the section](week-04.qmd#generalized-cost-and-door-to-door-comparison){.lae-formula-note aria-label="Read the section in Week 4 on Generalized cost (door-to-door)"}]{.lae-formula-links}
 
 ### Own-price elasticity {#w04-ed}
 
@@ -273,7 +323,9 @@ $$
 E_d = \frac{\%\ \text{change in quantity demanded}}{\%\ \text{change in price}}
 $$
 
-How much quantity moves when your own price changes. [6. Elasticity of demand](week-04.qmd#elasticity-of-demand)
+Use percentage changes from the same starting point. A negative value means fare and demand moved in opposite directions. A change in trips sold may also reflect capacity.
+
+[[Measure a fare cut’s effect](week-04.html?present=1&teach=1&slide=elasticity-of-demand){.lae-try} [Read the section](week-04.qmd#elasticity-of-demand){.lae-formula-note aria-label="Read the section in Week 4 on Own-price elasticity"}]{.lae-formula-links}
 
 ### Total revenue across products {#w04-rev-sum}
 
@@ -281,7 +333,9 @@ $$
 \text{Total revenue} = \sum_{i=1}^{n} P_i Q_i(P_i)
 $$
 
-Sum across products of each product’s price times its quantity. [7. Heterogeneity and differentiated products](week-04.qmd#heterogeneity-and-differentiated-products)
+Work out revenue for each ticket type before adding. If a buyer switches to a cheaper ticket, remove the original sale from the expensive group.
+
+[[Compare one fare with two](week-04.html?present=1&teach=1&slide=worked-illustration-uniform-vs-two-products-visual-2){.lae-try} [Read the section](week-04.qmd#heterogeneity-and-differentiated-products){.lae-formula-note aria-label="Read the section in Week 4 on Total revenue across products"}]{.lae-formula-links}
 
 ### Scenario demand with acceptance {#w04-accept}
 
@@ -289,7 +343,9 @@ $$
 \text{Scenario demand} = \text{Base demand} \times \text{Acceptance adjustment}
 $$
 
-Base demand times an explicit acceptance factor you defend. [Transparent acceptance adjustment](week-04.qmd#transparent-acceptance-adjustment)
+Explain the share of potential travellers willing to fly. If the starting estimate already includes that choice, applying the same share again loses customers twice.
+
+[[Change willingness to fly](week-04.html?present=1&teach=1&slide=transparent-acceptance-adjustment-visual-2){.lae-try} [Read the section](week-04.qmd#transparent-acceptance-adjustment){.lae-formula-note aria-label="Read the section in Week 4 on Scenario demand with acceptance"}]{.lae-formula-links}
 
 ### Served quantity under shocks {#w04-qserved}
 
@@ -297,7 +353,9 @@ $$
 Q_{\text{served}} = \min\{Q_{\text{demand}},\ Q_{\text{capacity}}\}
 $$
 
-Served activity is the minimum of demand and capacity. [9. Scenario analysis and shocks](week-04.qmd#scenario-analysis-and-shocks)
+Ask which side limits sales first. A fall in demand can shorten the queue without reducing bookings if demand still exceeds capacity.
+
+[[Cut demand on a full route](week-04.html?present=1&teach=1&slide=scenario-analysis-and-shocks){.lae-try} [Read the section](week-04.qmd#scenario-analysis-and-shocks){.lae-formula-note aria-label="Read the section in Week 4 on Served quantity under shocks"}]{.lae-formula-links}
 
 ### Revenue under served quantity {#w04-r}
 
@@ -305,11 +363,13 @@ $$
 R = P \times Q_{\text{served}} + \text{Committed revenue} - \text{Refunds and credits}
 $$
 
-Price × served quantity, plus committed revenue, minus refunds and credits. [9. Scenario analysis and shocks](week-04.qmd#scenario-analysis-and-shocks)
+Multiply the fare $P$ by the trips actually served. If those trips already exclude refunded bookings, do not deduct the same fares again. Check any separate compensation against the contract.
 
-## Week 5 — Sites, capacity, and network cost {#week-05}
+[[Account for cancellations](week-04.html?present=1&teach=1&slide=scenario-analysis-and-shocks-equation-1){.lae-try} [Read the section](week-04.qmd#scenario-analysis-and-shocks){.lae-formula-note aria-label="Read the section in Week 4 on Revenue under served quantity"}]{.lae-formula-links}
 
-Full notes: [Week 5](week-05.qmd) · 6 identities below.
+## Week 5 · Sites, capacity, and network cost {#week-05}
+
+[Full Week 5 notes](week-05.qmd) · 6 formulas
 
 ### Generalized site cost {#w05-site}
 
@@ -323,7 +383,9 @@ $$
 \end{aligned}
 $$
 
-Annualized build + OPEX + monetized access burden + expected disruption — a screening sum. [Generalized site cost (screening)](week-05.qmd#generalized-site-cost-screening)
+Compare feasible sites over the same period and at the same traffic level. Cheap land can cost passengers time. Add their access costs and expected disruption to the cost of building and running the site.
+
+[[Move a site farther from passengers](week-05.html?present=1&teach=1&slide=worked-illustration-two-archetypes-visual-1){.lae-try} [Read the section](week-05.qmd#generalized-site-cost-screening){.lae-formula-note aria-label="Read the section in Week 5 on Generalized site cost"}]{.lae-formula-links}
 
 ### Breakeven capacity use {#w05-be-cap}
 
@@ -337,7 +399,9 @@ $$
 \end{aligned}
 $$
 
-Share of reliable capacity that must be used to cover fixed facility cost. [Breakeven capacity use](week-05.qmd#breakeven-capacity-use)
+Start with what each movement earns after variable cost. If the required share of reliable capacity exceeds 100%, selling every usable slot still leaves a shortfall.
+
+[[Compare two sites at the same usage](week-05.html?present=1&teach=1&slide=worked-illustration-visual-1){.lae-try} [Read the section](week-05.qmd#breakeven-capacity-use){.lae-formula-note aria-label="Read the section in Week 5 on Breakeven capacity use"}]{.lae-formula-links}
 
 ### Simple return screen {#w05-return}
 
@@ -349,7 +413,9 @@ $$
 \end{aligned}
 $$
 
-Rough return under reliability scenarios — not a full NPV. [6. Reliability scenarios (simple return screen)](week-05.qmd#reliability-scenarios-simple-return-screen)
+Ask which expenses continue when the site closes. This simple return compares one year’s surplus with the initial investment and ignores when cash arrives.
+
+[[Vary the revenue lost to closures](week-05.html?present=1&teach=1&slide=worked-illustration-downtime-stress-visual-1){.lae-try} [Read the section](week-05.qmd#reliability-scenarios-simple-return-screen){.lae-formula-note aria-label="Read the section in Week 5 on Simple return screen"}]{.lae-formula-links}
 
 ### Daily infrastructure cost {#w05-daily-infra}
 
@@ -363,7 +429,9 @@ $$
 \end{aligned}
 $$
 
-Net CAPEX spread over useful days, plus daily OPEX. [Daily infrastructure cost (economic sketch)](week-05.qmd#daily-infrastructure-cost-economic-sketch)
+Subtract the expected resale value from the investment (CAPEX) before spreading it over operating days. Add one day’s operating expenses (OPEX).
+
+[[Find a site’s daily cost](week-05.html?present=1&teach=1&slide=daily-infrastructure-cost-economic-sketch){.lae-try} [Read the section](week-05.qmd#daily-infrastructure-cost-economic-sketch){.lae-formula-note aria-label="Read the section in Week 5 on Daily infrastructure cost"}]{.lae-formula-links}
 
 ### Illustrative peak slot fee {#w05-slot-fee}
 
@@ -379,7 +447,9 @@ $$
 \end{aligned}
 $$
 
-Base fee plus a congestion term that rises with request pressure — teaching design, not a tariff. [Illustrative peak-pricing rule (design choice, not a regulation)](week-05.qmd#illustrative-peak-pricing-rule-design-choice-not-a-regulation)
+Compare requests and slots in the same period. Doubling the ratio doubles the congestion component, while the base fee stays fixed in this teaching example.
+
+[[Raise the number of requests](week-05.html?present=1&teach=1&slide=illustrative-peak-pricing-rule-design-choice-not-a-regulation-visual-1){.lae-try} [Read the section](week-05.qmd#illustrative-peak-pricing-rule-design-choice-not-a-regulation){.lae-formula-note aria-label="Read the section in Week 5 on Illustrative peak slot fee"}]{.lae-formula-links}
 
 ### Network cost bundle and GC per trip {#w05-gc-trip}
 
@@ -395,11 +465,13 @@ $$
 \end{aligned}
 $$
 
-Network costs per served trip, plus access burden per trip. [Generalized cost per served trip](week-05.qmd#generalized-cost-per-served-trip)
+Divide the daily network cost by the trips actually served. Then add the value of each traveller’s access time. How much shorter must the walk be to justify a more expensive site?
 
-## Week 6 — Partnerships and payment rules {#week-06}
+[[Compare one hub with local sites](week-05.html?present=1&teach=1&slide=generalized-cost-per-served-trip-visual-1){.lae-try} [Read the section](week-05.qmd#generalized-cost-per-served-trip){.lae-formula-note aria-label="Read the section in Week 5 on Network cost bundle and GC per trip"}]{.lae-formula-links}
 
-Full notes: [Week 6](week-06.qmd) · 5 identities below.
+## Week 6 · Partnerships and payment rules {#week-06}
+
+[Full Week 6 notes](week-06.qmd) · 5 formulas
 
 ### Monthly economic profit {#w06-econ-profit}
 
@@ -412,7 +484,9 @@ $$
 \end{aligned}
 $$
 
-Revenue minus cash OPEX, asset-cost allocation, and partner payments. [Monthly economic-profit screen](week-06.qmd#monthly-economic-profit-screen)
+Separate the firm’s own costs from services already in a supplier’s fee. An aircraft supplied with its crew can make a second crew charge a duplicate.
+
+[[Check a supplier invoice](week-06.html?present=1&teach=1&slide=monthly-economic-profit-screen){.lae-try} [Read the section](week-06.qmd#monthly-economic-profit-screen){.lae-formula-note aria-label="Read the section in Week 6 on Monthly economic profit"}]{.lae-formula-links}
 
 ### Usage-based revenue {#w06-ru}
 
@@ -423,7 +497,9 @@ R_U &= p \times q
 \end{aligned}
 $$
 
-Price times quantity — volume risk sits with the operator. [4. Usage vs availability payments](week-06.qmd#usage-vs-availability-payments)
+The buyer pays $p$ for each of $q$ completed missions. When volume falls to zero, the provider loses all usage revenue while still paying the standby crew.
+
+[[Test a month with no calls](week-06.html?present=1&teach=1&slide=usage-vs-availability-payments){.lae-try} [Read the section](week-06.qmd#usage-vs-availability-payments){.lae-formula-note aria-label="Read the section in Week 6 on Usage-based revenue"}]{.lae-formula-links}
 
 ### Availability-based component {#w06-ra}
 
@@ -434,7 +510,9 @@ R_A &= A - D + u \times q
 \end{aligned}
 $$
 
-Readiness fee minus performance deductions, plus optional usage term. [4. Usage vs availability payments](week-06.qmd#usage-vs-availability-payments)
+Start with the readiness fee $A$. Subtract deductions $D$ for missed obligations. Add the agreed fee $u$ for each of $q$ completed missions.
+
+[[Pay for a crew on standby](week-06.html?present=1&teach=1&slide=usage-vs-availability-payments-equation-1){.lae-try} [Read the section](week-06.qmd#usage-vs-availability-payments){.lae-formula-note aria-label="Read the section in Week 6 on Availability-based component"}]{.lae-formula-links}
 
 ### Expected project value (decision tree) {#w06-epv}
 
@@ -447,7 +525,9 @@ $$
 \end{aligned}
 $$
 
-Probability-weighted payoff of the action you would choose in each state. [Decision-tree screen](week-06.qmd#decision-tree-screen)
+Decide what to do with the information you would have in each outcome. Weight each resulting payoff by its probability. If you buy a study first, pay for it even if you later walk away.
+
+[[Change the chance of success](week-06.html?present=1&teach=1&slide=worked-illustration-value-of-staging-visual-1){.lae-try} [Read the section](week-06.qmd#decision-tree-screen){.lae-formula-note aria-label="Read the section in Week 6 on Expected project value (decision tree)"}]{.lae-formula-links}
 
 ### Shared facility cost per movement {#w06-facility}
 
@@ -461,11 +541,13 @@ $$
 \end{aligned}
 $$
 
-Allocated fixed facility cost per movement plus variable facility cost. [Facility cost per movement](week-06.qmd#facility-cost-per-movement)
+Use all movements at the common site in the denominator. Sharing lowers fixed cost per movement only if the additional users fit. Who keeps the saving depends on the fee agreement.
 
-## Week 7 — Readiness, trials, and risk cost {#week-07}
+[[Share a site between operators](week-06.html?present=1&teach=1&slide=facility-cost-per-movement-visual-1){.lae-try} [Read the section](week-06.qmd#facility-cost-per-movement){.lae-formula-note aria-label="Read the section in Week 6 on Shared facility cost per movement"}]{.lae-formula-links}
 
-Full notes: [Week 7](week-07.qmd) · 7 identities below.
+## Week 7 · Readiness, trials, and risk cost {#week-07}
+
+[Full Week 7 notes](week-07.qmd) · 7 formulas
 
 ### Net readiness value {#w07-readiness}
 
@@ -477,7 +559,9 @@ $$
 \end{aligned}
 $$
 
-Contribution during a lead window minus the extra compliance/launch cost that bought it. [Value of earlier market readiness](week-07.qmd#value-of-earlier-market-readiness)
+Count months when the operator can actually earn extra contribution. Receiving a decision earlier brings no trading advantage if the site is still closed.
+
+[[Shorten the head start](week-07.html?present=1&teach=1&slide=value-of-earlier-market-readiness-visual-1){.lae-try} [Read the section](week-07.qmd#value-of-earlier-market-readiness){.lae-formula-note aria-label="Read the section in Week 7 on Net readiness value"}]{.lae-formula-links}
 
 ### Trial value {#w07-trial}
 
@@ -490,7 +574,9 @@ $$
 \end{aligned}
 $$
 
-Avoided redesign/delay plus information value, minus trial cost. [Value of a controlled trial](week-07.qmd#value-of-a-controlled-trial)
+Avoiding an expensive redesign is one benefit of learning. Count other information benefits only if they improve a different decision. Subtract the full cost of the trial.
+
+[[Change what the trial can detect](week-07.html?present=1&teach=1&slide=value-of-a-controlled-trial-visual-1){.lae-try} [Read the section](week-07.qmd#value-of-a-controlled-trial){.lae-formula-note aria-label="Read the section in Week 7 on Trial value"}]{.lae-formula-links}
 
 ### Compliance investment appraisal {#w07-comp}
 
@@ -502,7 +588,9 @@ V_{\mathrm{comp}} &= V_{\mathrm{net}} - C_{\mathrm{delay}}
 \end{aligned}
 $$
 
-Approval-probability × project value, then subtract compliance and delay cost. [Compliance investment appraisal](week-07.qmd#compliance-investment-appraisal)
+Apply the approval probability to the payoff that depends on approval. Deduct costs incurred in either outcome in full.
+
+[[Put a value on the application](week-07.html?present=1&teach=1&slide=compliance-investment-appraisal){.lae-try} [Read the section](week-07.qmd#compliance-investment-appraisal){.lae-formula-note aria-label="Read the section in Week 7 on Compliance investment appraisal"}]{.lae-formula-links}
 
 ### Expected loss {#w07-eloss}
 
@@ -514,7 +602,9 @@ $$
 \end{aligned}
 $$
 
-Sum of probability times financial consequence across events. [6. The safety case and risk cost](week-07.qmd#the-safety-case-and-risk-cost)
+Use one time period. A small expected loss can hide a severe outcome. Assess the hazard and the evidence for each control separately.
+
+[[Distinguish a loss from its average](week-07.html?present=1&teach=1&slide=the-safety-case-and-risk-cost){.lae-try} [Read the section](week-07.qmd#the-safety-case-and-risk-cost){.lae-formula-note aria-label="Read the section in Week 7 on Expected loss"}]{.lae-formula-links}
 
 ### Risk cost {#w07-risk-cost}
 
@@ -527,7 +617,9 @@ $$
 \end{aligned}
 $$
 
-Prevention/mitigation + insurance + retained expected loss. [6. The safety case and risk cost](week-07.qmd#the-safety-case-and-risk-cost)
+Include prevention, insurance and losses the firm still bears. A covered claim paid by the insurer is not another cost to the operator.
+
+[[Add up the operator’s risk costs](week-07.html?present=1&teach=1&slide=the-safety-case-and-risk-cost-equation-1){.lae-try} [Read the section](week-07.qmd#the-safety-case-and-risk-cost){.lae-formula-note aria-label="Read the section in Week 7 on Risk cost"}]{.lae-formula-links}
 
 ### Daily coordination cost {#w07-coord}
 
@@ -540,7 +632,9 @@ $$
 \end{aligned}
 $$
 
-Fixed system + variable digital per operation + human oversight. **U-space ≠ Hong Kong law.** [7. U-space, UTM, and coordination cost](week-07.qmd#u-space-utm-and-coordination-cost)
+Multiply the fee by the number of operations $q$ and the hourly wage by staff hours $h$. Count the cost of reviewing exceptions. Use EU U-space as a comparison only, separate from Hong Kong requirements.
+
+[[Include the time spent on exceptions](week-07.html?present=1&teach=1&slide=u-space-utm-and-coordination-cost-equation-1){.lae-try} [Read the section](week-07.qmd#u-space-utm-and-coordination-cost){.lae-formula-note aria-label="Read the section in Week 7 on Daily coordination cost"}]{.lae-formula-links}
 
 ### Weighted pathway score {#w07-score}
 
@@ -551,11 +645,13 @@ $$
 \end{aligned}
 $$
 
-Documented weights times pathway scores — not “approval time ÷ invented stringency.” [Regulatory-pathway scorecard](week-07.qmd#regulatory-pathway-scorecard)
+Put each score $s_k$ on the same scale. Choose weights $w_k$ that add up to one. Recalculate after changing a priority to see whether the ranking holds.
 
-## Week 8 — Congestion, slots, and roadmap NPV {#week-08}
+[[Swap two priorities](week-07.html?present=1&teach=1&slide=regulatory-pathway-scorecard){.lae-try} [Read the section](week-07.qmd#regulatory-pathway-scorecard){.lae-formula-note aria-label="Read the section in Week 7 on Weighted pathway score"}]{.lae-formula-links}
 
-Full notes: [Week 8](week-08.qmd) · 4 identities below.
+## Week 8 · Congestion, slots, and roadmap NPV {#week-08}
+
+[Full Week 8 notes](week-08.qmd) · 4 formulas
 
 ### Marginal congestion cost (MCC) {#w08-mcc}
 
@@ -566,7 +662,9 @@ S_{\mathrm{delay}} &= \sum_j \left( D_j \times v_j \right) \\
 \end{aligned}
 $$
 
-External delay cost across affected users, plus other incremental costs. Do not invent corridor $K$. [Marginal congestion cost (illustrative)](week-08.qmd#marginal-congestion-cost-illustrative)
+For each affected flight, multiply the extra minutes $D_j$ by that flight’s cost per minute $v_j$. Include other incremental costs once. If corridor capacity is unknown, say so.
+
+[[Delay three other flights](week-08.html?present=1&teach=1&slide=worked-delay-screen-visual-1){.lae-try} [Read the section](week-08.qmd#marginal-congestion-cost-illustrative){.lae-formula-note aria-label="Read the section in Week 8 on Marginal congestion cost (MCC)"}]{.lae-formula-links}
 
 ### Maximum affordable slot payment {#w08-bmax}
 
@@ -574,7 +672,9 @@ $$
 B_{\max} = R_{\Delta} - C_{\Delta} - \pi_{\mathrm{req}}
 $$
 
-Incremental revenue minus incremental cost minus required contribution. [Maximum affordable slot payment](week-08.qmd#maximum-affordable-slot-payment)
+Use the extra revenue and cost of this particular slot. Reserve the contribution $\pi_{\mathrm{req}}$ the operator needs to keep. Would another departure time leave it better off?
+
+[[Set a ceiling on a slot bid](week-08.html?present=1&teach=1&slide=maximum-affordable-slot-payment){.lae-try} [Read the section](week-08.qmd#maximum-affordable-slot-payment){.lae-formula-note aria-label="Read the section in Week 8 on Maximum affordable slot payment"}]{.lae-formula-links}
 
 ### Coordination-cost saving {#w08-sday}
 
@@ -582,7 +682,9 @@ $$
 S_{\mathrm{day}} = C_{\mathrm{legacy}} - C_{\mathrm{interop}}
 $$
 
-Daily net saving of interoperable process versus legacy coordination. [Coordination-cost savings](week-08.qmd#coordination-cost-savings)
+Compare the daily bills for the same service. A saving on each flight must first cover the new fixed cost before the operator benefits.
+
+[[Compare 444 flights with 445](week-08.html?present=1&teach=1&slide=what-to-count-visual-1){.lae-try} [Read the section](week-08.qmd#coordination-cost-savings){.lae-formula-note aria-label="Read the section in Week 8 on Coordination-cost saving"}]{.lae-formula-links}
 
 ### Phased roadmap NPV {#w08-npv}
 
@@ -596,11 +698,13 @@ $$
 \end{aligned}
 $$
 
-Incremental cash flows discounted over the roadmap horizon. [Phased roadmap value](week-08.qmd#phased-roadmap-value)
+In each year $t$, subtract outflows from inflows. Discount a delayed receipt for one extra year at rate $r$. Today’s investment stays at its full value.
 
-## Week 9 — Funnel, contribution, and scenarios {#week-09}
+[[Delay every receipt by one year](week-08.html?present=1&teach=1&slide=reading-the-roadmap-npv-visual-1){.lae-try} [Read the section](week-08.qmd#phased-roadmap-value){.lae-formula-note aria-label="Read the section in Week 8 on Phased roadmap NPV"}]{.lae-formula-links}
 
-Full notes: [Week 9](week-09.qmd) · 4 identities below.
+## Week 9 · Funnel, contribution, and scenarios {#week-09}
+
+[Full Week 9 notes](week-09.qmd) · 4 formulas
 
 ### Market funnel with capacity {#w09-funnel}
 
@@ -615,7 +719,9 @@ D_{\mathrm{served}}
 \end{aligned}
 $$
 
-TAM → SAM → potential demand → served after capacity $K$. OHKF HK$350bn is **value-added only** — not obtainable demand. [Market funnel with capacity](week-09.qmd#market-funnel-with-capacity)
+Keep the eligible share $e$ of total trips, then the share $s$ choosing this service. Check reliable capacity $K$. OHKF’s HK\$350 billion projection measures value added. It cannot tell us how many tickets will sell.
+
+[[Find the binding limit on sales](week-09.html?present=1&teach=1&slide=market-funnel-with-capacity){.lae-try} [Read the section](week-09.qmd#market-funnel-with-capacity){.lae-formula-note aria-label="Read the section in Week 9 on Market funnel with capacity"}]{.lae-formula-links}
 
 ### Daily revenue and contribution {#w09-contrib}
 
@@ -628,7 +734,9 @@ R_{\mathrm{day}}
 \end{aligned}
 $$
 
-Served demand × price, then minus variable cost of served units. [Revenue and contribution](week-09.qmd#revenue-and-contribution)
+Use the number of paying passengers for both fare revenue and variable costs. Each fare $p$ less the extra cost $v$ contributes to fixed costs. What remains after those bills is profit.
+
+[[Turn requests into contribution](week-09.html?present=1&teach=1&slide=revenue-and-contribution){.lae-try} [Read the section](week-09.qmd#revenue-and-contribution){.lae-formula-note aria-label="Read the section in Week 9 on Daily revenue and contribution"}]{.lae-formula-links}
 
 ### Expected profit across scenarios {#w09-ev}
 
@@ -639,7 +747,9 @@ E[\Pi]
 \end{aligned}
 $$
 
-Probability-weighted profit (or other payoff) across scenarios. [Expected value and downside risk](week-09.qmd#expected-value-and-downside-risk)
+Keep losses negative and check that scenario probabilities add up to one. The average need not be a result the business could actually earn in a single year.
+
+[[Average three possible profits](week-09.html?present=1&teach=1&slide=expected-value-and-downside-risk){.lae-try} [Read the section](week-09.qmd#expected-value-and-downside-risk){.lae-formula-note aria-label="Read the section in Week 9 on Expected profit across scenarios"}]{.lae-formula-links}
 
 ### Hedonic log-price specification (illustrative) {#w09-hedonic}
 
@@ -650,11 +760,13 @@ $$
 \end{aligned}
 $$
 
-Log price on noise and other attributes — classroom tool, not a Hong Kong estimate. [Illustrative specification](week-09.qmd#illustrative-specification)
+Compare similar homes. Relate log price to noise $N$, access $A$ and other features $X$. The noise coefficient can pick up omitted features such as age. This classroom model supplies no causal estimate for Hong Kong.
 
-## Week 10 — Noise, privacy, emissions, and public service {#week-10}
+[[Spot an omitted property feature](week-09.html?present=1&teach=1&slide=illustrative-specification){.lae-try} [Read the section](week-09.qmd#illustrative-specification){.lae-formula-note aria-label="Read the section in Week 9 on Hedonic log-price specification (illustrative)"}]{.lae-formula-links}
 
-Full notes: [Week 10](week-10.qmd) · 5 identities below.
+## Week 10 · Noise, privacy, emissions, and public service {#week-10}
+
+[Full Week 10 notes](week-10.qmd) · 5 formulas
 
 ### Efficient noise charge (benchmark) {#w10-noise}
 
@@ -665,7 +777,9 @@ C^{*}_{\mathrm{noise}}
 \end{aligned}
 $$
 
-Economic benchmark: charge equals marginal external noise cost — not a published CAD tariff. [Pricing a noise externality (economic benchmark)](week-10.qmd#pricing-a-noise-externality-economic-benchmark)
+Use the harm one more flight causes other people. This economic benchmark gives a price to that extra noise. The figures are classroom examples, separate from any official charge.
+
+[[Price the additional noise](week-10.html?present=1&teach=1&slide=pricing-a-noise-externality-economic-benchmark){.lae-try} [Read the section](week-10.qmd#pricing-a-noise-externality-economic-benchmark){.lae-formula-note aria-label="Read the section in Week 10 on Efficient noise charge (benchmark)"}]{.lae-formula-links}
 
 ### Privacy-control cost {#w10-priv}
 
@@ -676,7 +790,9 @@ C_{\mathrm{priv}}
 \end{aligned}
 $$
 
-Governance fixed cost + variable processing × volume + audit/incident cost. [Privacy-control cost](week-10.qmd#privacy-control-cost)
+Add the governance bill to the cost $v$ of processing each of $q$ operations. Include audits and incidents in $A$ only when the governance bill excludes them.
+
+[[Separate fixed and processing costs](week-10.html?present=1&teach=1&slide=privacy-control-cost){.lae-try} [Read the section](week-10.qmd#privacy-control-cost){.lae-formula-note aria-label="Read the section in Week 10 on Privacy-control cost"}]{.lae-formula-links}
 
 ### Operational electricity emissions {#w10-eop}
 
@@ -687,7 +803,9 @@ e_{\mathrm{op}}
 \end{aligned}
 $$
 
-kWh per operation times grid emissions factor. Electric ≠ zero life-cycle emissions. [Electricity-related (operational) emissions](week-10.qmd#electricity-related-operational-emissions)
+Measure electricity per operation at the meter. Multiply by the grid factor in kilograms of CO₂ equivalent per kWh. Battery readings can omit charging losses. Other life-cycle emissions need a separate calculation.
+
+[[Start from the electricity meter](week-10.html?present=1&teach=1&slide=electricity-related-operational-emissions){.lae-try} [Read the section](week-10.qmd#electricity-related-operational-emissions){.lae-formula-note aria-label="Read the section in Week 10 on Operational electricity emissions"}]{.lae-formula-links}
 
 ### Life-cycle emissions per functional unit {#w10-efu}
 
@@ -698,7 +816,9 @@ e_{\mathrm{FU}}
 \end{aligned}
 $$
 
-Vehicle + battery + infrastructure + operations + end-of-life, divided by lifetime use. [Life-cycle emissions per functional unit](week-10.qmd#life-cycle-emissions-per-functional-unit)
+Include the vehicle, batteries, infrastructure, operation and end of life. Divide by lifetime service $U$, such as passenger-kilometres. An empty return adds emissions without carrying a passenger.
+
+[[Count the empty return leg](week-10.html?present=1&teach=1&slide=life-cycle-emissions-per-functional-unit){.lae-try} [Read the section](week-10.qmd#life-cycle-emissions-per-functional-unit){.lae-formula-note aria-label="Read the section in Week 10 on Life-cycle emissions per functional unit"}]{.lae-formula-links}
 
 ### Net contribution after public-service commitment {#w10-ps}
 
@@ -709,11 +829,13 @@ $$
 \end{aligned}
 $$
 
-Commercial contribution + public-service payment − public-service cost − fixed cost. [Funding a public-service commitment](week-10.qmd#funding-a-public-service-commitment)
+Count the remaining commercial flights. Add their contribution and the public payment, then deduct public-service costs and fixed bills. If fewer commercial sales already capture displacement, do not deduct the loss again.
 
-## Week 11 — Viability recommendation {#week-11}
+[[Fund 20 public missions](week-10.html?present=1&teach=1&slide=funding-a-public-service-commitment){.lae-try} [Read the section](week-10.qmd#funding-a-public-service-commitment){.lae-formula-note aria-label="Read the section in Week 10 on Net contribution after public-service commitment"}]{.lae-formula-links}
 
-Full notes: [Week 11](week-11.qmd) · 1 identity below.
+## Week 11 · Viability recommendation {#week-11}
+
+[Full Week 11 notes](week-11.qmd) · 1 formula
 
 ### Operating viability test {#w11-viability}
 
@@ -726,11 +848,13 @@ D_{\mathrm{served}}
 \end{aligned}
 $$
 
-Served activity is $\min\{D,K\}$; operating profit is contribution minus fixed cost. Week 12 reapplies the same identity under exam shocks. [The viability test](week-11.qmd#the-viability-test)
+Match requests $D$ to reliable slots $K$ for the same day. Each flight earns price $p$ less variable cost $v$ towards fixed cost $F$. In Week 12, repeat the test after a shock.
 
-## Week 12 — Networks, digital coordination, and leasing {#week-12}
+[[Test a plan with only 79 slots](week-11.html?present=1&teach=1&slide=the-viability-test){.lae-try} [Read the section](week-11.qmd#the-viability-test){.lae-formula-note aria-label="Read the section in Week 11 on Operating viability test"}]{.lae-formula-links}
 
-Full notes: [Week 12](week-12.qmd) · 3 identities below.
+## Week 12 · Networks, digital coordination, and leasing {#week-12}
+
+[Full Week 12 notes](week-12.qmd) · 3 formulas
 
 ### Possible undirected links {#w12-links}
 
@@ -740,7 +864,9 @@ L &= \frac{N(N-1)}{2}
 \end{aligned}
 $$
 
-Counts possible pairs among $N$ nodes — not scheduled routes, demand, or network value. Grows **quadratically** (order $N^{2}$), not exponentially. [Counting possible connections](week-12.qmd#counting-possible-connections) · [Glossary · network effects](glossary.qmd#network-effects)
+Count A to B and B to A once. A new site adds one possible link to each existing site. This gives quadratic growth in possible pairs. Actual flights still need demand and feasible routes.
+
+[[Add a site to the network](week-12.html?present=1&teach=1&slide=counting-possible-connections-visual-1){.lae-try} [Read the section](week-12.qmd#counting-possible-connections){.lae-formula-note aria-label="Read the section in Week 12 on Possible undirected links"} [Glossary · network effects](glossary.qmd#network-effects)]{.lae-formula-links}
 
 ### Digital-coordination net saving {#w12-snet}
 
@@ -751,7 +877,9 @@ S_{\mathrm{net}}
 \end{aligned}
 $$
 
-Legacy cost minus digital process cost minus transition cost. [Digital-coordination business case](week-12.qmd#digital-coordination-business-case)
+Deduct the switching bill in the period when it is paid. Check ongoing costs for exception handling, monitoring and support before counting the recurring saving.
+
+[[Compare year one with year two](week-12.html?present=1&teach=1&slide=digital-coordination-business-case){.lae-try} [Read the section](week-12.qmd#digital-coordination-business-case){.lae-formula-note aria-label="Read the section in Week 12 on Digital-coordination net saving"}]{.lae-formula-links}
 
 ### Lessor leasing appraisal {#w12-lease}
 
@@ -767,15 +895,13 @@ $$
 \end{aligned}
 $$
 
-Lease cash flows and residual value — leasing reallocates risk; it does not erase it. [Leasing appraisal (risk does not disappear)](week-12.qmd#leasing-appraisal-risk-does-not-disappear)
+Start with rent due $R_t$ and deduct the expected shortfall $L_t$ once. Include the terminal resale value $V_T$ once. Match the discount rate to the financing costs included in cash flow. The owner bears the resale risk.
+
+[[Change the resale value](week-12.html?present=1&teach=1&slide=leasing-appraisal-risk-does-not-disappear-points-6){.lae-try} [Read the section](week-12.qmd#leasing-appraisal-risk-does-not-disappear){.lae-formula-note aria-label="Read the section in Week 12 on Lessor leasing appraisal"}]{.lae-formula-links}
 
 ## Where else to look
 
-- [Tables](tables.qmd) — named teaching tables
-- [Figures](figures.qmd) — teaching diagrams
-- [Readings](readings.qmd) — documents listed on the week notes
-- [Glossary · Business and economics](glossary.qmd#business-and-economics) — word definitions
-- [Key numbers](key-figures.qmd) — sourced HK programme numbers
-- Teach menu — week pages with worked examples
+Compare [tables](tables.qmd) and [figures](figures.qmd), check the [readings](readings.qmd) or look up [business terms](glossary.qmd#business-and-economics) and [key numbers](key-figures.qmd).
 
-**Next:** [Tables](tables.qmd) · [Week 1](week-01.qmd) · [How to use this site](howto.qmd) · [Home](index.qmd)
+[Week 1](week-01.qmd) · [How to use this site](howto.qmd) · [Home](index.qmd)
+

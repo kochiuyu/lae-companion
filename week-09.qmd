@@ -16,49 +16,49 @@ format:
 ```{=html}
 <script type="application/json" class="lae-projection">
 {
-  "title": {"title":"Market size, uncertainty and social impact","sub":"Who can use the service, and who gains if it grows?"},
-  "learning-objectives": {"title":"Should this service expand?","rows":[["Market","How many customers can we actually serve?"],["Risk","How likely is a loss, even with positive expected profit?"],["Impact","Could [1] help us estimate the local cost of noise?"]]},
-  "from-commercial-value-to-social-value": {"title":"Who benefits from faster flights?","rows":[["Customers","Save time on a delivery, inspection or emergency response."],["Residents","May experience noise and a loss of privacy."],["Taxpayers","May fund infrastructure and standby capacity."]],"close":"Whose costs would a ticket price miss?"},
-  "three-lenses-keep-them-separate": {"title":"Three different questions about value","rows":[["Operator","Does revenue cover variable and fixed costs?"],["Society","Do total benefits exceed resource costs and harm to others?"],["Distribution","Which groups receive the benefits or bear the costs?"]]},
-  "market-sizing-visual-1": {"title":"What do we mean by market size?","table":[["Measure","Question"],["Potential market","How many relevant journeys exist?"],["Serviceable market","How many meet route and schedule limits?"],["Operator demand","How many choose this offer?"],["Trips served","How many can we deliver?"]],"close":"Check the units in the [1]."},
-  "defining-the-potential-market": {"title":"Which airport trips count?","lead":"“All airport trips” is too broad for a revenue estimate.","rows":[["Service","Passenger transfer or parcel delivery?"],["Area","Which origins and destinations can the service reach?"],["Customer","Who values the time saved?"],["Time","Per peak hour, day or operating year?"]]},
-  "market-funnel-with-capacity": {"title":"From market size to actual passengers","lead":"Start with all relevant trips (TAM). Apply eligibility e, then choice share s. Capacity K limits sales.","equation":true,"close":"Which step would a new landing site change?"},
-  "worked-illustration-funnel-contribution-visual-1": {"title":"An airport corridor with 20,000 daily trips","path":[["Eligible","10% fit the route and schedule. That leaves 2,000 journeys.",[2000,20000]],["Choose air","15% of 2,000 choose the service. That gives 300 bookings before capacity limits.",[300,2000]],["Capacity","80 flights × 4 seats × 80% load = 256 passenger places per day.",[256,320]],["Served","Serve 256 of 300 potential trips. What would it take to serve the other 44?",[256,300]]],"scene":"market"},
-  "daily-and-annual-contribution-visual-1": {"title":"What do 256 daily trips contribute?","lead":"Fare HK$400. Variable cost HK$120 per trip. Fly 330 days.","table":[["","Daily","Annual"],["Revenue","HK$102,400","HK$33.79m"],["Variable cost","HK$30,720","HK$10.14m"],["Contribution","*HK$71,680*","*HK$23.65m*"]],"close":"Which costs remain to be covered?"},
-  "constraints-from-uam-market-studies-no-double-counting": {"title":"Which barrier actually matters?","lead":"Studies of urban air mobility identify constraints that can interact.","rows":[["Demand","Acceptance and alternatives affect bookings."],["Operations","Weather, access and approval affect service."],["Cost","Technology and compliance affect margins."]],"close":"Would each barrier cut sales by the same share?"},
-  "one-channel-per-constraint": {"title":"Where does one delay enter the model?","path":[["Event","Approval arrives three months later than assumed."],["Timing","Shift the opening date and count fewer months of first-year operations."],["Costs","Identify lease or staffing costs incurred before opening."],["Check","A second cut to first-year sales needs a separate reason."]]},
-  "one-channel-per-constraint-visual-1": {"title":"Match each constraint to an assumption","table":[["Constraint","What changes first?"],["Regulatory delay","Launch date or approval chance"],["Scarce facilities","Reliable capacity"],["Public acceptance","Choice share"],["Weather","Serviceable days or flights"],["Technology","Investment or operating costs"]]},
-  "acceptance-scenario-with-a-capacity-cap-visual-1": {"title":"Can acceptance fall without losing a sale?","lab":"demand","ask":"Which limits sales, acceptance or capacity? How many trips earn revenue?"},
-  "uncertainty-scenarios-and-expected-value": {"title":"Which assumptions might move together?","rows":[["Demand","What would change [1]?"],["Timing","Could a late opening delay sales and raise holding costs?"],["Weather","Could one storm affect several sites?"]],"close":"Build a plausible downside case before assigning probabilities."},
-  "monte-carlo-concept": {"title":"How often does a weak year occur?","lab":"monte","ask":"How many losses do you expect? Will this sample match 30% exactly?"},
-  "expected-value-and-downside-risk": {"title":"Two ways to describe uncertainty","lead":"Weight each possible profit by its probability.","equation":true,"close":"Also report the chance of a loss. Can the operator fund a weak year?"},
-  "three-scenario-example-visual-1": {"title":"A profitable average, a real chance of loss","lead":"Illustration with annual cost HK$5m.","table":[["Year","Chance","Revenue","Profit"],["Strong","20%","HK$10m","HK$5m"],["Base","50%","HK$8m","HK$3m"],["Weak","30%","HK$4m","−HK$1m"]],"close":"Find expected profit and the probability of a loss.","check":[["Expected profit","0.2 × 5 + 0.5 × 3 − 0.3 × 1 = *HK$2.2m*."],["Loss probability","The weak year loses HK$1m and has a *30%* chance."],["Liquidity","How much cash is needed before revenue arrives?"]]},
-  "the-hk350-billion-projection-and-distributional-questions": {"title":"What does HK$350 billion measure?","lead":"Our Hong Kong Foundation’s 2025 scenario for Hong Kong in 2050.","rows":[["Measure","Annual industry value added, including supporting services."],["Interpretation","A think-tank projection. It gives neither a sales forecast for one operator nor a government target."]],"close":"Check [1], [2] and the [3]."},
-  "hedonic-valuation-illustrative-tool": {"title":"Can housing prices reveal a noise cost?","lead":"Hedonic valuation compares prices while controlling for other attributes.","rows":[["Compare","Find similar homes facing different noise exposure."],["Control","Account for size, neighbourhood and access benefits."]],"close":"What could make a simple comparison misleading?"},
-  "classroom-scenarios-visual-1": {"title":"Noise and access pull in different directions","lead":"Hypothetical HK$8m home. The percentages are classroom assumptions.","table":[["Scenario","Noise","Access","Implied value"],["High noise","−4%","0%","HK$7.68m"],["Better access","−1%","+3%","HK$8.16m"]],"close":"What local data would we need to estimate these effects?"},
-  "social-equity-and-distributional-analysis-visual-1": {"title":"Who gains and who pays?","table":[["Group","Possible gain","Possible burden"],["Travellers","Time saved","Fare or access cost"],["Residents","Local connections","Noise or privacy loss"],["Workers","Jobs and training","Displacement"],["Taxpayers","Public services","Funding obligation"]],"close":"Who should fund mitigation?"},
-  "measurable-outcomes-not-labels": {"title":"What would you report to residents?","rows":[["Environment","Track noise exposure by area and time of day."],["Social impact","Identify users who gained access and those still excluded."],["Governance","Report complaints, response times and remedies."]],"close":"Which result would trigger a change in operations?"},
-  "integrated-dashboard-classroom": {"title":"Would you expand this service?","lead":"Use the [1]. Prepare for 15 minutes and discuss for 5.","rows":[["Base","Start with [2] and the [3]."],["Stress","Use 8% eligibility, 12.5% choice and 180 places. Recalculate sales and contribution."],["Decision","Weigh the separate [4] and [5]. Who funds mitigation?"]],"check":[["Base","256 trips leave *HK$71,680/day* before fixed costs."],["Stress","200 potential, 180 served. HK$72,000 − HK$21,600 = *HK$50,400/day*."],["330 days","Contribution falls from HK$23.65m to HK$16.63m."],["Separate risk case","Expected profit HK$2.2m. Loss probability 30%. Check noise impacts too."]]},
-  "integrated-dashboard-classroom-visual-1": {"title":"Five headings for the decision","rows":[["Market","Relevant trips × eligibility × choice."],["Capacity","Reliable daily places and serviceable days."],["Economics","Fare, variable cost, contribution and fixed costs."],["Uncertainty","Expected profit, probability of loss and cash needs."],["Social impact","Gains, burdens, mitigation and funding."]]},
-  "summary": {"title":"What would change your recommendation?","rows":[["Market","Show the difference between potential and served trips."],["Uncertainty","Explain a downside case and whether it can be funded."],["Impact","Name one affected group and a remedy."]],"close":"Verify local scale and responsibilities in [1] and [2]."},
-  "three-lenses-keep-them-separate-visual-1": {"title":"Three views of an airport shuttle","path":[["Operator","Do enough fares cover the variable and fixed costs?"],["Society","What are time savings worth compared with resource and external costs?"],["Households","Do the same people benefit from faster connections and bear the noise?"]]},
-  "market-funnel-with-capacity-visual-1": {"title":"What happens to 20,000 airport trips?","table":[["Stage","Daily trips"],["Relevant journeys","20,000"],["Eligible segment, 10%","2,000"],["Choose air, 15% of eligible","300"],["Seats available at planned load","256"]],"close":"How many customers cannot be served?","check":[["Demand gap","300 − 256 = *44 trips per day*."],["Question","Would customers accept a departure outside the peak?"]]},
-  "revenue-and-contribution": {"title":"What does each passenger contribute?","lead":"Let p be fare and v be variable cost per passenger-trip.","equation":true,"close":"Keep fixed costs separate until you calculate operating profit."},
-  "daily-and-annual-contribution-visual-2": {"title":"Where did the HK$23.65m come from?","path":[["Sales","Serve 256 passengers daily at HK$400 each. Revenue is HK$102,400."],["Variable cost","Each trip uses HK$120 of resources. Total variable cost is HK$30,720."],["Daily contribution","HK$102,400 − HK$30,720 leaves HK$71,680."],["Annual contribution","330 operating days generate HK$23,654,400 before fixed costs."]]},
-  "constraints-from-uam-market-studies-no-double-counting-visual-1": {"title":"Do two adjustments count the same effect?","rows":[["Event","A storm prevents flights on 10 days."],["First adjustment","Reduce the number of serviceable days by 10."],["Proposed second adjustment","Cut annual sales for the same 10 days."]],"close":"Would you accept the second adjustment?","check":[["Check","Those lost flights have already been removed."],["Separate effect","Count any extra inspection or recovery cost if it actually arises."]]},
-  "acceptance-scenario-with-a-capacity-cap-visual-2": {"title":"Acceptance falls to 90%","lead":"300 potential daily trips, 256 places and HK$400 per sale.","bars":[["Before adjustment","300","300 wanted"],["After adjustment","270","270 wanted"],["Delivered","256","256 served"]],"close":"At 330 operating days, annual revenue remains about HK$33.8m."},
-  "expected-value-and-downside-risk-visual-1": {"title":"What can a positive average hide?","path":[["Strong year","Revenue HK$10m less HK$5m cost gives HK$5m profit."],["Base year","Revenue HK$8m leaves HK$3m."],["Weak year","Revenue HK$4m creates a HK$1m loss."],["Cash","When do bills fall due compared with customer receipts?"]]},
-  "three-scenario-example-visual-2": {"title":"Build the expected profit from three cases","lead":"Annual example. Multiply each outcome by its probability.","table":[["Scenario","Profit","Probability","Weighted profit"],["Strong","HK$5m","20%","HK$1m"],["Base","HK$3m","50%","HK$1.5m"],["Weak","−HK$1m","30%","−HK$0.3m"]],"close":"Expected profit is HK$2.2m. What cash reserve might a weak year require?"},
-  "the-hk350-billion-projection-and-distributional-questions-visual-1": {"title":"Before quoting HK$350 billion","rows":[["Who?","Our Hong Kong Foundation, in a 2025 scenario."],["Where and when?","Hong Kong in 2050."],["What?","Annual industry value added across the sector."]],"close":"Why would adding that figure to operator sales count some value twice?"},
-  "illustrative-specification": {"title":"How might we estimate the housing effect?","lead":"Explain the log of property price P using noise N, access A and other attributes X.","equation":true,"close":"Which other neighbourhood features could influence both price and noise?"},
-  "classroom-scenarios-visual-2": {"title":"Separate the noise and access effects","lead":"Start at HK$8m. Use illustrative percentage changes.","table":[["Location","Combined effect","Value"],["No access benefit","−4% + 0%","HK$7.68m"],["Useful access","−1% + 3%","HK$8.16m"]],"close":"These examples need local transaction data before they can support a valuation."},
-  "measurable-outcomes-not-labels-visual-1": {"title":"Who sees the improvement?","rows":[["Access","Which neighbourhoods receive faster service?"],["Exposure","Which households experience more noise?"],["Work","Who gains jobs and who needs retraining?"],["Finance","Who funds service guarantees or compensation?"]]},
-  "integrated-dashboard-classroom-visual-2": {"title":"Follow one change through the dashboard","path":[["Assumption","Reduce reliable capacity while keeping potential demand fixed."],["Volume","Recalculate the lower of demand and capacity."],["Financial result","Update sales, variable cost and contribution."],["Distribution","Which users lose access? Who pays for a remedy?"]]},
-  "one-page-tool-map-from-definition-to-distribution-visual-1": {"title":"Five checks before a recommendation","table":[["Check","Evidence"],["Market","Defined trip, customer and alternative"],["Capacity","Bookings that fit the service"],["Contribution","Price less variable cost per unit"],["Risk","Expected value and cash downside"],["Distribution","Groups affected and mitigation"]]},
-  "putting-week-9-together": {"title":"Can a profitable route still need changes?","rows":[["Commercial","Check whether enough customers pay for the service."],["Social","Include effects beyond ticket buyers."],["Distribution","Name the households bearing the largest burden."]],"close":"Compare a quieter route with a lower flight frequency."},
-  "study-checklist": {"title":"Review the operating model","rows":[["Funnel","Define eligibility and choice separately. Cap demand at reliable capacity."],["Cash","Compute daily revenue and contribution, then apply operating days."],["Uncertainty","Change one assumption and explain its effect on the chance of loss."]]},
-  "study-checklist-points-7": {"title":"Review the public claim","rows":[["Projection","Attribute the HK$350bn figure and identify what it measures."],["Housing","Separate access, noise and other price drivers."],["Equity","Name winners, affected households, a remedy and its funding."]]},
-  "looking-ahead-to-week-10": {"title":"Which commitment would earn trust?","lead":"Suppose the corridor is financially viable but repeated flights affect nearby homes.","close":"What would you measure before and after a change in flight times?"}
+  "title": {"title":"Market size, uncertainty and social impact","sub":"An airport shuttle fills its available seats. Is that enough reason to expand?"},
+  "learning-objectives": {"title":"What would you tell the neighbourhood?","rows":[["Demand","How many travellers could actually buy a seat?"],["Risk","Could the operator run short of cash despite a positive average profit?"],["Neighbours","Could [1] help put a value on noise and better access?"]]},
+  "from-commercial-value-to-social-value": {"title":"Only one of these people buys a ticket","rows":[["Traveller","I can catch a later connection and still reach the airport on time."],["Resident","I hear the first flight each morning but live too far from the pad to use it."],["Taxpayer","Part of the site is publicly funded. What else could that money have paid for?"]],"close":"Which effects would you miss by counting fares?"},
+  "three-lenses-keep-them-separate": {"title":"Follow a HK$400 fare","rows":[["Operator","After paying for this trip, what remains for fixed costs?"],["Society","Count the time saved and resources used. Where does the fare go?"],["Distribution","Which households gain access and which hear the flights?"]],"lead":"A passenger pays the operator HK$400 for an airport transfer.","check":[["Fare","When both parties are included, the passenger pays HK$400 and the operator receives HK$400."],["Real effects","The time saved and the resources used still matter. A resident can lose sleep without any money changing hands."]]},
+  "market-sizing-visual-1": {"title":"What does ‘the market’ mean here?","table":[["Stage","Question"],["Relevant trips","How many journeys fit our definition?"],["Eligible trips","Which can use this route and schedule?"],["Willing buyers","Who would choose this offer at its fare?"],["Served trips","How many of those buyers can we carry?"]],"close":"Would you use the first number to forecast sales? Check the [1]."},
+  "defining-the-potential-market": {"title":"Would you count the return trip?","lead":"Estimate one day of passenger transfers *to* the airport from a particular district.","rows":[["Include","Trips in the chosen direction, area and period, across competing modes."],["Separate","Return journeys, parcel deliveries and travellers from other districts."]],"close":"Why would counting all airport traffic overstate this opportunity?"},
+  "market-funnel-with-capacity": {"title":"Which trips can become sales?","lead":"Of 20,000 daily journeys (TAM), 10% qualify. At this fare, 15% of those travellers choose air. The route has 256 reliable places.","equation":"Q_{\\text{served}}=\\min(\\mathrm{TAM}\\times e\\times s,K)","close":"Use the eligible share *e*, the share choosing air *s* and capacity *K*. Which limits sales?","work":["Only 2,000 trips qualify. Apply the 15% share to those trips before comparing the result with capacity.","\\min(20{,}000\\times0.10\\times0.15,256)=256","There are 300 willing buyers. We can serve 256, leaving 44 without a seat."]},
+  "worked-illustration-funnel-contribution-visual-1": {"title":"Which passengers can board?","path":[["Eligible","10% fit the route and schedule. That leaves 2,000 journeys.",[2000,20000]],["Choose air","15% of those 2,000 choose the service at HK$400. That is 300 buyers.",[300,2000]],["Capacity","80 flights offer four seats each. Assume 80% are reliably usable. That gives 256 places.",[256,320]],["Served","Carry 256 of 300 willing buyers. Could any of the other 44 travel later?",[256,300]]],"scene":"market","lead":"20,000 relevant airport trips a day."},
+  "daily-and-annual-contribution-visual-1": {"title":"Do 256 daily sales guarantee a profit?","lead":"Serve 256 travellers a day at HK$400 each. Each adds HK$120 in cost. Operate 330 days.","table":[["","Daily","Annual"],["Revenue","HK$102,400","HK$33.79m"],["Variable cost","HK$30,720","HK$10.14m"],["Contribution","*HK$71,680*","*HK$23.65m*"]],"close":"If fixed costs were HK$25m a year, could this contribution cover them?","work":["Annual contribution before fixed costs is HK$23,654,400. Use HK$ millions.","23.6544-25=-1.3456","The annual operating loss is about HK$1.35m even with every planned place taken."]},
+  "constraints-from-uam-market-studies-no-double-counting": {"title":"Would another advertisement sell a seat?","lead":"300 buyers want 256 places. Each ticket contributes HK$280 before fixed costs.","rows":[["Campaign","Bring in 20 more willing buyers."],["Operations","Add 20 reliable places at the same fare."]],"close":"Which change raises daily sales? What would we still need to know to choose?","work":["The campaign brings more requests. Only the extra seats bring more sales.","(276-256)\\times280=5{,}600","The extra seats add HK$5,600 a day before their cost. Compare this with the expense of providing them."],"account":[["Per day","Served","Unserved","Buyers"],["Current",256,44],["Advertise",256,64],["More seats",276,24]]},
+  "one-channel-per-constraint": {"title":"Count one delay once","path":[["Event","The service opens three months late."],["Timing","Enter the actual starting month. Three months of planned sales disappear."],["Costs","Rent during the wait may still be payable. Enter that bill once."],["Check","A second percentage cut to the reduced sales forecast needs a different cause."]]},
+  "one-channel-per-constraint-visual-1": {"title":"Which input would you change first?","table":[["Constraint","What changes first?"],["Regulatory delay","Launch date or approval chance"],["Scarce facilities","Reliable capacity"],["Fewer willing buyers","Choice share"],["Weather","Serviceable days or flights"],["Technology","Investment or operating costs"]],"close":"Can a storm reduce operating days and also create a repair bill?"},
+  "acceptance-scenario-with-a-capacity-cap-visual-1": {"title":"How many buyers can we lose before sales fall?","lab":"demand","ask":"Of 300 willing buyers, 90% remain. Compare with 85%. Why does losing 15 more buyers cost only one sale?"},
+  "uncertainty-scenarios-and-expected-value": {"title":"What would happen in a bad month?","rows":[["Customers","Would a cheaper alternative change [1]?"],["Opening","Could the first sales slip while rent is already due?"],["Weather","Could a single storm close several sites at once?"]],"close":"Which assumptions would make the same shock look like several unrelated events?"},
+  "monte-carlo-concept": {"title":"Must three years in ten be losses?","lab":"monte","ask":"How many losses would you expect in ten draws? Compare ten with 10,000. Do more draws validate the assumed odds?"},
+  "expected-value-and-downside-risk": {"title":"Which number is the expected profit?","lead":"Annual profit *Π* is HK$5m with a 20% chance, HK$3m with a 50% chance and −HK$1m with a 30% chance.","equation":"E[\\Pi]=\\sum_s p_s\\Pi_s","close":"Weight each profit by its chance *p*. Can the answer differ from every possible outcome?","work":["The probabilities sum to one. Count the loss with a minus sign. Use HK$ millions.","0.2(5)+0.5(3)+0.3(-1)=2.2","HK$2.2m is the average over many trials. No single outcome earns that amount."]},
+  "three-scenario-example-visual-1": {"title":"Can the firm survive the weak year?","lead":"A separate business faces HK$5m of annual costs.","table":[["Year","Chance","Revenue","Profit"],["Strong","20%","HK$10m","HK$5m"],["Base","50%","HK$8m","HK$3m"],["Weak","30%","HK$4m","−HK$1m"]],"close":"What is the chance of a loss? Is HK$1m of cash always enough for the weak year?","check":[["Average","Expected profit is HK$2.2m a year."],["Downside","A weak year loses HK$1m and has a 30% chance."],["Timing","If all HK$5m of costs fall due before any receipts, the firm needs HK$5m up front in the absence of credit."]]},
+  "the-hk350-billion-projection-and-distributional-questions": {"title":"What does HK$350 billion measure?","lead":"Our Hong Kong Foundation’s 2025 scenario estimates annual industry value added in Hong Kong in 2050.","rows":[["Count","Include supporting services."],["Avoid duplication","Deduct what each business buys from suppliers."]],"close":"Why can’t a start-up treat this estimate as potential ticket sales?","refs":[[1,"Readings"],[2,"Key numbers"],[3,"Glossary"]]},
+  "hedonic-valuation-illustrative-tool": {"title":"Would a price difference measure the noise?","lead":"Two flats sell for different prices. The noisier one also has a shorter walk to the pad.","rows":[["Compare","Find similar homes with different noise exposure."],["Control","Account for size, neighbourhood, building age and access."]],"close":"Hedonic valuation separates attributes statistically. What might still be missing?"},
+  "classroom-scenarios-visual-1": {"title":"Noise and access pull in different directions","lead":"Start with a HK$8m home. Apply both assumed effects to that original price.","table":[["Scenario","Noise","Access","Implied value"],["High noise","−4%","0%","HK$7.68m"],["Better access","−1%","+3%","HK$8.16m"]],"close":"Can we call the HK$480,000 gap a noise cost?","check":[["Noise","Moving from −4% to −1% adds three percentage points, worth HK$240,000."],["Access","Access adds another three points, also HK$240,000."],["Interpretation","Both assumptions changed. Estimating either effect needs local evidence."]]},
+  "social-equity-and-distributional-analysis-visual-1": {"title":"Who gains and who pays?","table":[["Group","Possible gain","Possible burden"],["Travellers","Time saved","Fare or access cost"],["Residents","Local connections","Noise or privacy loss"],["Workers","Jobs and training","Displacement"],["Taxpayers","Public services","Funding obligation"]],"close":"Would a cheaper ticket compensate the resident who never flies?"},
+  "measurable-outcomes-not-labels": {"title":"How could residents check a promise?","rows":[["Environment","Compare early flights and noise at the same homes before and after the change."],["Access","Count passengers who lose an early connection."],["Remedy","Publish response times and explain how a complaint can trigger a review."]],"close":"Which result would trigger a change in operations?","lead":"The operator promises quieter mornings. What evidence would you publish?"},
+  "integrated-dashboard-classroom": {"title":"Would you expand this service?","lead":"20,000 daily trips. Fare HK$400, variable cost HK$120, 330 days.","check":[["Base","256 sales leave `256 × 280 = HK$71,680` per day."],["Stress","200 buyers, 180 places. Daily contribution falls to HK$50,400."],["Year","HK$23.65m falls to HK$16.63m before fixed costs."],["Separate risk case","Expected profit HK$2.2m, 30% chance of loss. Would expansion shift noise to more homes?"]],"table":[["Case","Eligible","Choose air","Places"],["Base","10%","15% of eligible","256"],["Stress","8%","12.5% of eligible","180"]],"close":"Compare sales and annual contribution. Discuss risk and who bears it. Prepare for 15 minutes, defend for 5.","refs":[[2,"Sales"],[3,"Costs"],[4,"Risks"],[5,"Equity"],[1,"Decision"]]},
+  "integrated-dashboard-classroom-visual-1": {"title":"What can we recommend with this evidence?","rows":[["Demand","There are 300 willing passengers in the base case."],["Capacity","Only 256 reliable places can earn fares."],["Economics","The stress case leaves HK$16.63m a year for fixed costs."],["Uncertainty","What are those costs and when are they due?"],["Residents","Who gains access and who bears the early flights?"]]},
+  "summary": {"title":"What would change your recommendation?","rows":[["Market","Would a new pad raise sales or just add expenses?"],["Risk","Can the firm finance the months before receipts arrive?"],["Impact","Name a remedy, who would benefit and who would pay."]],"close":"Week 10 puts a price on quieter operations.","refs":[[1,"Key numbers"],[2,"Regulator roles"]]},
+  "three-lenses-keep-them-separate-visual-1": {"title":"Three views of an airport shuttle","path":[["Operator","Do enough fares cover the variable and fixed costs?"],["Society","What are time savings worth compared with resource and external costs?"],["Households","Do the same people benefit from faster connections and bear the noise?"]],"lead":"An early departure is sold out. The operator wants to add another one.","close":"Could a second flight improve the operator’s accounts and still be a poor choice for the neighbourhood?"},
+  "market-funnel-with-capacity-visual-1": {"title":"What happens to 20,000 airport trips?","table":[["Stage","Daily trips"],["Relevant journeys","20,000"],["Eligible segment, 10%","2,000"],["Choose air, 15% of eligible","300"],["Seats available at planned load","256"]],"close":"How many customers cannot be served?","check":[["Demand gap","`300 − 256 = 44` trips a day."],["Decision","Could those customers accept a departure outside the peak?"]]},
+  "revenue-and-contribution": {"title":"How much is left for fixed costs?","lead":"Each passenger pays `*p* = HK$400` and costs an extra `*v* = HK$120` to carry. Multiply the difference by paid trips *Q*.","equation":"\\text{Contribution}=(p-v)Q","close":"Which number should we use for *Q* when 300 people want to fly but only 256 can?","work":["The fare is HK$400 and each trip costs an extra HK$120. Only 256 trips earn revenue.","(400-120)\\times256=71{,}680","Daily contribution is HK$71,680. Deduct daily fixed costs to find operating profit."]},
+  "daily-and-annual-contribution-visual-2": {"title":"Where did the HK$23.65m come from?","path":[["Sales","Serve 256 passengers a day at HK$400 each. Revenue is HK$102,400."],["Variable cost","Each trip uses HK$120 of resources. Total variable cost is HK$30,720."],["Daily contribution","`102,400 − 30,720 = HK$71,680`. Fixed costs still need to be paid."],["Annual contribution","At 330 operating days, the annual contribution is HK$23,654,400."]]},
+  "constraints-from-uam-market-studies-no-double-counting-visual-1": {"title":"Do two adjustments count the same effect?","rows":[["Event","A storm prevents flights on 10 days."],["First adjustment","Reduce the number of serviceable days by 10."],["Proposed second adjustment","Cut annual sales for the same 10 days."]],"close":"How many sales should leave the forecast?","check":[["Count once","`10 × 256 = 2,560` sales lost. Forecast 320 days of sales at 256 a day."],["Different effect","Add a repair bill if the storm damaged equipment. Do not apply another cut for the same ten days."]],"lead":"The annual plan has 330 operating days and 256 daily sales."},
+  "acceptance-scenario-with-a-capacity-cap-visual-2": {"title":"What if only 90% still want to fly?","lead":"300 potential daily trips, 256 places and HK$400 per sale.","bars":[["Before adjustment","300","300 wanted"],["After adjustment","270","270 wanted"],["Delivered","256","256 served"]],"close":"At 330 operating days, revenue stays near HK$33.8m. What share of willing buyers must remain to fill the 256 places?","work":["Divide reliable places by the original number of willing buyers.","256/300\\approx85.33\\%","At 86% there are 258 buyers. At 85% there are 255. The last place goes empty."]},
+  "expected-value-and-downside-risk-visual-1": {"title":"What can a positive average hide?","path":[["Strong year","Revenue HK$10m less HK$5m cost gives HK$5m profit."],["Base year","Revenue HK$8m leaves HK$3m."],["Weak year","Revenue HK$4m creates a HK$1m loss."],["Cash","When do bills fall due compared with customer receipts?"]],"lead":"Annual cost is HK$5m. The probabilities are 20% strong, 50% base and 30% weak.","close":"If half the costs fall due before any receipts, how much cash or credit is needed to get started?","check":[["First payment","The first half of the bill requires HK$2.5m, even in the strong year."],["Next payment","Whether that is enough for the whole year depends on when customers pay the business."]]},
+  "three-scenario-example-visual-2": {"title":"Build the expected profit from three cases","lead":"Annual example. Multiply each outcome by its probability.","table":[["Scenario","Profit","Probability","Weighted profit"],["Strong","HK$5m","20%","HK$1m"],["Base","HK$3m","50%","HK$1.5m"],["Weak","−HK$1m","30%","−HK$0.3m"]],"close":"In ten simulated years the sample mean is HK$1.8m. Why is that compatible with an expected profit of HK$2.2m?","check":[["Small sample","The first ten draws contain two strong years, four ordinary years and four losses."],["Actual mean","Together they give HK$18m over ten draws. A sample need not reproduce the assumed probabilities."]]},
+  "the-hk350-billion-projection-and-distributional-questions-visual-1": {"title":"Before quoting HK$350 billion","rows":[["Who?","Our Hong Kong Foundation, in a 2025 scenario."],["Where and when?","Hong Kong in 2050."],["What?","Annual industry value added across the sector."]],"close":"A HK$400 sale uses HK$70 of supplies and HK$50 of the firm’s own labour. Both costs vary by trip. What is the value added?","work":["Assume supplies are the only intermediate inputs purchased from other firms.","400-70=330","The firm adds HK$330 of value, including wages. After paying the HK$50 wage it has HK$280 of contribution."]},
+  "illustrative-specification": {"title":"Do noisier homes sell for less?","lead":"Relate the log of price *P* to noise *N*, access *A* and other property features *X*. The final term captures omitted influences.","equation":"\\ln P_i=\\alpha+\\beta N_i+\\gamma A_i+\\delta X_i+\\varepsilon_i","close":"If noisier homes are also older and age is missing from the model, what else could the noise coefficient reflect?","check":[["Confounding","Some of the difference due to age may be attributed to noise."],["Check","Compare similar homes and account for age, location and access. A causal claim needs a credible source of variation in noise."]]},
+  "classroom-scenarios-visual-2": {"title":"Separate the noise and access effects","lead":"Start at HK$8m. Use illustrative percentage changes.","table":[["Location","Combined effect","Value"],["No access benefit","`−4% + 0%`","HK$7.68m"],["Useful access","`−1% + 3%`","HK$8.16m"]],"close":"Hold the noise effect at −1%. How much is the assumed access improvement worth?","work":["Both changes use the same HK$8m baseline.","8{,}000{,}000\\times0.03=240{,}000","HK$240,000 in this example. This is an assumption for discussion, not an estimate for a neighbourhood."]},
+  "measurable-outcomes-not-labels-visual-1": {"title":"Who sees the improvement?","rows":[["Access","Which neighbourhoods receive faster service?"],["Exposure","Which households experience more noise?"],["Work","Who gains jobs and who needs retraining?"],["Finance","Who funds service guarantees or compensation?"]],"close":"Which one of these groups would be missed by a survey of current passengers?"},
+  "integrated-dashboard-classroom-visual-2": {"title":"Follow one change through the dashboard","path":[["Assumption","Reduce reliable capacity while keeping potential demand fixed."],["Volume","Recalculate the lower of demand and capacity."],["Financial result","Update sales, variable cost and contribution."],["Distribution","Which users lose access? Who pays for a remedy?"]],"lead":"300 people want to fly daily at HK$400. Each passenger costs HK$120 to carry.","close":"What happens if a time restriction reduces reliable capacity from 256 to 240?","work":["Sixteen sales disappear. Deduct the variable cost saved before calculating the daily loss in contribution.","(256-240)(400-120)=4{,}480","Receipts fall by HK$6,400. Saving HK$1,920 in costs leaves a daily contribution loss of HK$4,480."]},
+  "one-page-tool-map-from-definition-to-distribution-visual-1": {"title":"Five checks before a recommendation","table":[["Check","Evidence"],["Market","Defined trip, customer and alternative"],["Capacity","Bookings that fit the service"],["Contribution","Price less variable cost per unit"],["Risk","Expected value and cash downside"],["Distribution","Groups affected and mitigation"]],"lead":"The investor asks for one number behind each recommendation.","close":"Which number would you test with customers before speaking to the investor?"},
+  "putting-week-9-together": {"title":"Can a profitable route still need changes?","rows":[["Commercial","Check whether enough customers pay for the service."],["Social","Include effects beyond ticket buyers."],["Distribution","Name the households bearing the largest burden."]],"close":"Would a quieter route keep those passengers? Who would pay the extra cost?","lead":"Later departures reduce early noise. Twelve passengers a day would miss their connections."},
+  "study-checklist": {"title":"Would another 14 places cover the fixed bill?","rows":[["Volume","Assume all 14 extra places can sell every day."],["Cost","Hold fixed costs and contribution per sale constant."]],"lead":"There are 300 willing buyers. Each sale contributes HK$280. The business has 256 places, 330 operating days and a HK$25m annual fixed bill.","close":"Would 270 places be enough?","work":["One extra seat sold on all 330 days contributes HK$92,400 a year. Test 270 daily sales in HK$ thousands.","270\\times92.4-25{,}000=-52","The route still loses HK$52,000. A 271st daily sale adds HK$92,400 a year. Would providing it cost more than the resulting HK$40,400 surplus?"]},
+  "study-checklist-points-7": {"title":"Could you defend these three claims?","rows":[["Market","“Our addressable market is HK$350 billion.”"],["Property","“The price gap measures the cost of noise.”"],["Community","“A full aircraft means local people benefit.”"]],"lead":"A promoter wants these sentences in a public briefing. What would you change?","close":"Identify the missing evidence in each claim.","check":[["Scope","Our Hong Kong Foundation’s 2050 projection concerns industry value added. Estimate route sales from buyers and usable places."],["Price","Compare similar flats and account for access, age and location."],["Community","Ask affected households as well as passengers. Identify who could fund a remedy."]]},
+  "looking-ahead-to-week-10": {"title":"Which commitment would earn trust?","lead":"The airport route earns a profit. Nearby households report being woken by the first flight.","close":"Which two changes would you measure before deciding whether to keep the new timetable?","rows":[["Proposal","Delay the first flight by 30 minutes."],["Trade-off","Will passengers still catch their connections? Does the flight now disturb another group?"]],"check":[["Homes","Compare noise by location and time on similar mornings before and after the change."],["Passengers","Check missed connections and rebookings, including people who stopped buying."],["Commitment","Publish the review date and say who can change the schedule if the effects worsen."]]}
 }
 </script>
 ```
@@ -70,7 +70,7 @@ format:
 [Self-check](#self-check)
 :::
 
-**This week:** size a defined LAE market through reliable capacity, test uncertainty, then ask who gains and who bears the social costs. Start with [§1](#from-commercial-value-to-social-value); use the [summary](#summary) and [self-check](#self-check) after reading. Worked numbers are classroom examples, not current Hong Kong market data.
+**An airport shuttle fills every planned place. Should it expand?** Start with the [people affected](#from-commercial-value-to-social-value). Use the [summary](#summary) and [self-check](#self-check) to test your recommendation. The airport figures are classroom examples.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
@@ -111,17 +111,17 @@ By the end of Week 9 you should be able to:
 
 ## 1. From commercial value to social value
 
-Imagine several LAE services operating across Hong Kong. Users may benefit from faster delivery, inspection, emergency response, or passenger travel. Nearby communities may experience noise, privacy concerns, visual effects, or unequal access to benefits.
+An airport passenger pays HK\$400 and saves half an hour. A resident who never uses the service hears the first flight every morning. A taxpayer helps finance the landing site. Which of those experiences appears in the operator’s sales report?
 
-- A profitable service can still create social costs; an unprofitable service may create important public benefits.
-- For public policy, the question is often whether **operator profit**, **total social benefit**, or the **distribution** of benefits and costs matters most — and how to measure each without mixing them.
-- **Link back to Weeks 4–8.** Week 4 gave choice behaviour and willingness to pay. Weeks 5–6 gave site and facility costs. Week 7 gave the permission envelope (Cap. 448G; Sandbox ≠ Sandbox X). Week 8 gave scarce airspace allocation. Week 9 asks whether the commercial case that survived those screens also improves outcomes for users, neighbours, workers, and taxpayers — and how to size that case without inventing corridor data.
+- The operator records a sale. The passenger gives up the same money. In a social account that includes both parties, the payment is a transfer.
+- The time saved, the resources used to provide the flight and the disruption to the resident still count. The public money could also have been spent elsewhere.
+- Bring together the choices from Week 4, the facilities and payments from Weeks 5 and 6, and the conditions and usable slots from Weeks 7 and 8. Whose experience would the resulting financial model leave out?
 
 ### Three lenses (keep them separate)
 
-1. **Contribution margin** answers: can the operator cover variable cost (then fixed cost)?  
-2. **Social benefit–cost** answers: do total gains exceed total costs, including costs outside the firm (externalities)?  
-3. **Distribution** answers: who wins and who loses?  
+1. **Commercial result.** What remains after variable costs, and is that contribution enough to cover fixed costs?
+2. **Social result.** Do the benefits, including time saved, outweigh the resources used and harm to others?
+3. **Distribution.** Would the people who gain and the people who bear the costs tell the same story?
 
 Keep the three questions separate even when one model tries to hold all three.
 
@@ -161,11 +161,11 @@ Keep the three questions separate even when one model tries to hold all three.
 
 ---
 
-Section 1 separated commercial profit from social net benefit. **Market sizing** starts the commercial side. Define the market, apply a funnel, and check obtainable demand against capacity.
+Begin with the journeys that could generate a sale. Count only the ones the firm could actually serve.
 
 ## 2. Market sizing
 
-Market sizing connects Week 4 demand analysis with capacity and cost from later weeks:
+The words *market size* can refer to several counts. State which one you are using.
 
 | Label | Meaning |
 |-------|---------|
@@ -173,18 +173,18 @@ Market sizing connects Week 4 demand analysis with capacity and cost from later 
 | **Serviceable market** | Portion compatible with route, service level, willingness to pay, regulation, and infrastructure |
 | **Obtainable demand** | Portion the operator may realistically serve after competition and capacity constraints |
 
-**TAM / SAM / SOM** (total addressable / serviceable available / serviceable obtainable market) are managerial labels, not a unique NASA methodology. NASA-sponsored UAM studies use detailed market models and examine multiple constraints ([Glossary](glossary.qmd)).
+You may see **TAM** for total addressable market, **SAM** for serviceable available market and **SOM** for serviceable obtainable market. Definitions vary. State how you narrowed the group and where you applied the capacity limit. The [glossary](glossary.qmd) explains these labels.
 
 ### Defining the potential market
 
-Before any big number, name the **service**, the **route or area**, the **customer type**, and the **time period**. A vague “all trips to the airport” is not a market definition. Start with the **decision**, not the largest available number:
+Suppose we are pricing passenger transport **to** the airport from one district on a weekday. A return trip from the airport uses a different direction and time. A parcel uses a different service. Counting both in this estimate would mix markets.
 
-1. Define the service, origin–destination market, customer, direction, and time period.  
-2. Estimate relevant existing trips or missions using transport, airport, logistics, public-service, or survey data.
-    - Do **not** sum all trips to the airport unless they are genuinely relevant to the defined corridor and service.
-3. Decide whether the project may divert existing activity, generate new activity, or change trip frequency.  
-4. Remove trips that cannot use the service because of geography, schedule, payload, accessibility, regulation, or other constraints.  
-5. Document data gaps and use ranges where evidence is weak.
+1. Define the service, origin, destination, customer, direction and period.
+2. Estimate relevant trips using transport, airport, logistics, public-service or survey data.
+    - Include competing modes when their passengers might switch. Exclude journeys the service could never replace.
+3. Allow separately for trips diverted from other modes, new trips and changes in frequency.
+4. Identify journeys that cannot use the timetable, route or aircraft. Check accessibility and operating limits.
+5. State the most uncertain assumption and show a range of outcomes.
     - Do **not** invent a published Hong Kong corridor volume when CAD has not published one — use ranges and label classroom figures as illustrative.
 
 ### Market funnel with capacity
@@ -220,15 +220,15 @@ Before any big number, name the **service**, the **route or area**, the **custom
 </figure>
 ```
 
-Name the intermediates before the formulas:
+Read the calculation from the broadest market to the final sale.
 
-- $TAM$ — total addressable market (relevant trips or missions in the defined geography and period)  
-- $e$ — eligibility share (route, payload, schedule, regulation, accessibility)  
-- $SAM$ — serviceable available market  
-- $s$ — expected choice share (price, generalized cost, quality, competition from Week 4); do not call an unsupported capture percentage “realistic” without evidence  
-- $D_{\mathrm{pot}}$ — potential operator demand before capacity binding  
-- $K$ — reliable capacity (aircraft, seats or payload, infrastructure, hours, weather, approvals from Weeks 5 and 8)  
-- $D_{\mathrm{served}}$ — served demand after the capacity screen  
+- $TAM$ is the number of relevant journeys in a given period.
+- $e$ is the fraction that can use this service, given its coverage, timing and other limits.
+- $SAM$ counts these eligible journeys.
+- $s$ is the share of those eligible customers who would choose this offer at the assumed price.
+- $D_{\mathrm{pot}}$ is demand before seats run out.
+- $K$ is reliable capacity in passenger places for that period.
+- $D_{\mathrm{served}}$ counts the trips the firm can actually deliver.
 
 $$
 \begin{aligned}
@@ -241,14 +241,14 @@ D_{\mathrm{served}}
 \end{aligned}
 $$
 
-Choice share should reflect price, generalized cost, service quality, and competition (Week 4). Reliable capacity includes aircraft, seats or payload, infrastructure, operating hours, weather, and approvals (Weeks 5 and 8).
+Support the choice share with evidence about fares, access time, quality and competitors. To estimate reliable capacity, check aircraft, seats, sites, hours, weather and permissions. Both demand and capacity must cover the same direction and period.
 
 ### Revenue and contribution
 
-- $p$ — average revenue per served unit  
-- $v$ — variable cost per served unit  
-- $R_{\mathrm{day}}$ — daily revenue  
-- $\Pi_{\mathrm{var}}$ — daily contribution (revenue minus variable cost of served units)  
+- $p$ is the average amount received for one paying passenger-trip.
+- $v$ is the extra cost of serving it.
+- $R_{\mathrm{day}}$ is total revenue in a day.
+- $\Pi_{\mathrm{var}}$ is the daily amount left to cover fixed costs.
 
 $$
 \begin{aligned}
@@ -259,11 +259,11 @@ R_{\mathrm{day}}
 \end{aligned}
 $$
 
-Use passenger-trips, parcels, inspections, or missions **consistently**. Revenue is not cash flow or profit and does not by itself justify infrastructure investment. Compare contribution and longer-term cash flows with fixed operating cost and investment cost (Week 6 facility logic; Week 8 roadmap NPV with $CF_{t}$).
+Use one unit consistently. A flight carrying four passengers makes four passenger-trips, so multiplying a fare per passenger by the number of flights would understate receipts.
 
 ### Worked illustration (funnel → contribution)
 
-**Illustrative airport-corridor assumptions** (not current data; not a published CAD capacity):
+**Airport corridor example.** Start with 20,000 daily journeys. The timetable offers 320 seats. Use an 80% planning allowance for reliable sales. This is a classroom assumption about usable places. Do not multiply sold trips by a second load factor.
 
 []{#t09-funnel-steps}
 
@@ -277,7 +277,7 @@ Use passenger-trips, parcels, inspections, or missions **consistently**. Revenue
 
 ### Daily and annual contribution
 
-With fare HK\$400, variable cost HK\$120 per passenger-trip, 330 operating days/year:
+Each traveller pays HK\$400 and adds HK\$120 to the firm’s variable costs. Assume 330 operating days.
 
 []{#t09-funnel-daily}
 
@@ -287,9 +287,9 @@ With fare HK\$400, variable cost HK\$120 per passenger-trip, 330 operating days/
 | Variable cost | $256 \times 120$ = HK\$30,720 | HK\$10.1M |
 | **Contribution** | **HK\$71,680** | **≈ HK\$23.7M** |
 
-Fixed cost and investment remain to be covered. Excludes financing, tax, and demand variation.
+Subtracting HK\$120 from HK\$400 leaves HK\$280 per passenger. At 256 trips a day this gives HK\$71,680, or HK\$23,654,400 over 330 days. If annual fixed costs were HK\$25m, the firm would still lose HK\$1,345,600 before financing and tax. Use unrounded amounts when comparing the totals.
 
-**Connecting idea.** If $K$ binds, raising marketing spend to lift $s$ does not raise $D_{\mathrm{served}}$. Diagnose whether the binding constraint is eligibility, choice, or capacity before spending on the wrong lever — the same bottleneck logic Week 5 and Week 8 used for pads and corridors.
+**Advertise or add capacity?** A campaign brings 20 more willing buyers. With 256 places already taken, the firm sells no extra tickets. An extra 20 reliable places would instead raise sales to 276 and add HK\$5,600 a day in contribution. Compare that gain with the cost of providing those places.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-funnel-contrib-svg" aria-labelledby="w09-funnel-contrib-svg-title">
@@ -338,7 +338,7 @@ Fixed cost and investment remain to be covered. Excludes financing, tax, and dem
 
 ---
 
-Funnels invite laundry-list barriers. **UAM market-study constraints** must map to one model channel each — no double-counted haircuts on the same demand.
+Which assumption would change if a storm closed the site, or if the first day of service slipped?
 
 ## 3. Constraints from UAM market studies (no double counting)
 
@@ -388,7 +388,7 @@ Funnels invite laundry-list barriers. **UAM market-study constraints** must map 
 </figure>
 ```
 
-NASA-sponsored UAM market work examined **interacting** constraints rather than a universal list of five revenue haircuts. Themes typically include:
+NASA-sponsored studies of urban air mobility (UAM) examine constraints that can interact. Group them by the decision or input they affect.
 
 - legal and regulatory requirements;  
 - certification and safety;  
@@ -399,10 +399,10 @@ NASA-sponsored UAM market work examined **interacting** constraints rather than 
 
 ### One channel per constraint
 
-- **Classroom lesson:** each constraint may affect demand, capacity, price, cost, timing, or probability of launch through a **different channel**.
-- Avoid multiplying arbitrary independent “haircuts” when the same effect is already reflected elsewhere.
-- For example, weather should not reduce both operating days **and** revenue again unless the channels are distinct.
-- Cap. 448G permission timing belongs in launch date or probability (Week 7); it is not a second haircut on top of an already permission-conditioned $SAM$.
+- First identify the specific effect. A delayed launch changes the date the service can start earning money.
+- If a three-month delay already reduces the first year to nine months of sales, deducting another quarter of sales for the same delay would count it twice.
+- A storm could remove ten operating days and cause a separate repair bill. Both belong in the model if they are different losses.
+- Similarly, a firm might still pay rent while awaiting permission. Check whether the forecast already includes those payments.
 
 []{#t09-uam-constraints}
 
@@ -417,7 +417,7 @@ NASA-sponsored UAM market work examined **interacting** constraints rather than 
 
 ### Acceptance scenario with a capacity cap
 
-**Base assumptions (illustrative):** $D_{\mathrm{pot}} = 300$ passenger-trips/day; fare HK\$400; 365 calendar days. Technology and compliance costs enter the **cost** model rather than another revenue haircut.
+**What if some buyers reconsider?** Assume 300 people initially choose air at HK\$400. Test what happens if only 90% remain willing after new information. This is an alternative assumption about those buyers. If the original choice share already reflects the news, skip this adjustment.
 
 []{#t09-constraint-treatment}
 
@@ -472,32 +472,32 @@ NASA-sponsored UAM market work examined **interacting** constraints rather than 
 </figure>
 ```
 
-**Connecting idea.** A one-line “apply five NASA barriers × 0.8 each” calculation is not analysis — it is double counting dressed as diligence. Map each barrier once, name the channel, and show the arithmetic.
+**Find the turning point.** Of 300 willing buyers, at least 256 must remain for every place to sell. That requires just over 85% to stay. At 90% there are 14 buyers without seats. At 85% the service has one seat without a buyer. These two outcomes differ by 15 buyers but only one sale.
 
 ---
 
-Even a clean funnel is uncertain. **Scenarios and expected value** (and [**Monte Carlo**](glossary.qmd#monte-carlo) as a concept) replace one heroic base case with weighted outcomes and downside risk.
+The resulting estimate is still conditional on what we assumed. Compare named scenarios, then use a [Monte Carlo simulation](glossary.qmd#monte-carlo) to explore repeated draws from the same assumptions.
 
 ## 4. Uncertainty, scenarios, and expected value
 
-**Uncertainty** means you cannot know key inputs and outcomes exactly when you decide: demand and [**willingness to pay (WTP)**](glossary.qmd#wtp); approval timing and operating conditions; weather and reliable capacity; technology and maintenance; public acceptance and competition; prices, costs, and financing.
+Which inputs could move together? A cheaper rival could change demand and [willingness to pay (WTP)](glossary.qmd#wtp). Bad weather can affect demand, capacity and the cost of recovery at several sites on the same day.
 
-- Use a base case, a downside and an upside, sensitivity checks, and probability ranges where the data support them.
-- Not every uncertainty can be measured or hedged.
+- Start with a plausible base case, downside and upside. Check one input at a time to isolate its effect.
+- Combine related changes for a scenario. Use probabilities only when you can explain what they represent.
 
 ### Monte Carlo (concept)
 
-A [**Monte Carlo**](glossary.qmd#monte-carlo) run draws uncertain inputs many times from chosen distributions and recalculates the model.
+In a [**Monte Carlo**](glossary.qmd#monte-carlo) simulation the computer draws inputs according to the probabilities you specify and calculates the outcome each time. In the slide example one draw represents one possible year.
 
-- You get a **distribution** (range) of outcomes, not one forecast.
-- Results depend on the distributions, correlations, model structure, and data quality.
-- Correlated inputs matter — weather may hit capacity, demand, price, and cost together.
-- Useful outputs include median [**NPV**](glossary.qmd#npv), downside percentiles, the chance of a cash shortfall, and the main risk drivers.
-- **Simulation does not make weak assumptions accurate; it makes their implications visible.**
+- Start with a 20% chance of earning HK\$5m, a 50% chance of earning HK\$3m and a 30% chance of losing HK\$1m.
+- The slide keeps the sequence fixed so the class can compare the same first ten draws with a longer run. Those ten give two strong years, four ordinary years and four losses. The sample average is HK\$1.8m.
+- The first 1,000 draws give 299 losses (29.9%). The first 10,000 give 2,940 (29.4%). Increasing the number of draws need not bring every successive result closer to 30%.
+- Other outputs include median [net present value](glossary.qmd#npv), the chance of running short of cash and the result near the bottom of the range.
+- More draws can reduce sampling noise. They cannot tell us whether we chose realistic probabilities or modelled related shocks correctly.
 
 ### Expected value and downside risk
 
-Let $s$ index scenarios, $\Pr(s)$ the probability of scenario $s$, and $\Pi_{s}$ profit (or another payoff) in that scenario. Expected profit is:
+Let $s$ index the possible years, $\Pr(s)$ denote the chance of each and $\Pi_s$ the annual profit. Multiply each profit, including a negative result, by its probability and add.
 
 $$
 \begin{aligned}
@@ -506,10 +506,10 @@ E[\Pi]
 \end{aligned}
 $$
 
-- Expected value is the probability-weighted average across scenarios.
-- It does **not** show how bad the downside can be, or whether the firm has enough cash to survive it.
-- Also check the chance of loss, the worst credible cash shortfall, and a downside percentile (for example the 10th).
-- Cash reserves depend on timing, financing access, risk tolerance, and recovery plans — not expected value alone.
+- Expected profit is the average implied by the probabilities. It need not equal any single outcome.
+- Identify which outcomes lose money and add their probabilities.
+- Look at the worst credible shortfall and a downside percentile. The 10th percentile describes the lower end of the distribution.
+- Find when the biggest bill falls due and what cash or credit is available then.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-uncertainty-svg" aria-labelledby="w09-uncertainty-svg-title">
@@ -546,7 +546,7 @@ $$
 
 ### Three-scenario example
 
-**Assumption (illustrative):** annual cost = HK\$5M.
+**Separate annual example.** Each possible year has a cost of HK\$5m. These are the simulated profits above. Do not apply this cost to the airport example.
 
 | Scenario | Probability | Revenue | Profit |
 |----------|-------------|---------|--------|
@@ -554,9 +554,9 @@ $$
 | Base | 50% | HK\$8M | HK\$3M |
 | Weak | 30% | HK\$4M | −HK\$1M |
 
-Expected revenue = $0.2(10)+0.5(8)+0.3(4)$ = **HK\$7.2M**. Expected profit = **HK\$2.2M**. Probability of loss = **30%**. Minimum cash needed in the weak scenario depends on when costs and revenue occur. A positive expected profit can coexist with a material probability of loss.
+Expected revenue is $0.2(10)+0.5(8)+0.3(4)=7.2$ million HK dollars. Subtracting HK\$5m gives **HK\$2.2m of expected profit**. Only a weak year loses money, so the **probability of loss is 30%**.
 
-**Connecting idea.** Week 8’s phased roadmap $\mathrm{NPV}$ used $CF_{t}$ under a base path. Week 9 asks what happens when those cash flows are random: report $E[\Pi]$ **and** $\Pr(\Pi < 0)$, not only the mean that looks investable.
+**Is HK\$1m enough cash for the weak year?** If the firm pays every bill before receiving any of the HK\$4m of sales, it needs access to HK\$5m up front. The final loss tells us little about the peak cash need. As in Week 8, the dates of receipts and payments matter.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-scenario-ev-svg" aria-labelledby="w09-scenario-ev-svg-title">
@@ -601,21 +601,21 @@ Expected revenue = $0.2(10)+0.5(8)+0.3(4)$ = **HK\$7.2M**. Expected profit = **H
 
 ---
 
-Uncertainty tools are general. The [**HK$350bn**](glossary.qmd#industry-value-added) figure is an **Our Hong Kong Foundation (OHKF)** think-tank **value-added** projection by 2050. It is **not** government GDP, **not** your obtainable revenue, and **not** a TAM.
+We have estimated the sales and profit of one service. A figure for [industry value added](glossary.qmd#industry-value-added) answers a different question.
 
 ## 5. The HK\$350 billion projection — and distributional questions
 
 A **2025** report by **Our Hong Kong Foundation (OHKF)** projects that Hong Kong’s LAE-related industries could generate approximately **HK\$350 billion** in annual industry **value added** by **2050**, with **supporting services** contributing the majority ([Readings](#readings) · [Key numbers](key-figures.qmd)).
 
-Keep the attribution strict:
+When quoting the projection, include the source, year, geography and measure.
 
-- This is a **scenario-based private think-tank projection**, **not** a government target, not government revenue, not operator revenue, not GDP automatically created, and **not** a guaranteed outcome.  
-- **Value added** measures the contribution of labour and capital after subtracting intermediate inputs — it should **not** be added directly to market revenue estimates.  
-- Geography is **Hong Kong only** in the quoted figure; do not merge it with Mainland **规模** (scale) totals ([Glossary](glossary.qmd)).  
-- Possible benefit themes include productivity, logistics, public-service performance, employment, research, finance, insurance, legal, and professional services — still subject to evidence and distribution.  
-- **Distribution matters:** who gains access; who receives employment and business opportunities; who bears noise, privacy, safety, land-use, or fiscal costs?
+- OHKF is a think tank. Its scenario does not set a government target or guarantee an outcome.
+- **Value added** is the value of output less intermediate inputs purchased from other firms. Adding it to total sales would count some of the same activity twice.
+- Keep the Hong Kong estimate separate from Mainland measures of scale. See the [glossary](glossary.qmd).
+- The industry figure includes supporting activities such as research, finance and insurance. One operator cannot book that entire amount as revenue.
+- Check who gains access or employment and who bears the impact of noise, land use and public spending.
 
-**Connecting idea.** Treating HK\$350bn as “the market” for a single operator’s SOM is a category error: value added ≠ revenue ≠ obtainable demand. Cite OHKF for the projection; size your use case with the funnel in §2.
+**One ticket, two measures.** Suppose the HK\$120 variable cost consists of HK\$70 in purchased inputs and HK\$50 of the firm’s own wages. On a HK\$400 ticket, value added is HK\$330. The firm still pays its staff, leaving HK\$280 of contribution. Each number answers a different question.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-ohkf-350" aria-labelledby="w09-ohkf-350-title">
@@ -660,16 +660,16 @@ Keep the attribution strict:
 
 ---
 
-Attribution discipline clears the projection. [**Hedonic valuation**](glossary.qmd#hedonic-valuation) is a classroom tool for how attributes (including noise) show up in prices — illustrative $\beta$, not a Hong Kong drone-noise study.
+A neighbour’s experience may change even if they never buy a ticket. Could house prices tell us something about that change? [Hedonic valuation](glossary.qmd#hedonic-valuation) is one way to investigate.
 
 ## 6. Hedonic valuation (illustrative tool)
 
-Hedonic analysis estimates how observable attributes are linked to market prices while controlling for other factors.
+A flat close to a landing site could be noisier and have better transport access. To estimate how each attribute relates to the price, compare many properties while accounting for other differences.
 
-- For housing, attributes may include size, age, location, transport access, schools, amenities, and environmental conditions such as noise.
-- A credible study needs many comparable transactions and a way to separate noise effects from other site characteristics.
-- A simple difference between two homes does **not** establish the causal value of noise.
-- Property-price effects show how noise and access get **capitalized** into house prices (built into what buyers pay) — not every health, annoyance, productivity, or distributional effect.
+- Collect information on size, age, location, schools, amenities, transport links and noise exposure.
+- Check whether the sample contains comparable homes with different noise exposure at similar levels of access.
+- If all the noisier flats are older, a price gap could reflect age as well as noise.
+- Prices may reflect what buyers expect to experience over time. Some health effects, disruption to tenants and distributional concerns may remain unmeasured.
 
 ### Illustrative specification
 
@@ -680,26 +680,26 @@ $$
 \end{aligned}
 $$
 
-- $P_{i}$ — property price or rent  
-- $N_{i}$ — measured noise exposure  
-- $A_{i}$ — access to the relevant service or transport network  
-- $X_{i}$ — other property and neighbourhood characteristics  
-- $\beta$ — conditional association between noise and price; **causal** interpretation needs stronger research design  
+- $P_i$ is the price or rent of property $i$. The model uses its natural logarithm.
+- $N_i$ measures noise exposure.
+- $A_i$ measures access to the service.
+- $X_i$ represents other property and neighbourhood characteristics.
+- $\beta$ is the estimated association between noise and log price after accounting for the included characteristics. A causal claim needs a credible way to separate noise from other influences.
 
-**Classroom use:** inform benefit-cost analysis and mitigation — do not decide community acceptance by property value alone.
+A housing study can inform a discussion of mitigation. It cannot stand in for asking residents what matters to them.
 
 ### Classroom scenarios
 
-**Assumption (illustrative):** baseline apartment value = HK\$8M. Percentages below are **hypothetical**, not estimates for drone noise in Hong Kong.
+**Classroom comparison.** Start with an HK\$8m apartment. Apply both effects to its original price and add the changes. The percentages below are invented for discussion.
 
 | Scenario | Assumed effects | Implied value |
 |----------|-----------------|---------------|
 | Higher noise, limited local access | Noise −4%; access 0% | $8\text{M}\times 0.96$ = **HK\$7.68M** |
 | Lower noise, useful local access | Noise −1%; access +3% | $8\text{M}\times 1.02$ = **HK\$8.16M** |
 
-The arithmetic illustrates competing effects. Actual coefficients require local transaction, noise, access, and neighbourhood data. International aviation-noise coefficients should not be transferred mechanically to drone or eVTOL operations in Hong Kong.
+The second value is HK\$480,000 higher. Half the gap comes from the assumed reduction in the noise penalty, which changes from −4% to −1%. The other half comes from a three percentage point access gain. Calling the entire difference a noise cost would attribute two changes to one cause.
 
-**Connecting idea.** A −4% “noise discount” in a classroom table is a **scenario dial**, not evidence. Clothier et al. and the EASA societal-acceptance study (see [Readings](#readings)) inform *perception* and acceptance barriers; they do not supply Hong Kong drone-noise hedonic $\beta$.
+To estimate either effect here we would need local transactions and measures of exposure, access and other attributes. Clothier and colleagues and the EASA study in the [readings](#readings) address perception and acceptance. They do not supply a local price effect for drone noise.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-hedonic-svg" aria-labelledby="w09-hedonic-svg-title">
@@ -732,11 +732,11 @@ The arithmetic illustrates competing effects. Actual coefficients require local 
 
 ---
 
-Hedonics price attributes; **equity** asks who gains and who bears costs — distribution joins the dashboard beside contribution and externalities.
+An average change in property prices can hide households whose situation worsens. Separate the groups before discussing compensation.
 
 ## 7. Social equity and distributional analysis
 
-A social-impact assessment should ask who receives each benefit and who bears each cost:
+For each group, identify a benefit, a possible cost and the alternative to this service.
 
 | Dimension | Questions |
 |-----------|-----------|
@@ -748,13 +748,13 @@ A social-impact assessment should ask who receives each benefit and who bears ea
 
 ### Measurable outcomes, not labels
 
-- ESG (environmental, social and governance) reporting can support transparency, but a project should define **measurable outcomes** rather than assume that an emergency medical services (EMS) label guarantees equity.
-- Hong Kong’s dense urban setting makes access, noise exposure, land use, existing public transport, and distribution especially important.
-- Different Greater Bay Area (GBA) cities may differ in trip patterns, industry structure, land availability, public-service needs, and regulation.
-- A common evaluation framework can compare safety, time savings, emissions, noise, accessibility, employment, fiscal cost, and distribution across stakeholder groups — without ranking places through broad unsupported claims.
-- Keep **Sandbox ≠ Sandbox X** when citing trial evidence; do not claim cross-boundary corridors as day-to-day service.
+- Make environmental, social and governance (ESG) promises measurable. If mornings are meant to be quieter, compare noise at the same homes at the same time of day.
+- Count the airport connections lost if the early flights move. Ask whether a public transport alternative is available.
+- Check trip patterns, land use and access in each city before applying the result elsewhere in the Greater Bay Area.
+- Report how many complaints received a response, how long it took and what changed.
+- Keep evidence about the first Regulatory Sandbox and Sandbox X separate. Establish the stage of any proposed route before assuming regular service.
 
-**Connecting idea.** Week 8’s public-service priority rules and Week 6’s availability payments already encode distributional choices. Equity analysis makes those choices explicit: who is protected, who pays, and what mitigation buys.
+**Who funds the remedy?** A reserved public slot can displace a traveller. A payment for readiness can use money needed for another service. Identify who bears the cost and who benefits in each case.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-equity-svg" aria-labelledby="w09-equity-svg-title">
@@ -801,7 +801,7 @@ A social-impact assessment should ask who receives each benefit and who bears ea
 
 ---
 
-Pieces need one screen. The **integrated dashboard** and tool map walk definition → funnel → capacity → contribution → scenarios → distribution so “market size” cannot skip $K$.
+Now bring the customer, operator and resident into the same recommendation.
 
 ## 8. Integrated dashboard (classroom)
 
@@ -829,7 +829,7 @@ Pieces need one screen. The **integrated dashboard** and tool map walk definitio
 
 **Separate uncertainty case.** Expected annual profit is 20% × HK\$5M + 50% × HK\$3M − 30% × HK\$1M = **HK\$2.2M**. The weak scenario has a **30%** probability. Keep its annual cost separate from the operating case.
 
-**Discuss.** Riders may save time while nearby households bear noise. Who would fund a quieter schedule, and what would it do to reliable capacity and contribution?
+**Discuss.** The stress case leaves HK\$7,022,400 less contribution a year. Which fixed costs could be changed? What would a quieter morning schedule do to the earliest airport connections, and who should pay for it?
 
 </details>
 
@@ -909,23 +909,23 @@ Do not use unexplained barrier toggles. Each scenario assumption should change a
 
 ## 9. Putting Week 9 together
 
-Pull the thread. Separate commercial from social value. Size the funnel with capacity. Map one channel per barrier. Use expected value. Attribute OHKF correctly. Apply hedonics and equity with care. Then refuse HK$350bn as your SAM.
+Write the first two sentences of your recommendation. Give a decision on expansion and the strongest reason someone in another group might disagree.
 
-- Market size must be defined by service, corridor, customer, period, choice behaviour, and reliable capacity. **Revenue, contribution, profit, value added, and social benefit are different concepts.**
-- Put constraints into explicit demand, capacity, price, cost, timing, or probability channels without double counting. Expected value helps, but decision-makers also need downside cash needs and key risk drivers.
-- Social evaluation must weigh total benefits and costs **and** their distribution. Attribute **HK$350bn** only to OHKF as stated above.
+- State the service, corridor, customer, period, choice share and useful capacity. Give the number of paying passengers.
+- Name one downside, explain which assumptions change and calculate its effect on contribution or cash.
+- Identify the group bearing an external cost and a remedy. Keep firm sales separate from the OHKF projection for the industry.
 
-Short checklist: [Summary](#summary).
+Compare your recommendation with the [summary](#summary).
 
 ---
 
 ## Summary {#summary}
 
-- Define market size by service, corridor, customer, time period, choice behaviour, and reliable capacity. Potential trips and served trips differ when capacity binds.
-- Keep revenue, contribution, profit, industry value added, and social benefit distinct. The OHKF HK$350 billion figure is a think-tank value-added projection by 2050, not this project’s obtainable market.
-- Put each constraint into a named demand, capacity, price, cost, timing, or probability input without counting the same barrier twice.
-- Expected profit can be positive while loss remains likely. Test downside cash needs and the inputs that drive them.
-- Social appraisal asks who receives benefits, who bears noise, access, fiscal, or other costs, and whether mitigation changes that distribution. Hedonic estimates need local evidence and careful interpretation.
+- Start with relevant journeys, apply eligibility and choice, then cap sales at reliable capacity.
+- Fares produce revenue. Variable costs reduce that to contribution. Fixed costs still have to be paid. Industry value added counts a different amount.
+- Identify how each constraint affects the calculation. Count a lost sale once.
+- Expected profit, the chance of a loss and the cash needed before money arrives answer separate questions.
+- Estimate total benefits and costs. Then name the people affected, the remedy and who pays.
 
 For sourced programme figures and status, use [Key numbers](key-figures.qmd) and [Who decides what?](regulators.qmd#standing-caveats).
 
@@ -933,24 +933,24 @@ For sourced programme figures and status, use [Key numbers](key-figures.qmd) and
 
 ### Study checklist {#study-checklist}
 
-1. Define a use case with service, origin–destination (OD) pair, customer, and period — refuse “all trips to the airport” without relevance.  
-2. Compute $SAM$, $D_{\mathrm{pot}}$, and $D_{\mathrm{served}}$ with an explicit $K$.  
-3. Separate revenue, contribution, profit, value added, and social benefit.  
-4. Map six UAM constraint themes to model channels; show one double-counting trap.  
-5. Build a three-scenario table; compute $E[\Pi]$ and $\Pr(\Pi < 0)$.  
-6. State what Monte Carlo adds — and what weak distributions cannot fix.  
-7. Attribute HK\$350bn to OHKF value added by 2050 (Hong Kong only); say what it is **not**.  
-8. Write the hedonic $\ln(P_{i})$ line; explain why $\beta$ is not automatic causation.  
-9. Fill access / exposure / opportunity / fiscal / public-service rows for one project.  
-10. Keep **Sandbox ≠ Sandbox X**; no invented corridor capacity; no mechanical transfer of aviation-noise coefficients to HK drones.  
-11. Connect Week 4 choice share and Week 8 capacity / $CF_{t}$ to this week’s funnel and downside view.  
-12. Name one mitigation and who pays for it.
+1. Define the customer, origin, destination, direction and time period for one service.
+2. Calculate eligible demand, willing buyers and delivered trips with a capacity limit.
+3. Use one ticket to distinguish revenue, contribution, profit, value added and social benefit.
+4. Relate six constraints to the model inputs they affect. Identify a risk of counting a loss twice.
+5. Calculate expected profit and the chance of a loss for three scenarios.
+6. Explain why more Monte Carlo draws cannot validate the assumed probabilities.
+7. Attribute the HK\$350bn projection, stating the measure, place and year.
+8. Write the log-price model and identify one omitted factor that could affect the noise estimate.
+9. Compare who gets access, who lives with disruption and whose taxes fund the service.
+10. Explain why noise estimates from another setting need local evidence before use here.
+11. Trace a lost operating day from the passenger forecast to the timing of cash flow.
+12. Propose one remedy, who would pay for it and how to verify the result.
 
 ### Looking ahead to Week 10
 
-Week 10 turns to **sustainability challenges in urban air operations**. We connect carbon, noise, and cleaner-technology cost to the social costs named this week — with measurable environmental metrics and abatement costs.
+Week 10 asks whether a quieter or cleaner alternative is worth its cost. Begin with the early flight and compare the same journey under two plans.
 
-- **Preview question:** which environmental cost should the operator own first — and how do you measure it?
+**Preview question.** Households report waking up when the first aircraft leaves. Suppose the operator delays it by 30 minutes. Would a later start actually help? Compare noise at the affected homes and missed connections at the airport on similar mornings. Decide who can adjust the timetable again if the change makes matters worse.
 
 Continue: [Week 10](week-10.qmd) · [Course overview](overview.qmd).
 

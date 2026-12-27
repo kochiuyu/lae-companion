@@ -16,47 +16,47 @@ format:
 ```{=html}
 <script type="application/json" class="lae-projection">
 {
-  "title": {"title":"Partnerships and business models","sub":"Who should own the aircraft, and who carries the risk?"},
-  "learning-objectives": {"title":"What belongs in the contract?","rows":[["Ownership","Which assets and activities does each party control?"],["Payment","Do we pay for completed missions or readiness?"],["Risk","Who loses if demand falls or performance slips?"],["Flexibility","When should we expand, wait or exit?"]]},
-  "choosing-the-commercial-architecture": {"title":"Same mission, different operators","lead":"Two teams bid to deliver the same service.","rows":[["Team A","Buy the aircraft, employ the crew and operate the sites."],["Team B","Coordinate suppliers and buy the services as needed."]],"close":"Which team has more to lose in a quiet month?"},
-  "three-business-model-archetypes-visual-1": {"title":"Who controls the customer’s journey?","path":[["Owner","Provide the aircraft and sites, run the service and collect the fare."],["Integrator","Sell the complete service and contract with others to deliver it."],["Platform","Match buyers with operators and set the rules for participation."]],"scene":"partners"},
-  "three-business-model-archetypes-visual-2": {"title":"What can go wrong in each model?","table":[["Model","Control","Exposure"],["Owner","Aircraft and sites","Low utilisation leaves assets idle."],["Integrator","Customer contract","A supplier can fail to deliver."],["Platform","Access and matching","Customers need enough reliable operators."]]},
-  "monthly-economic-profit-screen": {"title":"Where does monthly revenue go?","lead":"Separate the operator’s own cash costs from payments to partners.","equation":true,"close":"Check that each cost appears once."},
-  "worked-illustration-three-archetypes": {"title":"Who earns more on HK$1m a month?","lead":"Three operators have the same revenue. Ignore financing and tax.","rows":[["Owner","Pays for the aircraft even when demand falls."],["Integrator","Pays suppliers to deliver most services."],["Platform","Pays operators and maintains software."]],"close":"Which numbers would you need before deciding?"},
-  "worked-illustration-three-archetypes-visual-1": {"title":"Compare the monthly results","lead":"HK$1m revenue each. Costs and profit in HK$ thousands.","table":[["","Owner","Integrator","Platform"],["Cash costs","200","100","150"],["Assets","333","0","33"],["Partners","0","800","700"],["Profit","*467*","*100*","*117*"]],"close":"Who has the most capital exposed if bookings fall?"},
-  "publicprivate-partnerships-ppp": {"title":"What makes a public–private partnership?","lead":"In a [1], a public authority and private provider share long-term responsibilities.","rows":[["Public authority","Defines the service and checks delivery."],["Provider","Accepts agreed duties and the risks it can manage."]],"close":"Which obligations last beyond construction? [2]"},
-  "value-for-money-test-and-limits": {"title":"Does a partnership offer better value?","rows":[["Alternative","What would public delivery cost for the same service?"],["Contract","Price the risks transferred and those the authority keeps."],["Evidence","Can we measure and enforce the promised outcome?"]],"close":"Check [1], [2] and [3]."},
-  "usage-vs-availability-payments": {"title":"Paying for missions","lead":"The provider earns a fee for each completed mission.","equation":"R_U=p\\times q","close":"If the customer requests nothing this month, who pays for the standby crew?"},
-  "usage-vs-availability-payments-equation-1": {"title":"Paying for readiness","lead":"The authority pays a readiness fee A, less deductions D, plus a fee u per mission.","equation":"R_A=A-D+u\\times q","close":"What counts as being ready when weather prevents flying?"},
-  "who-bears-which-risk": {"title":"Who carries which risk?","table":[["Risk","Usage payment","Readiness payment"],["Low demand","Provider loses sales","Authority still pays for readiness"],["Service failure","Fewer paid missions","Provider faces deductions"],["Weather","Check cancellation terms","Check relief rules"]]},
-  "worked-illustration-payment-design-and-risk-visual-1": {"title":"How large a deduction cancels the surplus?","lab":"contract","ask":"Does the mixed contract still cover costs? What margin remains?"},
-  "contractual-flexibility-and-real-options": {"title":"What is it worth to wait?","lead":"A real option lets an investor change course after learning more.","path":[["Delay","Wait for stronger demand evidence before buying assets."],["Stage","Try one route before committing to a network."],["Expand","Add capacity only if demand and approvals support it."],["Exit","Stop an unviable service if the contract allows."]]},
-  "decision-tree-screen": {"title":"How do we value a choice made later?","lead":"For each possible outcome, take the payoff of the action you would choose then.","equation":"E[V]=\\sum_s \\Pr(s)\\times\\text{payoff in state }s","close":"Weight each payoff by its probability. Include the cost of waiting."},
-  "worked-illustration-value-of-staging-visual-1": {"title":"Commit now or buy time to decide?","lab":"stage","ask":"Should the investor commit now, buy the study or walk away?"},
-  "co-opetition-and-shared-facilities": {"title":"When should rivals share facilities?","rows":[["Share","A vertiport, chargers or common coordination can spread fixed costs."],["Compete","Keep fares and customer service decisions separate."]],"close":"Who sets access terms when both operators need the pad?"},
-  "facility-cost-per-movement": {"title":"What does one movement cost?","lead":"Count all users of the shared site over the same period.","equation":"\\text{Unit cost}=\\frac{\\text{Fixed facility cost}}{\\text{Total movements}}+\\text{variable cost per movement}","close":"Can the site handle the extra traffic?"},
-  "facility-cost-per-movement-visual-1": {"title":"Two operators share a site","lead":"Fixed costs HK$40,000 a day. Add HK$100 per movement.","bars":[["50 movements","900","HK$900 each"],["100 movements","500","HK$500 each"]],"close":"Where does the HK$400 saving come from?","check":[["Fixed cost","Doubling traffic halves the allocation from HK$800 to HK$400."],["Variable cost","Each movement still costs HK$100 to process."]]},
-  "institutional-approaches-comparators-visual-1": {"title":"How do institutions support entry?","rows":[["Hong Kong","Sandbox X tests projects and procedures under controlled conditions."],["Europe","U-space coordinates services in designated airspace."],["United States","The FAA works with other agencies on operations and integration."],["Greater Bay Area","Partners can combine production, testing, finance and logistics."]]},
-  "term-sheet-thinking-risk-to-the-best-party": {"title":"Negotiate a bridge inspection contract","lead":"Two years. Authority and operator teams have 15 minutes to agree, 5 to defend.","rows":[["Payment","Apply the [1] at 300 missions. Deduct up to HK$200,000."],["Performance","Choose two indicators and agree who checks them."],["Risk","Use the [2] to set weather, approval and exit terms."]],"check":[["Usage","HK$300,000 revenue against HK$560,000 cost. *Loss HK$260,000*."],["Readiness plus use","HK$710,000 before deductions. *Surplus HK$150,000* falls to a *HK$50,000 loss*."],["Measures","Audit readiness hours and timely reports. Allow for agreed weather relief."]]},
-  "term-sheet-thinking-risk-to-the-best-party-visual-1": {"title":"What would each side sign?","table":[["Issue","Authority","Operator"],["Outcome","Reliable inspections","Measurable scope"],["Payment","Value for money","Cover readiness costs"],["Failure","Evidence and remedies","Fair relief for weather"],["Expansion","Better service","Approval and funding"]]},
-  "term-sheet-thinking-risk-to-the-best-party-visual-2": {"title":"Who should bear each risk?","path":[["Control","Who can prevent a failure or reduce its effect?"],["Absorb","Which party could withstand the loss?"],["Insure","What loss remains after insurance or a guarantee?"],["Price","What does the provider charge to accept this risk?"]]},
-  "summary": {"title":"Would you sign this contract?","rows":[["Operations","Match ownership to the control needed for delivery."],["Payment","Check the provider’s result on a quiet month and after deductions."],["Decision","Name a trigger to expand or exit."]],"close":"Verify local roles and programme figures in [1] and [2]."},
-  "link-back-to-weeks-35": {"title":"Whose costs are we modelling?","rows":[["Operator","What must the service earn per flight?"],["Customer","What would users pay against the best alternative?"],["Site owner","How much reliable capacity can the lease provide?"]],"close":"Which risk passes to a partner under the contract?"},
-  "three-business-model-archetypes": {"title":"What would you outsource?","lead":"Follow the roles in [1].","rows":[["Keep","Which capability must the operator control to deliver the promise?"],["Buy","Which service could a specialist provide more reliably?"]],"close":"Who handles the customer if a supplier fails?"},
-  "worked-illustration-three-archetypes-visual-2": {"title":"Same revenue, different profit","lead":"Each company collects HK$1m per month. Compare profit before tax and financing in this example.","bars":[["Owner","467","HK$467k"],["Integrator","100","HK$100k"],["Platform","117","HK$117k"]],"close":"What would a return on invested capital comparison require?"},
-  "value-for-money-test-and-limits-visual-1": {"title":"Does a public–private partnership help?","path":[["Specify","What service must remain available, and for whom?"],["Allocate","Who controls construction, delivery and performance risk?"],["Price","How much does each party charge for taking that risk?"],["Compare","Would the public alternative deliver the same quality for less?"]]},
-  "usage-vs-availability-payments-visual-1": {"title":"A month with few calls","table":[["Payment","Who feels the shortfall?"],["Pay per use","The provider earns less when calls fall."],["Availability","The customer pays for verified readiness."],["Hybrid","A fixed fee protects standby capacity. Usage pays for activity."]],"close":"Who pays on a day the weather closes the route?"},
-  "worked-illustration-payment-design-and-risk-visual-2": {"title":"How do deductions change the result?","lead":"300 missions cost HK$560,000 this month.","table":[["Payment","Revenue","Result"],["Usage only","HK$300k","−HK$260k"],["Hybrid","HK$710k","HK$150k"],["After HK$200k deduction","HK$510k","−HK$50k"]],"close":"Which threshold would remove the entire hybrid surplus?"},
-  "worked-illustration-value-of-staging-visual-2": {"title":"Why could a study be worth HK$20m?","lead":"Two equally likely outcomes. A HK$5m study reveals whether to proceed.","table":[["Decision","Success","Failure","Expected"],["Invest now","HK$50m","−HK$50m","HK$0"],["Study first","HK$45m","−HK$5m","HK$20m"]],"close":"What if waiting loses a valuable customer?"},
-  "facility-cost-per-movement-visual-2": {"title":"Split the site fee into two parts","lead":"HK$40,000 daily fixed cost and HK$100 per movement.","table":[["Traffic","Fixed share","Total each"],["50 movements","HK$800","HK$900"],["100 movements","HK$400","HK$500"]],"close":"Why is the site cost per movement different from the total cost of a ticket?"},
-  "institutional-approaches-comparators": {"title":"Compare entry requirements","rows":[["Scope","Which activities does a trial permit?"],["Evidence","Who reviews the results and what happens after a failure?"],["Local transfer","What would another jurisdiction need to check?"]],"close":"Start with [1] and [2]."},
-  "institutional-approaches-comparators-visual-2": {"title":"Different systems answer different questions","path":[["Hong Kong","What can an authorised Sandbox X trial demonstrate?"],["Europe","What services support unmanned operations in designated U-space airspace?"],["United States","Which authorities coordinate aircraft, airspace and infrastructure?"],["GBA","Which duties need agreement on both sides of a boundary?"]]},
-  "one-page-tool-map-from-architecture-to-term-sheet-visual-1": {"title":"Draft the key terms","table":[["Clause","Question to resolve"],["Scope","Who owns assets and delivers each service?"],["Payment","What earns a fee and what triggers a deduction?"],["Evidence","Who verifies service quality?"],["Exit","When can either side stop or renegotiate?"]]},
-  "one-page-tool-map-from-architecture-to-term-sheet-visual-2": {"title":"From business model to contract","path":[["Model","Choose the assets to own and services to buy."],["Cash","Trace fees, usage, operating costs and partner payments."],["Risk","Assign each exposure to a party able to manage it."],["Review","Use a recorded result to decide whether to extend or exit."]]},
-  "putting-week-6-together": {"title":"Can the agreement survive a bad month?","rows":[["Volume","Reduce paid missions and recalculate receipts."],["Performance","Apply a deduction only where the contract allows."],["Liquidity","Can the provider keep the crew and site ready?"]],"close":"When should the partnership renegotiate?"},
-  "study-checklist": {"title":"Review ownership and payment","rows":[["Control","Compare asset ownership, service integration and a platform."],["Profit","Deduct recurring costs, asset allocation and partner payments once."],["Payment","Recompute a usage and a readiness contract after a performance failure."]]},
-  "study-checklist-points-7": {"title":"Review risk and flexibility","rows":[["Option","Compare committing now with paying for better information."],["Sharing","Separate facility cost per movement from total operating cost."],["Terms","Assign responsibility, evidence, relief and the cost of risk."]],"close":"What could require a separate operating approval?"},
-  "looking-ahead-to-week-7": {"title":"Can the contract promise this flight?","lead":"The customer wants service beyond the remote pilot’s line of sight.","close":"Which evidence and permissions are needed for [1] before committing to a date?"}
+  "title": {"title":"Partnerships and business models","sub":"Would you pay an inspection crew for a month in which nobody calls?"},
+  "learning-objectives": {"title":"Who promises the inspection will happen?","rows":[["Ownership","Who supplies the aircraft, site and crew?"],["Payment","Does the buyer want inspections or guaranteed readiness?"],["Risk","Who pays if a month passes with no calls?"],["Flexibility","What evidence would justify a second route?"]]},
+  "choosing-the-commercial-architecture": {"title":"Two teams bid for the same bridge inspection","lead":"The buyer needs an inspection report by Friday.","rows":[["Team A","Own the aircraft, employ the crew and operate the site."],["Team B","Hire a specialist operator and take responsibility for the report."]],"close":"Which team loses more in a quiet month? What if the specialist misses the deadline?","check":[["Quiet month","A still pays the crew and site. B’s exposure depends on any minimum payments promised to suppliers."],["Missed report","The buyer looks to the team that promised the report. What did that team agree with its supplier?"]]},
+  "three-business-model-archetypes-visual-1": {"title":"Follow the inspection request","path":[["Owner","The buyer orders the inspection from a firm that owns the aircraft and runs the operation."],["Integrator","The buyer orders the report. The firm hires a specialist to fly and checks the work before delivery."],["Platform","A marketplace matches buyer and operator. Who checks qualifications and handles a disputed report?"]],"scene":"partners"},
+  "three-business-model-archetypes-visual-2": {"title":"Which failure would the buyer notice?","table":[["Model","What it controls","What can go wrong"],["Owner","Aircraft and crew","An idle fleet still costs money."],["Integrator","Promise to the buyer","The supplier misses the deadline."],["Platform","Search and matching","No qualified operator accepts the job."]],"close":"Who should phone the buyer when a flight is cancelled?"},
+  "monthly-economic-profit-screen": {"title":"What remains from a month’s sales?","lead":"Monthly sales *R* are HK$1m. The integrator spends HK$100k internally and pays a supplier HK$800k, including aircraft and crew.","equation":"\\text{Profit}=R-C_{\\text{own}}-C_{\\text{asset}}-C_{\\text{partners}}","close":"Should the integrator also charge itself for aircraft and crew?","work":["Use HK$ thousands. There is no separate asset charge because the supplier provides the aircraft.","1{,}000-100-0-800=100","The integrator keeps HK$100,000. Charging for the same crew again would understate profit."]},
+  "worked-illustration-three-archetypes": {"title":"Do fewer assets mean higher profit?","lead":"Each firm collects HK$1m a month. Ignore tax and financing.","rows":[["Owner","How much aircraft cost belongs to this month?"],["Integrator","How much goes straight to suppliers?"],["Platform","What do the software and operator payments cost?"]],"close":"Which figure would you ask for first?"},
+  "worked-illustration-three-archetypes-visual-1": {"title":"Which firm could survive a quiet month?","lead":"HK$1m revenue each. Costs and profit in HK$ thousands.","table":[["","Owner","Integrator","Platform"],["Cash costs","200","100","150"],["Assets","333","0","33"],["Partners","0","800","700"],["Profit","*467*","*100*","*117*"]],"close":"Suppose revenue halves while these costs stay fixed for one month. Who stays profitable?","work":["Compare the new HK$500k revenue with monthly expenses in HK$ thousands. Own costs include the asset allocation.","500-(200+333)=-33","Even the owner loses HK$33k. The other firms lose HK$400k and HK$383k. Which partner payments might actually fall?"],"account":[["HK$k","Own","Partners","Cost"],["Owner",533,0],["Integrator",100,800],["Platform",183,700]]},
+  "publicprivate-partnerships-ppp": {"title":"What would a public partner be buying?","lead":"In a [1], a public authority and a private provider agree on long-term responsibilities.","rows":[["Authority","Specify the service and check that people receive it."],["Provider","Accept responsibility for agreed tasks and risks it can manage."]],"close":"Who maintains the site and who pays for downtime? See the [2]."},
+  "value-for-money-test-and-limits": {"title":"Is this good value for the public?","rows":[["Same service","Cost an alternative that delivers the same coverage and response time."],["Same period","Include maintenance, payments to the provider and risks the authority still bears."],["Evidence","How will the authority know the promised service arrived?"]],"close":"If the service fails, who still pays?","refs":[[1,"Key numbers"],[2,"Regulator roles"],[3,"Readings"]]},
+  "usage-vs-availability-payments": {"title":"Who pays when there are no calls?","lead":"The operator spends HK$500,000 a month to keep the crew ready. It earns `*p* = HK$1,000` per completed mission.","equation":"R_{\\text{use}}=p\\times q","close":"If nobody calls all month, how many missions *q* does the operator bill? Who pays the crew?","work":["Assume a monthly standby cost of HK$500,000 and no missions.","1{,}000\\times0=0","There is no usage revenue. The operator still owes HK$500,000. Who benefits from having the crew ready?"]},
+  "usage-vs-availability-payments-equation-1": {"title":"What is the buyer paying for?","lead":"A buyer pays for readiness *A*, less performance deductions *D*, plus a fee *u* per mission. There are *q* missions.","equation":"R_{\\text{ready}}=A-D+u\\times q","close":"Pay HK$650,000 a month and HK$200 per mission. The crew stays ready without a single call or deduction. What is due?","work":["The crew meets its obligations. The fee is HK$650,000 a month plus HK$200 per mission. There are no calls.","650{,}000-0+200\\times0=650{,}000","The buyer pays for readiness. An unavailable crew is a different case. Check when deductions apply."]},
+  "who-bears-which-risk": {"title":"No requests or no service?","table":[["What happened?","Usage payment","Readiness payment"],["Nobody called","No sales","Pay for verified cover"],["Crew unavailable","No completed missions","Apply agreed deductions"],["Weather closure","Check cancellation terms","Check agreed relief"]],"close":"What records distinguish an idle crew from one that failed to show up?"},
+  "worked-illustration-payment-design-and-risk-visual-1": {"title":"How large a deduction cancels the surplus?","lab":"contract","ask":"How large a deduction can the operator absorb before the monthly result turns negative? Try the maximum."},
+  "contractual-flexibility-and-real-options": {"title":"Which decisions can we leave open?","lead":"A *real option* is the ability to change an investment decision after learning more.","path":[["Delay","Wait for evidence on how often the buyer will call."],["Stage","Test one bridge before funding a regional service."],["Expand","Add a second route if the pilot meets a stated target and approvals allow."],["Exit","If the target is missed, can the buyer stop? What payment would be due?"]]},
+  "decision-tree-screen": {"title":"Would you spend HK$5m to learn the outcome?","lead":"An investment of HK$50m returns HK$100m or zero, equally likely. A study tells us which before we invest.","equation":"E[V]=\\sum_s p_s V_s","close":"Weight each net payoff *V* by its chance *p*. Which action would you take after good or bad news?","work":["Amounts in HK$ millions. Good news leaves 50 less the study fee. On bad news, walk away and lose only the fee.","0.5(45)+0.5(-5)=20","The study leaves HK$20m on average. Committing immediately and walking away both have expected value zero here."]},
+  "worked-illustration-value-of-staging-visual-1": {"title":"When is the study worth buying?","lab":"stage","ask":"Choose among committing, studying first and walking away for zero. Can the study beat a bad investment and still lose money?"},
+  "co-opetition-and-shared-facilities": {"title":"Can competitors share a charger?","rows":[["Share","Fund the charger together. Agree who maintains it and who books first."],["Compete","Set fares, customer service and sales independently."]],"close":"Both aircraft need the charger at 8 am. What access rule survives that test?","lead":"Two operators want to serve the same route. Each needs power between trips."},
+  "facility-cost-per-movement": {"title":"Does sharing guarantee a lower fee?","lead":"Combine the movements of all users over the same day. Each movement adds a handling cost *v*.","equation":"\\text{Unit cost}=\\frac{\\text{Fixed cost}}{\\text{Total movements}}+v","close":"Does a fall in the site’s average cost guarantee the operator a lower bill?","check":[["Cost","More movements can spread a fixed expense if extra traffic fits."],["Fee","The owner could keep the saving. The agreement must say how users share it."]]},
+  "facility-cost-per-movement-visual-1": {"title":"Who gets the HK$400 saving?","lead":"A site costs HK$40,000 a day plus HK$100 per movement. Both operators would make 50 movements each.","bars":[["50 movements","900","HK$900 each"],["100 movements","500","HK$500 each"]],"close":"What happens to the cost per movement when they use one site instead of two?","check":[["Fixed cost","Each site alone spreads HK$40,000 over 50 uses. One shared site spreads it over 100."],["Variable cost","Each movement still uses HK$100 of services."],["Net saving","Together they avoid one HK$40,000 daily bill, provided the shared site needs no new investment."]]},
+  "institutional-approaches-comparators-visual-1": {"title":"What evidence could a partner bring?","rows":[["Hong Kong","What has a Sandbox X trial actually tested?"],["Europe","What coordination services does U-space provide in designated airspace?"],["United States","How do the FAA and partner agencies coordinate integration?"],["Greater Bay Area","Which partners could provide production, testing, finance or logistics?"]],"close":"Which questions still need an answer for this particular route?"},
+  "term-sheet-thinking-risk-to-the-best-party": {"title":"Negotiate a bridge inspection contract","lead":"Two years. Monthly cost at 300 missions is HK$560,000.","rows":[["Price","Compare HK$1,000 per mission with HK$650,000 a month plus HK$200 per mission."],["Performance","Choose two measures. Test a HK$200,000 deduction."],["Risk","Agree on weather relief and an exit condition."]],"check":[["Usage","HK$300,000 in fees leaves a HK$260,000 loss."],["Readiness plus use","HK$710,000 in fees leaves HK$150,000. The deduction turns that into a HK$50,000 loss."],["Measures","Audit the share of hours ready and reports delivered on time. Define when weather excuses a missed target."]],"close":"15 minutes to negotiate, 5 to defend.","refs":[[1,"Payments"],[2,"Negotiating positions"]]},
+  "term-sheet-thinking-risk-to-the-best-party-visual-1": {"title":"What would each side sign?","table":[["Clause","Authority wants","Operator wants"],["Service","Reliable inspections","Defined report and deadline"],["Payment","Value for money","Standby costs covered"],["Failure","Evidence and remedies","Relief for disruption beyond its control"],["Expansion","Wider coverage","Approval and funding"]],"close":"Write one condition both sides could verify."},
+  "term-sheet-thinking-risk-to-the-best-party-visual-2": {"title":"Who should bear a missed inspection?","path":[["Control","Was the crew absent, or did the buyer deny access to the site?"],["Absorb","Which party could fund a replacement visit while the cause is checked?"],["Insure","Does the policy cover this type of failure? What remains unpaid?"],["Price","Would a higher fee to transfer this risk be worth it to the authority?"]]},
+  "summary": {"title":"Could we sign today?","rows":[["Delivery","Who takes the call and who guarantees the report?"],["Payment","Will a quiet month or performance deduction put that team out of business?"],["Evidence","What still needs permission before the service can expand?"]],"close":"Week 7 tests which promises the operator can keep.","refs":[[1,"Trial figures"],[2,"Regulator roles"]]},
+  "link-back-to-weeks-35": {"title":"Whose costs are we modelling?","rows":[["Operator","Include the HK$200 in the cost of the flight."],["Site owner","Count the same HK$200 as a receipt."],["Customer","Compare the whole trip with the best alternative."]],"close":"If the businesses merge, what happens to the fee?","lead":"The landing site charges HK$200 for each movement. Follow the payment.","check":[["Combined accounts","One business pays what the other collects. The internal fee cancels."],["Resources","The staff time, site and energy required for the movement still cost money."]]},
+  "three-business-model-archetypes": {"title":"What would you outsource?","lead":"Follow the roles in [1].","rows":[["Keep","Which capability must the operator control to deliver the promise?"],["Buy","Which service could a specialist provide more reliably?"]],"close":"If a flight is cancelled, who owes the buyer a replacement report and who pays for the second visit?"},
+  "worked-illustration-three-archetypes-visual-2": {"title":"Same revenue, different profit","lead":"Each company collects HK$1m per month. Compare profit before tax and financing in this example.","bars":[["Owner","467","HK$467k"],["Integrator","100","HK$100k"],["Platform","117","HK$117k"]],"close":"Can the owner earn the most profit but the lowest return on capital?","check":[["Missing input","We know monthly profits. How much did each firm invest?"],["Comparison","A larger profit can represent a smaller return if it requires much more capital. Use the same period for all three."]]},
+  "value-for-money-test-and-limits-visual-1": {"title":"Does a public–private partnership help?","path":[["Specify","What service must remain available, and for whom?"],["Allocate","Who controls construction, delivery and performance risk?"],["Price","How much does each party charge for taking that risk?"],["Compare","Would the public alternative deliver the same quality for less?"]],"lead":"A public buyer wants bridge reports for two years. A private partner offers to handle the whole service.","close":"Which risk will the buyer still carry if the contractor fails?"},
+  "usage-vs-availability-payments-visual-1": {"title":"A month with few calls","table":[["Payment","Who feels the shortfall?"],["Pay per use","The provider earns less when calls fall."],["Availability","The customer pays for verified readiness."],["Hybrid","A fixed fee protects standby capacity. Usage pays for activity."]],"close":"The crew is available, but bad weather closes the route. Does the buyer still owe a fee?","check":[["Define readiness","A staffed site and a route open for flight are different promises."],["Agree on relief","Specify which conditions excuse performance, how they are recorded and what remains payable."]]},
+  "worked-illustration-payment-design-and-risk-visual-2": {"title":"How do deductions change the result?","lead":"300 missions cost HK$560,000 this month.","table":[["Payment","Revenue","Result"],["Usage only","HK$300k","−HK$260k"],["Hybrid","HK$710k","HK$150k"],["After HK$200k deduction","HK$510k","−HK$50k"]],"close":"Which deduction removes the surplus? What share of the HK$650,000 readiness fee is it?","work":["The HK$150,000 surplus disappears when deductions reach HK$150,000. Amounts in HK$ thousands.","\\frac{150}{650}\\approx23.1\\%","That is just under a quarter of the readiness payment. The smaller usage fee here covers each mission’s variable cost."]},
+  "worked-illustration-value-of-staging-visual-2": {"title":"Why could a study be worth HK$20m?","lead":"Two equally likely outcomes. A HK$5m study reveals whether to proceed.","table":[["Decision","Success","Failure","Expected"],["Invest now","HK$50m","−HK$50m","HK$0"],["Study first","HK$45m","−HK$5m","HK$20m"]],"close":"What if a study delays the decision and costs us HK$25m in lost opportunities for certain?","work":["Assume the lost opportunity costs HK$25m in both states. The original expected study payoff was HK$20m.","20-25=-5","Waiting no longer pays. Committing now and walking away are tied at zero in expected value."]},
+  "facility-cost-per-movement-visual-2": {"title":"Split the site fee into two parts","lead":"HK$40,000 daily fixed cost and HK$100 per movement.","table":[["Traffic","Fixed share","Total each"],["50 movements","HK$800","HK$900"],["100 movements","HK$400","HK$500"]],"close":"How many passengers share the facility charge? Which other costs still belong in a ticket?"},
+  "institutional-approaches-comparators": {"title":"Can the same contract work in two places?","rows":[["Scope","Which activities did that trial cover?"],["Evidence","Who reviewed the results? What happened after a missed target?"],["Transfer","What must the local buyer and authorities check again?"]],"lead":"A partner offers a template that worked on a trial in another jurisdiction.","refs":[[1,"Regulator roles"],[2,"Readings"]]},
+  "institutional-approaches-comparators-visual-2": {"title":"Different systems answer different questions","path":[["Hong Kong","What can an authorised Sandbox X trial demonstrate?"],["Europe","What services support unmanned operations in designated U-space airspace?"],["United States","Which authorities coordinate aircraft, airspace and infrastructure?"],["GBA","Which duties need agreement on both sides of a boundary?"]],"lead":"A proposal says another region has already solved this problem.","close":"Which specific decision does the overseas example help you make?"},
+  "one-page-tool-map-from-architecture-to-term-sheet-visual-1": {"title":"Draft the key terms","table":[["Clause","Question to resolve"],["Scope","Who owns assets and delivers each service?"],["Payment","What earns a fee and what triggers a deduction?"],["Evidence","Who verifies service quality?"],["Exit","When can either side stop or renegotiate?"]],"lead":"The operator completes the flight but delivers an unreadable report.","close":"Draft one payment condition both parties could verify.","check":[["Example","The mission fee is earned when the buyer receives a legible report covering the agreed locations by the deadline."],["Failure","Agree who verifies legibility, how a dispute is resolved and who pays for a repeat visit."]]},
+  "one-page-tool-map-from-architecture-to-term-sheet-visual-2": {"title":"From business model to contract","path":[["Model","Choose the assets to own and services to buy."],["Cash","Trace fees, usage, operating costs and partner payments."],["Risk","Assign each exposure to a party able to manage it."],["Review","Use a recorded result to decide whether to extend or exit."]],"lead":"A buyer contracts with one firm. Another firm flies the inspection.","close":"If the report is late, where does responsibility change hands?"},
+  "putting-week-6-together": {"title":"What if there are 100 calls instead of 300?","rows":[["Usage","Receive HK$1,000 per mission."],["Mixed","Receive HK$650,000 for readiness plus HK$200 per mission."]],"close":"Why does a quiet month change only one of the two results?","lead":"Monthly fixed cost HK$500,000 plus HK$200 per mission. Assume no deduction.","check":[["Cost","100 calls cost HK$520,000."],["Usage","HK$100,000 in fees leaves a HK$420,000 loss."],["Mixed","HK$670,000 in fees still leaves HK$150,000. The usage fee matches the cost of each extra mission."]]},
+  "study-checklist": {"title":"What is the most you can deduct?","rows":[["Buyer","The contract allows a HK$200,000 deduction."],["Provider","How large a deduction could we absorb without making a loss?"]],"lead":"300 missions cost HK$560,000. The buyer pays HK$650,000 for readiness plus HK$200 per mission.","close":"Would a larger payment guarantee better service?","work":["Monthly receipts before deductions total HK$710,000. Use HK$ thousands.","650+300\\times0.2-560=150","A HK$150,000 deduction uses the whole surplus. At HK$200,000 the operator loses HK$50,000. Agree how to verify the failure."]},
+  "study-checklist-points-7": {"title":"When should we skip the study?","rows":[["Value","What would the study save if failure is only 10% likely?"],["Timing","Would a cost of waiting change your choice?"]],"close":"The study is useful only if the information can change the decision.","lead":"The investment costs HK$50m and pays HK$100m on success, zero otherwise. The study costs HK$5m and identifies failure before we invest.","work":["A warning before a failure avoids the HK$50m outlay. Use HK$ millions.","0.10\\times50-5=0","The avoided loss just pays for the study. Either approach earns HK$40m on average. A cost of waiting would favour investing now."]},
+  "looking-ahead-to-week-7": {"title":"Can the agreement promise this flight?","lead":"The buyer adds a bridge beyond the remote pilot’s line of sight. The old agreement promises a report by noon.","close":"What evidence and permissions would you check for [1] before promising the new date?","check":[["Route","Verify the conditions that apply to the new operation. Check which evidence actually covers the added stretch."],["Contract","Agree who tells the buyer if the flight cannot proceed. Who pays for an alternative inspection?"]]}
 }
 </script>
 ```
@@ -68,7 +68,7 @@ format:
 [Self-check](#self-check)
 :::
 
-**This week:** choose who owns, integrates, or coordinates an LAE service, then design payments and risk sharing for the partnership. Start with [§1](#choosing-the-commercial-architecture); use the [summary](#summary) and [self-check](#self-check) after reading. The worked numbers are classroom examples, not current Hong Kong market data.
+**Would you pay a bridge inspection crew for a month in which nobody calls?** Start with [who promises the service](#choosing-the-commercial-architecture). Use the [summary](#summary) and [self-check](#self-check) after negotiating the payment. The figures in this case are classroom assumptions.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
@@ -108,14 +108,14 @@ By the end of Week 6 you should be able to:
 
 ## 1. Choosing the commercial architecture
 
-Imagine two teams proposing the same LAE service. **Team A** wants to own aircraft, infrastructure, staff, and customer operations. **Team B** wants to coordinate specialist partners and sell an integrated outcome to the customer. Neither model is automatically better:
+Imagine a buyer who needs a bridge inspection report by Friday. **Team A** owns the aircraft and employs the crew. **Team B** sells the report and hires a specialist to fly. Both teams promise the same result.
 
-- Ownership can give **control**, but it needs capital and operating capability.  
-- Coordination can give **flexibility**, but it creates dependency, contracting, quality-control, and margin-sharing risks.  
+- Who pays an idle crew in a quiet month? Team A does. Team B needs to check what minimum payments it has promised its supplier.
+- Who takes the buyer’s call when a report is late? Team B still has to deal with the buyer even if a supplier caused the delay.
 
 ### Link back to Weeks 3–5
 
-Week 3 separated CAPEX, fixed OPEX, and variable cost. Week 4 showed **served** demand can bind below funnel headlines. Week 5 asked which sites to build and how to stage them. Week 6 asks which capabilities to **own, contract, share, or buy as a service** — and who bears demand, weather, performance, and financing risk when those choices are written into contracts. The architecture choice is a risk-allocation choice, not a slogan.
+Weeks 3 to 5 established the cost of service, likely demand and usable capacity. The next decision is how to divide the work, its rewards and the risks when the plan goes wrong.
 
 ::: {.callout-note appearance="simple"}
 **Trial programmes.** Keep the first Regulatory Sandbox and Sandbox X separate — see [Who decides what?](regulators.qmd#standing-caveats).
@@ -123,7 +123,7 @@ Week 3 separated CAPEX, fixed OPEX, and variable cost. Week 4 showed **served** 
 
 ---
 
-Section 1 asked who owns risk in the commercial stack. **Three business-model archetypes** make that choice concrete. A monthly economic-profit screen keeps slogans from replacing cash numbers.
+Trace a single booking. Who owns the aircraft, who promises the report and who introduces the buyer to the operator?
 
 ## 2. Three business-model archetypes
 
@@ -175,12 +175,12 @@ Section 1 asked who owns risk in the commercial stack. **Three business-model ar
 | **Service integrator** | Promises an outcome (e.g. delivery availability, inspection coverage) while leasing assets or contracting operators | Lower asset ownership; high coordination and performance risk |
 | **Platform orchestrator** | Connects customers, operators, infrastructure, and data services | Fewer physical assets; software, cybersecurity, compliance, customer acquisition, and network risk |
 
-- Real businesses often **combine** elements. Roles without firm names: [How does LAE work?](business-overview.qmd).
-- **Connecting idea.** “Asset-light” is a slogan, not a risk transfer. An integrator that outsources flying still faces KPI deductions, customer refunds, and reputational damage when partners fail. A platform that never touches an aircraft still needs two-sided liquidity, trusted data, and liability allocation when a mission goes wrong.
+- A business can combine these roles. Compare the examples in [How does LAE work?](business-overview.qmd).
+- An integrator can hire another firm to fly and still face deductions or refunds if the work fails. A platform needs enough reliable operators to attract buyers, and enough buyers for those operators to keep participating.
 
 ### Monthly economic-profit screen
 
-In words: take revenue, subtract cash operating spend, the period’s asset-cost allocation, and what you pay partners.
+Take one month. Subtract internal running costs, the month’s share of asset costs and payments to suppliers from revenue. Put each expense in one category only.
 
 $$
 \begin{aligned}
@@ -191,15 +191,15 @@ $$
 \end{aligned}
 $$
 
-- Ownership affects financing, residual value, utilization risk, and control.
-- Contracting converts some investment into recurring partner payments — it does **not** eliminate liability or performance risk.
-- Platforms may scale with fewer physical assets but need trust, two-sided liquidity, governance, data security, and enough transactions.
-- Compare cash flow, economic cost, risk, control, and capability — not a single profit number.
+- An owner has to finance equipment. A quiet month leaves the assets idle, and the price they could fetch on resale may change.
+- A service integrator might pay a supplier to provide the aircraft and crew together. If the payment already covers the crew, charging the integrator a second crew bill would understate profit.
+- A platform needs trusted information, secure systems and a way to settle complaints.
+- For a return on capital comparison, find out how much each firm invested. The highest profit need not give the highest return.
 
 ### Worked illustration (three archetypes)
 
-- **Assumption (illustrative):** each model earns HK$1M monthly revenue; tax and financing omitted.
-- An “asset-light” label does **not** guarantee higher profit or lower risk. Ranking depends on payouts, utilization, demand, liability, and investment needs.
+- Suppose each firm takes in HK\$1m per month before partner payments. Ignore tax and financing. The symbol **k** means one thousand.
+- The table measures what remains for each firm after the three expense categories. Check which costs could fall in a quiet month.
 
 | | Asset-intensive | Service integrator | Platform |
 |--|-----------------|--------------------|----------|
@@ -209,7 +209,7 @@ $$
 | **Economic profit** | **HK$467k** | **HK$100k** | **HK$117k** |
 | Character | High capital & utilization exposure | Supplier dependency | Network & governance risk |
 
-Confront the asset-intensive column with Week 5’s ramp-up liquidity: early utilization may not support the asset allocation line.
+**Test a quiet month.** Halve sales revenue to HK\$500,000. For one month, hold every cost in the table fixed. The owner loses HK\$33,000, the integrator HK\$400,000 and the platform HK\$383,000. Would the supplier payments really stay fixed? The answer depends on what each firm agreed.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w06-archetype-profit-svg" aria-labelledby="w06-archetype-profit-svg-title">
@@ -255,23 +255,23 @@ Confront the asset-intensive column with Week 5’s ramp-up liquidity: early uti
 
 ---
 
-Private archetypes still meet public assets. [**PPP**](glossary.qmd#ppp) (public–private partnership) asks when a partnership is value for money — not when a logo partnership invents demand.
+The buyer of a service may be a public authority. When would a [public–private partnership](glossary.qmd#ppp) give that buyer better value?
 
 ## 3. Public–private partnerships (PPP)
 
-A **[PPP](glossary.qmd#ppp)** (public–private partnership) is a long-term deal in which a public authority and a private party allocate responsibilities and risks — sharing roles, money, and risk — to deliver infrastructure or services ([Glossary · PPP](glossary.qmd#business-and-economics) — course term; **not** a substitute for a vertiport statute). It does **not** invent demand by itself.
+In a [**public–private partnership (PPP)**](glossary.qmd#ppp), a public authority and a private party agree on long-term duties and risks for delivering a service. Compare other ways of dividing responsibility in the [business glossary](glossary.qmd#business-and-economics).
 
-- It is **not** merely “government and business share cost and profit.”  
-- The private party may design, finance, build, operate, maintain, or integrate specified components.  
-- The public authority defines outcomes, procurement rules, affordability, safety, access, performance, and accountability.  
-- Payment may come from users, the authority, or both.  
+- Start with the service people should receive and how it will be measured after the facility opens.
+- The private party may design, finance, build, operate or maintain the facility, or coordinate other suppliers.
+- The public authority specifies outcomes and checks affordability, access, performance and accountability.
+- The authority, users or both may pay for the service.
 
 ### Value-for-money test and limits
 
-- **Classroom test — value for money:** use a PPP only when long-term integration and risk allocation can create **better value for money** — meaning the same or better outcomes for the public money spent — than ordinary procurement or a normal service contract. Do not use a PPP only to chase public funding.
-- **Connecting idea.** A PPP does **not** invent demand, create landing rights, or replace Cap. 448G permissions.
-- It reallocates who pays for readiness, who bears volume risk, and who fixes performance failures — under procurement law and budget rules that still bind the public side.
-- Week 5’s “no dedicated HK vertiport statute” caveat still applies: calling a site a PPP vertiport does not create that statute.
+- **Compare like with like.** Price an alternative using ordinary procurement for the same service quality, coverage and term. Include maintenance and the expected cost of risks that remain with the public.
+- A lower construction bid may still mean higher costs over the whole agreement. What will the buyer pay for standby cover or major repairs?
+- Check how the authority would identify a failure and what it could do about it.
+- A funding agreement cannot establish demand or grant operating rights. Check the applicable permissions separately.
 - Hong Kong’s trial programmes (first **Regulatory Sandbox** vs later **Sandbox X**) create controlled learning settings; they are **not** themselves a PPP template and must not be merged ([Key numbers](key-figures.qmd); [Who decides what?](regulators.qmd#standing-caveats); first-batch **38 of 72** on [Readings](#readings)).
 
 ```{=html}
@@ -315,7 +315,7 @@ A **[PPP](glossary.qmd#ppp)** (public–private partnership) is a long-term deal
 
 ---
 
-A PPP needs a payment rule. **Usage vs availability** payments decide who bears volume risk and what “readiness” is worth when aircraft sit on the ground.
+A service contract needs a payment rule. Begin with a month when nobody calls. Is the buyer still getting something it asked for?
 
 ## 4. Usage vs availability payments
 
@@ -370,7 +370,7 @@ A PPP needs a payment rule. **Usage vs availability** payments decide who bears 
 </figure>
 ```
 
-In words: usage revenue is price times quantity. An availability component starts from a readiness fee, subtracts performance deductions, and may add a smaller per-unit usage term.
+Under usage pricing the fee per completed mission is $p$. Under an availability agreement, payment begins with the fee for keeping the service ready. Deduct any charge for failed performance and add any separate payment for actual work.
 
 $$
 \begin{aligned}
@@ -386,21 +386,21 @@ R_A &= A - D + u \times q
 \end{aligned}
 $$
 
-- $A$ — availability payment  
-- $D$ — deductions for unavailability or failed performance  
-- $u$ — any additional usage payment  
-- $q$ — quantity (missions, movements, etc.)  
+- $A$ is the agreed readiness fee for the period.
+- $D$ is the amount deducted for missed obligations.
+- $u$ is any additional payment per completed mission.
+- $q$ is the number of completed missions in the same period.
 
 ### Who bears which risk
 
-- Usage-based models put more **volume risk** on the provider.
-- Availability models can shift more **demand risk** toward the public authority, but the provider keeps **performance risk** through KPIs and deductions.
-- Hybrids can balance readiness, activity, quality, and affordability (same logic as Week 3 revenue models).
-- **Connecting idea.** Availability is payment for **readiness**, not a free weather hedge. If the contract pays $A$ when pads are open and staffed — but weather grounds flights — decide explicitly whether that day is “available,” “excused,” or “deductible.” Vague force-majeure language recreates the Week 3 storm loss inside a PPP wrapper.
+- **No requests.** The crew is available but no work is ordered. The buyer pays no usage fees. A readiness fee can still be due.
+- **No service.** A request arrives while the promised crew is unavailable. The contract may allow a deduction. Specify what records establish the missed obligation.
+- **Weather.** A staffed standby base and a route open for flight are different promises. Which did the buyer purchase?
+- **Mixed payment.** The buyer can pay to keep capacity available and separately cover the cost of each call. Agree on how to verify availability and when relief applies.
 
 ### Worked illustration (payment design and risk)
 
-**Assumptions (illustrative):** monthly fixed cost HK$500k; variable cost HK$200/mission; actual missions = 300.
+**Bridge inspection example.** Monthly fixed cost is HK\$500,000. Each mission costs HK\$200 to deliver. In a month with 300 calls completed, variable costs are HK\$60,000.
 
 | | Usage-only (HK$1,000/mission) | Availability HK$650k + usage HK$200/mission |
 |--|-------------------------------|-----------------------------------------------|
@@ -408,7 +408,9 @@ $$
 | Variable + fixed cost | HK$60k + HK$500k = HK$560k | HK$560k |
 | **Operating result** | **Loss HK$260k** | **Profit HK$150k** (before deductions) |
 
-Availability stabilises revenue but should depend on **readiness and performance**. Weather relief, deductions, and service obligations must be drafted explicitly. If deductions wipe HK$200k for missed KPIs, the “profit” column disappears — design $D$ with the same care as $A$.
+**Why does the mixed result stay at HK\$150,000 before deductions?** Its HK\$200 charge per mission exactly covers the extra cost of that mission. The readiness payment exceeds fixed costs by HK\$150,000. At 100 completed calls or even none, that difference stays the same if the provider remains available.
+
+**Apply a deduction.** At HK\$150,000 the surplus disappears. A HK\$200,000 deduction leaves a HK\$50,000 loss. Under usage pricing alone, completing 100 missions brings in HK\$100,000 against HK\$520,000 of costs, a HK\$420,000 loss.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w06-pay-result-svg" aria-labelledby="w06-pay-result-svg-title">
@@ -444,18 +446,18 @@ Availability stabilises revenue but should depend on **readiness and performance
 
 ---
 
-Payment design locks in risk. **Contractual flexibility and real options** ask what staging, exit, and expansion rights are worth when demand is unclear.
+The parties can also decide how much to commit now. Would a trial tell them something that changes the next investment?
 
 ## 5. Contractual flexibility and real options
 
-A **real option** is the flexibility to change an investment decision as new information arrives: delay, stage, expand after demand is proven, switch technology, or abandon. Contracts can keep that flexibility through milestone gates, extension rights, break clauses, change procedures, or phased commitments.
+A **real option** is the ability to change an investment decision when new information arrives. A buyer can test one bridge first and decide later whether to add a second route. Learning has value only if the buyer can still act on it.
 
-- Not every flexible clause is freely exercisable — triggers, notice, compensation, approvals, and termination consequences must be specified.
-- Regulatory change is usually handled through carefully drafted **change-in-law** and relief provisions, not a vague right to pause whenever rules change.
+- State what will trigger a decision, when notice is due, who may withdraw and which payments survive.
+- If requirements change, agree who assesses the impact and how the parties can revise the service, timing or payment.
 
 ### Decision-tree screen
 
-In words: expected project value is the probability-weighted payoff of the action you would choose in each state.
+For each possible outcome, choose the best action available at that point. Multiply its net payoff by the chance of that outcome and add the results.
 
 $$
 \begin{aligned}
@@ -466,15 +468,15 @@ $$
 \end{aligned}
 $$
 
-- Compare a rigid commitment with a staged or contingent decision.
-- Flexibility creates value only if management can see new information and act on it.
-- Waiting also has costs: option fees, delay, lost position, inflation, or expiring approvals.
-- Ordinary NPV can include planned decisions; real-options thinking makes the value of flexibility clearer.
-- **Connecting idea.** Week 5’s staged vertiport ramp-up is the same idea applied to infrastructure CAPEX. Week 6 writes it into **contracts**: milestone gates, expansion options, and break clauses. Sandbox learning can reduce uncertainty — it does not by itself create a contractual right to expand onto a permanent site.
+- If investment is compulsory before any news arrives, include every possible loss from the commitment.
+- If a study comes first, include its fee even on the branch where you decide to walk away.
+- Keep the option of doing nothing now as a separate comparison. It pays zero in the example.
+- Test the value of the information against any cost of delay or lost business. Discount future amounts when dates matter.
+- Think of Week 5’s second pad. Waiting to observe bookings helps only if the later construction decision remains open.
 
 ### Worked illustration (value of staging)
 
-**Scenario (illustrative):** full commitment costs HK$50M; generates HK$100M if favourable, otherwise zero; each state 50% probability.
+**Classroom assumptions.** Invest HK\$50m now and receive either HK\$100m or nothing with equal probability. Alternatively a HK\$5m study reveals the result before you invest. Assume perfect information, no delay cost and the same investment price later.
 
 | | Commit now | Pay HK$5M to wait, then decide |
 |--|------------|--------------------------------|
@@ -482,7 +484,9 @@ $$
 | Unfavourable net | −HK$50M | Do not invest → −HK$5M |
 | **Expected value** | $0.5(50)+0.5(-50)=$ **HK$0** | $0.5(45)+0.5(-5)=$ **HK$20M** |
 
-Staging has value here because the decision occurs after uncertainty resolves. Timing, discounting, delay cost, and whether information truly resolves must still be modelled.
+**Why pay for the study?** In the bad outcome you avoid a HK\$50m loss. At a 50% chance, that protection is worth HK\$25m on average. Subtract the HK\$5m fee to get the HK\$20m gain over committing now.
+
+**Try a 5% chance of success.** Committing loses HK\$45m on average. The study loses only HK\$2.5m, but walking away for zero beats both. At 10% the study ties walking away. At 90% it ties immediate investment. These thresholds rely on the study resolving all uncertainty.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w06-options-svg" aria-labelledby="w06-options-svg-title">
@@ -524,17 +528,17 @@ Flexibility helps one party; scarce roofs force sharing. [**Co-opetition**](glos
 
 ## 6. Co-opetition and shared facilities
 
-**Co-opetition** means cooperating in selected activities while competing in others (Week 2 theme, deepened here):
+Two rivals need a charger. They could fund and maintain one together while competing for travellers. This combination is called **co-opetition**.
 
-- **Possible cooperation:** shared vertiports, charging, communications, interfaces, safety data, common standards.  
-- **Continued competition:** routes, price, reliability, service design, customers, specialised capabilities.  
-- **Benefit:** less duplication; larger compatible networks; faster market development.  
-- **Risk:** discriminatory access, information leakage, investment disputes, weakened competition.  
-- Define access, cost sharing, data governance, performance, liability, and exit. Week 5’s scarce-slot rules apply inside shared sites.
+- **Share.** Agree on access to chargers, pads, essential operating information and compatible systems.
+- **Compete.** Each operator makes its own decisions on prices, service and customers.
+- **Benefit.** More users can share the same fixed bill.
+- **Risk.** The owner may prefer its own flights at the busiest times. A rival may be reluctant to share commercially sensitive information.
+- Define who books first, how costs are split, which data are needed and how either party can leave.
 
 ### Facility cost per movement
 
-In words: first allocate fixed facility cost per movement; then add variable facility cost per movement to get the shared facility unit cost.
+Divide the facility’s daily fixed cost by the combined movements of all operators. Add the cost of handling one more movement.
 
 $$
 \begin{aligned}
@@ -546,11 +550,11 @@ $$
 \end{aligned}
 $$
 
-- Greater total use can spread fixed cost — this is the **facility’s** cost, not automatically each operator’s charge.
-- Contracts must decide equal vs usage vs peak vs investment-based payments.
-- Sharing helps only if extra traffic does not create excessive congestion or expansion cost.
+- The resulting average describes what the facility costs. The fee the owner charges is a separate decision.
+- Compare equal shares, charges per use and a higher fee during the busiest hour.
+- Check whether traffic can double without a second pad, new crew or extra delays.
 - **Assumptions (illustrative):** fixed facility cost HK$40,000/day; variable HK$100/movement.
-- **Connecting idea.** Unit-cost savings from sharing evaporate if the co-opetition agreement lets the pad owner favour its own airline affiliate at peak (Week 2 limit-pricing / discrimination logic). Write access, priority, and information-firewall rules before celebrating the HK$500 line.
+- Suppose each operator otherwise needs its own site for 50 movements. Sharing one site eliminates a daily fixed bill of HK\$40,000. Who receives that saving?
 
 | | 50 movements/day | 100 shared movements/day |
 |--|------------------|--------------------------|
@@ -591,7 +595,7 @@ Operator ticket cost still needs aircraft, staff, load factor, and contract data
 
 ---
 
-Facility math is local. **Institutional comparators** show how other places organise partnerships and access — still not Hong Kong law.
+A partner may bring experience from another market. Identify what that experience establishes and which requirements still need a local check.
 
 ## 7. Institutional approaches (comparators)
 
@@ -604,8 +608,8 @@ Facility math is local. **Institutional comparators** show how other places orga
 
 These are **not** simple rankings of “speed.” Each creates different evidence needs, partnership opportunities, and entry risks ([Who decides what?](regulators.qmd)). Cross-boundary corridors remain **not** day-to-day operating service on the evidence tracked here.
 
-- **Connecting idea.** **U-space ≠ Hong Kong law.**
-- Use it as a European comparator for how digital services and partnerships might be organised — not as a local operating rulebook.
+- The European example raises a question about coordination. Who would provide each service here?
+- A comparison with U-space cannot establish operating rights in Hong Kong.
 - LegCo and Transport and Logistics Bureau (TLB) materials on [Readings](#readings) compare partnership models and Sandbox process; they do not convert Sandbox participation into a commercial franchise.
 
 ```{=html}
@@ -654,12 +658,12 @@ These are **not** simple rankings of “speed.” Each creates different evidenc
 
 ---
 
-Comparators inform judgment. **Term-sheet thinking** assigns each risk to the party that can manage it best — the bridge from architecture to a defendable deal.
+Put the most important promises on one page. A **term sheet** records what each party is offering and the conditions attached.
 
 ## 8. Term-sheet thinking (risk to the best party)
 
-- **Principle:** allocate each risk to the party best able to **control, absorb, mitigate, or insure** it — and price the transfer. Do not dump all risk on government or on the operator by default.
-- A practical risk map for LAE term sheets often includes: demand / volume; weather and downtime; site access and slots; safety and liability; regulatory / change-in-law; charging and energy; data and cybersecurity; financing and foreign exchange (FX). For each row, name the owner, the KPI or relief trigger, and the price of the transfer.
+- **For each risk**, ask who can prevent or reduce the loss, who can finance it and what that party would charge to accept it.
+- Start with a quiet month, bad weather, unavailable slots, an interrupted power supply, a missed report or a change in operating conditions. Record what evidence would distinguish a failure from an event beyond the provider’s control.
 
 :::: {#bridge-inspection-contract .lesson-exercise .exercise-inline data-slide-id="term-sheet-thinking-risk-to-the-best-party"}
 
@@ -667,7 +671,7 @@ Comparators inform judgment. **Term-sheet thinking** assigns each risk to the pa
 
 ::: {.exercise-prompt}
 
-**Negotiate a two-year drone inspection service.** Work in authority and operator teams for 15 minutes, then defend your terms in 5 minutes.
+**Negotiate a two-year contract to inspect a bridge by drone.** Work in authority and operator teams for 15 minutes. Take another five minutes to defend the terms.
 
 Use the [payment comparison](#worked-illustration-payment-design-and-risk){data-slide-ref="worked-illustration-payment-design-and-risk-visual-1"}. Monthly fixed cost is HK\$500,000, plus HK\$200 per mission. Expect 300 missions a month. Compare HK\$1,000 per mission with HK\$650,000 a month for readiness plus HK\$200 per mission. Deductions can reach HK\$200,000 a month.
 
@@ -682,15 +686,17 @@ Use the [payment comparison](#worked-illustration-payment-design-and-risk){data-
 
 **Check the payment.** At 300 missions the monthly cost is HK\$560,000. Usage alone brings in HK\$300,000, a loss of HK\$260,000. The hybrid brings in HK\$710,000 before deductions, a surplus of HK\$150,000. A full deduction turns it into a **HK\$50,000 loss**.
 
-**Possible terms.** The authority can bear volume risk through a readiness fee. The operator can be accountable for the share of agreed hours it was ready and the share of reports accepted on time. Define the denominator, reporting log, independent review and deduction for each. Separate agreed weather relief from controllable failures. Require any necessary approval before expanding the scope.
+**Two possible measures.** Divide staffed, available hours by the hours promised. Divide reports accepted on time by the reports due. Agree who keeps the logs and who checks a disputed result. Define weather relief in advance. If no reports are due, the second measure has no denominator. State how you will handle that month.
 
-**Discuss.** A deduction of HK\$150,000 absorbs all the monthly surplus. Which failures justify a larger deduction, and how would the contract avoid rewarding an unsafe decision?
+**One possible allocation.** The authority pays to keep a crew on standby even when demand is low. The operator accepts deductions for staffing failures. Both parties agree to check the required permissions before adding a bridge.
+
+**Discuss.** A HK\$150,000 deduction absorbs all monthly surplus. Which controllable failure would justify a larger deduction? How would both parties avoid rewarding an unsafe decision? What evidence would justify expanding the service?
 
 </details>
 
 ::::
 
-When negotiating (classroom exercise style), map at least:
+Compare what each side would want in the agreement.
 
 | Issue | Public authority typically wants | Operator typically wants |
 |-------|----------------------------------|--------------------------|
@@ -742,7 +748,7 @@ When negotiating (classroom exercise style), map at least:
 
 ---
 
-Deal pieces need a sequence. The **tool map** walks archetype → PPP test → payment design → options → sharing → term sheet so “asset-light” cannot hide residual risk.
+Use this sequence to check the consistency of your term sheet. An attractive fee can hide a promise the provider cannot keep.
 
 ## 9. One-page tool map (from architecture to term sheet)
 
@@ -820,23 +826,23 @@ Deal pieces need a sequence. The **tool map** walks archetype → PPP test → p
 
 ## 10. Putting Week 6 together
 
-Pull the thread. Choose the architecture. Run the profit screen. Design PPP and payments. Use real options carefully. Govern shared facilities. Write the term sheet. Then refuse availability payments as proof of demand.
+Return to the bridge report due on Friday. Name the party accountable for the deadline, the evidence of delivery and the payment if no inspection is requested.
 
-- Asset ownership, service integration, and platforms mix **control, capital, capability, and risk** differently. A PPP needs value for money and long-term risk allocation — not hunger for public money alone.
-- Link availability payments to readiness and performance; stage investment and write flexibility carefully. Share infrastructure only with governance that protects access, data, liability, and competition.
-- Keep **Sandbox ≠ Sandbox X**. Trial participation is not a commercial franchise or corridor operating claim.
+- Compare direct ownership, a service integrator and a platform. If a public partnership is proposed, price the best comparable way to deliver the same service.
+- Test the agreement in a quiet month and after a missed target. Specify the rule for shared equipment when both operators need it.
+- Identify the evidence a trial supplies and what still needs permission. Distinguish the first Regulatory Sandbox from Sandbox X.
 
-Short checklist: [Summary](#summary).
+Review the [summary](#summary) before drafting your recommendation.
 
 ---
 
 ## Summary {#summary}
 
-- Ownership, service integration, and platforms trade off control, capital, capability, and risk; the economic-profit screen alone does not settle the choice.
-- A PPP needs better value for money and credible long-term risk allocation, not simply public funding.
-- Availability payments need measurable readiness and performance, deductions, and fair relief; usage payments expose the provider more directly to volume.
-- Staging and contractual flexibility can add value, but waiting also costs money or opportunity.
-- Shared facilities can lower unit cost when access, congestion, data, liability, and competition are governed. Put risk ownership, KPIs, and the price of transfer into the term sheet.
+- Owning equipment gives control but exposes the owner to low use. Hiring a specialist leaves the buyer’s promise to manage.
+- Compare public delivery and a PPP over the same period and for the same quality of service.
+- Payment for readiness shifts demand risk. Deductions still expose a provider to performance risk.
+- Paying for information makes sense only if the decision can change and the expected benefit covers the cost.
+- Agree who can use a shared site, what they pay and how failures are resolved.
 
 **Classroom figures** are illustrative. For sourced programme counts and status, use [Key numbers](key-figures.qmd) and [Who decides what?](regulators.qmd#standing-caveats).
 
@@ -844,24 +850,24 @@ Short checklist: [Summary](#summary).
 
 ### Study checklist {#study-checklist}
 
-1. Contrast ownership vs coordination on **control, capital, and dependency**.  
-2. Fill the three-archetype table and compute the **monthly economic-profit** screen.  
-3. Explain why “asset-light” does **not** erase performance or liability risk.  
-4. State the PPP **value-for-money** test — and what a PPP does not invent (demand, statute, permissions).  
-5. Write $R_U$ and $R_A$; define $A$, $D$, $u$, and $q$ in one sentence each.  
-6. Show how availability can flip a loss to a profit — then wipe it with deductions.  
-7. Compute the staging decision-tree expected value; name one cost of waiting.  
-8. Separate **cooperation** vs **competition** layers in a shared-pad deal.  
-9. Compute shared facility cost per movement; say why the facility cost ≠ operator ticket cost.  
-10. Draft five term-sheet rows with risk owner, KPI/relief, and price of transfer.  
-11. Link Week 4 served demand and Week 5 reliable capacity to the partnership cash flows.  
-12. Keep **Sandbox ≠ Sandbox X** (**38 of 72**); **U-space ≠ HK law**; corridor not day-to-day service.
+1. Compare the control, capital and supplier dependence of two competing bids.
+2. Calculate monthly profit for an owner, integrator and platform using the same period.
+3. Identify one task that remains with a firm after it hires another operator to fly.
+4. State the public value-for-money test and one permission that a partnership cannot supply.
+5. Write the usage and readiness payment rules and define each symbol in its units.
+6. Find the deduction that removes the monthly surplus.
+7. Compute expected payoffs for immediate investment, a study and walking away. Name one cost of delay.
+8. Explain how rivals could share a charger and still compete for passengers.
+9. Calculate cost per movement and explain why it differs from a customer’s fare.
+10. Draft five terms naming who carries a risk, what they charge and how an exception is verified.
+11. Connect projected sales and usable slots to the partnership’s cash receipts.
+12. Identify what was tested in each Sandbox programme. Explain why an overseas example or a trial route cannot establish local operating rights.
 
 ### Looking ahead to Week 7
 
-Week 7 turns to **LAE policy and regulation**. Regulation can shape who competes. We cover Hong Kong’s risk-based small unmanned aircraft (SUA) approach, the Regulatory Sandbox and **Sandbox X** (keep them distinct — Sandbox ≠ Sandbox X), permissions for advanced operations including [**BVLOS**](glossary.qmd#bvlos) (beyond visual line of sight), safety cases, and digital traffic management.
+Week 7 asks what an operator can promise before receiving permission. It covers the two Sandbox programmes, operations [beyond visual line of sight](glossary.qmd#bvlos), the evidence for a safety case and digital traffic management.
 
-- **Preview question:** how will operating restrictions and BVLOS rules rewrite the contracts designed this week?
+**Preview question.** If a longer inspection route required a separate permission, how would you write the start date into the agreement?
 
 Continue: [Week 7](week-07.qmd) · [Course overview](overview.qmd).
 

@@ -16,39 +16,39 @@ format:
 ```{=html}
 <script type="application/json" class="lae-projection">
 {
-  "title": {"title":"Capstone presentations","sub":"What should the decision-maker do next?"},
-  "a-12-minute-decision-pitch-visual-1": {"title":"A 12-minute recommendation","table":[["Time","What to cover"],["2 min","State the decision, customer and main evidence."],["4 min","Connect demand, capacity, cash flows and one sensitivity test."],["3 min","Explain implementation, approvals and responsibilities."],["2 min","Show a downside, mitigation and who bears the cost."],["1 min","Ask for a decision and give a reason to stop."]],"scene":"pitch","segments":["Decision","Economics","Delivery","Risk","Request"]},
-  "presentation-logistics-and-feedback": {"title":"Everyone has a role","numbers":[["12 min","Team presentation"],["3 min","Questions"]],"rows":[["Presenters","Everyone speaks. Label assumptions, cite evidence and keep units consistent."],["Audience","Offer one strength, one concern and one specific improvement."]]},
-  "the-decision-makers-lens-visual-1": {"title":"Who needs convincing?","rows":[["Operator","Can the team deliver safely and reliably?"],["Investor","Do cash flows support the funding request?"],["Regulator","What permission covers this operation?"],["Community","Who benefits and who bears the costs?"],["Decision-maker","What evidence would change the recommendation?"]]},
-  "weak-vs-strong-evidence-visual-1": {"title":"How strong is the evidence?","table":[["Claim","Ask the team to show"],["“The market is large.”","Which travellers choose this offer at this price?"],["“We can serve them.”","Do reliable seats match demand?"],["“We expect a profit.”","How large is the downside and cash need?"],["“We can expand.”","What milestone justifies the next investment?"]]},
-  "worked-illustration-capacity-shock-visual-1": {"title":"How much capacity can the route lose?","lab":"capstone","ask":"How many flights earn a fare? Does their contribution cover fixed costs?"},
-  "risk-register-and-decision-gated-roadmap-visual-1": {"title":"Turn a risk into a decision","table":[["Risk","Response","Evidence for review"],["Low demand","Stage capacity","Verified bookings"],["Weather","Prepare recovery","Reliable operating days"],["Approval delay","Review scope","Permission milestone"],["Equipment","Test alternatives","Performance threshold"],["Community impact","Adjust route","Exposure and complaints"]]},
-  "week-11-closing-exercise": {"title":"Proceed, change or stop?","lead":"Use the [1]. Capacity drops from 100 to 80 flights, then 79.","rows":[["Calculate","Find contribution, profit and breakeven volume."],["Respond","Add an owner, action and trigger to the [2]."]],"close":"Give the team one strength, one concern and one improvement.","solution":[["Flights","Contribution","Daily profit"],["100","HK$50,000","HK$10,000"],["80","HK$40,000","HK$0"],["79","HK$39,500","−HK$500"]],"check":[["Breakeven","HK$40,000 ÷ HK$500 = *80 flights*."],["Feedback","The model caps sales correctly. Ask operations to document a contingency before expansion."]]},
-  "summary": {"title":"What is your recommendation?","rows":[["Decision","Choose an action and state the alternative."],["Evidence","Link served trips to operating cash and [1]."],["Conditions","Name who reviews the next milestone and when to stop."]],"close":"Check local figures and responsibilities in [2] and [3]."},
-  "learning-objectives": {"title":"Can you defend the investment?","rows":[["Evidence","Trace one assumption through the business case."],["Finance","Connect served trips, contribution, cash flow and [1]."],["Decision","Name the evidence that would change your recommendation."]]},
-  "seeing-the-whole-system": {"title":"Why do the numbers have to agree?","rows":[["Sales","Forecast only the trips the service can deliver."],["Resources","Staff and pay for the same operating plan."],["Funding","Use the resulting [1] forecast to value the project."]],"close":"Where would a shorter operating day enter the model?"},
-  "the-integration-challenge": {"title":"A rule shortens the operating day","lead":"The site must close two hours earlier. Demand is unchanged for now.","close":"Which costs will fall, which will stay and who loses a useful departure?"},
-  "the-integration-challenge-visual-1": {"title":"Trace the shorter day through the pitch","path":[["Service","Remove infeasible departures and update capacity."],["Sales","Recalculate how many paying trips fit."],["Costs","Drop avoidable costs and keep fixed commitments."],["Cash","Update funding needs and the investment decision."],["People","Who benefits from less noise and who loses access?"]]},
-  "the-viability-test": {"title":"Pick one unit and one period","lead":"D is demand and K is reliable capacity. Both use the same unit.","equation":true,"close":"Each served unit contributes price p less variable cost v towards fixed cost F."},
-  "the-viability-test-visual-1": {"title":"What does “100” mean?","rows":[["Passengers","People requesting a trip in a day."],["Flights","Departures available in that day."],["Seats","Departures × usable seats per departure."]],"close":"Convert flights to usable seats before comparing capacity with passengers."},
-  "what-limits-viability": {"title":"What would change served volume?","rows":[["Demand binds","Test price, access time or customer acceptance."],["Capacity binds","Test turnaround, hours, staffing and operating limits."]],"close":"Which proposed intervention leaves the smaller of demand and capacity unchanged?"},
-  "worked-illustration-capacity-shock-visual-2": {"title":"A 20% drop in capacity wipes out profit","lead":"100 orders, HK$500 contribution per sale and HK$40,000 fixed cost per day.","table":[["Daily capacity","Trips sold","Profit"],["100","100","HK$10,000"],["80","80","HK$0"]],"close":"How much extra demand would restore the original profit at 80 places?","check":[["Answer","None can. All 80 places are already sold."],["Alternative","At 80 sales, contribution per sale must rise to HK$625 to regain HK$10,000."]]},
-  "integrated-strategy-template": {"title":"What is the panel choosing between?","rows":[["Problem","Name the stakeholder and current alternative."],["Proposal","Define the service, price and operating window."],["Test","Choose the outcome that would justify switching."]],"close":"State a decision the panel can take today."},
-  "integrated-strategy-template-visual-1": {"title":"Give the panel a connected argument","table":[["Decision","Evidence"],["Whose problem?","Need and current alternative"],["How many?","Demand and reliable capacity"],["Worth funding?","Contribution, NPV and downside"],["Deliverable?","Operations and site capacity"],["Who acts?","Partners and permissions"],["Who gains?","Access and external costs"]]},
-  "airport-corridor-screening-illustrative-chain-visual-1": {"title":"Use the airport corridor as a test","lead":"Compare the airport journey with the best surface alternative.","rows":[["Ground","Do access, waiting and transfers erase the saving?"],["Air","Which operating and cost assumptions need evidence?"]],"close":"Use the [1] for comparisons. Verify local permission separately."},
-  "airport-corridor-screening-illustrative-chain-visual-2": {"title":"From a fast flight to a credible service","path":[["Journey","Measure time from the passenger’s door to the terminal."],["Demand","At the proposed fare, who still chooses the service?"],["Capacity","How many of those passengers can fly reliably?"],["Value","Does the contribution cover the site and the investment?"],["Approval","What must happen before the first paying trip?"]]},
-  "risk-register-and-decision-gated-roadmap-visual-2": {"title":"Put each risk into the model","table":[["Risk","First assumption to revisit"],["Demand","Choice share or fare"],["Weather","Reliable departures"],["Approval delay","Launch date"],["Equipment failure","Availability or repair costs"],["Neighbourhood impact","Route or operating hours"]]},
-  "permission-timing-and-gates": {"title":"What should trigger the next phase?","rows":[["Trial","Identify the relevant programme and mission scope."],["Evidence","Specify results and limits for review."],["Decision","Wait for the required permission before changing scope."]],"close":"Check [1] and the [2] before promising a date."},
-  "the-decision-makers-lens-visual-2": {"title":"Who will challenge the pitch?","rows":[["Operator","Can the schedule be delivered reliably?"],["Investor","Who funds a weak first year?"],["Authority","Which permissions apply?"],["Community","Who bears the costs?"],["Panel","What evidence would change your mind?"]]},
-  "weak-vs-strong-evidence-visual-2": {"title":"Replace a claim with a test","table":[["Weak claim","Stronger evidence"],["“There’s a large market.”","Paid trips on this route at this fare"],["“The flight is faster.”","Measured door-to-door times"],["“The project is safe.”","Documented risks, controls and review"],["“Everyone benefits.”","Outcomes by affected group"]]},
-  "weak-vs-strong-evidence-visual-3": {"title":"Rehearse a 12-minute recommendation","path":[["2 min","Name the problem, decision and alternative."],["4 min","Defend the evidence behind demand and capacity."],["3 min","Show the economics and change one assumption live."],["2 min","Explain the risks and evidence needed before expansion."],["1 min","Finish with a decision and the conditions that would reverse it."]]},
-  "twelve-slide-executive-deck-template": {"title":"Build slides 1 to 6 of your pitch","rows":[["1–2","Decision requested and stakeholder problem."],["3–4","Proposed service and evidence of demand."],["5–6","Reliable capacity, contribution and breakeven."]],"close":"Use the same number of served trips throughout."},
-  "twelve-slide-executive-deck-template-points-7": {"title":"Build slides 7 to 12 of your pitch","rows":[["7–8","Cash flow, financing, partner roles and payments."],["9–10","Required permissions and impacts on the community."],["11–12","Risk, sensitivity and the final conditional decision."]]},
-  "one-page-tool-map-from-cascade-to-recommendation-visual-1": {"title":"Find the weakest link before the panel does","table":[["Check","Action"],["Shared assumption","Change it once and trace every consequence."],["Commercial case","Reconcile volume, cost, cash and funding."],["Public case","Identify beneficiaries and affected groups."],["Decision","State when to expand, redesign or stop."]]},
-  "putting-week-11-together": {"title":"The last slide must ask for a decision","lead":"“Fund the first phase only if…”","rows":[["Evidence","Which measurable result is required?"],["Responsibility","Who checks it and who authorises the next step?"],["Fallback","What happens if the test fails?"]]},
-  "study-checklist": {"title":"Review the integrated model","rows":[["Consistency","Change operating hours and update every affected output."],["Viability","Calculate volume, contribution, fixed cost and cash need."],["Delivery","Name the binding resource, partner and evidence required."]]},
-  "study-checklist-points-7": {"title":"Review the pitch","rows":[["Panel","Write the toughest question from each stakeholder."],["Rehearsal","Time the pitch and practise one change of assumption."],["Close","Give a decision and a reason to reconsider it."]]},
-  "looking-ahead-to-week-12": {"title":"Could you defend the same decision on paper?","lead":"Take one assumption from your pitch and make it less favourable.","close":"Which equation, calculation and sentence would explain the effect to an examiner?"}
+  "title": {"title":"Capstone presentations","sub":"The site closes two hours earlier. Would you still fund the service?"},
+  "a-12-minute-decision-pitch-visual-1": {"title":"How to use your 12 minutes","table":[["Time","What to cover"],["2 min","Name the customer, the decision you want and the best alternative."],["4 min","Show how many sales are possible. Change one assumption and trace the effect on cash."],["3 min","Who will deliver the service? Which evidence and permissions are still missing?"],["2 min","Describe one downside. Who bears the loss, and what could reduce it?"],["1 min","Ask for a decision. Name a result that would make you stop."]],"scene":"pitch","segments":["Decision","Economics","Delivery","Risk","Request"],"lead":"Make one recommendation. Give the most time to the evidence behind it.","close":"Where will the panel want to challenge a number?"},
+  "presentation-logistics-and-feedback": {"title":"How to present and how to listen","numbers":[["12 min","Team presentation"],["3 min","Questions"]],"rows":[["Presenters","Everyone speaks. Give units. Distinguish evidence from assumptions."],["Audience","Name one strength, a concern that could change the decision and a specific improvement."]]},
+  "the-decision-makers-lens-visual-1": {"title":"Which question would you put to the team?","rows":[["Operator","Can we complete the trips we sold if the day is shorter?"],["Investor","Who pays the bills while permission is pending?"],["Regulator","What covers this aircraft, place and operation?"],["Resident","Will the earlier flights move the noise to my street?"],["Panel","What would make you withdraw your request?"]]},
+  "weak-vs-strong-evidence-visual-1": {"title":"What evidence would change your vote?","table":[["Team’s claim","Ask for evidence"],["“The market is large.”","Bookings on this route at this fare"],["“We have room.”","Reliable departures during the hours people want"],["“We can afford it.”","Cash needed before receipts arrive"],["“We can expand.”","A measurable test and a reason to stop"]],"close":"Which of these would change after an earlier closing time?"},
+  "worked-illustration-capacity-shock-visual-1": {"title":"Can the shorter day pay its way?","lab":"capstone","ask":"With 100 requests, try 80 slots and then 79. Would more buyers restore the profit? When would an extra slot have no value?"},
+  "risk-register-and-decision-gated-roadmap-visual-1": {"title":"What would you do at 79 slots?","table":[["Risk","Who acts?","What would justify a change?"],["Weak sales","Sales lead","Verified bookings at this fare"],["Weather","Operations","A reliable schedule under disruption"],["Permission","Project lead","Decision covering the next phase"],["Equipment","Engineering","Demonstrated turnaround time"],["Noise","Site lead","Lower exposure at affected homes"]],"close":"Pick one risk. Give the panel a reason to delay expansion."},
+  "week-11-closing-exercise": {"title":"Do we proceed at 80 flights?","lead":"100 requests. Each sale contributes HK$500. Daily fixed cost is HK$40,000.","rows":[["Calculate","Find contribution, profit and breakeven at 100, 80 and 79 available slots."],["Act","Assign one risk an owner, a trigger and a response."]],"close":"Give the team one strength, one concern and one improvement.","solution":[["Flights","Contribution","Daily profit"],["100","HK$50,000","HK$10,000"],["80","HK$40,000","HK$0"],["79","HK$39,500","−HK$500"]],"check":[["Breakeven","`40,000 ÷ 500 = 80` flights per day. At 80 there is no room for another lost flight."],["Proposal","Pause expansion at 79. Ask operations to prove reliable capacity above 80 and finance to check cash for disruptions."]],"refs":[[1,"Capacity"],[2,"Risks"]]},
+  "summary": {"title":"Give the panel a decision it can take","rows":[["Request","Fund, test, change, move or decline the proposal. Name the best alternative."],["Evidence","Trace one change from flights sold to cash flow and [1]."],["Condition","Say who checks the next result and what would make you change course."]],"close":"Verify local figures and responsibilities in [2] and [3]."},
+  "learning-objectives": {"title":"Would you commit the full budget?","rows":[["Evidence","Which bookings depend on the final departure?"],["Finance","How much does losing that flight change cash flow and [1]?"],["Decision","What could a small trial prove before you spend the rest?"]],"lead":"The service covers operating costs in a normal week. The team asks for money to expand."},
+  "seeing-the-whole-system": {"title":"One site, two forecasts","rows":[["Sales","Which forecast overstates revenue, and by how much?"],["Costs","Would the firm still pay its full rent?"]],"close":"Update the [1] forecast before valuing the proposal.","lead":"80 flights fit each day. Finance expects to sell 100 at HK$600 each. Each flight costs an extra HK$100.","work":["Twenty flights cannot operate. Count the lost revenue first.","(100-80)\\times600=12{,}000","Revenue falls by HK$12,000. The operator saves HK$2,000 on flights, but still pays rent. Daily profit falls by HK$10,000."],"account":[["Flights","Sold","Unserved","Requests"],["Forecast",100,0],["Feasible",80,20]]},
+  "the-integration-challenge": {"title":"A shorter day removes the evening window","lead":"The site now closes two hours earlier. Ten planned departures each hour disappear. The other hours are full.","close":"What has changed immediately? Which customer response would still need evidence?","check":[["Certain in this case","20 departures disappear. If the day began at 100, the site can now handle 80."],["Uncertain","Some passengers may travel earlier or switch modes. Estimate that separately before changing the booking forecast."]]},
+  "the-integration-challenge-visual-1": {"title":"Follow the lost evening flights","path":[["Service","The site loses the last two hours. At ten flights an hour the daily limit falls from 100 to 80."],["Sales","100 people still want to book one flight each. Only 80 can buy."],["Costs","Avoid HK$100 on each of the 20 lost flights. The HK$40,000 daily fixed bill remains."],["Cash","The HK$10,000 daily operating profit disappears. When do leases and loan payments fall due?"],["People","Which connections are lost? Ask whether the change reduces evening disturbance."]]},
+  "the-viability-test": {"title":"Can the plan break even?","lead":"Each flight brings in HK$500 after variable cost (*p* minus *v*). Daily demand *D* is 100 flights but capacity *K* is 79.","equation":"\\Pi=(p-v)\\min(D,K)-F","close":"Fixed costs *F* are HK$40,000 a day. Does the route earn a profit? Would ten more requests help?","work":["We can fly only 79 of the 100 requested flights. Each contributes HK$500 towards the fixed bill.","500\\times79-40{,}000=-500","The operation loses HK$500 a day. Extra requests cannot help until capacity or the margin improves."]},
+  "the-viability-test-visual-1": {"title":"Can we serve 100 passengers?","rows":[["Nominal","How many passenger places exist on paper?"],["Reliable","What if only three seats per flight are available for paying customers?"]],"close":"What changes if the flights leave before those customers can arrive?","lead":"100 passengers want to travel today. The site can launch 30 flights. Each has four seats.","work":["Count the 100 passengers, then check how many can board. Each of the 30 flights has only three usable seats.","100-30\\times3=10","At least ten passengers cannot fly. A seat before someone can reach the pad cannot serve that booking either."],"account":[["People","Served","Unserved","Demand"],["4 per flight",100,0],["3 per flight",90,10]]},
+  "what-limits-viability": {"title":"Which extra slot is worth HK$500?","rows":[["Day 1","Only 70 customers request a flight."],["Day 2","100 customers request a flight."]],"close":"In which case would you pay HK$300 for one more slot?","lead":"Each completed flight contributes HK$500. The site can handle 80 flights a day.","check":[["Day 1","The extra slot would sit empty. Buying it reduces the result by HK$300."],["Day 2","One more customer flies. `500 − 300 = HK$200` remains after paying for the slot."]]},
+  "worked-illustration-capacity-shock-visual-2": {"title":"Can marketing restore a lost HK$10,000?","lead":"100 requests. Each flight contributes HK$500. Daily fixed costs are HK$40,000.","table":[["Daily capacity","Trips sold","Profit"],["100","100","HK$10,000"],["80","80","HK$0"]],"close":"What contribution per sale would restore the original profit at only 80 slots?","check":[["Volume","Extra demand cannot help. All 80 slots already have buyers."],["Target","Cover HK$40,000 plus HK$10,000 of profit. `50,000 ÷ 80 = HK$625` per flight."],["Price risk","At unchanged cost that needs HK$125 more per sale. Would 80 customers still buy?"]]},
+  "integrated-strategy-template": {"title":"What choice does the panel face?","rows":[["Alternative","What can current customers use instead?"],["Evidence","How many more trips does the second site make possible?"],["Test","Would a short trial establish that those trips can cover the extra bill?"]],"close":"Ask for a decision the panel can make today.","lead":"The team proposes to extend service to a second site."},
+  "integrated-strategy-template-visual-1": {"title":"Give the panel a connected argument","table":[["Decision","Evidence"],["Whose problem?","Need and current alternative"],["How many?","Demand and reliable capacity"],["Worth funding?","Contribution, NPV and downside"],["Deliverable?","Operations and site capacity"],["Who acts?","Partners and permissions"],["Who gains?","Access and external costs"]],"lead":"If your first slide promises 100 flights, where else should that number appear?","close":"Find the first place where your calculation uses a different number. Can you explain why?"},
+  "airport-corridor-screening-illustrative-chain-visual-1": {"title":"Would the airport connection actually be faster?","lead":"A 10-minute flight competes with a 45-minute ground trip.","rows":[["Journey","Allow 15 minutes to reach the pad and 10 to reach the terminal after landing."],["Wait","How long can passengers wait before the time advantage vanishes?"]],"close":"Time both transfers before forecasting demand. Check the [1] for planning examples.","work":["Subtract access, flight and transfer time from the ground journey. Use minutes.","45-15-10-10=10","At ten minutes of waiting the two journeys tie. A higher fare needs a reason beyond this time saving."]},
+  "airport-corridor-screening-illustrative-chain-visual-2": {"title":"What would make an airport flight worth funding?","path":[["Journey","Measure from the traveller’s door to the terminal. Include access, waiting and transfers."],["Demand","Ask how many would choose air at the proposed fare after those delays."],["Capacity","Match the requests to usable seats in the right departure window."],["Value","Compare the contribution with site costs. Would the cash flows pay for the investment?"],["Approval","Which permission is still missing, and what spending can wait?"]]},
+  "risk-register-and-decision-gated-roadmap-visual-2": {"title":"Which number changes first?","table":[["What happened?","First assumption to check"],["A cheaper rival opens","Buyers at this fare"],["Storms close the site","Reliable departures"],["Permission arrives later","First month of receipts"],["The aircraft needs repairs","Availability and repair costs"],["Residents object to night flights","Acceptable operating hours"]],"close":"A storm can cause repairs as well as cancellations. Count each distinct loss once."},
+  "permission-timing-and-gates": {"title":"What would let the team take the next step?","rows":[["Scope","Describe the aircraft, route and purpose covered by the trial."],["Evidence","List the findings the next reviewer needs and who provides them."],["Decision","Specify which commitments can wait for permission."]],"close":"Check [1] and the [2] before promising a date."},
+  "the-decision-makers-lens-visual-2": {"title":"Anticipate the hardest question","rows":[["Operator","How do we fulfil a booking if the pad closes?"],["Investor","What is the biggest cash shortfall before receipts arrive?"],["Authority","Does the evidence cover this mission?"],["Neighbour","How will we know where the noise went?"],["Panel","What would earn the next round of funding?"]]},
+  "weak-vs-strong-evidence-visual-2": {"title":"Make the claim testable","table":[["Claim","Evidence worth checking"],["“Lots of people will pay.”","Booked trips at the proposed fare"],["“The flight is faster.”","Door-to-door times at the same hour"],["“We can manage disruption.”","A recovery test during a closure"],["“Everyone benefits.”","Gains and losses by affected group"]],"close":"Pick one row. What result would change your recommendation?"},
+  "weak-vs-strong-evidence-visual-3": {"title":"Rehearse the 12-minute pitch","path":[["2 min","By minute 2, state the requested decision, the customer and the alternative."],["4 min","By minute 6, show demand, capacity, contribution and cash. Change one assumption."],["3 min","By minute 9, say who operates the service, who pays and which permissions remain."],["2 min","By minute 11, give the downside, your remedy and who bears the remaining cost."],["1 min","Finish at minute 12 with an action, the next review and a reason to stop."]]},
+  "twelve-slide-executive-deck-template": {"title":"Build slides 1 to 6 of your pitch","rows":[["1–2","Decision requested and stakeholder problem."],["3–4","Proposed service and evidence of demand."],["5–6","Reliable capacity, contribution and breakeven."]],"close":"If people charter a whole aircraft, what should you multiply by the fare?","lead":"A passenger count is useful only when the panel knows what a customer buys."},
+  "twelve-slide-executive-deck-template-points-7": {"title":"Build slides 7 to 12 of your pitch","rows":[["7–8","Cash flow, investment value, funding and the division of risk."],["9–10","Required permissions and one change that could sink the plan."],["11–12","Who benefits, who bears the costs and what you ask the panel to do."]],"close":"Leave enough time for the final request."},
+  "one-page-tool-map-from-cascade-to-recommendation-visual-1": {"title":"Find the weakest link before the panel does","table":[["Check","Action"],["Shared assumption","Change it once and trace every consequence."],["Commercial case","Reconcile volume, cost, cash and funding."],["Public case","Identify beneficiaries and affected groups."],["Decision","State when to expand, redesign or stop."]],"lead":"The spreadsheet assumes 100 daily flights. The operating plan supports only 80.","close":"Which part of the funding request can you still defend?"},
+  "putting-week-11-together": {"title":"What would you put on the final slide?","lead":"“Fund the first phase only if…”","rows":[["Evidence","What result would justify spending more?"],["Responsibility","Who checks the result and who makes the decision?"],["Fallback","What happens if the test fails?"]],"check":[["One answer","Delay expansion. A single lost flight puts the 80-slot plan into loss."],["Next review","Ask operations to show reliable capacity above 80. Ask finance to test whether the extra cash covers the investment."],["Fallback","If the site cannot add slots, test higher contribution or a lower fixed bill before committing."]]},
+  "study-checklist": {"title":"Change one assumption in front of the panel","rows":[["Test","Reduce the operating day by two hours."],["Calculate","Which bookings, expenses and cash receipts change?"],["Respond","What evidence would you now need from the site operator?"]],"close":"State the revised recommendation in one sentence."},
+  "study-checklist-points-7": {"title":"Practise the last question","rows":[["Calculate","How much more must each sale contribute if fixed cost stays at HK$40,000 a day?"],["Respond","Give a decision and a reason to reconsider it."]],"lead":"The panel asks why a plan that breaks even at 80 bookings deserves support when only 79 flights fit.","close":"Current contribution is HK$500 per flight.","work":["At 79 flights the business is HK$500 short. Spread that gap over the bookings it can deliver.","\\frac{40{,}000}{79}-500\\approx6.33","Raise contribution by at least HK$6.33 per booking, or save HK$500 a day. Ask for evidence that 79 customers would still buy before raising the fare."]},
+  "looking-ahead-to-week-12": {"title":"Defend the decision on paper","lead":"The site loses 21 of its 100 daily slots. Each completed flight contributes HK$500. Fixed costs are HK$40,000.","close":"Give one calculation and a recommendation. Assume every remaining slot sells.","work":["79 flights remain. Subtract the whole daily fixed bill.","79\\times500-40{,}000=-500","Pause expansion. At 79 flights the route loses HK$500 a day. Verify a recovery in sales capacity or contribution before investing."]}
 }
 </script>
 ```
@@ -60,7 +60,7 @@ format:
 [Self-check](#self-check)
 :::
 
-**This week:** connect demand, reliable capacity, economics, infrastructure, partnerships, regulation, and sustainability into one decision. Start with [§1](#seeing-the-whole-system); for your presentation, use the [12-minute pitch](#a-12-minute-decision-pitch) and [twelve-slide deck](#twelve-slide-executive-deck-template). Review the [summary](#summary) and [self-check](#self-check) afterward. Worked numbers are classroom examples, not current Hong Kong market data.
+**The site must close two hours earlier. Should the team still expand?** Start with the [case](#seeing-the-whole-system). Use the [12-minute pitch](#a-12-minute-decision-pitch) and [twelve-slide template](#twelve-slide-executive-deck-template) to rehearse. Then try the [summary](#summary) and [self-check](#self-check). The figures are classroom assumptions.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
@@ -87,30 +87,30 @@ format:
 
 ## Learning objectives
 
-By the end of Week 11 you should be able to:
+In your group presentation, aim to do five things.
 
-1. **Integrate** demand, capacity, unit economics, infrastructure, contracts, regulation, and sustainability into one coherent strategy.  
-2. **Check** that assumptions, units, and causal links remain consistent across the complete business model.  
-3. **Evaluate** viability using cash flow, [**NPV**](glossary.qmd#npv) (net present value), breakeven, downside risk, and non-financial decision criteria.  
-4. **Present** a concise 12-minute recommendation supported by transparent evidence and sensitivity analysis.  
-5. **Defend** the proposal by explaining limitations, decision gates, and conditions under which the recommendation should change.
+1. **Connect** demand, capacity, cost, contracts, permission and the effects on others.
+2. **Check** that each part of the proposal uses the same units and operating assumptions.
+3. **Judge** the case using breakeven sales, cash flow, [net present value (NPV)](glossary.qmd#npv), downside risk and conditions that money alone cannot settle.
+4. **Present** a decision in 12 minutes. Show the evidence and what one change would do.
+5. **Defend** the decision by naming its limitations and what would change your mind.
 
 ---
 
 ## 1. Seeing the whole system
 
-A strong capstone does more than collect ten weeks of separate calculations:
+Your team has promised 100 flights a day. The site operator calls just before the presentation. The last two hours of the day are no longer available. Ten flights were planned for each hour. There are no spare slots earlier.
 
-- **Demand** determines the activity the system may serve (Week 4 / Week 9).  
-- **Infrastructure and regulation** constrain reliable capacity (Weeks 5, 7, 8).  
-- **Capacity, utilization, and contracts** determine revenue and unit cost (Weeks 3, 6).  
-- **Environmental and social impacts** affect operating conditions, mitigation cost, and legitimacy (Weeks 9–10).
-- **Synthesis** means tracing how one changed assumption affects the rest of the model. Ask which assumption in your project creates the largest cascade if it changes.
-- **Connecting idea.** If privacy controls raise $C_{\mathrm{priv}}$, noise mitigation raises fixed cost (Week 10), or a curfew cuts reliable capacity $K$ (Week 8), each effect must hit the **same** [cash-flow](glossary.qmd#cash-flow) path — not independent “ESG (environmental, social and governance) slides” that never change $\Pi_{\mathrm{op}}$ or $\mathrm{NPV}$.
+- **Operations.** Cross out 20 departures. What capacity remains?
+- **Sales.** Assume every remaining slot has a buyer. How many requests must you turn away?
+- **Finance.** The firm avoids some flight costs. Rent still falls due. Can the original profit forecast be right?
+- **Customers and residents.** Some people lose a useful connection. Others may welcome a quieter evening. Find out who is affected.
+- **Panel.** Would you still ask for the same money today?
+- Keep the [cash-flow](glossary.qmd#cash-flow) forecast beside the new timetable. If one shows 100 whole flights sold and the other allows only 80, somebody must explain the difference.
 
 ---
 
-Section 1 insisted on one connected system. The **integration challenge** makes the rivets visible. Served demand $D_{\mathrm{served}}$, capacity $K$, and operating profit must share **one** cash-flow path.
+Before changing the fare or asking for another pad, identify what limits sales. Start with the smaller of the two counts, requests and reliable slots.
 
 ## 2. The integration challenge
 
@@ -197,15 +197,15 @@ Integration means the pieces share **one** model path: demand, capacity, cost, c
 </figure>
 ```
 
-Name the intermediates (same funnel logic as Week 9, now at the centre of the pitch):
+For this exercise one customer books a whole flight. All counts and costs refer to one day.
 
-- $D$ — customer demand (units per period: flights, passenger-trips, missions — pick one and keep it)  
-- $K$ — reliable capacity in the same units  
-- $D_{\mathrm{served}}$ — served activity after the capacity screen  
-- $p$ — price (average revenue) per served unit  
-- $v$ — variable cost per served unit  
-- $F$ — fixed cost for the period  
-- $\Pi_{\mathrm{op}}$ — operating profit (contribution minus fixed cost)  
+- $D$ counts flights customers request at the quoted price.
+- $K$ counts flights the operator can reliably offer in the relevant window.
+- $D_{\mathrm{served}}$ counts sales the operator can deliver.
+- $p$ is the fare per flight.
+- $v$ is the variable cost of operating one flight.
+- $F$ is the fixed bill for the day.
+- $\Pi_{\mathrm{op}}$ is daily operating profit.
 
 $$
 \begin{aligned}
@@ -218,23 +218,23 @@ $$
 
 ### What limits viability
 
-- Demand may be limited by price, travel time, or customer acceptance.
-- Capacity may be limited by aircraft, infrastructure, weather, or regulation.
-- The business is operationally viable only if served activity generates enough contribution to cover fixed cost.
-- Longer-horizon judgment still needs cash flow, $\mathrm{NPV}$ from $\mathrm{CF}_{t}$ (Week 8), financing, and downside liquidity / $\Pr(\Pi < 0)$ (Week 9).
+- When buyers are scarce, test the fare, the time advantage or the service itself.
+- When slots are scarce, check turnaround time, operating hours, staff, weather and permissions. An advertising campaign alone cannot add departures.
+- Where contribution per sale is positive, divide the fixed bill by that contribution to find the breakeven volume. Round up to a whole flight when necessary.
+- Daily operating profit is only the first test. Use the timing of payments and receipts for the investment appraisal. Find the cash required in a bad period and decide which conditions could still prevent operation.
 
 ### Worked illustration (capacity shock)
 
-**Assumptions (illustrative):** $D = 100$ flights/day; $p = 600$ (HK\$/flight); $v = 100$ (HK\$/flight); $F = 40{,}000$ (HK\$/day).
+**Example.** There are 100 requests for flights at HK\$600 each. Each flight costs HK\$100 to operate. The fixed bill is HK\$40,000. Begin with 100 available slots.
 
 | | Base case | Capacity shock ($K = 80$) |
 |--|-----------|--------------------------------------|
 | Served activity | $\min\{100,100\}=100$ | $\min\{100,80\}=80$ |
 | Operating profit | $(600-100)\times 100 - 40{,}000$ = **HK\$10,000/day** | $(600-100)\times 80 - 40{,}000$ = **HK\$0/day** |
 
-The capacity shock reduces served activity even though customer demand is unchanged. Because fixed cost remains, the service falls from a daily profit of HK\$10,000 to breakeven. No claim about annual Hong Kong weather downtime.
+The shorter day removes HK\$12,000 of revenue. Avoiding 20 flights saves HK\$2,000, leaving a HK\$10,000 fall in profit. At 80 flights, the contribution of HK\$500 per flight just covers fixed costs. Lose one more and the operation loses HK\$500 a day.
 
-**Connecting idea.** Raising marketing spend to lift $D$ does nothing when $K$ binds — the same diagnosis Week 9 used when $D_{\mathrm{pot}} > K$. In the pitch, say which lever is binding before you “solve” the wrong constraint.
+**Try a different diagnosis.** Restore capacity to 100 but reduce demand to 75. The service now loses HK\$2,500. Five more sales would take it to breakeven, and there is room for them. With 100 customers and only 75 slots, the loss is identical but the same sales campaign would accomplish nothing. Ask the panel which change to fund in each case.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w11-cap-shock-svg" aria-labelledby="w11-cap-shock-svg-title">
@@ -268,7 +268,7 @@ The capacity shock reduces served activity even though customer demand is unchan
 
 ---
 
-Viability rivets need a storyboard. The **integrated strategy template** gives six blocks — and an illustrative airport-corridor screen — so the pitch is a model, not a collage.
+A panel needs to know what failed, whether the proposed response addresses it and how much the response would cost.
 
 ## 3. Integrated strategy template
 
@@ -317,14 +317,14 @@ Viability rivets need a storyboard. The **integrated strategy template** gives s
 </figure>
 ```
 
-A coherent capstone should connect six decision blocks:
+Use six questions to check the proposal. A useful answer to one question gives the next speaker a starting point.
 
-1. **Service and stakeholder problem** — What need is addressed, for whom, and compared with what alternative?  
-2. **Demand and capacity** — How many units are demanded and reliably serviceable?  
-3. **Economics and finance** — Contribution, breakeven activity, cash flow, NPV, and downside exposure?  
-4. **Infrastructure and operations** — Which resources are binding, and how is reliability maintained?  
-5. **Partnership and regulation** — Who performs each role, bears each risk, and grants each permission?  
-6. **Sustainability and distribution** — What impacts arise, who bears them, and how are they measured and mitigated?  
+1. **Problem.** Who would use the service? What do they do today?
+2. **Sales.** At the proposed fare, how many want it and how many can be served at the right time?
+3. **Money.** What does each sale contribute? When do you run short of cash? What is the investment worth?
+4. **Delivery.** Which aircraft, people or sites limit the timetable? What if one is unavailable?
+5. **Responsibilities.** Who pays whom? Who bears a delay? Who decides whether the operation can proceed?
+6. **Impact.** Whose journey improves, who bears the extra cost or disruption and how will you check?
 
 ### Airport-corridor screening (illustrative chain)
 
@@ -337,7 +337,9 @@ A coherent capstone should connect six decision blocks:
 | Regulation | Identify applicable permissions; use evidence-based **Sandbox X** or **AC-013** milestones **only where relevant** (keep programmes distinct) |
 | Impact | Life-cycle emissions, noise exposure, privacy controls, access, public-service effects |
 
-**Decision:** recommend proceed, stage, redesign, relocate, or reject — with explicit conditions that would change the recommendation. Do not invent published corridor capacities or claim cross-boundary corridors as day-to-day service. **Connecting idea.** Straubinger et al. and the FAA AAM Implementation Plan ([Readings](#readings)) are useful **organisers** for a roadmap slide — they are not Hong Kong law and do not replace Cap. 448G / AC-013 / AC-017 pathways.
+**Will the airport connection save time?** A road trip takes 45 minutes. Reaching the pad takes 15, the flight takes 10 and the transfer to the terminal takes 10. Ten minutes of waiting erases the advantage. Use the [readings](#readings) to compare approaches to planning a service.
+
+This is a separate passenger example from the whole-flight booking case. Measure waits before forecasting passengers. Would you proceed, test a smaller service, change the site or stop? Say what would change your decision. Straubinger and colleagues and the FAA plan can help organise the questions. Check Hong Kong sources for local permissions, capacity and evidence of regular service.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w11-corridor-screen-svg" aria-labelledby="w11-corridor-screen-svg-title">
@@ -391,7 +393,7 @@ A coherent capstone should connect six decision blocks:
 
 ---
 
-A template without gates is a wish list. The **risk register and decision-gated roadmap** tie each material risk to a model channel and to a stop-or-expand trigger.
+Suppose passengers regularly wait 15 minutes. Who would test the timetable, by when and with what consequence for the proposed investment? Record the answer beside the risk.
 
 ## 4. [Risk register](glossary.qmd#risk-register) and decision-gated roadmap
 
@@ -456,23 +458,23 @@ A template without gates is a wish list. The **risk register and decision-gated 
 
 ### Permission timing and gates
 
-- Do **not** assume fixed Sandbox X approval dates.
-- Under **AC-013**, beyond visual line of sight (BVLOS) permission in the **first Regulatory Sandbox** is specific to each operation.
-- It needs supporting documents, flight and test plans, risk assessment, and mitigations ([Week 7](week-07.qmd)).
-- **AC-017** covers cross-boundary small unmanned aircraft (SUA) permission inside **Sandbox X** ([Readings](#readings)).
-- Keep **Sandbox ≠ Sandbox X**.
-- The Action Plan commitment in the 2025 Policy Address remains text **OPEN** on Official status — cite the issuer; do not invent a published plan.
-- Phased gates echo Weeks 6–8: expand only when evidence, review, and risk controls justify it. Week 8’s roadmap $\mathrm{NPV}$ is the financial check on that staging story — not a stand-in for the permission gate.
+- Start with the aircraft, location, mission and route. Separate evidence from a trial from permission for the proposed next step.
+- For beyond visual line of sight (BVLOS) operations in the first Regulatory Sandbox, permission is specific to the proposed operation.
+- Identify the flight plan, tests, risk assessment and controls that support the request. See [Week 7](week-07.qmd).
+- For cross-boundary small unmanned aircraft operations within Sandbox X, see AC-017 in the [readings](#readings).
+- Do not transfer an outcome or date from one programme to another.
+- When discussing the 2025 Policy Address, distinguish the commitment to formulate an Action Plan from evidence of publication or operation. Check the issuer before stating a date.
+- If a decision comes a year later than assumed, move the receipts it delays. Revisit the Week 8 calculation and check which bills still fall due.
 
-**Connecting idea.** A risk register row that never changes $D$, $K$, $p$, $v$, $F$, or launch timing is decoration. Each material risk needs a model channel (Week 9) and a gate that can stop expansion (Week 8).
+**One entry for the site manager.** A shorter day cuts reliable capacity from 100 to 80. Ask operations to demonstrate the timetable the site can sustain. Hold the expansion decision if the site cannot cover the required volume. A separate safety or permission condition can stop the proposal regardless of profit.
 
 ---
 
-Gates face humans. The **decision-maker’s lens** asks what investors, regulators, and communities will treat as strong evidence. It also asks which category errors you must refuse aloud.
+The same result can prompt different questions. Agreeing that a route breaks even does not settle whether an investor can wait for payment or a resident can live with the noise.
 
 ## 5. The decision-maker's lens
 
-Assessors may represent investors, operators, regulators, public agencies, customers, or affected communities. Their objectives are not identical. A strong presentation answers all five without pretending that uncertainty has disappeared.
+Imagine five members of the panel. Answer the question each is most likely to ask.
 
 | Lens | Core question |
 |------|---------------|
@@ -540,7 +542,7 @@ Assessors may represent investors, operators, regulators, public agencies, custo
 | **Risk and impact (≈2 min)** | Major downside, mitigation, residual risk, sustainability, distribution |
 | **Closing decision (≈1 min)** | Requested action, next milestone, funding or approval need, stop conditions |
 
-Use formulas only where they clarify the decision. The objective is a **defensible recommendation**, not the largest number of calculations.
+Practise the handover at minute six. The finance speaker has just said the site must deliver at least 80 flights a day. The operations speaker should now explain how the timetable can do that and what happens if it cannot.
 
 ### Weak vs strong evidence
 
@@ -552,9 +554,9 @@ Use formulas only where they clarify the decision. The objective is a **defensib
 | Reports expected profit without downside risk | Reports NPV, probability of loss, and cash need |
 | Assumes approval, acceptance, and insurance outcomes | States evidence, limitations, and decision gates |
 
-A strong analysis can still recommend **rejection or delay**. Credibility matters more than producing a favourable answer.
+A recommendation to delay or reject a project can be persuasive. State which piece of evidence would warrant another look.
 
-**Connecting idea.** “HK\$350bn” (OHKF value-added projection from Week 9) is **not** your obtainable demand. “Electric” (Week 10) is **not** zero life-cycle emissions. Name the channel; refuse category errors in the pitch.
+**Two useful challenges.** When a team quotes the HK\$350bn industry projection, ask how many of its own customers will pay this fare. When it describes an electric flight as clean, ask what charging, manufacturing and empty returns add per passenger.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w11-weak-strong-svg" aria-labelledby="w11-weak-strong-svg-title">
@@ -600,44 +602,44 @@ A strong analysis can still recommend **rejection or delay**. Credibility matter
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w11-pitch-svg" aria-labelledby="w11-pitch-svg-title">
-<p class="wdiag-cap" id="w11-pitch-svg-title"><strong>12-minute pitch → conditional recommend</strong> — Spine: <strong>Decision</strong> (≈2) · <strong>Evidence</strong> / quant case (≈4) · name which of <strong>D</strong> or <strong>K</strong> binds · <strong>Economics</strong> (contribution, breakeven, NPV, one sensitivity) · <strong>Risks</strong> + close (≈2+1) with stop conditions. Weak ≠ strong evidence. Reject / delay is a valid strong answer. Electric ≠ zero life-cycle emissions. U-space ≠ HK law</p>
+<p class="wdiag-cap" id="w11-pitch-svg-title"><strong>Keep the last minute for a decision.</strong> Open with the request. At minute 6, hand over from finance to operations. At minute 9, test one downside. By minute 11, be ready to name the condition that would change your recommendation.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="u5-title u5-desc">
-  <title id="u5-title">Twelve-minute pitch spine ending in a conditional recommendation</title>
-  <desc id="u5-desc">Five segment cards for a twelve-minute pitch covering decision, evidence, demand versus capacity, economics, and risks, a conditional recommendation that may reject or delay, OHKF three hundred fifty billion is not obtainable demand and electric is not zero life-cycle emissions, and Sandbox is not Sandbox X, U-space is not Hong Kong law, and the Action Plan remains OPEN.</desc>
+  <title id="u5-title">A 12-minute decision pitch</title>
+  <desc id="u5-desc">Use two minutes for the decision, four for economics, three for delivery, two for risk and one for the request. Identify who will verify the next step and when to stop.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">12-minute pitch → conditional recommend</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Decision · evidence · D/K · economics · risks</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">A 12-minute decision pitch</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">At each handover, say what the next speaker needs to establish.</text>
   <rect x="28" y="68" width="120" height="110" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="88" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Decision</text>
   <text x="88" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">≈2 min</text>
-  <text x="88" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Problem · ask</text>
-  <text x="88" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">recommendation</text>
+  <text x="88" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Customer</text>
+  <text x="88" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Alternative</text>
   <rect x="160" y="68" width="120" height="110" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="220" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Evidence</text>
+  <text x="220" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Economics</text>
   <text x="220" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">≈4 min</text>
-  <text x="220" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Quant case</text>
-  <text x="220" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">weak ≠ strong</text>
+  <text x="220" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Sales and cash</text>
+  <text x="220" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Change one input</text>
   <rect x="292" y="68" width="120" height="110" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="352" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">D or K</text>
-  <text x="352" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">Name bind</text>
-  <text x="352" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">min{D, K}</text>
-  <text x="352" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">same units</text>
+  <text x="352" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Delivery</text>
+  <text x="352" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">≈3 min</text>
+  <text x="352" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Partners</text>
+  <text x="352" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Permissions</text>
   <rect x="424" y="68" width="120" height="110" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="484" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Economics</text>
-  <text x="484" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">Contrib</text>
-  <text x="484" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Breakeven · NPV</text>
-  <text x="484" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">1 sensitivity</text>
+  <text x="484" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Risk</text>
+  <text x="484" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">≈2 min</text>
+  <text x="484" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">What could fail?</text>
+  <text x="484" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Who bears it?</text>
   <rect x="556" y="68" width="136" height="110" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="624" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Risks + close</text>
-  <text x="624" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">≈2 + 1 min</text>
-  <text x="624" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Stop conditions</text>
-  <text x="624" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Gates · action</text>
+  <text x="624" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Request</text>
+  <text x="624" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">≈1 min</text>
+  <text x="624" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Next decision</text>
+  <text x="624" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">When to stop</text>
   <rect x="60" y="198" width="600" height="36" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="222" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Conditional recommend · reject / delay can be strong</text>
+  <text x="360" y="222" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">When would you recommend a delay or a smaller trial?</text>
   <rect x="60" y="250" width="600" height="36" rx="8" fill="#003366"/>
-  <text x="360" y="274" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">OHKF HK$350bn ≠ obtainable demand · electric ≠ zero life-cycle emissions</text>
+  <text x="360" y="274" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Agree on one sales forecast before the team starts speaking.</text>
   <rect x="60" y="302" width="600" height="32" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="324" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Sandbox ≠ Sandbox X · U-space ≠ HK law · Action Plan OPEN</text>
+  <text x="360" y="324" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Name the result that would change the decision.</text>
 </svg>
 
 </figure>
@@ -645,19 +647,19 @@ A strong analysis can still recommend **rejection or delay**. Credibility matter
 
 ---
 
-Evidence needs a delivery format. **Presentation logistics** and the twelve-slide deck turn the model into a timed pitch with feedback hooks — still not a substitute for the numbers.
+Rehearse once with the figures you expect and again with one assumption changed. Leave the final minute free for the decision.
 
 ## 6. Presentation logistics and feedback
 
-**Ground rules (classroom):**
+**How the class runs**
 
-- **Timing:** 12 minutes to present and 3 minutes for questions — rehearse to finish without rushing the recommendation.  
-- **Team contribution:** every member should speak and understand the central assumptions and results.  
-- **Traceability:** cite important data; distinguish sourced evidence from classroom assumptions.  
-- **Visual discipline:** readable charts, tables, sensitivity results, and a decision roadmap rather than dense text.  
-- **Unit consistency:** distinguish passengers, passenger-trips, flights, movements, operating days, and annual values.  
-- **Professional judgment:** explain uncertainty and limitations directly; do not present assumptions as current Hong Kong facts.
-- **Audience feedback:** provide one strength, one material concern, and one actionable improvement — covering problem/recommendation, model consistency, evidence, implementation, risk, and impact (safety, privacy, noise, climate, access, distribution).
+- Present for 12 minutes. The panel then has 3 minutes for questions.
+- Everyone speaks and should be able to explain where the main figures come from.
+- Cite the evidence for each important input. Label assumptions as assumptions.
+- Make every chart readable from the back row. Use the title to tell the panel what to look for.
+- Label passenger-trips, whole flights, movements, operating days and annual values. Explain any conversion from one to another.
+- If a figure is uncertain, give the range that matters for the decision. Keep local facts separate from classroom examples.
+- Audience members should give one strength, one concern that could change the decision and one specific improvement. Comment on the evidence, delivery, costs or impact.
 
 ### Twelve-slide executive deck (template)
 
@@ -674,7 +676,7 @@ Evidence needs a delivery format. **Presentation logistics** and the twelve-slid
 11. Sustainability and distributional impacts  
 12. Recommendation, milestones, and stop or expand conditions  
 
-Deck order may change; logic should move from decision → evidence → implementation → risk → action.
+You can change the order. The financial and operating forecasts should still describe the same service, and the last slide should ask the panel to act.
 
 Assessment logistics and grading weights stay on the teaching platform.
 
@@ -697,11 +699,11 @@ Assessment logistics and grading weights stay on the teaching platform.
 
 ## 7. Putting Week 11 together
 
-Pull the thread. Trace the cascade. Apply the viability test. Fill the six-block template. Gate the risks. Match evidence to the decision-maker. Rehearse the close. Keep Sandbox ≠ Sandbox X and OHKF attribution intact.
+Return to the two lost hours. Write your opening sentence again before you look at the worked answer.
 
-- Synthesis needs a **connected model**: demand, capacity, cost, cash, and legitimacy must move together. Served activity is limited by both customer demand and reliable capacity.
-- Judge viability through contribution, cash flow, NPV, downside risk, and non-financial criteria together. A credible recommendation states evidence, limitations, residual risks, and conditions for changing course.
-- Keep absolute facts with issuers; keep **Sandbox ≠ Sandbox X**.
+- Name the first number that changed and the numbers that stayed fixed.
+- Identify who could remove the constraint and what evidence the panel should ask them for.
+- Offer a fallback if the evidence never arrives.
 
 ---
 
@@ -725,9 +727,9 @@ Pull the thread. Trace the cascade. Apply the viability test. Fill the six-block
 
 **Worked case.** Contribution is HK\$500 per flight. Initially 100 flights generate HK\$50,000 of contribution and HK\$10,000 daily profit. With 80 flights, contribution falls to HK\$40,000 and profit is zero. **HK\$40,000 ÷ HK\$500 = 80 flights per day**. A fall to 79 produces a HK\$500 daily loss.
 
-**Feedback example.** The model correctly caps service at reliable capacity. It has no margin for further disruption. Ask the operations lead to test the effect of another lost slot and document a contingency before expansion.
+**Feedback example.** The team correctly limits sales to the number of available flights. At 80 there is no margin for disruption. Before investing, ask the operations lead to document a reliable timetable above breakeven and finance to test the additional cash against the investment required.
 
-**Discuss.** Would a staged trial still make sense at breakeven? State what evidence would change your recommendation and which costs the screen omits.
+**Discuss.** At 80 sales, what must each flight contribute to recover the original HK\$10,000 profit? The target is HK\$50,000 before fixed costs, or HK\$625 per flight. If the firm tried to get there by raising the fare by HK\$125, would all 80 customers stay?
 
 </details>
 
@@ -737,33 +739,33 @@ Pull the thread. Trace the cascade. Apply the viability test. Fill the six-block
 
 ## Summary {#summary}
 
-- Synthesis means one connected model: served activity is limited by both customer demand and reliable capacity.
-- Judge viability with contribution, cash flow, [NPV](glossary.qmd#npv), downside risk, and non-financial criteria together. Put each constraint in its correct model channel without double counting.
-- A credible recommendation states its evidence, limitations, residual risks, decision gates, and conditions for changing course.
-- Clear presentation makes assumptions and trade-offs visible rather than hiding uncertainty.
+- Compare requests and capacity in the same unit, place and period. Use the smaller number throughout the model.
+- Contribution pays the fixed bill. Examine cash flow, [NPV](glossary.qmd#npv) and downside risk before committing funds.
+- An apparently profitable service can still lack permission, a workable timetable or an acceptable way to limit harm.
+- Ask for an action. Give a condition for expanding and one reason to stop.
 
 **Classroom numbers:** Worked examples use round figures for learning. Sourced programme figures stay on [Key numbers](key-figures.qmd) and [Who decides what?](regulators.qmd#standing-caveats).
 
 ### Study checklist {#study-checklist}
 
-1. Trace one assumption change through demand → capacity → cost → cash flow → legitimacy.  
-2. Compute $D_{\mathrm{served}}$ and $\Pi_{\mathrm{op}}$ for a capacity shock with fixed $D$.  
-3. State breakeven served activity when $F$ and $(p-v)$ are given.  
-4. Fill all six strategy-template blocks for your use case without inventing corridor capacity.  
-5. Keep **Sandbox ≠ Sandbox X**; separate AC-013, AC-017, and Policy Address Action Plan (**OPEN**).  
-6. Write five risk-register rows that each name a model channel and a decision trigger.  
-7. Answer the five decision-maker lenses in one paragraph each.  
-8. Time a 12-minute pitch; end with stop/expand conditions, not only “please approve.”  
-9. Replace one weak-evidence habit (TAM-as-forecast, multi-haircut, hidden downside) with the strong form.  
-10. Distinguish OHKF value added, operator revenue, and social benefit (Week 9).  
-11. Put one Week 10 externality ($C_{\mathrm{priv}}$, $e_{\mathrm{op}}$, or noise mitigation) into the cash-flow or capacity channel.  
-12. Recommend proceed / stage / redesign / relocate / **reject** with evidence — rejection can be the rigorous answer.
+1. Trace an earlier closing time through the timetable, sales, costs, cash and effects on people.
+2. Calculate $D_{\mathrm{served}}$ and $\Pi_{\mathrm{op}}$ after a change in capacity.
+3. Calculate the number of sales required to cover the fixed bill.
+4. Answer all six strategy questions, using evidence for available capacity.
+5. Distinguish AC-013, AC-017 and a Policy Address commitment.
+6. For five risks, name the affected assumption, an owner and a reason to act.
+7. Anticipate a hard question from each member of the panel.
+8. Give a 12-minute pitch with a clear final request and a reason to reconsider.
+9. Replace a broad claim with a testable one.
+10. Distinguish the value an industry adds from one firm’s sales and the benefits to society.
+11. Include the costs of privacy controls, noise reduction or a change of operating hours.
+12. Recommend proceeding, staging, redesigning, relocating or rejecting the proposal. Explain why.
 
 ### Looking ahead to Week 12
 
-Week 12 turns to **review, quantitative applications, and the final exam**. You show connected economic judgment across the course under time pressure.
+In Week 12, use this same reasoning in a written answer. A reader should be able to check how a change in one assumption led to your conclusion.
 
-- **Preview question:** how will you show this level of connected reasoning across all eleven weeks in the exam?
+- **Try it now.** State one calculation, its meaning and the decision you would take at 79 flights.
 
 Continue: [Week 12](week-12.qmd) · [Course overview](overview.qmd).
 
@@ -784,11 +786,12 @@ Private practice after the Study checklist. Choose one option, tap **Check answe
 
 ### Main references
 
-- [2025 Policy Address, paras. 153–157](https://www.policyaddress.gov.hk/2025/en/p153.html) — HKSAR. Action Plan commitment (text still OPEN) and Sandbox X framing.
+- [2025 Policy Address, paras. 153–157](https://www.policyaddress.gov.hk/2025/en/p153.html) sets out the commitment to formulate an Action Plan and discusses Sandbox X.
 
   Same official text as [Week 10](week-10.qmd); not repeated here.
 
-- [CAD AC-017](https://www.cad.gov.hk/documents/AC-017.pdf) — Cross-boundary guidance under Sandbox X.
+- [CAD AC-013](https://www.cad.gov.hk/documents/AC-013_E.pdf) covers beyond visual line of sight operations in the first Regulatory Sandbox.
+- [CAD AC-017](https://www.cad.gov.hk/documents/AC-017.pdf) covers cross-boundary small unmanned aircraft operations within Sandbox X.
 
 ### Supplementary references
 
