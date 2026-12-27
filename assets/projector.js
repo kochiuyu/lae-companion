@@ -465,6 +465,37 @@
       const {max,fits} = sizing();
       largest(7,max,fits);
     }
+
+    // A 4:3 screen or a tall phone can have room above and below content
+    // that already fits. Use that room without taking any away from a table,
+    // illustration, or the text size that passed the normal fit.
+    function useSpareHeight(w, base, limit) {
+      const height = slide.clientHeight;
+      if (current.cover || slide.clientWidth >= height * 1.55 ||
+          space.clientHeight - body.scrollHeight < 10) return;
+      const portrait = slide.classList.contains('lae-portrait');
+      const original = parseFloat(title.style.fontSize);
+      const cap = Math.min(w * (portrait ? .082 : .06), height * .095);
+      if (original < Math.floor(cap)) {
+        // Keep a clear single-line projector heading on one line so that
+        // the graph or worked example gets first use of the extra space.
+        const lines = portrait || original < w*.044 ? 2 : 1;
+        title.style.overflowWrap = 'normal';
+        largest(original,cap,n => {
+          title.style.fontSize = n+'px';
+          return title.scrollWidth <= w+1 && title.clientHeight <= n*1.1*lines+1 &&
+            space.clientHeight >= body.scrollHeight+4;
+        });
+        title.style.overflowWrap = '';
+      }
+      if (base < Math.floor(limit) || space.clientHeight - body.scrollHeight < 10 ||
+          body.querySelector('.wdiag, .math.display')) return;
+      const example = body.querySelector('.lae-experiment');
+      const ratio = example ? (portrait ? .07 : .041) : (portrait ? .094 : .066);
+      const max = Math.min(w*ratio,space.clientHeight*(example ? .077 : .12));
+      if (max >= base+1) largest(base,max,sizing().fits);
+    }
+
     function fit() {
       if (!dialog.open || !current || !slide.clientWidth) return;
       for (const node of body.querySelectorAll('[data-turn]')) node.removeAttribute('data-turn');
@@ -513,7 +544,8 @@
         }
       }
       page = 0;
-      largest(7,max,fits);
+      const base = largest(7,max,fits);
+      useSpareHeight(w,base,max);
       const art = slide.querySelector('.lae-waterfront');
       if (art) {
         const room = slide.getBoundingClientRect().bottom - body.getBoundingClientRect().bottom;
