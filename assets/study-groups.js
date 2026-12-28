@@ -56,13 +56,24 @@
     picker.setAttribute('aria-label','Choose a week to project');
     for (const [i,name] of topics.entries()) picker.add(new Option('Week '+(i+1)+' · '+name,i+1));
     close.autofocus=true;
-    close.setAttribute('aria-label','Close QR codes');
+    close.setAttribute('aria-label','Close classroom view');
     close.addEventListener('click',()=>dialog.close());
     bar.append(picker,close);
     title.append(question,label);
     back.prepend(icon('back'));
     guide.append(instructions,keys,back);
     shell.append(bar,title,cards,guide);
+    const room=study.createLessonRoom?.(shell,dialog);
+    function together(value) {
+      if (!room||room.mode.hidden) return;
+      if (large>=0) magnify(-1,false);
+      room.toggle(value);
+      room.mode.focus({preventScroll:true});
+    }
+    if (room) {
+      close.before(room.mode);
+      room.mode.addEventListener('click',()=>together(!room.active()));
+    }
     dialog.append(shell);
     function url(value) {
       if (location.protocol==='file:') return;
@@ -109,6 +120,7 @@
       current=i;
       picker.value=String(i);
       const meta=library[week(i)].challenge;
+      room?.reset(meta);
       question.textContent=meta.title;
       label.textContent=meta.control;
       cards.replaceChildren();
@@ -129,7 +141,8 @@
     }
     back.addEventListener('click',()=>magnify(-1));
     dialog.addEventListener('cancel',e=>{
-      if (large>=0) { e.preventDefault();magnify(-1); }
+      if (room?.active()) { e.preventDefault();together(false); }
+      else if (large>=0) { e.preventDefault();magnify(-1); }
     });
     // An address ending in #examples can move focus back to the document
     // after showModal. Keep the first clicker press inside the open board.
@@ -139,7 +152,12 @@
     window.addEventListener('pageshow',restoreFocus);
     document.addEventListener('keydown',e=>{
       if (!dialog.open||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.isComposing||e.target===picker||e.repeat) return;
-      if (/^[1-3]$/.test(e.key)) {
+      if (room&&e.key.toLowerCase()==='w') {
+        e.preventDefault();together(!room.active());
+      } else if(room?.key(e.key)) {
+        e.preventDefault();
+      } else if (/^[1-3]$/.test(e.key)) {
+        if(room?.active())together(false);
         e.preventDefault();magnify(Number(e.key)-1);
       } else if (e.key==='0'&&large>=0) {
         e.preventDefault();magnify(-1);
@@ -149,9 +167,11 @@
         if (n>=1&&n<=topics.length) {display(n);close.focus({preventScroll:true});}
       }
     });
-    picker.addEventListener('change',()=>{display(+picker.value);close.focus({preventScroll:true});});
+    // Moving focus during change interrupts the arrow keys on a native select.
+    picker.addEventListener('change',()=>display(+picker.value));
     dialog.addEventListener('close',()=>{
       if (dialog.open) return;
+      if(room?.active())room.toggle(false);
       url(null);
       const dest=document.querySelector('.group-launch[data-week="'+current+'"]')||source;
       if (dest?.isConnected) {

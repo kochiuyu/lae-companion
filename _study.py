@@ -160,7 +160,8 @@ def search_study(cases):
 def bundle(name, pages, cases):
     if name == "index":
         result = {week: {"question": items["title"]["sub"],
-                         "challenge": {k: cases[week][k] for k in ("title", "control", "unit", "inputs")},
+                         "challenge": {k: cases[week][k] for k in
+                                       ("title", "control", "unit", "inputs", "model", "columns", "conclusion")},
                          "examples": [[cue["lab"], cue["title"]] for cue in items.values() if cue.get("lab")]}
                   for week, items in pages.items()}
         result["catalogue"] = catalogue(pages, cases)
@@ -252,7 +253,8 @@ def prepare(name, group, pages, keys, choices, cases):
     if group == "home":
         # Only the course finder projects links for classroom groups.
         style.append("study-groups.css")
-        scripts[1:1] = ["study-qr.js", "study-groups.js"]
+        scripts[1:1] = ["study-qr.js", "study-cases.js", "study-case-art.js",
+                        "study-together.js", "study-groups.js"]
     if group == "week" or name in ("howto", "formulas", "quizzes"):
         style.insert(1, "study-examples.css")
         scripts.insert(1, "study-examples.js")

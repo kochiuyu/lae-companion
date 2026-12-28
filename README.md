@@ -29,9 +29,10 @@ Built with [Quarto](https://quarto.org/) (`quarto preview` to preview, `quarto r
 
 ### Share a challenge with the class
 
-Choose **Challenges** under **Study by topic** and select the **QR codes** button for a week. [Week 3 classroom view](https://kochiuyu.github.io/lae-companion/index.html?activity=challenge&board=3#examples) gives three groups the same flight with two, three or four tickets sold. Ask for a prediction. Students scan their own code or select the starting value below it. Neither the answer nor anyone’s marks appear on the projector.
+Choose **Challenges** under **Study by topic** and select the **QR codes** button for a week. [Week 3 classroom view](https://kochiuyu.github.io/lae-companion/index.html?activity=challenge&board=3#examples) gives three groups the same flight with two, three or four tickets sold. Ask for a prediction. Students scan their own code or select the starting value below it. The opening view gives the starting values without revealing any answers. Student responses and marks stay on their own devices.
 
 - Select a code or press **1**, **2** or **3** to enlarge it. Use **Esc** to return to all three and **Esc** again to close. Choose the week from the list or use **Page Up** and **Page Down**.
+- Select **Work together** or press **W** to run all three cases on the projector. **Page Down** reveals each result or moves to the next question. Use **Page Up** to go back and **Esc** to return to the codes. The same controls work in the downloaded edition. Shared links always start at the codes, even after a reveal.
 - The codes are drawn locally, with no third-party QR service. Scanning requires internet access. In the downloaded edition, selecting a value opens the local lesson.
 - Each matrix in `assets/study-qr.js` represents the public URL ending in `week-NN.html#challenge`, `#challenge-b` or `#challenge-c`. Changing the host or these permanent URLs requires new matrices. The figures and labels come from the lesson data, so numerical edits do not change a code.
 

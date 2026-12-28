@@ -166,6 +166,239 @@
     .group-board .group-name {padding-block:.19em}
     .group-board :is(.group-picker,.group-close) {min-height:29px;padding:.31em .57em}
   }
+
+  /* The projection can run both questions and the decision without phones. */
+  .group-board .group-mode {
+    margin-left:auto;white-space:nowrap;color:#163849;background:#b3f7e6;
+    border:1px solid transparent;border-radius:.47em;min-height:2.18em;
+    font:690 var(--tool)/1.2 var(--sans);padding:.43em .8em
+  }
+  .group-board .group-mode:hover {background:#e6fff9}
+  .group-board .group-mode:focus-visible,
+  .group-board .room-navigation button:focus-visible {
+    outline:3px solid #ffe8a2;outline-offset:3px
+  }
+  .group-board[data-expanded] .group-mode,
+  .group-board[data-together] :is(.group-guide,.group-title,.group-cards) {display:none}
+  .group-board[data-together] .group-shell {
+    grid-template-areas:"tools" "room";
+    grid-template-rows:auto minmax(0,1fr);min-width:0;min-height:inherit
+  }
+  .group-board[data-together] {
+    --task:clamp(25px,min(3.55vw,6dvh),122px);
+    --text:clamp(18px,min(2.24vw,3.72dvh),76px);
+    --small:clamp(16px,min(1.72vw,2.86dvh),58px);
+    --key:clamp(24px,min(3.6vw,6.5dvh),130px);
+    --sum:clamp(24px,min(3.14vw,5.18dvh),108px);
+    --pad:clamp(9px,min(1.5vw,1.88dvh),38px)
+  }
+  .room-panel,.room-page {
+    display:grid;min-width:0;min-height:0;grid-template-columns:minmax(0,1fr);
+    gap:var(--gap)
+  }
+  .room-panel {grid-area:room;grid-template-rows:minmax(0,1fr) auto}
+  .room-page {grid-template-rows:auto auto minmax(0,1fr)}
+  .room-panel[data-reveal] .room-page {grid-template-rows:auto auto minmax(0,1fr) auto}
+  .room-head {display:grid;gap:var(--gap);justify-items:center;min-width:0}
+  .group-board .room-question {
+    border:0;color:white;margin:0;padding:0;text-wrap:balance;
+    font:735 var(--task)/1.1 var(--sans);letter-spacing:-.025em;max-width:100%
+  }
+  .room-context,.room-why {
+    color:#f2edff;font:510 var(--text)/1.26 var(--sans);
+    text-wrap:balance;max-width:99%;margin:0 auto
+  }
+  .room-why {color:#fff5cd;font-size:calc(.96 * var(--text));font-weight:600}
+  .room-variable {
+    font:700 var(--small)/1.18 var(--sans);color:#a0f1df;
+    display:flex;align-items:center;gap:.75em;text-wrap:balance
+  }
+  .room-variable::before,.room-variable::after {content:"";height:1px;background:#bbabd680;flex:1}
+  .room-cases {
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);
+    min-width:0;min-height:0;gap:var(--gap)
+  }
+  .room-tile {
+    --tint:#cbf7e9;--shade:#004e48;
+    border-radius:calc(.82 * var(--gap));background:var(--tint);color:var(--shade);
+    min-width:0;min-height:0;display:flex;flex-direction:column;
+    padding:var(--pad);justify-content:space-evenly;gap:calc(.48 * var(--gap));
+    font:600 var(--small)/1.18 var(--sans);box-sizing:border-box
+  }
+  .room-tile:nth-child(2) {--tint:#eae0ff;--shade:#412168}
+  .room-tile:nth-child(3) {--tint:#ffeab5;--shade:#663800}
+  .room-key {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.2em .56em}
+  .room-input,.room-result {font-weight:760;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+  .room-team {font-weight:650}
+  .room-input {font-size:1.2em}
+  .room-panel[data-frame="0"] .room-key,.room-panel[data-frame="1"] .room-key {
+    flex-direction:column;gap:calc(.7 * var(--gap))
+  }
+  .room-panel[data-frame="0"] .room-team {font-size:1.52em}
+  .room-panel[data-frame="0"] .room-input {font-size:var(--key)}
+  .room-panel[data-frame="1"] .room-input {font-size:1.48em}
+  .room-art {
+    flex:0 1 auto;min-height:0;min-width:0;aspect-ratio:2.38/1;
+    padding:.25em .2em;width:100%;background:#ffffffdc;border-radius:.38em;
+    display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.62em
+  }
+  .room-art .case-figure {
+    display:block;min-height:0;min-width:0;max-height:100%;width:100%;height:100%;
+    font-family:var(--sans)
+  }
+  .room-missions {display:flex;gap:3%;width:90%;height:30%;align-items:stretch}
+  .room-block {flex:1;background:#ece8f6;border-radius:.22em;border:.12em solid #6b4896}
+  .room-block.filled {background:#00766b;border-color:#00766b}
+  .room-scale {color:#321d4d;font-size:.92em}
+  .room-history {
+    display:flex;flex-direction:column;gap:.44em;
+    border-top:1px solid currentColor;padding-top:.52em
+  }
+  .room-row {display:flex;justify-content:space-between;text-align:left;align-items:center;gap:.35em}
+  .room-label {font-size:.94em;line-height:1.13}
+  .room-number {text-align:right;white-space:nowrap;font-weight:740}
+  .room-result {
+    padding:.23em .12em;border-radius:.27em;background:var(--shade);color:white;
+    font-size:var(--sum);min-width:0
+  }
+  .room-panel[data-frame="2"] .room-history,.room-panel[data-frame="4"] .room-history {gap:.75em}
+  .room-panel[data-frame="2"] .room-row {flex-direction:column;gap:.48em}
+  .room-panel[data-frame="2"] .room-number {font-size:1.45em}
+  .room-panel[data-frame="5"] .room-result {font-size:calc(.87 * var(--sum))}
+  .room-navigation {
+    display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    gap:var(--gap)
+  }
+  .room-navigation button {
+    font:680 var(--tool)/1.15 var(--sans);border-radius:.47em;padding:.47em .87em;
+    min-height:2.2em;display:inline-flex;align-items:center;gap:.45em
+  }
+  .room-navigation .study-icon {height:1em;width:1em}
+  .room-prev {justify-self:start;background:#46305f;border:1px solid #c4b6de;color:white}
+  .room-prev:disabled {visibility:hidden}
+  .room-prev:hover {background:#664a86}
+  .room-next {justify-self:end;background:#fff;color:#311956;border:1px solid transparent;white-space:nowrap}
+  .room-next:hover {background:#ece2ff}
+  .room-progress {display:flex;gap:.65em;align-items:center;font-size:var(--small);line-height:1.1}
+  .room-count {color:#9bf3de;font-weight:750;white-space:nowrap}
+  .room-step-name {font-weight:620}
+  @media(prefers-reduced-motion:no-preference) {
+    .room-result,.room-why {animation:room-reveal .24s ease-out both}
+    @keyframes room-reveal {from{opacity:.3}to{opacity:1}}
+    .room-art .case-growth {transform-origin:left center;transform-box:fill-box;animation:room-bar .35s ease-out both}
+    @keyframes room-bar {from{transform:scaleX(.28)}to{transform:scaleX(1)}}
+  }
+  @media(max-width:720px) {
+    .group-board .group-mode,.group-board .group-close,.group-board .group-picker {
+      padding-inline:.6em;font-size:15px
+    }
+    .group-board .group-close::after {display:none}
+  }
+  @media(min-aspect-ratio:101/100) and (max-height:540px) {
+    .group-board .group-mode {min-height:29px;padding:.3em .57em}
+    .group-board[data-together] {
+      --task:clamp(17px,5.9dvh,29px);--text:clamp(13px,4dvh,20px);
+      --small:clamp(12px,3.7dvh,18px);--key:clamp(19px,6.4dvh,28px);
+      --sum:clamp(16px,5dvh,25px);--pad:5px;--gap:clamp(4px,1.5dvh,8px)
+    }
+    .room-history {padding-top:.28em;gap:.25em}
+    .room-panel[data-frame="0"] .room-key {flex-direction:row}
+    .room-panel[data-frame="0"] .room-team {font-size:1.2em}
+    .room-tile {gap:2px}
+    .room-context,.room-why {line-height:1.14}
+    .room-why {font-size:var(--text)}
+    .room-panel:is([data-frame="3"],[data-frame="5"]) .room-context {display:none}
+    .room-navigation button {min-height:29px;padding:.3em .57em}
+    .room-progress {font-size:var(--tool)}
+  }
+  @media (min-aspect-ratio:101/100) and (max-aspect-ratio:7/5) and (max-height:560px) {
+    .group-board[data-together] {
+      --small:clamp(12px,2.36vw,17px);--text:clamp(13px,2.75vw,19px);
+      --task:clamp(17px,3.95vw,27px);--sum:clamp(16px,3.68vw,24px)
+    }
+    .room-panel[data-frame="0"] .room-key {gap:.3em}
+    .room-panel[data-frame="0"] .room-team {font-size:1.12em}
+  }
+  @media(max-aspect-ratio:1/1) {
+    .group-board .group-mode {min-height:40px}
+    .group-board[data-together] {
+      --task:clamp(21px,min(5.9vw,4.4dvh),56px);
+      --text:clamp(15px,min(4.28vw,3.1dvh),37px);
+      --small:clamp(14px,min(4.05vw,2.6dvh),31px);
+      --key:clamp(19px,min(6.6vw,4.4dvh),48px);
+      --sum:clamp(18px,min(5.5vw,4dvh),44px);
+      --pad:clamp(7px,min(2.7vw,1.45dvh),18px)
+    }
+    .room-cases {grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr))}
+    .room-tile {
+      display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.37fr);
+      grid-auto-rows:auto;align-content:space-evenly;align-items:center;gap:.4em
+    }
+    .room-panel[data-frame="0"] .room-tile {grid-template-columns:1fr}
+    .room-panel[data-frame="0"] .room-key {flex-direction:row;gap:1em}
+    .room-panel[data-frame="0"] .room-tile:has(.room-art) {
+      grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);
+      grid-template-rows:minmax(0,1fr)
+    }
+    .room-panel[data-frame="0"] .room-tile:has(.room-art) .room-key {flex-direction:column;gap:.35em}
+    .room-art {max-height:100%;align-self:center}
+    .room-panel[data-frame="0"] .room-input {font-size:1.4em}
+    .room-panel[data-frame="0"] .room-team {font-size:1.17em}
+    .room-panel .room-key {flex-direction:column}
+    .room-panel .room-input {font-size:1.07em}
+    .room-panel[data-frame="1"] .room-input {font-size:1.15em}
+    .room-panel[data-frame="2"] .room-number {font-size:1.13em}
+    .room-history {border:0;padding:0}
+    .room-panel[data-frame="3"] .room-history,
+    .room-panel[data-frame="5"] .room-history {grid-column:1/-1;grid-row:2;gap:.25em}
+    .room-panel[data-frame="4"] .room-history {gap:.5em}
+    .room-panel[data-frame="4"] .room-row {flex-direction:column;gap:.12em;text-align:center}
+    .room-panel[data-frame="4"] .room-label {display:block}
+    .room-panel[data-frame="5"] .room-result {font-size:var(--sum)}
+    .room-number {font-size:inherit}
+    .room-navigation {grid-template-columns:auto 1fr auto}
+    .room-progress {justify-content:center}
+    .room-navigation button {font-size:min(4.07vw,var(--tool));min-height:40px}
+    .room-step-name {display:none}
+    .room-panel[data-frame="5"] {
+      --gap:clamp(5px,.92dvh,14px);--text:clamp(14px,2.48dvh,34px);
+      --small:clamp(14px,2.08dvh,29px);--task:clamp(18px,3.65dvh,51px);
+      --sum:clamp(16px,2.77dvh,38px);--pad:clamp(5px,.85dvh,16px)
+    }
+    .room-panel[data-frame="5"] .room-tile {gap:.18em}
+    /* The decision and computed values carry the comparison on a portrait
+       screen. Keep the setup on each question. On the last two reveals
+       give that space to the results and explanation. */
+    .room-panel:is([data-frame="3"],[data-frame="5"]) .room-context {display:none}
+  }
+  @media(max-aspect-ratio:1/1) and (max-width:530px) {
+    .room-panel[data-frame="0"] .room-tile:has(.room-art) {
+      grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)
+    }
+    .room-panel[data-frame="0"] .room-tile:has(.room-art) .room-key {flex-direction:row;gap:.75em}
+    .room-art {width:100%;height:100%;padding:.1em;aspect-ratio:auto;gap:.25em}
+  }
+  @media(max-aspect-ratio:1/1) and (max-width:530px) and (max-height:705px) {
+    .room-panel[data-frame="0"] .room-tile:has(.room-art) {grid-template-rows:minmax(0,1fr)}
+    .room-art {display:none}
+  }
+  @media(max-aspect-ratio:1/1) and (max-height:730px) {
+    .group-board[data-together] {
+      --gap:5px;--pad:6px;--text:clamp(14px,2.33dvh,17px);--small:14px;
+      --task:clamp(18px,3.2dvh,24px);--sum:clamp(16px,2.76dvh,20px)
+    }
+    .room-context,.room-why {line-height:1.16}
+    .room-tile {gap:.17em}
+    .room-panel[data-frame="5"] .room-history {gap:.12em}
+    .room-panel .room-team {font-size:.94em}
+  }
+  @media(max-width:360px) {
+    .group-board .group-mode,.group-board .group-picker,.group-board .group-close {
+      font-size:14px;padding-inline:.43em
+    }
+    .room-navigation button {font-size:14px;padding-inline:.55em}
+    .room-navigation .study-icon {display:none}
+  }
 }
 @media print {
   dialog.group-board,.group-launch {display:none!important}
