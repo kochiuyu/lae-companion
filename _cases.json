@@ -1,0 +1,230 @@
+{
+  "week-01": {
+    "model": "wait",
+    "title": "Can air beat the train?",
+    "control": "Waiting time",
+    "unit": "min",
+    "inputs": [
+      8,
+      13,
+      21
+    ],
+    "section": "value-of-time-vot",
+    "terms": "rail airport trip fare air taxi generalized cost value of time wait door-to-door minutes",
+    "columns": [
+      "Minutes saved",
+      "Fare ceiling"
+    ],
+    "conclusion": "At a HK$175 fare, a 13-minute wait erases the advantage. Each extra minute lowers the fare ceiling by HK$5.",
+    "description": "Try three waiting times. Compare the air fare with the value of the time saved over taking the train."
+  },
+  "week-02": {
+    "model": "shares",
+    "title": "Which route is more concentrated?",
+    "control": "Firm A’s share",
+    "unit": "%",
+    "inputs": [
+      20,
+      40,
+      60
+    ],
+    "section": "herfindahlhirschman-index-hhi",
+    "terms": "HHI Herfindahl market shares operators competition concentration route suppliers",
+    "columns": [
+      "Firm B",
+      "HHI score"
+    ],
+    "conclusion": "The same three firms can produce different HHI scores. Moving share towards the largest firm raises concentration.",
+    "description": "Change one firm’s share, calculate the Herfindahl–Hirschman Index (HHI) and compare two routes."
+  },
+  "week-03": {
+    "model": "seats",
+    "title": "Does filling a seat change CASK?",
+    "control": "Tickets sold",
+    "unit": "sold",
+    "inputs": [
+      2,
+      3,
+      4
+    ],
+    "section": "cask-cost-per-available-seat-kilometre",
+    "terms": "CASK cost revenue available seats RASK breakeven load factor occupancy profit",
+    "columns": [
+      "Cost per seat-km",
+      "Revenue per seat-km"
+    ],
+    "conclusion": "One ticket adds HK$10 of revenue per available seat-km. Cost stays at HK$30 because capacity and operating cost stay fixed.",
+    "description": "Change the number of tickets sold. Compare cost and revenue per available seat-kilometre on a four-seat flight."
+  },
+  "week-04": {
+    "model": "discount",
+    "title": "Will a fare cut pay off?",
+    "control": "Buyers at HK$400",
+    "unit": "buyers",
+    "inputs": [
+      65,
+      78,
+      90
+    ],
+    "section": "worked-illustration-discount-and-revenue",
+    "terms": "price elasticity demand cut discount capacity passengers daily revenue sales",
+    "columns": [
+      "Sales to tie",
+      "Tickets sold"
+    ],
+    "conclusion": "The discount needs at least 76 sales to raise revenue. Once all 80 seats sell, more interest brings no extra ticket revenue.",
+    "description": "Decide whether to cut the fare when the aircraft has 80 seats and the number of buyers changes."
+  },
+  "week-05": {
+    "model": "rooftop",
+    "title": "Can the rooftop cover its daily bill?",
+    "control": "Slots lost",
+    "unit": "slots lost",
+    "inputs": [
+      10,
+      20,
+      30
+    ],
+    "section": "breakeven-capacity-use",
+    "terms": "vertiport pad ground infrastructure movement throughput breakeven reliability downtime",
+    "columns": [
+      "Usable slots",
+      "Sales needed"
+    ],
+    "conclusion": "Sixty paid movements cover the fixed bill. With 20 slots lost, the site has no room for another cancellation.",
+    "description": "Find out whether the rooftop can break even when some landing and take-off slots are unavailable."
+  },
+  "week-06": {
+    "model": "contract",
+    "title": "Which contract pays more?",
+    "control": "Monthly flights",
+    "unit": "missions",
+    "inputs": [
+      0,
+      200,
+      300
+    ],
+    "section": "usage-vs-availability-payments",
+    "terms": "payment deductions contract partnerships performance availability revenue readiness versus usage",
+    "columns": [
+      "Pay per use",
+      "Readiness deal"
+    ],
+    "conclusion": "The readiness deal starts HK$100,000 ahead. Pay per use gains HK$400 on each mission, so they tie at 250 missions.",
+    "description": "Compare payments per mission with a contract that pays for readiness. Test three levels of demand."
+  },
+  "week-07": {
+    "model": "readiness",
+    "title": "Is the early start worth buying?",
+    "control": "Delay before launch",
+    "unit": "months",
+    "inputs": [
+      1,
+      3,
+      6
+    ],
+    "section": "value-of-earlier-market-readiness",
+    "terms": "policy early readiness market launch first mover delay lead contribution application",
+    "columns": [
+      "Earning months",
+      "Contribution"
+    ],
+    "conclusion": "Four earning months recover the HK$8m outlay. A month of delay costs HK$2m only while it displaces an earning month.",
+    "description": "Work out how much earlier the service can earn revenue and whether the extra months cover the outlay."
+  },
+  "week-08": {
+    "model": "bids",
+    "title": "Which slot should the operator take?",
+    "control": "Later job, net",
+    "unit": "HK$",
+    "inputs": [
+      100,
+      400,
+      600
+    ],
+    "section": "maximum-affordable-slot-payment",
+    "terms": "airspace slot bid auction opportunity cost maximum affordable fee contribution",
+    "columns": [
+      "Before fee",
+      "Bid limit"
+    ],
+    "conclusion": "Every extra dollar available from the later slot removes one dollar from the bid ceiling for the early slot.",
+    "description": "Choose between two jobs. Use the later job’s contribution to set a limit on the fee for an earlier slot."
+  },
+  "week-09": {
+    "model": "expansion",
+    "title": "Is it worth adding 20 places?",
+    "control": "Choose air",
+    "unit": "%",
+    "inputs": [
+      18,
+      21,
+      25
+    ],
+    "section": "market-funnel-with-capacity",
+    "terms": "market sizing demand cap passenger journeys revenue volume choice expansion capacity contribution",
+    "columns": [
+      "Willing buyers",
+      "Extra sales"
+    ],
+    "conclusion": "The operator needs more than 210 willing buyers to earn an extra profit. After 220 buyers, capacity binds again.",
+    "description": "Turn the share of willing buyers into sales. Decide whether extra capacity will pay for itself."
+  },
+  "week-10": {
+    "model": "emissions",
+    "title": "Can cleaner flights raise total emissions?",
+    "control": "New daily flights",
+    "unit": "flights",
+    "inputs": [
+      90,
+      120,
+      150
+    ],
+    "section": "electricity-related-operational-emissions",
+    "terms": "environment electricity grid carbon CO₂ emissions intensity per flight growth climate sustainability",
+    "columns": [
+      "kg per flight",
+      "kg per day"
+    ],
+    "conclusion": "Halving emissions per flight allows twice as many flights at the old daily total. Beyond 120, the daily total rises.",
+    "description": "Compare electricity-related carbon emissions per flight and per day as the number of flights changes."
+  },
+  "week-11": {
+    "model": "pitch",
+    "title": "Does the plan pass the profit test?",
+    "control": "Hours available",
+    "unit": "hours",
+    "inputs": [
+      7,
+      8,
+      9
+    ],
+    "section": "the-viability-test",
+    "terms": "capstone capacity service hours cost viability daily operating profit decision pitch threshold",
+    "columns": [
+      "Jobs served",
+      "Daily result"
+    ],
+    "conclusion": "Eight hours cover the daily bill. A ninth hour provides the HK$5,000 cushion the team requires. Other launch conditions still need evidence.",
+    "description": "Check three operating windows against the daily profit target before the next project review."
+  },
+  "week-12": {
+    "model": "lease",
+    "title": "Will the lease earn 10%?",
+    "control": "Resale value",
+    "unit": "HK$ million",
+    "inputs": [
+      8.45,
+      9,
+      9.55
+    ],
+    "section": "leasing-appraisal-risk-does-not-disappear",
+    "terms": "lease leasing investment asset owner NPV discount resale rent cash flow financing residual value appraisal",
+    "columns": [
+      "Year-end cash",
+      "Present value"
+    ],
+    "conclusion": "At 10%, the owner needs HK$11m next year to match HK$10m today. With HK$2m rent, the break-even resale price is HK$9m.",
+    "description": "Discount the rent and resale proceeds. Test whether a one-year lease meets the required return."
+  }
+}

@@ -76,7 +76,7 @@
     toggle.addEventListener('toggle',()=>{
       if (!toggle.open) return;
       if (!toggle.querySelector('.practice-case')) {
-        const card=examples.question(cue);card.querySelector('.example-heading').remove();
+        const card=examples.question(cue,key);card.querySelector('.example-heading').remove();
         toggle.append(card,examples.slide(key));
       }
       window.laeFitEquations?.(toggle);
@@ -100,7 +100,38 @@
     const count=el('div','eyebrow'), head=el('div','example-top');
     count.setAttribute('role','status');
     head.append(count,switchBack);
-    deck.append(head,bar,moving,nav);
+    const summary=el('div','exercise-progress');
+    const progress=el('span'), retry=el('button','study-small','Retry a question');
+    summary.append(progress,retry);
+    const step=el('button','study-action exercise-continue');
+    step.append('Next example',icon('forward'));
+    function feedback() {
+      const results=entries.map(([key])=>window.laeStudy.numbers?.status(key));
+      const correct=results.filter(item=>item==='right').length;
+      const missed=results.filter(item=>item==='retry').length;
+      summary.hidden=!(missed||correct);
+      for (let j=0;j<entries.length;j++) {
+        const flag=results[j]==='right'?'✓ ':results[j]==='retry'?'↻ ':'';
+        const title=flag+(j+1)+'. '+entries[j][1].title;
+        if (pick.options[j].text!==title) pick.options[j].text=title;
+      }
+      progress.textContent=correct+' of '+entries.length+' correct'+(missed?' · '+missed+' to revisit':'');
+      retry.hidden=!missed;
+      step.hidden=results[+pick.value]!=='right'||+pick.value===entries.length-1;
+    }
+    function move(i,edit=false) {
+      show(i);
+      const target=edit?moving.querySelector('.numeric-input'):pick;
+      jump(deck,false);target?.focus({preventScroll:true});
+      if (edit) target?.select();
+    }
+    step.addEventListener('click',()=>move(+pick.value+1));
+    retry.addEventListener('click',()=>{
+      const i=entries.findIndex(([key])=>window.laeStudy.numbers?.status(key)==='retry');
+      if (i>=0) move(i,true);
+    });
+    main.addEventListener('study:attempt',feedback);
+    deck.append(head,bar,summary,moving,nav);
     deck.hidden=true;scene.after(deck);
     const actions=main.querySelector('.lesson-actions p');
     actions.querySelector('.lae-present-launch')?.after(launch);
@@ -115,10 +146,11 @@
         count.textContent='Worked example '+(i+1)+' of '+entries.length;
         pick.value=String(i);
         previous.disabled=i===0;next.disabled=i===entries.length-1;
-        moving.replaceChildren(examples.question(cue));
+        moving.replaceChildren(examples.question(cue,key));
         const notes=link('#'+notesId(key),'Read this section','study-text-link');
         notes.prepend(icon('readings'));
-        nav.replaceChildren(notes,examples.slide(key));
+        nav.replaceChildren(notes,step,examples.slide(key));
+        feedback();
         window.laeFitEquations?.(moving);
       } else deck.removeAttribute('id');
       if (updateURL) {
@@ -173,6 +205,7 @@
     }
     const worked=cues.filter(([,cue])=>cue.work);
     if (worked.length) {
+      window.laeStudy.worked=Object.fromEntries(worked);
       for (const [key,cue] of worked) localQuestion(cue,key);
       practice(worked,scene);
     }

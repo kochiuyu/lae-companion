@@ -284,6 +284,70 @@
   .found-kind {display:flex;align-items:center;gap:.5rem;font-weight:660;color:var(--violet)}
   [data-type="lab"] .found-kind {color:var(--teal)}
   [data-type="scene"] .found-kind {color:#83500f}
+  [data-type="challenge"] .found-kind {color:#00584e}
+  .case-thumb {box-sizing:border-box;display:block;width:3.6rem;height:3.6rem;flex:none;background:#e2f6ee;padding:.46rem;border-radius:.78rem}
+  .page-home #selected-week .home-challenge {
+    position:relative;width:100%;display:flex;align-items:center;gap:.88rem;
+    background:#fff1;border:1px solid #efe9ff40;color:white;text-decoration:none;
+    border-radius:.81rem;margin-top:1.19rem;padding:.73rem .91rem .73rem .73rem
+  }
+  .page-home #selected-week .home-challenge:is(:hover,:focus-visible) {background:#ffffff26;border-color:#b8ece3}
+  .week-panel .home-challenge .study-icon {margin-left:auto;color:#a7f3e4}
+  .home-case-name {display:grid;gap:.24rem;line-height:1.32}
+  .home-case-name small {font-size:.74rem;font-weight:680;text-transform:uppercase;color:#acf4e2;letter-spacing:.068em}
+  .home-case-name strong {font-size:.984rem;font-weight:640;text-wrap:pretty}
+  .home-challenge + .week-try {border-top:0;padding-top:0;margin-top:1.02rem}
+  .challenge-brief {display:flex;align-items:center;gap:.6rem;line-height:1.47;color:var(--plum);margin:.56rem 0 1.13rem;font-size:.99rem;text-wrap:pretty}
+  .challenge-brief .study-icon {color:var(--teal)}
+  #matching-examples.case-directory {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;border:0;margin-bottom:1.35rem
+  }
+  #matching-examples .case-tile {
+    display:flex;flex-direction:column;gap:0;justify-content:space-between;
+    border:1px solid #dad5e7;border-radius:.94rem;background:white;padding:1.07rem 1.18rem 1.16rem;color:var(--plum)
+  }
+  #matching-examples .case-tile:is(:hover,:focus-within) {background:#fdfcfe;border-color:#a697c4;box-shadow:0 .2rem .65rem #3423540c}
+  #matching-examples .case-tile strong {font-size:1.13rem;text-decoration:none;line-height:1.32;letter-spacing:-.017em;text-wrap:balance}
+  .case-tile-title {display:grid;grid-template-columns:auto 1fr;gap:.25rem .95rem;align-items:center;margin-bottom:.96rem}
+  .case-tile-title .case-thumb {grid-row:1/3}
+  .case-tile:nth-child(4n+2) .case-thumb,.case-tile:nth-child(4n+3) .case-thumb {background:#eeebfa}
+  .case-tile .found-week {font-weight:670;font-size:.8rem;letter-spacing:.04em;color:#00665b;text-transform:uppercase;align-self:end}
+  .case-tile-title strong {align-self:start}
+  .case-options-label {margin-top:auto;margin-bottom:.41rem;font-size:.87rem;color:var(--mute);font-weight:570}
+  .case-options {display:grid;gap:.51rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .page-home main .case-options a {
+    min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;
+    font:660 .948rem/1.24 var(--sans);font-variant-numeric:tabular-nums;min-height:2.62rem;
+    background:#f5f3fa;color:#492670;text-decoration:none;border:1px solid #ded7ea;border-radius:.6rem;
+    padding:.44rem .26rem;text-wrap:balance;
+  }
+  .page-home main .case-options a:is(:hover,:focus-visible) {background:#492670;border-color:#492670;color:white}
+  .example-prompts button:last-child {background:#e4f6ee;border-color:#c2e9df;color:#005b51}
+  .example-prompts button:last-child:is(:hover,:focus-visible) {background:#d4f2e9;border-color:#7dd4c0}
+  @media (max-width:840px) {
+    #matching-examples.case-directory {grid-template-columns:1fr;gap:.87rem}
+  }
+  @media (max-width:475px) {
+    #matching-examples .case-tile {padding:.87rem}
+    #matching-examples .case-tile strong {font-size:1.046rem}
+    .case-tile-title {gap:.19rem .67rem;margin-bottom:.73rem}
+    .case-options {gap:.39rem}
+    .page-home main .case-options a {font-size:.886rem;overflow-wrap:anywhere}
+    .case-thumb {width:3.16rem;height:3.16rem;border-radius:.64rem}
+    .case-tile .found-week {font-size:.74rem}
+    .case-options-label {font-size:.832rem}
+    .page-home #selected-week .home-challenge {gap:.64rem;padding:.71rem}
+    .home-case-name strong {font-size:.948rem}
+    .week-panel .home-challenge .study-icon {display:none}
+    .challenge-brief {align-items:start;font-size:.945rem}
+  }
+  @media (max-width:345px) {
+    .page-home main .case-options a {font-size:.825rem;padding:.38rem .1rem}
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .home-challenge .case-thumb,.case-tile .case-thumb {transition:transform .23s cubic-bezier(.33,.8,.43,1.4)}
+    .home-challenge:is(:hover,:focus-visible) .case-thumb,.case-tile:is(:hover,:focus-within) .case-thumb {transform:rotate(-4deg) scale(1.04)}
+  }
   .topic-result>.study-icon {height:1.15em;width:1.15em}
   @media (max-width:875px) {
     .page-home main a.topic-result {grid-template-columns:1fr auto;gap:.33rem 1rem;padding:.86rem .3rem}

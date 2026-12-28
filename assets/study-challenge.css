@@ -1,0 +1,171 @@
+/* The summary is the only part in the normal reading flow. Opening it
+   reveals one figure, two calculations and the decision for this setting. */
+@media screen {
+  #quarto-document-content .lesson-actions a.challenge-link {
+    display:inline-flex;gap:.37rem;align-items:center;color:#006458;min-height:2.65rem
+  }
+  #quarto-document-content .study-challenge {
+    --case-bg:#f6f5fc;--case-rule:#d7d2e5;--case-green:#00695e;
+    container-type:inline-size;overflow:visible;position:relative;border-radius:1rem;
+    margin:1.25rem 0 1.94rem;padding:0;background:white;scroll-margin-top:1.1rem;
+    font:475 1rem/1.47 var(--sans);color:var(--ink);border:1px solid var(--case-rule);
+    min-width:0;
+  }
+  #quarto-document-content .study-challenge[open] {box-shadow:0 7px 26px #3119560a}
+  #quarto-document-content .study-challenge[open]:focus-visible {outline-offset:5px}
+  #quarto-document-content .study-challenge > summary {
+    display:flex;gap:.82rem;align-items:center;list-style:none;padding:.96rem 1.25rem;cursor:pointer;
+    color:white;background:linear-gradient(105deg,#321d4d 0%,#442561 58%,#5b367b);
+    text-indent:0;margin:-1px;border-radius:.98rem;
+  }
+  #quarto-document-content .study-challenge[open] > summary {border-radius:.98rem .98rem 0 0}
+  #quarto-document-content .study-challenge > summary::before,
+  #quarto-document-content .study-challenge > summary::after,
+  #quarto-document-content .study-challenge > summary::-webkit-details-marker {display:none}
+  .challenge-banner > .study-icon {width:2.18rem!important;height:2.18rem!important;color:#99f1e3}
+  .challenge-caption {display:grid;gap:.16rem;flex:1;min-width:0}
+  .challenge-overline {color:#9deade;text-transform:uppercase;letter-spacing:.11em;font:670 .735rem/1.38 var(--sans)}
+  .challenge-name {font:665 1.26rem/1.22 var(--sans);letter-spacing:-.018em;color:white;text-wrap:pretty}
+  .challenge-enter,.challenge-count {display:inline-flex;gap:.28rem;align-items:center;font:620 .91rem/1.3 var(--sans)}
+  .challenge-count {font-size:.78rem;color:#bff5ef;white-space:nowrap}
+  .challenge-enter {background:#ffffff16;border:1px solid #d4c8e45e;padding:.54rem .8rem;border-radius:.64rem;flex:none}
+  .challenge-banner:hover .challenge-enter {background:#ffffff29}
+  .challenge-body {padding:1.1rem 1.33rem .67rem}
+  .challenge-controls,.challenge-settings,.challenge-footer,.case-buttons {display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+  .challenge-controls {gap:.55rem .97rem;justify-content:space-between;scroll-margin-top:1.3rem}
+  .challenge-control-name {font:660 1rem/1.39 var(--sans);color:var(--plum)}
+  .challenge-settings {padding:.23rem;border:1px solid var(--line);background:var(--case-bg);border-radius:.76rem;gap:.18rem}
+  .challenge-set,.challenge-step,.decision-option {
+    appearance:none;display:flex;align-items:center;justify-content:center;gap:.29rem;min-width:0;
+    background:transparent;color:var(--violet);font:640 .956rem/1.23 var(--sans);border:0;border-radius:.6rem;
+    padding:.47rem .92rem;min-height:2.47rem;font-variant-numeric:tabular-nums;
+  }
+  .challenge-set .study-icon {width:1rem!important;height:1rem!important}
+  .challenge-set:hover,.challenge-step:enabled:hover,.decision-option:hover {background:#e9e4f4}
+  .challenge-set[aria-pressed=true],.challenge-set[aria-pressed=true]:hover {background:var(--case-green);color:white;box-shadow:0 2px 4px #2c224c1a}
+  .challenge-intro {font-size:1rem;line-height:1.43;text-wrap:pretty;color:var(--ink);margin:.74rem 0 .91rem}
+  .challenge-board {
+    display:grid;grid-template-columns:1.08fr 1fr;align-items:center;margin-bottom:1rem;
+    gap:.14rem .97rem;scroll-margin-top:1.21rem;
+  }
+  .challenge-art {background:#f8f7fc;border-radius:.79rem;align-self:stretch;display:flex;align-items:center;justify-content:center}
+  main.content svg.case-figure {width:100%;height:auto;max-width:24rem;display:block;margin:0;overflow:visible;font-family:var(--sans)}
+  main.content svg.case-figure text {font-family:var(--sans);font-variant-numeric:tabular-nums}
+  #quarto-document-content .challenge-facts {display:grid;gap:0;margin:0;color:var(--plum);min-width:0}
+  #quarto-document-content .challenge-facts > div {
+    display:flex;justify-content:space-between;gap:.27rem .64rem;padding:.56rem .29rem;align-items:baseline;min-width:0;
+  }
+  .challenge-facts > div+div {border-top:1px solid var(--line)}
+  #quarto-document-content .challenge-facts :is(dt,dd) {margin:0;font:525 .937rem/1.34 var(--sans);min-width:0;text-wrap:pretty}
+  #quarto-document-content .challenge-facts dt {color:var(--mute);flex:none;max-width:46%}
+  #quarto-document-content .challenge-facts dd {font-weight:680;text-align:right;font-variant-numeric:tabular-nums;color:var(--plum)}
+  .challenge-steps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;scroll-margin-top:1.15rem}
+  .challenge-step {font-size:.902rem;justify-content:start;text-align:left;line-height:1.28;gap:.45rem;
+    padding:.51rem .45rem .49rem;background:var(--case-bg);min-height:2.82rem;border-radius:.55rem}
+  .challenge-step:disabled {color:#6c637c;cursor:default;opacity:1}
+  .challenge-step[aria-current] {background:#ede6f8;box-shadow:inset 0 0 0 1px #ad97cc}
+  .step-order {display:grid;place-items:center;flex:none;background:white;border:1px solid var(--line);
+    color:var(--mute);font-size:.84rem;border-radius:50%;width:1.65rem;height:1.65rem}
+  .step-detail {min-width:0;overflow-wrap:normal;text-wrap:balance}
+  .step-value {display:block;margin-top:.15rem;line-height:1.24;font-size:1.04em;font-weight:740;font-variant-numeric:tabular-nums}
+  .step-detail:has(.step-value) {font-size:.93em}
+  .challenge-step[aria-current] .step-order {background:var(--violet);border-color:var(--violet);color:white}
+  .challenge-step.step-done .step-order {background:var(--case-green);border-color:var(--case-green);color:white}
+  .challenge-step.step-guided .step-order {background:var(--violet);border-color:var(--violet);color:white}
+  .challenge-step.step-done:not([aria-current]) {color:var(--case-green);background:#e7f6f3}
+  .challenge-task {margin:1.09rem 0 .76rem}
+  .challenge-task .numeric-check {margin:0}
+  #quarto-document-content .challenge-task .numeric-title,.case-question {font:655 1.094rem/1.39 var(--sans);text-wrap:pretty;color:var(--plum)}
+  main.content .challenge-task .numeric-entry {max-width:none}
+  .case-buttons {justify-content:space-between;margin-top:.49rem;gap:.37rem .7rem}
+  main.content .case-buttons button {min-height:2.57rem}
+  main.content .case-buttons .case-reveal {padding-left:.06rem}
+  main.content .case-buttons :is(.case-next,.case-advance) {margin-left:auto}
+  .case-working,.case-decision,.case-conclusion {
+    padding:.86rem 1.01rem;border-radius:.63rem;font-size:.984rem;line-height:1.44;text-wrap:pretty;
+    color:var(--plum);background:var(--case-bg);margin:.72rem 0;
+  }
+  .case-working {font-weight:565;font-variant-numeric:tabular-nums}
+  .case-actions {display:flex;flex-wrap:wrap;gap:.57rem;margin:.82rem 0 .76rem}
+  .decision-option {
+    border:1px solid #bcb0d3;align-self:stretch;flex:1 1 10.7rem;min-height:3rem;line-height:1.33;
+    text-align:left;padding:.72rem .78rem;text-wrap:pretty;
+  }
+  .decision-option[data-result=right],.case-decision[data-result=right] {color:#005447;background:#dff6f0;border-color:var(--teal)}
+  .decision-option[data-result=retry],.case-decision[data-result=retry] {color:#783509;background:#fff0df;border-color:#b16734}
+  .challenge-footer {border-top:1px solid var(--line);padding-top:.56rem;color:var(--mute);font-size:.858rem;gap:.26rem 1.2rem}
+  .challenge-footer span {margin-right:auto}
+  .challenge-footer .study-text-link {display:inline-flex;gap:.39rem;align-items:center;min-height:2.39rem}
+  main.content .challenge-footer button {padding-inline:0;color:var(--mute);font-size:.87rem;min-height:2.48rem}
+  #quarto-document-content details.case-comparison {margin:.51rem 0 .41rem;padding:0;background:none;border:0}
+  #quarto-document-content .case-comparison summary {padding:.58rem .04rem;cursor:pointer;font:650 .99rem/1.4 var(--sans);color:var(--violet)}
+  .case-grid {border:1px solid var(--case-rule);border-radius:.72rem;padding:.28rem .66rem;background:white}
+  .case-col-head,.case-grid-row {display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.24fr);gap:.37rem;font:570 .913rem/1.36 var(--sans);padding:.65rem .45rem;font-variant-numeric:tabular-nums}
+  .case-grid-row {border-top:1px solid var(--line)}
+  .case-col-head {color:var(--mute);font-size:.85rem}
+  .case-grid-row[aria-current] {background:#e7f7f3;color:#005148}
+  .case-grid-row[aria-current] .case-value {font-weight:695}
+  .case-col {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+  .case-conclusion {font-weight:570;color:var(--plum)}
+  .case-onward {display:flex;align-items:center;justify-content:space-between;gap:.32rem .7rem;flex-wrap:wrap;margin-bottom:.58rem}
+  .case-onward a {display:inline-flex;align-items:center;gap:.36rem;min-height:2.6rem}
+  @container (width < 42rem) {
+    .challenge-control-name {font-size:.96rem}
+    .challenge-settings {flex:1 1 auto}
+    .challenge-set {flex:1 1 0;padding:.5rem .33rem}
+    .challenge-count {display:none}
+    .challenge-board {grid-template-columns:1.09fr 1fr}
+    .challenge-step {font-size:.86rem}
+    .challenge-body {padding:.95rem .93rem .71rem}
+  }
+  @container (width < 33rem) {
+    #quarto-document-content .study-challenge > .challenge-banner {gap:.64rem;padding:.89rem .94rem}
+    .challenge-name {font-size:1.12rem}
+    .challenge-banner > .study-icon {display:none!important}
+    .challenge-enter {padding:.53rem .55rem;font-size:.852rem}
+    .challenge-overline {font-size:.72rem}
+    .challenge-controls {display:block}
+    .challenge-control-name {margin-bottom:.34rem}
+    .challenge-settings {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+    .challenge-set {font-size:.86rem;padding:.43rem .2rem;overflow-wrap:anywhere;flex-wrap:wrap;gap:.15rem}
+    .challenge-intro {font-size:.97rem;margin-top:.73rem}
+    .challenge-board {grid-template-columns:1fr;margin-bottom:.6rem}
+    .challenge-art {margin-bottom:.44rem}
+    #quarto-document-content .challenge-facts > div {padding:.38rem .16rem}
+    #quarto-document-content .challenge-facts :is(dt,dd) {font-size:.904rem}
+    .challenge-steps {gap:.27rem}
+    .challenge-step {flex-direction:column;text-align:center;gap:.28rem;justify-content:start;font-size:.81rem;line-height:1.26;padding:.4rem .21rem}
+    .step-order {font-size:.76rem;width:1.49rem;height:1.49rem}
+    .step-detail {overflow-wrap:anywhere}
+    .step-detail:has(.step-value) {font-size:1em}
+    .challenge-task {margin-top:.87rem}
+    .challenge-footer {gap:.27rem .77rem;justify-content:space-between}
+    .challenge-footer span {width:100%;margin:0;font-size:.8rem}
+    .challenge-footer .study-text-link {font-size:.862rem}
+    .challenge-footer .study-text-link .study-icon {display:none}
+    .decision-option {flex:1 1 100%;justify-content:start}
+    .case-col-head {display:none}
+    .case-grid-row {display:grid;grid-template-columns:1fr;gap:.37rem;border:0;padding:.73rem .55rem}
+    .case-grid-row+.case-grid-row {border-top:1px solid var(--line)}
+    .case-grid {padding:.17rem .22rem}
+    .case-grid-row > div {display:flex;justify-content:space-between;gap:.36rem}
+    .case-col {position:static;clip-path:none;overflow:visible;white-space:normal;width:auto;height:auto;color:var(--mute);font-weight:470}
+    .case-value {text-align:right}
+  }
+  @container (width < 23rem) {
+    .challenge-body {padding:.89rem .77rem .58rem}
+    .challenge-enter .study-icon {display:none}
+    .case-buttons :is(.case-next,.case-advance) {width:100%;justify-content:center}
+    .challenge-settings {align-items:stretch}
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .case-figure .case-growth {transform-origin:left center;transform-box:fill-box;animation:case-grow .38s cubic-bezier(.22,.78,.22,1) both}
+  .case-figure .case-pop {animation:case-appear .36s ease-out both}
+  .challenge-step,.challenge-set,.decision-option {transition:background-color .19s,color .19s}
+  @keyframes case-grow {from {transform:scaleX(.05)}to {transform:scaleX(1)}}
+  @keyframes case-appear {from {opacity:.1}to {opacity:1}}
+}
+@media print {
+  .study-challenge,.challenge-link {display:none!important}
+}

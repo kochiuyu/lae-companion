@@ -96,11 +96,15 @@ def related_examples(name, pages):
     return linked
 
 
-def catalogue(pages):
+def catalogue(pages, cases):
     """Small finder's index. Keep the answers and slide internals on the lesson page."""
     lessons = {"howto": projection("howto"), **pages}
     activities = []
     for lesson, cues in lessons.items():
+        if lesson in cases:
+            case = cases[lesson]
+            activities.append([lesson, "challenge", "challenge", case["title"],
+                               "weekly challenge " + case["control"] + " " + case["terms"]])
         for key, cue in cues.items():
             if not (cue.get("lab") or cue.get("scene") or cue.get("work")):
                 continue
@@ -113,7 +117,7 @@ def catalogue(pages):
     return activities
 
 
-def search_home():
+def search_study(cases):
     # Quarto indexes the raw homepage markup as a single paragraph. Group its
     # navigation and chart labels into readable, directly linkable destinations.
     file = OUTPUT / "search.json"
@@ -126,29 +130,40 @@ def search_home():
     targets = {
         "": ("", "A 12-week course on the economics of low-altitude services in Hong Kong. Who benefits from a flight, who pays for it, and when can the service cover its costs?"),
         "delivery": ("Which arrives first?", "Change the van journey. Compare the time for a medical sample to travel from clinic to lab by drone or road courier."),
-        "find-your-week": ("Find your week", "Open the notes, slides, examples and self-check questions for Weeks 1 to 12."),
-        "review": ("Study by topic", "Search for interactive examples, worked questions and illustrated walkthroughs. Review formulas, tables, figures, readings and quizzes."),
+        "find-your-week": ("Find your week", "Open the notes, slides, weekly challenge and self-check questions for Weeks 1 to 12."),
+        "review": ("Study by topic", "Try the 12 weekly challenges with three settings each. Find interactive examples, worked questions and illustrated walkthroughs. Review formulas, tables, figures, readings and quizzes."),
         "orient": ("Before Week 1", "Complete the eight Orient guides in order. Finish with the ten short LAE 101 videos."),
         "other-resources": ("Other resources", "Find the glossary, official status and industry updates. Try the Harbour Dispatch simulations on drone delivery, air taxis and light shows."),
     }
+    # Use the same weekly destination as the home cards. Do not index the
+    # answers or create duplicates on an incremental render.
+    destinations = {name + ".html": case for name, case in cases.items()}
+    old_challenges = {key + "#challenge" for key in destinations}
     updated = []
     for row in entries:
         if row is home:
             for key, (section, text) in targets.items():
                 href = "index.html" + ("#" + key if key else "")
                 updated.append({**home, "href": href, "objectID": href, "section": section, "text": text})
-        elif not row["href"].startswith("index.html#"):
+        elif not row["href"].startswith("index.html#") and row["href"] not in old_challenges:
             updated.append(row)
+            case = destinations.get(row["href"])
+            if case:
+                href = row["href"] + "#challenge"
+                section = "Weekly challenge · " + case["title"]
+                updated.append({**row, "href": href, "objectID": href, "section": section,
+                                "text": section + "\n" + case["description"]})
     if updated != entries:
         file.write_text(json.dumps(updated, ensure_ascii=False), encoding="utf-8")
 
 
-def bundle(name, pages):
+def bundle(name, pages, cases):
     if name == "index":
         result = {week: {"question": items["title"]["sub"],
+                         "challenge": {k: cases[week][k] for k in ("title", "control", "unit", "inputs")},
                          "examples": [[cue["lab"], cue["title"]] for cue in items.values() if cue.get("lab")]}
                   for week, items in pages.items()}
-        result["catalogue"] = catalogue(pages)
+        result["catalogue"] = catalogue(pages, cases)
         return result
     if name == "formulas":
         qmd = (ROOT / "formulas.qmd").read_text(encoding="utf-8")
@@ -159,7 +174,68 @@ def bundle(name, pages):
     return None
 
 
-def prepare(name, group, pages):
+def practice_keys(pages):
+    """Keep optional answer checks in step with the actual slide identifiers."""
+    keys = json.loads((ROOT / "_practice.json").read_text(encoding="utf-8"))
+    for week, items in pages.items():
+        expected = {key for key, cue in items.items() if cue.get("work")}
+        if set(keys[week]) != expected:
+            raise ValueError(f"Update _practice.json for {week}: {set(keys[week]) ^ expected}")
+        for key, task in keys[week].items():
+            if not re.fullmatch(r"-?\d+(?:\.\d+)?", task["value"]):
+                raise ValueError(f"Check numeric value for {week}/{key}")
+            if not all(task.get(s) for s in ("prompt", "unit", "hint")):
+                raise ValueError(f"Incomplete practice check for {week}/{key}")
+    return keys
+
+
+def practice_data(name, data, keys):
+    if name in WEEKS:
+        return {key: task for key, task in keys[name].items()}
+    if name == "formulas":
+        return {ref: keys[week][key] for ref, cue in data.items() if cue.get("work")
+                for week, key in [ref.split("/", 1)]}
+    return {}
+
+
+def json_block(identifier, data):
+    safe = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    return f'<script type="application/json" id="{identifier}">{safe}</script>'
+
+
+def self_check_data(name, html, pages, keys, choices, checks):
+    """Bind feedback by question and letter. Refuse to silently change the answer key."""
+    source = re.findall(r'<fieldset class="selfcheck-q" id="([^"]+)" data-correct="([a-d])"', html)
+    expected = {qid: item["key"] for qid, item in choices.items()
+                if name == "quizzes" or qid.startswith("sc-w" + name[-2:] + "-")}
+    if not source or len(source) != len(expected) or dict(source) != expected:
+        raise ValueError(f"Check question IDs and answers against _choices.json in {name}")
+    result, examples = {}, {}
+    for qid, correct in source:
+        item = choices[qid]
+        if set(item["why"]) != set("abcd") or len(set(item["why"].values())) != 4:
+            raise ValueError(f"Check choice feedback for {qid}")
+        entry = {"why": item["why"]}
+        if "link" in item:
+            url, title = item["link"]
+            week, key = url.split(".html#practise-", 1)
+            if week != "week-" + qid[4:6]:
+                raise ValueError(f"Check practice link for {qid}")
+            ref = key if name == week else week + "/" + key
+            if name == "quizzes":
+                examples[ref] = pages[week][key]
+                checks[ref] = keys[week][key]
+            entry.update({"example": ref, "label": title})
+        else:
+            followup = item["apply"]
+            if len(followup["options"]) != 2 or followup["right"] not in (0, 1):
+                raise ValueError(f"Check application question for {qid}")
+            entry["apply"] = followup
+        result[qid] = entry
+    return {"choices": result, "examples": examples}
+
+
+def prepare(name, group, pages, keys, choices, cases):
     target = OUTPUT / (name + ".html")
     if not target.is_file():
         return
@@ -173,15 +249,40 @@ def prepare(name, group, pages):
         html = re.sub(r'<header id="title-block-header"[^>]*>\s*(?:<h1[^>]*>[^<]+</h1>)?\s*</header>', "", html)
     style = ["study.css", "study-" + group + ".css"]
     scripts = ["study.js", "study-" + group + ".js"]
-    if group == "week" or name in ("howto", "formulas"):
+    if group == "week" or name in ("howto", "formulas", "quizzes"):
         style.insert(1, "study-examples.css")
         scripts.insert(1, "study-examples.js")
+    if group == "week" or name in ("formulas", "quizzes"):
+        style.append("study-answers.css")
+        scripts.insert(1, "study-answers.js")
+    if group == "week" or name == "quizzes":
+        style.append("study-feedback.css")
+        scripts.append("study-feedback.js")
+    if group == "week":
+        style.append("study-challenge.css")
+        scripts.extend(["study-cases.js", "study-case-art.js", "study-challenge.js"])
     links = [f'<link rel="stylesheet" href="{version(css)}">' for css in style]
     code = []
-    data = bundle(name, pages)
+    # Quarto doesn't include a renderer when all equations arrive on demand.
+    if name == "quizzes" and "katex.min.js" not in html:
+        links.append(f'<link rel="stylesheet" href="assets/{MATH}/katex.min.css">')
+        code.append(f'<script defer src="assets/{MATH}/katex.min.js"></script>')
+    data = bundle(name, pages, cases)
     if data:
-        safe = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
-        code.append(f'<script type="application/json" id="study-data">{safe}</script>')
+        code.append(json_block("study-data", data))
+    checks = practice_data(name, data, keys)
+    practice = {}
+    if group == "week" or name == "quizzes":
+        practice.update(self_check_data(name, html, pages, keys, choices, checks))
+    if group == "week":
+        case = cases[name]
+        if len(set(case["inputs"])) != 3 or f'id="{case["section"]}"' not in html:
+            raise ValueError(f"Check the challenge settings and reading link in {name}")
+        practice["challenge"] = case
+    if checks:
+        practice["calculations"] = checks
+    if practice:
+        code.append(json_block("practice-data", practice))
     # The interactive models and deck are constructed before the reading UI.
     code.extend(f'<script defer src="{version(js)}"></script>' for js in scripts)
     html = re.sub(r'assets/experiments\.js\?v=[\w.-]+', version('experiments.js'), html)
@@ -200,8 +301,13 @@ def prepare(name, group, pages):
 
 if __name__ == "__main__":
     install_math()
-    search_home()
     pages = {week: projection(week) for week in WEEKS}
+    keys = practice_keys(pages)
+    choices = json.loads((ROOT / "_choices.json").read_text(encoding="utf-8"))
+    cases = json.loads((ROOT / "_cases.json").read_text(encoding="utf-8"))
+    if set(cases) != set(WEEKS):
+        raise ValueError("Each weekly lesson needs a challenge")
+    search_study(cases)
     for group, names in (("home", ("index",)), ("orient", ORIENT), ("week", WEEKS), ("review", REVIEW)):
         for name in names:
-            prepare(name, group, pages)
+            prepare(name, group, pages, keys, choices, cases)

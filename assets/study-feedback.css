@@ -1,0 +1,103 @@
+/* Keep the original options, labels and native keyboard behaviour. */
+@media screen {
+  #quarto-document-content .quiz-guided {margin-block:1.1rem;min-width:0;scroll-margin-top:1.15rem}
+  #quarto-document-content .quiz-guided > legend {margin-bottom:.72rem}
+  #quarto-document-content .quiz-guided > .selfcheck-options {
+    margin:.15rem 0 .84rem;display:grid;gap:.5rem;list-style:none;width:100%;min-width:0;clear:both;
+  }
+  #quarto-document-content .quiz-guided > .selfcheck-options li {margin:0;padding:0;min-width:0}
+  #quarto-document-content .quiz-guided .selfcheck-options label {
+    display:grid;position:relative;grid-template-columns:1.87rem minmax(0,1fr);align-items:center;
+    gap:.38rem .82rem;border:1px solid var(--line);cursor:pointer;padding:.65rem 1rem .65rem .73rem;
+    border-radius:.7rem;line-height:1.42;white-space:normal;color:var(--ink);transition:background .14s,border-color .14s;
+  }
+  #quarto-document-content .quiz-guided .selfcheck-options label:has(input:focus-visible) {outline:3px solid #9a74bd;outline-offset:1px}
+  #quarto-document-content .quiz-guided .selfcheck-options input[type=radio] {
+    position:absolute;opacity:0;width:1.8rem;height:1.8rem;left:.72rem;top:50%;margin:0;transform:translateY(-50%);cursor:pointer
+  }
+  #quarto-document-content .quiz-guided .option-letter {
+    display:grid;place-items:center;width:1.83rem;height:1.83rem;background:#f3f0fa;color:var(--violet);
+    font:700 .9rem/1 var(--sans);border-radius:50%;border:1px solid transparent;
+  }
+  #quarto-document-content .quiz-guided .selfcheck-opt-text {
+    grid-column:2;font-size:inherit;line-height:inherit;overflow-wrap:anywhere;
+    min-width:0;text-wrap:pretty;display:block;position:static
+  }
+  #quarto-document-content .quiz-guided .selfcheck-options label:hover {border-color:#a691bf;background:#faf9fc}
+  #quarto-document-content .quiz-guided .selfcheck-options label:has(input:checked) {border-color:#9777b6;background:#f5f0fb}
+  #quarto-document-content .quiz-guided .selfcheck-options input:checked + .option-letter {background:var(--violet);color:white}
+  #quarto-document-content .quiz-guided .selfcheck-options li.is-key label {background:#e9f8f4;border-color:#77bdae;padding-right:2.54rem}
+  #quarto-document-content .quiz-guided .selfcheck-options li.is-key label .option-letter {color:white;background:var(--teal)}
+  #quarto-document-content .quiz-guided .selfcheck-options li.is-pick-bad label {background:#fff3ef;border-color:#dc9c81;padding-right:2.54rem}
+  #quarto-document-content .quiz-guided .selfcheck-options li.is-pick-bad label .option-letter {color:white;background:#9b3617}
+  #quarto-document-content .quiz-guided .selfcheck-mark {display:block;position:absolute;right:.83rem;top:50%;transform:translateY(-50%);font:700 1.14rem/1 var(--sans);margin:0}
+  #quarto-document-content .quiz-guided .selfcheck-mark:is(.selfcheck-mark-ok,.selfcheck-mark-key) {color:var(--teal)}
+  #quarto-document-content .quiz-guided .selfcheck-mark-bad {color:#9b3617}
+  #quarto-document-content .quiz-guided > .selfcheck-actions {gap:.6rem;flex-wrap:wrap}
+  #quarto-document-content .quiz-guided > .selfcheck-feedback {
+    color:var(--plum);font:475 1rem/1.52 var(--sans);padding:.16rem 0;text-wrap:pretty;scroll-margin-block:6rem;
+  }
+  #quarto-document-content .quiz-guided .selfcheck-feedback-bad strong,
+  #quarto-document-content .quiz-guided .selfcheck-feedback-warn {color:#903210}
+  #quarto-document-content .quiz-guided .selfcheck-feedback-ok strong {color:var(--teal)}
+  #quarto-document-content .quiz-guided > .selfcheck-explain {
+    display:grid;gap:.47rem;background:none;border-radius:0;padding:0;margin:.65rem 0 .31rem;min-width:0;
+  }
+  #quarto-document-content .quiz-guided .quiz-expansion {display:block;width:100%;margin:0;min-width:0;background:var(--soft);padding:0;border:0;border-radius:.65rem}
+  #quarto-document-content .quiz-guided .quiz-expansion.quiz-apply {background:#ecf8f6}
+  #quarto-document-content .quiz-guided .quiz-expansion[open] {box-shadow:0 0 0 1px var(--line) inset;background:white}
+  #quarto-document-content .quiz-guided .quiz-expansion > summary {
+    display:flex;align-items:center;gap:.61rem;color:var(--violet);list-style:none;padding:.59rem .8rem;
+    min-height:2.76rem;font:640 .937rem/1.36 var(--sans);cursor:pointer;border-radius:.6rem;
+  }
+  #quarto-document-content .quiz-guided .quiz-apply > summary {color:#006355}
+  #quarto-document-content .quiz-guided .quiz-expansion > summary:hover span {text-decoration:underline;text-underline-offset:3px}
+  .quiz-expansion > summary::-webkit-details-marker {display:none}
+  .quiz-expansion > summary::after {
+    content:"";flex:none;width:.53rem;height:.53rem;border:solid currentColor;border-width:0 .115rem .115rem 0;
+    transform:translateY(-.09rem) rotate(45deg);margin-left:auto;margin-right:.25rem
+  }
+  .quiz-expansion[open] > summary::after {transform:translateY(.09rem) rotate(225deg)}
+  .quiz-guided :is(.quiz-note-body,.apply-test,.practice-case) {padding:.36rem 1.05rem 1rem}
+  .quiz-guided .quiz-note-body {text-wrap:pretty}
+  .quiz-guided .practice-case .example-heading {font-size:1.2rem}
+  #quarto-document-content .quiz-guided .numeric-check label.numeric-title {margin:0;padding:0;font-weight:655}
+  #quarto-document-content .quiz-guided .numeric-check .numeric-input {border:0}
+  .apply-question {color:var(--plum);font-weight:600;text-wrap:pretty}
+  .apply-options {display:flex;gap:.48rem;align-items:stretch;flex-wrap:wrap;margin-top:.75rem}
+  #quarto-document-content .apply-options .study-action {flex:1 1 14rem;text-align:left;white-space:normal;line-height:1.37;text-wrap:pretty;min-height:2.8rem}
+  #quarto-document-content .apply-options .study-action[aria-pressed=true] {background:#fff1dc;color:#81360c;border-color:#bd733c}
+  #quarto-document-content .apply-test[data-outcome=right] .apply-options .study-action[aria-pressed=true] {background:var(--aqua);color:#00554b;border-color:var(--teal)}
+  .apply-feedback {margin-top:.8rem;text-wrap:pretty;color:var(--plum)}
+  #quarto-document-content .check-progress .quiz-retry {margin-left:0}
+  #quarto-document-content .quiz-guided .selfcheck-next {min-height:2.6rem}
+  #quarto-document-content .quiz-guided.in-retry .selfcheck-next {display:none}
+  .quiz-retry-status,.quiz-retry-actions,.quiz-retry-end {
+    display:flex;align-items:center;gap:.24rem .68rem;flex-wrap:wrap;clear:both;
+    font:630 .92rem/1.4 var(--sans);color:var(--teal);
+  }
+  .quiz-retry-status {margin-bottom:.66rem}
+  .quiz-retry-status button,.quiz-retry-actions button {margin-left:auto}
+  .quiz-retry-actions {margin-top:.74rem}
+  .quiz-retry-end {padding:.64rem .85rem;border-radius:.6rem;background:var(--aqua)}
+}
+@media screen and (max-width:620px) {
+  #quarto-document-content .quiz-guided .selfcheck-options label {gap:.58rem;padding:.64rem .57rem;grid-template-columns:1.56rem minmax(0,1fr);align-items:start}
+  #quarto-document-content .quiz-guided .option-letter {width:1.53rem;height:1.53rem;font-size:.812rem}
+  #quarto-document-content .quiz-guided .selfcheck-options li:is(.is-key,.is-pick-bad) label {padding-right:1.98rem}
+  #quarto-document-content .quiz-guided .selfcheck-mark {right:.6rem;top:1.41rem}
+  #quarto-document-content .quiz-guided .selfcheck-options input[type=radio] {left:.51rem;top:1.41rem;width:1.58rem;height:1.58rem}
+  .quiz-guided :is(.quiz-note-body,.apply-test,.practice-case) {padding:.33rem .77rem .81rem}
+  .quiz-retry-actions button {margin-left:0}
+}
+@media (forced-colors:active) {
+  #quarto-document-content .quiz-guided .selfcheck-options input[type=radio] {opacity:1}
+  #quarto-document-content .quiz-guided .option-letter {visibility:hidden}
+  .apply-options button[aria-pressed=true] {outline:2px solid ButtonText}
+}
+@media (prefers-reduced-motion:reduce) {
+  #quarto-document-content .quiz-guided .selfcheck-options label {transition:none}
+}
+@media print {
+  .quiz-guided .option-letter,.quiz-guided .quiz-apply,.quiz-guided .quiz-notes summary {display:none}
+}

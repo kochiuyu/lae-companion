@@ -53,6 +53,56 @@
     update();board.querySelector('.race-control').hidden=false;play.hidden=false;
   }
   const names=window.laeStudy.modelNames;
+  // Topic drawings also mark the matching challenge in the week picker.
+  // Each is a decorative miniature, never the only label for a choice.
+  const pictures=[
+    ['M6 33v-16q0-8 8-8h16q8 0 8 8v16q0 6-6 6H12q-6 0-6-6Z','M11 16h22v11H11Z','M15 39l-7 8m22-8 7 8M10 44h25M14 33h.1M29 33h.1','M39 15l7 6 8-8-5 11 5 6-2 1-7-4-4 4-2-2 3-5-4-7z'],
+    ['M26 7a20 20 0 1 0 20 20H26Z','M31 3a19 19 0 0 1 19 19H31Z','M26 27 9 37','M26 27H46a20 20 0 0 1-27 18Z'],
+    ['M6 20q0-6 5-6h8q5 0 5 6v19H6ZM32 20q0-6 5-6h8q5 0 5 6v19H32Z','M7 32h16v6H7ZM33 32h16v6H33Z','M4 27v10q0 5 6 5h9q7 0 7-5V27m4 0v10q0 5 6 5h9q7 0 7-5V27M10 42v4m10-4v4m16-4v4m10-4v4','M11 11V6h8v5Zm26 0V6h8v5Z'],
+    ['M4 30 29 5h20v20L24 50Z','M26 18a4 4 0 1 0 .01 0M29 30a4 4 0 1 0 .01 0','M33 21 21 35','M41 10a3 3 0 1 0 .01 0'],
+    ['M8 24h40v23H8Z','M5 18h46v6H5ZM15 30h7v6h-7Zm19 0h7v6h-7Z','M5 47h46M25 18V8m6 10V8m-6 5h6','M18 5h20v14H18Z'],
+    ['M10 6h28l8 8v33H10Z','M38 6v10h8M17 23h20M17 30h12M17 16h12','M29 41l15-15 5 5-15 15-8 2Z','M15 36h6v5h-6Z'],
+    ['M6 11h44v36H6Z','M6 11h44v10H6Z','M16 6v10M40 6v10M13 28h5m6 0h5m6 0h5M13 37h5m6 0h5','M36 34h7v7h-7Z'],
+    ['M8 27h12l12-15h13l-5-5 12 5-12 6 5-6H32L20 27H8Z','M8 27h12l12 15h13l-5-5 12 5-12 5 5-5H32L20 27H8Z','M8 27h12','M8 21a6 6 0 1 0 .01 0'],
+    ['M5 8h46l-6 10H11Z','M13 23h30l-6 10H19Z','M21 38h14l-7 11Z','M21 38h14l-7 11Z'],
+    ['M11 41C-1 19 21 8 46 6c0 24-9 42-35 35Z','M29 12l-13 16h9l-4 9 15-15h-9Z','M6 47l11-11M36 39q10-2 13-10','M44 40v8m-4-4h8'],
+    ['M28 8a20 20 0 1 0 .01 0Z','M28 8a20 20 0 0 1 17 30L28 28Z','M28 15v13l11 5M13 28h2m13 13v2M21 4h14','M28 25a3 3 0 1 0 .01 0'],
+    ['M5 23h21v24H5Z','M5 31h21M5 39h21M32 47V16h16v31Z','M4 47h48M11 16 26 5h20m-5-4 5 4-5 4','M32 25h16v7H32Z']
+  ];
+  function thumb(i) {
+    const ns='http://www.w3.org/2000/svg';
+    const art=document.createElementNS(ns,'svg');
+    for(const [key,value]of Object.entries({class:'case-thumb',viewBox:'0 0 56 54',width:56,height:54,'aria-hidden':'true',
+      stroke:'#35204f','stroke-width':2.35,'stroke-linejoin':'round','stroke-linecap':'round'}))art.setAttribute(key,value);
+    const fills=['#fff','#91dfcc','none','#ffc671'];
+    for(const j of [0,1,3,2]){
+      const shape=document.createElementNS(ns,'path');
+      shape.setAttribute('d',pictures[i][j]);
+      shape.setAttribute('fill',fills[j]);art.append(shape);
+    }
+    return art;
+  }
+  function caseChoices(i,item,meta) {
+    const tile=el('div','topic-result case-tile');
+    tile.dataset.type='challenge';
+    const title=el('div','case-tile-title');
+    const tag=el('span','found-week',item.label+' · '+item.topic);
+    title.append(thumb(i),tag,el('strong','',item.title));
+    const group=el('div','case-options');
+    group.setAttribute('role','group');
+    group.setAttribute('aria-label',item.label+', '+meta.control);
+    const label=el('span','case-options-label',meta.control);
+    for (const [j,value] of meta.inputs.entries()) {
+      const u=meta.unit;
+      const amount=u==='HK$ million'?'HK$'+value+'m':u==='HK$'?'HK$'+value:u==='%'?value+'%':
+        value+' '+(value===1?u.replace(/s$/,''):u);
+      const a=link(item.href+['','-b','-c'][j],amount);
+      a.setAttribute('aria-label',item.label+', '+meta.control+', '+amount);
+      group.append(a);
+    }
+    tile.append(title,label,group);
+    return tile;
+  }
   function finder() {
     const weeks=data(), area=main.querySelector('.week-browser');
     const nav=area.querySelector('.week-list'), list=[...nav.querySelectorAll('a')];
@@ -68,6 +118,10 @@
       const tag=el('div','eyebrow','Week '+(i+1)+' · '+topics[i]);
       const actions=el('div','course-links');
       actions.append(link(url,'Read Week '+(i+1)+' →','cta'),link(url+'?present=1','Slides'),link(url+'#self-check','Self-check'));
+      const challenge=link(url+'#challenge','','home-challenge');
+      const intro=el('span','home-case-name');
+      intro.append(el('small','','Weekly challenge'),el('strong','',weeks[key].challenge.title));
+      challenge.append(thumb(i),intro,icon('forward'));
       const labs=el('div','week-try'), links=el('nav');
       links.setAttribute('aria-label','Interactive examples in Week '+(i+1));
       for (const [id,title] of examples) {
@@ -75,7 +129,7 @@
         item.prepend(icon('lab'));item.title=title;links.append(item);
       }
       labs.append(el('b','','Try in the notes'),links);
-      panel.replaceChildren(tag,el('h3','',question),actions,labs);
+      panel.replaceChildren(tag,el('h3','',question),actions,challenge,labs);
     }
     function change(i) {
       display(i);
@@ -102,10 +156,10 @@
   // Search the lesson prompts and topic names. A reader can arrive without
   // knowing which week covers the idea. A typed query stays in this tab.
   function catalogue() {
-    const list=data().catalogue;
+    const library=data(),list=library.catalogue;
     if (!list?.length) return;
-    const namesByKind={lab:'Live example',work:'Worked question',scene:'Walkthrough'};
-    const plural={lab:'Live examples',work:'Worked questions',scene:'Walkthroughs'};
+    const namesByKind={lab:'Live example',work:'Worked question',scene:'Walkthrough',challenge:'Challenge'};
+    const plural={lab:'Live examples',work:'Worked questions',scene:'Walkthroughs',challenge:'Weekly challenges'};
     const {normal,searchIndex,courseSearch}=window.laeStudy;
     // Short prompts leave out the subject. Keep these labels tied to the
     // actual example, so a search never tags a whole week indiscriminately.
@@ -169,9 +223,9 @@
       const n=Number(lesson.slice(-2));
       const label=n?'Week '+n:'Orient', topic=n?topics[n-1]:'Clinic delivery';
       const model=kind==='lab'?names[id.slice(4)]||'':'';
-      return {label,topic,title,kind,href:lesson+'.html#'+id,
+      return {label,topic,title,kind,lesson,href:lesson+'.html#'+id,
         headline:normal(model+' '+title),
-        terms:searchIndex([title,model,topic,text,namesByKind[kind],subjects[id]].join(' '))};
+        terms:searchIndex([title,model,topic,text,namesByKind[kind],plural[kind],subjects[id]].join(' '))};
     });
     const review=main.querySelector('#review'), tools=el('div','home-examples study-ui');
     tools.setAttribute('role','search');
@@ -189,9 +243,13 @@
     count.setAttribute('role','status');
     const intro=el('div','example-prompts');
     intro.append(el('span','','Try'));
-    for (const value of ['CASK','Air taxi','Carbon']) {
+    for (const value of ['CASK','Air taxi','Carbon','Challenges']) {
       const button=el('button','',value);intro.append(button);
-      button.addEventListener('click',()=>{entry.value=value;entry.focus({preventScroll:true});change();});
+      button.addEventListener('click',()=>{
+        if (value==='Challenges') {filter.value='challenge';filter.focus({preventScroll:true});}
+        else {entry.value=value;entry.focus({preventScroll:true});}
+        change();
+      });
     }
     const results=el('div','topic-results'),more=el('button','study-small');
     results.id='matching-examples';
@@ -200,7 +258,9 @@
     const broader=courseSearch(entry);
     footer.append(intro,count,reset,broader);
     form.append(label,filter);
-    tools.append(form,footer,results,more);
+    const brief=el('div','challenge-brief');
+    brief.append(icon('challenge'),el('span','','Pick a starting value. Work out two numbers, make a decision, then compare all three cases.'));
+    tools.append(form,footer,brief,results,more);
     review.querySelector('.review-links').before(tools);
     const go=link('#examples','Find an example','study-text-link jump-examples');
     go.prepend(icon('search'));
@@ -209,13 +269,20 @@
     const params=new URL(location.href).searchParams;
     entry.value=(params.get('topic')||'').slice(0,140);
     if (Object.hasOwn(namesByKind,params.get('activity'))) filter.value=params.get('activity');
-    let matches=[];
+    let matches=[], directory=false;
     function paint(move=false) {
       const first=results.children.length;
-      for (const item of matches.slice(first,first+6)) {
+      const batch=directory?12:6;
+      results.classList.toggle('case-directory',directory);
+      brief.hidden=!directory||!matches.length;
+      for (const item of matches.slice(first,first+batch)) {
+        if (directory) {
+          results.append(caseChoices(+item.lesson.slice(-2)-1,item,library[item.lesson].challenge));
+          continue;
+        }
         const a=link(item.href,'','topic-result');
         const kind=el('span','found-kind',namesByKind[item.kind]);
-        const badge=icon(item.kind==='lab'?'lab':item.kind==='scene'?'route':'pen');
+        const badge=icon(({lab:'lab',scene:'route',challenge:'challenge'})[item.kind]||'pen');
         kind.prepend(badge);
         a.dataset.type=item.kind;
         a.append(kind,el('strong','',item.title),el('span','found-week',item.label+' · '+item.topic),icon('forward'));
@@ -223,15 +290,19 @@
       }
       const remaining=matches.length-results.children.length;
       results.hidden=!matches.length;more.hidden=!remaining;
-      more.textContent='Show '+Math.min(remaining,6)+' more';
+      more.textContent='Show '+Math.min(remaining,batch)+' more';
       if (move) results.children[first]?.focus();
     }
     function search() {
-      const query=normal(entry.value);
+      const query=normal(entry.value).replace(/\bchallenges?\s+0*(\d+)\b/g,'challenge week $1');
       const active=!!(entry.value.trim()||filter.value);
+      // Typing “weekly challenges” should open the same three links per
+      // week as the shortcut. Keep the reader's chosen type filter intact.
+      directory=filter.value==='challenge'||(!filter.value&&/\bchallenges?\b/.test(query));
       const week=query.match(/\b(?:week|wk|w)\s*0*(\d+)\b/);
       const terms=query.replace(/\b(?:week|wk|w)\s*0*(\d+)\b/,'').split(/\s+/).filter(Boolean);
       matches=active&&!!(query||filter.value)?examples.filter(item=>
+        (!directory||item.kind==='challenge')&&
         (!filter.value||item.kind===filter.value)&&(!week||item.label==='Week '+week[1])&&
         terms.every(t=>item.terms.includes(t))):[];
       const score=item=>terms.reduce((sum,t)=>sum+(item.headline.includes(t)?2:0),0)+
@@ -247,10 +318,9 @@
     }
     function change() {
       const url=new URL(location.href);
-      if (url.searchParams.has('topic')||url.searchParams.has('activity')) {
-        url.searchParams.delete('topic');url.searchParams.delete('activity');
-        history.replaceState(history.state,'',url);
-      }
+      url.searchParams.delete('topic');url.searchParams.delete('activity');
+      if (filter.value==='challenge') {url.searchParams.set('activity','challenge');url.hash='examples';}
+      if (url.href!==location.href) history.replaceState(history.state,'',url);
       search();
     }
     function clear() {entry.value='';filter.value='';change();entry.focus({preventScroll:true});}
@@ -259,7 +329,7 @@
     filter.addEventListener('change',change);
     more.addEventListener('click',()=>paint(true));
     entry.addEventListener('keydown',e=>{
-      if (e.key==='Enter'&&matches.length) {e.preventDefault();results.firstElementChild?.focus();}
+      if (e.key==='Enter'&&matches.length) {e.preventDefault();results.querySelector('a')?.focus();}
       if (e.key==='Escape'&&!reset.hidden) {e.preventDefault();clear();}
     });
     search();

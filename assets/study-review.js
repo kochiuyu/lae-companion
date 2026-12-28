@@ -55,7 +55,7 @@
           const path=examples.scene(cue,key,section.id);
           path.querySelector('.example-slide')?.remove();
           box.append(path);
-        } else box.append(examples.question(cue));
+        } else box.append(examples.question(cue,section.id+'/'+key));
       }
       box.hidden=!box.hidden;
       update();
@@ -198,6 +198,11 @@
     const full=link(section.id+'.html','Week '+n+' notes','study-text-link');
     full.prepend(icon('readings'));
     info.append(count,full);row.count=count;
+    if (page==='quizzes') {
+      const challenge=link(section.id+'.html#challenge','Weekly challenge','study-text-link');
+      challenge.prepend(icon('challenge'));
+      info.append(challenge);
+    }
     if (line?.querySelector('a[href*="week-"]')) {
       const other=line.querySelector('a[href*="#"]');
       if (other) info.append(link(other.getAttribute('href'),page==='quizzes'?'Check in the notes':'Reading list','study-text-link'));
@@ -397,7 +402,7 @@
   }
 
   function quizReview(rows,strip) {
-    // Jump to an actual error rather than automatically revealing an answer.
+    // A retry only uses mistakes within the current filter.
     const summary=el('button','study-small check-again');
     strip.append(summary);
     let errors=[];
@@ -405,9 +410,12 @@
       const visible=rows.flatMap(row=>row.items).filter(i=>i.visible).map(i=>i.nodes[0]);
       errors=visible.filter(q=>q.classList.contains('is-incorrect'));
       summary.hidden=!errors.length;
-      summary.textContent='Revisit '+errors.length+(errors.length===1?' question':' questions')+' ↓';
+      summary.textContent='Retry '+errors.length+(errors.length===1?' missed question':' missed questions');
     }
-    summary.addEventListener('click',()=>jump(errors[0]));
+    summary.addEventListener('click',()=>{
+      if (window.laeStudy.retry) window.laeStudy.retry(errors);
+      else jump(errors[0]);
+    });
     for (const name of ['change','click']) main.addEventListener(name,event=>{
       if (event.target.closest('.selfcheck-q')) refresh();
     });

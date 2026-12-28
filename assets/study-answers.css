@@ -1,0 +1,64 @@
+/* Students can go straight to the worked solution or try a number first. */
+@media screen {
+  .numeric-check {
+    container-type:inline-size; margin:.96rem 0 .21rem; min-width:0;
+    font:500 1rem/1.42 var(--sans); color:var(--ink); text-align:left;
+  }
+  main.content .numeric-title {display:block;color:var(--plum);font:660 1rem/1.39 var(--sans);text-wrap:pretty;margin:0}
+  .numeric-format {display:block;margin:.14rem 0;color:var(--mute);font-size:.884rem}
+  .numeric-row,.numeric-entry,.exercise-progress {display:flex;align-items:center}
+  .numeric-row {gap:.62rem;flex-wrap:wrap;margin-top:.52rem}
+  .numeric-entry {
+    border-radius:.68rem;border:1px solid #a99ebd;background:white;
+    flex:1 1 12rem;min-width:0;max-width:26rem;min-height:2.85rem;overflow:hidden;
+  }
+  .numeric-entry:focus-within {outline:.18rem solid #8e65bb;outline-offset:2px;border-color:var(--violet)}
+  main.content .numeric-input {
+    flex:1 1 5rem;width:5rem;min-width:2rem;line-height:1.32;min-height:2.72rem;padding:.38rem .58rem;
+    color:var(--plum);font:640 max(16px,1.06rem)/1.3 var(--sans);font-variant-numeric:tabular-nums;
+    background:transparent;border:0;box-shadow:none
+  }
+  #quarto-document-content .numeric-input:focus {outline:none!important}
+  .numeric-input::placeholder {font-weight:470;color:#696179;opacity:1;font-size:.94rem}
+  main.content .numeric-sign {
+    border:0;border-right:1px solid var(--line);background:var(--soft);color:var(--violet);padding:0;
+    width:2.56rem;flex:none;align-self:stretch;min-height:2.65rem;font:580 1.3rem/1 var(--sans)
+  }
+  main.content .numeric-sign:focus-visible {outline-offset:-.19rem}
+  main.content .numeric-sign:hover {background:#e8e0f4}
+  .numeric-unit {font-size:.89rem;font-weight:590;color:var(--mute);padding-right:.72rem;max-width:47%;line-height:1.22}
+  .numeric-row .numeric-submit {min-height:2.86rem;padding-inline:1.34rem;justify-content:center}
+  main.content .numeric-ask,main.content .numeric-working {min-height:2.56rem;justify-content:center}
+  main.content .numeric-working {display:inline-flex;align-items:center;padding-inline:0;gap:.42rem}
+  main.content .numeric-working::after {
+    content:"";width:.5rem;height:.5rem;border:solid currentColor;border-width:0 .115rem .115rem 0;
+    transform:translateY(-.1rem) rotate(45deg);margin:0 .19rem
+  }
+  main.content .numeric-working[aria-expanded=true]::after {transform:translateY(.11rem) rotate(225deg)}
+  .numeric-feedback,.numeric-hint,.numeric-note {
+    margin:.72rem 0 0;padding:.78rem .96rem .78rem 1rem;border-radius:.58rem;font:530 .964rem/1.49 var(--sans);
+    text-wrap:pretty;border-left:.26rem solid #a35313;background:#fff2df;color:#743808
+  }
+  .numeric-hint {background:var(--soft);border-color:#8866b3;color:var(--violet)}
+  .numeric-hint::before {content:"Hint  ·  ";font-weight:700}
+  .numeric-check[data-result=right] .numeric-feedback {border-color:var(--teal);background:#e1f6f1;color:#04564c;font-weight:665}
+  .numeric-check[data-result=right] .numeric-entry {border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+  .numeric-check[data-result=retry] .numeric-entry {border-color:#a35313}
+  .numeric-note {margin:0 0 .72rem;background:white;border-color:var(--teal);color:#04564c;font-weight:645}
+  .exercise-progress {flex-wrap:wrap;gap:.2rem .72rem;margin:-.51rem 0 1.06rem;color:var(--teal);font:625 .903rem/1.36 var(--sans)}
+  main.content .exercise-progress button {padding:.2rem .16rem;color:var(--violet)}
+  @container (width < 32rem) {
+    .numeric-row {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.42rem .57rem}
+    .numeric-entry {grid-column:1/-1;max-width:none}
+    main.content .numeric-ask {min-width:5.7rem}
+    .numeric-unit {font-size:.835rem}
+  }
+  @container (width < 19rem) {
+    .numeric-entry {position:relative;flex-wrap:wrap;overflow:visible}
+    .numeric-unit {display:block;min-width:100%;padding:.37rem .52rem;text-align:right;border-top:1px solid var(--line)}
+    main.content .numeric-sign {border-top-left-radius:.6rem}
+  }
+}
+@media print {
+  .numeric-check,.numeric-working,.exercise-progress,.numeric-note {display:none!important}
+}

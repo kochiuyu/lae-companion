@@ -1,0 +1,1200 @@
+{
+  "week-01": {
+    "value-of-time-vot": {
+      "prompt": "Extra fare justified by the time saved",
+      "unit": "HK$",
+      "value": "150",
+      "hint": "Each minute saved is worth HK$5. Count all 30 minutes.",
+      "mistakes": {
+        "6": "Dividing minutes by dollars per minute gives the wrong unit. Multiply to get dollars."
+      }
+    },
+    "generalized-cost-and-mode-choice": {
+      "prompt": "Generalized cost of the ride with a wait",
+      "unit": "HK$",
+      "value": "275",
+      "hint": "Price every minute from joining the queue to arriving. Include the fare once.",
+      "mistakes": {
+        "200": "That covers the fare and ride. The 15 minutes in the queue cost time too.",
+        "250": "That is the cost of the 30-minute ride. Use the journey with a wait."
+      }
+    },
+    "finding-a-maximum-ticket-price-against-airport-express-equation-1": {
+      "prompt": "Maximum fare after the extra boarding time",
+      "unit": "HK$",
+      "value": "225",
+      "hint": "Keep the total at HK$355. Reserve enough for all 13 minutes of air travel.",
+      "mistakes": {
+        "50": "That is the reduction in the fare. Subtract it from the original ceiling.",
+        "275": "That was the old limit. Boarding now uses five more minutes of the time budget."
+      }
+    },
+    "the-empty-seat-problem-and-unit-cost": {
+      "prompt": "Rent per passenger at 50% load",
+      "unit": "HK$",
+      "value": "500",
+      "hint": "Work out how many of the 40 seats sell. Split the daily lease among those passengers.",
+      "mistakes": {
+        "250": "All seats share the cost only at full load. Half the seats are now empty.",
+        "1000": "That is the cost per flight. More than one passenger shares each flight."
+      }
+    },
+    "net-present-value-npv": {
+      "prompt": "NPV with a year-one payment",
+      "unit": "HK$",
+      "value": "0",
+      "hint": "Divide the future receipt by 1.10 before deducting the purchase price.",
+      "mistakes": {
+        "10": "That is the cash gain. A dollar received next year is worth less today.",
+        "100": "That is what the receipt is worth today. Deduct the initial investment."
+      }
+    },
+    "net-present-value-npv-visual-1": {
+      "prompt": "NPV with a year-two payment",
+      "unit": "HK$",
+      "value": "-9.09",
+      "round": true,
+      "hint": "Discount the receipt twice at 10%. Then subtract what you pay today.",
+      "mistakes": {
+        "0": "The first year has been discounted. The payment now arrives another year later.",
+        "90.91": "This is the receipt’s present value. Deduct the HK$100 purchase price."
+      }
+    },
+    "a-three-step-viability-screen-visual-1": {
+      "prompt": "Operating profit for the year",
+      "unit": "HK$",
+      "value": "60000",
+      "hint": "Work out one day’s revenue less costs, then use the 300 operating days.",
+      "mistakes": {
+        "200": "That is one day’s profit. The service runs for 300 days.",
+        "2160000": "You found annual sales. Deduct the operating costs for those same days."
+      }
+    },
+    "how-gc-connects-to-vot-and-to-fare-caps": {
+      "prompt": "Fare that would give a tie, even if negative",
+      "unit": "HK$",
+      "value": "-5",
+      "hint": "Start with the train’s total cost. Deduct the value of all 36 minutes on the air trip.",
+      "mistakes": {
+        "0": "At a free fare the air journey still takes HK$360 worth of time. What would bring it down to HK$355?"
+      }
+    },
+    "door-to-door-friction-destroys-value-visual-2": {
+      "prompt": "Value lost to the longer wait",
+      "unit": "HK$",
+      "value": "333.33",
+      "round": true,
+      "hint": "Use the unrounded change in minutes. Convert to hours before applying the hourly value.",
+      "mistakes": {
+        "333": "Use the exact change in minutes. The table rounds one of the money values.",
+        "20000": "The time value is hourly. Divide the extra minutes by 60 first."
+      }
+    },
+    "operating-restrictions-raise-unit-cost-visual-1": {
+      "prompt": "Increase in rent per flight",
+      "unit": "%",
+      "value": "150",
+      "hint": "Measure the increase from HK$200 to HK$500 relative to the original HK$200.",
+      "mistakes": {
+        "60": "That is the percentage fall in departures. Find the change in cost per flight.",
+        "250": "The new cost is 250% of the old one. Remove the original 100% to find the increase."
+      }
+    },
+    "entry-barriers-as-a-simple-sum": {
+      "prompt": "Total entry budget",
+      "unit": "HK$ thousand",
+      "value": "770",
+      "hint": "Add the four distinct items. The delayed month of rent appears only once.",
+      "mistakes": {
+        "750": "The other expected losses still need an allowance.",
+        "820": "The extra rent is already in the delay term. Remove the second copy."
+      }
+    },
+    "the-empty-seat-problem-and-unit-cost-visual-1": {
+      "prompt": "Passenger trips per day",
+      "unit": "passenger trips",
+      "value": "20",
+      "hint": "Multiply the offered seats by the share that sell.",
+      "mistakes": {
+        "2": "That is the average per flight. There are ten flights.",
+        "40": "That is capacity. Only half the seats are sold."
+      }
+    },
+    "the-empty-seat-problem-and-unit-cost-visual-2": {
+      "prompt": "Cost per passenger on ten full flights",
+      "unit": "HK$",
+      "value": "275",
+      "hint": "Add the cost of ten flights to the daily bill. Divide by all seats sold at full load.",
+      "mistakes": {
+        "250": "That covers the lease only. Include the running cost of each flight.",
+        "550": "That is the half-full case. Double the number of passengers without adding flights."
+      }
+    }
+  },
+  "week-02": {
+    "herfindahlhirschman-index-hhi": {
+      "prompt": "Concentration index for the 90/10 market",
+      "unit": "HHI points",
+      "value": "8200",
+      "hint": "Square 90 and 10 separately, then add their contributions.",
+      "mistakes": {
+        "8100": "The smaller firm also contributes its share squared.",
+        "10000": "Squaring the combined share gives the monopoly score. Square each firm’s share first.",
+        "0.82": "This uses fractions. The course uses percentage points on a 0 to 10,000 scale."
+      }
+    },
+    "limit-pricing": {
+      "prompt": "Entrant’s average cost per flight",
+      "unit": "HK$",
+      "value": "1200",
+      "hint": "Spread the site cost over the expected flights, then add the running cost per flight.",
+      "mistakes": {
+        "1000": "So far you have the site charge. Carrying out each flight costs another HK$200.",
+        "1190": "This is the price to match. Work out the entrant’s own cost first."
+      }
+    },
+    "worked-illustration-capacity-vs-price-war-visual-1": {
+      "prompt": "Daily contribution lost by the operator",
+      "unit": "HK$",
+      "value": "300",
+      "hint": "The full operator has 30 places and still sells 30. Apply the fare cut to those sales.",
+      "mistakes": {
+        "600": "You counted both firms. Only one cuts its price.",
+        "1000": "The operator cannot carry all 100 passengers. Use only its own full capacity."
+      }
+    },
+    "worked-illustration-rooftop-rent-visual-2": {
+      "prompt": "Surplus over the full 30 days",
+      "unit": "HK$",
+      "value": "50000",
+      "hint": "Use exact revenue and variable cost for all 3,000 flights. Deduct the monthly rent once.",
+      "mistakes": {
+        "51000": "The table rounds cost per flight. Use the original monthly bill before rounding.",
+        "1050000": "That is contribution before rent. The monthly lease is still due."
+      }
+    },
+    "economies-of-density-not-bigger-vehicles-equation-1": {
+      "prompt": "Average cost after traffic doubles",
+      "unit": "HK$",
+      "value": "1350",
+      "hint": "Double the flight count. Only the fixed part is shared more widely.",
+      "mistakes": {
+        "1250": "This covers the lease. Each flight still uses HK$100 of resources.",
+        "1300": "You halved the whole average cost. The running cost per flight stays the same."
+      }
+    },
+    "co-opetition-compete-on-service-share-the-roof-equation-1": {
+      "prompt": "Daily saving for one firm",
+      "unit": "HK$",
+      "value": "75000",
+      "hint": "Compare the old full rent with one quarter of the shared rent.",
+      "mistakes": {
+        "25000": "That is the new bill. The saving is what the firm no longer pays."
+      }
+    }
+  },
+  "week-03": {
+    "a-simple-daily-economic-cost-approximation": {
+      "prompt": "Total cost per operating day",
+      "unit": "HK$",
+      "value": "13479",
+      "round": true,
+      "hint": "Allocate the purchase price across the expected operating days. Then include daily running costs.",
+      "mistakes": {
+        "5479": "That is the daily aircraft charge alone. Add the daily operating bill.",
+        "8000": "Running costs leave out the aircraft purchase. Recover it over the operating days."
+      }
+    },
+    "cask-cost-per-available-seat-kilometre": {
+      "prompt": "Cost per available seat-km",
+      "unit": "HK$",
+      "value": "30",
+      "hint": "One flight offers four seats over 10 km. Include all ten flights, even if some seats are empty.",
+      "mistakes": {
+        "120": "That is cost per aircraft-km. Each kilometre offers four seats.",
+        "300": "That is one seat over the full 10 km. Find the cost for one kilometre.",
+        "400": "You have the capacity in seat-km. Divide the operating bill by this capacity.",
+        "1200": "That is cost per flight. Divide by the seats and distance on one flight."
+      }
+    },
+    "revenue-management-not-fill-every-seat": {
+      "prompt": "Expected revenue from waiting",
+      "unit": "HK$",
+      "value": "250",
+      "hint": "Weight each possible receipt by its probability, including the chance of no sale.",
+      "mistakes": {
+        "300": "That is the certain offer. Value the alternative of waiting.",
+        "500": "HK$500 comes in only if the seat sells. What is the other possible receipt?"
+      }
+    },
+    "revenue-management-not-fill-every-seat-equation-1": {
+      "prompt": "Revenue with all four seats discounted",
+      "unit": "HK$",
+      "value": "1200",
+      "hint": "Use the lower fare for every passenger, including those who previously paid more.",
+      "mistakes": {
+        "1500": "This is revenue before the fare cut. Price all four seats at HK$300.",
+        "1800": "That result discounts only the last ticket. The new offer covers all four."
+      }
+    },
+    "worked-illustration-price-and-breakeven-visual-1": {
+      "prompt": "New mission target divided by the old target",
+      "ask": "The price falls by 60%. By what factor must the number of missions rise to cover the same daily bill?",
+      "unit": "times",
+      "value": "4",
+      "hint": "Compare the two required volumes. A smaller contribution makes each mission cover less of the daily bill.",
+      "mistakes": {
+        "200": "That is the new number of missions. Divide it by the previous target to get a multiple.",
+        "2.5": "The bill is covered by price less running cost. Compare contributions instead of prices."
+      },
+      "note": "The target rises from 50 to 200 missions. Dividing 200 by 50 gives a factor of 4."
+    },
+    "profit-under-a-mixed-revenue-sketch": {
+      "prompt": "Lost contribution under usage fees",
+      "unit": "HK$",
+      "value": "20000",
+      "hint": "Deduct the cost saved on each cancellation before multiplying by the 50 lost missions.",
+      "mistakes": {
+        "5000": "That is the saving in costs. What remains of the lost fees after this saving?",
+        "25000": "That is lost revenue. The operator also avoids running costs."
+      }
+    },
+    "summary": {
+      "prompt": "Minimum extra sales on the quiet day",
+      "unit": "tickets",
+      "value": "4",
+      "hint": "Divide the loss by the fare and round up. The day’s costs are fixed in this example.",
+      "mistakes": {
+        "3": "Those sales bring in HK$1,350. A small shortfall remains.",
+        "400": "This is the surplus after the extra sales. Enter the ticket count."
+      },
+      "note": "Dividing HK$1,400 by HK$450 gives just over three tickets. It takes four people to cover the loss."
+    },
+    "worked-illustration-utilization-and-cask-visual-2": {
+      "prompt": "Cost per available seat-km with the new shift",
+      "unit": "HK$",
+      "value": "7.50",
+      "hint": "Use the total bill for the 50 trips and all 2,000 seat-km they offer.",
+      "mistakes": {
+        "6": "HK$6 assumes no new shift. Include its HK$3,000 cost.",
+        "75": "This is the cost of a seat on the entire route. Use one seat-km."
+      }
+    },
+    "breakeven-volume-equation-1": {
+      "prompt": "Minimum whole flights to cover the bill",
+      "unit": "flights",
+      "value": "29",
+      "hint": "Compare the contribution from 28 flights with the bill. Any shortfall needs another whole flight.",
+      "mistakes": {
+        "28": "Those flights leave HK$400 uncovered. Can you sell part of the next flight?"
+      }
+    },
+    "worked-illustration-price-and-breakeven-visual-2": {
+      "prompt": "Fare for exactly 100 missions a day",
+      "unit": "HK$",
+      "value": "300",
+      "hint": "Each fare must cover one mission’s variable cost plus a share of the fixed bill.",
+      "mistakes": {
+        "200": "This covers the fixed bill alone. Operating the mission also costs HK$100."
+      }
+    },
+    "study-checklist-points-7": {
+      "prompt": "Operating cost saved over the five days",
+      "unit": "HK$",
+      "value": "25000",
+      "hint": "The fixed payment and fixed costs stay the same. Count the missions that do not run.",
+      "mistakes": {
+        "125000": "This is the running cost still incurred on 1,250 missions. Find the amount avoided."
+      }
+    }
+  },
+  "week-04": {
+    "link-back-to-week-3-and-week-1": {
+      "prompt": "Minimum total sales for the day",
+      "unit": "passengers",
+      "value": "52",
+      "hint": "Divide the entire daily cost by the fare. Check the last whole passenger covers any remaining shortfall.",
+      "mistakes": {
+        "4": "That is how many more must buy. Include the 48 existing buyers.",
+        "51": "At 51 sales the service earns HK$22,950. A shortfall remains."
+      }
+    },
+    "linear-demand-classroom-form": {
+      "prompt": "Raw result from the line before limiting demand to zero",
+      "unit": "trips",
+      "value": "-800",
+      "hint": "Subtract eight trips for each dollar of the HK$1,100 fare from demand at a zero fare.",
+      "mistakes": {
+        "0": "Zero makes sense as a forecast. First find the line’s out-of-range value to see why a limit is needed."
+      }
+    },
+    "managerial-demand-funnel": {
+      "prompt": "Maximum daily ticket sales",
+      "unit": "tickets",
+      "value": "960",
+      "hint": "Find usable seats. Compare that ceiling with requested trips and take the smaller number.",
+      "mistakes": {
+        "1200": "That assumes every seat is usable. Apply the 80% limit.",
+        "4200": "Those are requests. How many travellers can actually board?"
+      }
+    },
+    "generalized-cost-and-door-to-door-comparison": {
+      "prompt": "Net saving from switching to air",
+      "unit": "HK$",
+      "value": "15",
+      "hint": "Price the time saved and deduct the extra cash fare.",
+      "mistakes": {
+        "480": "That is the extra cash needed. Allow for the time saved too.",
+        "495": "This values the time saved. The traveller must still pay the higher fare."
+      }
+    },
+    "elasticity-of-demand": {
+      "prompt": "Signed own-price elasticity",
+      "unit": "ratio",
+      "value": "-2",
+      "hint": "Divide the percentage change in demand by the percentage change in the fare. Keep the direction of each change.",
+      "mistakes": {
+        "2": "That gives the magnitude. Demand rises while the fare falls, so keep the sign.",
+        "-0.5": "The change in demand goes on top. Use the change in fare as the denominator."
+      }
+    },
+    "heterogeneity-and-differentiated-products": {
+      "prompt": "Revenue lost from one switch",
+      "unit": "HK$",
+      "value": "500",
+      "hint": "The operator still sells one ticket. Compare the old and new receipts.",
+      "mistakes": {
+        "800": "The buyer still pays the advance fare. Subtract that receipt."
+      }
+    },
+    "worked-illustration-uniform-vs-two-products-visual-2": {
+      "prompt": "Increase in revenue from flexible tickets alone",
+      "unit": "HK$ million",
+      "value": "1.04",
+      "hint": "Use price times quantity for flexible tickets in each row. Subtract the old amount.",
+      "mistakes": {
+        "1.09": "That includes the advance tickets. Compare only the flexible sales.",
+        "3.04": "That is the new level. Deduct the old flexible revenue."
+      }
+    },
+    "transparent-acceptance-adjustment": {
+      "prompt": "Forecast if the 60% factor is applied again",
+      "unit": "trips",
+      "value": "2520",
+      "hint": "Work through the proposed extra reduction to see its effect. The question asks whether it is justified.",
+      "mistakes": {
+        "1680": "Those are the trips removed by the extra cut. Enter what remains.",
+        "4200": "That is the base forecast. To test the proposed adjustment, multiply it by 60%."
+      }
+    },
+    "scenario-analysis-and-shocks": {
+      "prompt": "Number of sales lost",
+      "unit": "sales",
+      "value": "0",
+      "hint": "Capacity limits sales before and after the change. Compare the two numbers actually served.",
+      "mistakes": {
+        "20": "Requests fell by 20. How many of those customers could have boarded?",
+        "70": "That is the sales level after the change. Compare it with the old level."
+      },
+      "note": "With 70 sales before the change and 70 afterwards, the difference is zero."
+    },
+    "summary": {
+      "prompt": "Maximum expansion cost that leaves contribution unchanged",
+      "unit": "HK$",
+      "value": "2000",
+      "hint": "Compare contribution from 140 discounted sales with today’s contribution for the same period.",
+      "mistakes": {
+        "42000": "This is all the new contribution. Only the gain over today’s contribution can fund expansion."
+      }
+    },
+    "worked-illustration-demand-vs-capacity-visual-1": {
+      "prompt": "Maximum daily ticket revenue",
+      "unit": "HK$",
+      "value": "480000",
+      "hint": "Multiply the fare by trips the operator can actually deliver.",
+      "mistakes": {
+        "600000": "The fleet offers 1,200 places before the 80% limit is applied.",
+        "2100000": "This counts every request as a sale. Check how many seats are usable."
+      }
+    },
+    "worked-illustration-taxi-vs-air-mobility-visual-1": {
+      "prompt": "Value of one minute at the point of indifference",
+      "unit": "HK$",
+      "value": "14.55",
+      "round": true,
+      "hint": "Compare both cash totals, including other costs. Divide the difference by the minutes saved.",
+      "mistakes": {
+        "15": "HK$15 is the assumed time value. Find the value at which the costs tie."
+      }
+    },
+    "putting-week-4-together": {
+      "prompt": "Signed cross-price elasticity",
+      "unit": "ratio",
+      "value": "0.4",
+      "hint": "Divide the percentage change in air requests by the percentage change in rail fare. Both changes are negative.",
+      "mistakes": {
+        "-0.4": "Two negative changes give a positive ratio.",
+        "2.5": "Rail fare changes are the denominator. The response in air requests goes on top."
+      }
+    },
+    "study-checklist": {
+      "prompt": "Maximum access and waiting time for a tie",
+      "unit": "minutes",
+      "value": "5",
+      "hint": "First convert the extra HK$100 fare into minutes. Subtract those minutes from the time saved in motion.",
+      "mistakes": {
+        "20": "That is the time needed to justify the fare difference. What part of the 25 minutes is left?",
+        "25": "That is the time difference in motion. Some of it must pay for the more expensive ticket."
+      }
+    }
+  },
+  "week-05": {
+    "worked-illustration-two-archetypes-visual-1": {
+      "prompt": "Ground site’s daily total with 15 minutes of access",
+      "unit": "HK$",
+      "value": "25500",
+      "hint": "Replace the old access charge. Include 15 minutes at HK$15 for each of the 100 trips.",
+      "mistakes": {
+        "22500": "That is the new cost of access. The site and its operations still need funding.",
+        "30000": "The old access time is being replaced. Remove its HK$4,500 value."
+      }
+    },
+    "breakeven-capacity-use": {
+      "prompt": "Required share of the original 100 slots",
+      "unit": "%",
+      "value": "75",
+      "hint": "Divide the daily cost by the contribution earned if every reliable slot sells.",
+      "mistakes": {
+        "25": "That is the share that can stay empty. Enter the share that must sell.",
+        "125": "That is the target with only 60 usable slots. Start with the original 100."
+      }
+    },
+    "worked-illustration-funding-the-ramp-up-visual-1": {
+      "prompt": "Build cost plus the first year’s net cash gap",
+      "unit": "HK$ million",
+      "value": "11",
+      "hint": "Subtract opening-year revenue from that year’s spending. Add the result to the construction cost.",
+      "mistakes": {
+        "10": "This covers the build. The opening year also needs cash to cover the operating gap.",
+        "12": "First-year customers contribute some cash. Deduct their payments."
+      }
+    },
+    "reliability-scenarios-simple-return-screen": {
+      "prompt": "Simple annual return on the build cost",
+      "unit": "%",
+      "value": "15",
+      "hint": "Deduct annual running costs from revenue. Divide the annual surplus by the cost to build.",
+      "mistakes": {
+        "40": "That uses gross revenue. The return uses what remains after running costs.",
+        "1.5": "That is the surplus in millions. Express it as a percentage of the HK$10m investment."
+      }
+    },
+    "daily-infrastructure-cost-economic-sketch": {
+      "prompt": "Daily revenue needed",
+      "unit": "HK$",
+      "value": "15000",
+      "hint": "Recover the investment evenly over its working life. Add the daily running expenses.",
+      "mistakes": {
+        "5000": "This recovers the investment only. Add the site’s daily expenses.",
+        "10000": "This covers the daily expenses. Recover the capital outlay too."
+      }
+    },
+    "daily-infrastructure-cost-economic-sketch-visual-1": {
+      "prompt": "Smaller site’s daily result at 18 sales",
+      "unit": "HK$",
+      "value": "-400",
+      "hint": "Use the smaller site’s total daily cost and subtract it from the contribution of 18 movements.",
+      "mistakes": {
+        "600": "This covers operating expenses only. Include the daily capital allocation.",
+        "3600": "You found the day’s contribution. Subtract both parts of daily cost."
+      }
+    },
+    "illustrative-peak-pricing-rule-design-choice-not-a-regulation": {
+      "prompt": "Fee when four requests compete for two slots",
+      "unit": "HK$",
+      "value": "500",
+      "hint": "Divide requests by available slots. Apply the HK$200 rate and include the base fee once.",
+      "mistakes": {
+        "400": "This is the variable charge. Add the fixed base.",
+        "600": "Doubling the requests changes the congestion term. The base stays fixed."
+      }
+    },
+    "generalized-cost-per-served-trip-visual-1": {
+      "prompt": "Access time saving per trip needed to tie",
+      "unit": "minutes",
+      "value": "0.5",
+      "hint": "Find how many minutes at HK$15 per minute are worth HK$7.50.",
+      "mistakes": {
+        "6": "Six minutes is what the traveller actually saves. The break-even saving can be smaller.",
+        "30": "Thirty seconds is the right duration. Enter it in minutes."
+      }
+    },
+    "worked-illustration-visual-2": {
+      "prompt": "Daily result at the site with HK$15,000 fixed cost",
+      "unit": "HK$",
+      "value": "-3000",
+      "hint": "Find contribution from 60 bookings, then take away the full fixed cost.",
+      "mistakes": {
+        "8000": "That is the cheaper site’s surplus. Use the HK$15,000 bill.",
+        "12000": "The booked movements contribute this much before fixed cost."
+      }
+    },
+    "worked-illustration-funding-the-ramp-up-visual-2": {
+      "prompt": "Funding gap from two years of operations alone",
+      "unit": "HK$ million",
+      "value": "2",
+      "hint": "First find the annual shortfall at 20% use. Cover that same gap in both years.",
+      "mistakes": {
+        "4": "Allow for the HK$1m of revenue earned in each year.",
+        "12": "Leave out the original investment. This question asks about operations alone."
+      }
+    },
+    "daily-infrastructure-cost-economic-sketch-visual-2": {
+      "prompt": "Larger site’s revised daily cost",
+      "unit": "HK$",
+      "value": "20000",
+      "hint": "Spread the investment over 1,825 days. Daily running expenses are unchanged.",
+      "mistakes": {
+        "10000": "Include both the capital charge and daily operating expenses.",
+        "30000": "Halving the life doubles only the daily capital allocation."
+      }
+    },
+    "study-checklist": {
+      "prompt": "Access time for each person at the tie",
+      "unit": "minutes",
+      "value": "14.67",
+      "round": true,
+      "hint": "Find how much of the rooftop total is left for ground access. Divide by the value of one minute for all 100 people.",
+      "mistakes": {
+        "15": "At 15 minutes the ground site already costs more. Keep the fractional minute.",
+        "14.4": "There are 60 seconds in a minute. Convert the 40 seconds using that base."
+      }
+    },
+    "looking-ahead-to-week-6": {
+      "prompt": "Minimum moves to the afternoon",
+      "unit": "movements",
+      "value": "15",
+      "hint": "Start with the 60 movements that can fit before noon. Meet the break-even target first.",
+      "mistakes": {
+        "20": "That would serve everyone. The site needs only 75 paid movements to cover cost."
+      }
+    }
+  },
+  "week-06": {
+    "monthly-economic-profit-screen": {
+      "prompt": "Integrator’s monthly surplus",
+      "unit": "HK$ thousand",
+      "value": "100",
+      "hint": "Use one unit throughout. Subtract the supplier invoice and internal spending once each.",
+      "mistakes": {
+        "200": "This leaves out the internal HK$100,000 of costs.",
+        "900": "Take out the supplier’s invoice as well as the internal costs."
+      }
+    },
+    "worked-illustration-three-archetypes-visual-1": {
+      "prompt": "Owner’s result after revenue halves",
+      "unit": "HK$ thousand",
+      "value": "-33",
+      "hint": "Halve the HK$1m in sales. Keep both cash costs and asset charges unchanged.",
+      "mistakes": {
+        "300": "The cash bills are covered. The asset charge is still due.",
+        "-400": "That result belongs to the integrator. Check the owner’s column."
+      }
+    },
+    "usage-vs-availability-payments": {
+      "prompt": "Usage revenue in a month without calls",
+      "unit": "HK$",
+      "value": "0",
+      "hint": "The contract pays only for completed missions. The crew bill affects profit separately.",
+      "mistakes": {
+        "-500000": "This is the net loss. The question asks how much the buyer pays."
+      }
+    },
+    "usage-vs-availability-payments-equation-1": {
+      "prompt": "Amount due for a month of full readiness",
+      "unit": "HK$",
+      "value": "650000",
+      "hint": "Only the usage term disappears when missions fall to zero. The crew was ready throughout.",
+      "mistakes": {
+        "0": "No missions means no usage fees. The readiness commitment still earns its payment.",
+        "650200": "The crew completed zero missions. Remove the charge for one mission."
+      }
+    },
+    "decision-tree-screen": {
+      "prompt": "Expected net payoff with the HK$5m study",
+      "unit": "HK$ million",
+      "value": "20",
+      "hint": "Invest only after good news. Pay for the study in either state and weight both results equally.",
+      "mistakes": {
+        "25": "That is the expected payoff before paying for information.",
+        "45": "That is the payoff after good news. Include the other equally likely outcome."
+      }
+    },
+    "worked-illustration-payment-design-and-risk-visual-2": {
+      "prompt": "Deduction as a share of the readiness fee",
+      "unit": "%",
+      "value": "23.1",
+      "round": true,
+      "hint": "A deduction equal to the hybrid surplus wipes it out. Divide by the readiness payment alone.",
+      "mistakes": {
+        "150": "This is the surplus in thousands. Express it as a share of the readiness fee.",
+        "21.1": "You used total revenue. The question uses the HK$650,000 readiness component."
+      }
+    },
+    "worked-illustration-value-of-staging-visual-2": {
+      "prompt": "Expected net payoff after the certain delay cost",
+      "unit": "HK$ million",
+      "value": "-5",
+      "hint": "The study’s expected payoff already includes its price. Charge the delay in both outcomes.",
+      "mistakes": {
+        "-10": "The HK$5m study fee has already been deducted in the table.",
+        "7.5": "The full delay cost applies even after bad news. It is certain."
+      }
+    },
+    "study-checklist": {
+      "prompt": "Maximum deduction before a loss",
+      "unit": "HK$ thousand",
+      "value": "150",
+      "hint": "Add the readiness payment and mission fees, then subtract the full cost. Work in thousands.",
+      "mistakes": {
+        "90": "The contract pays for the 300 missions as well as readiness.",
+        "200": "That is the permitted deduction. The question asks how much the operator can afford."
+      }
+    },
+    "study-checklist-points-7": {
+      "prompt": "Expected gain from the study over investing immediately",
+      "unit": "HK$ million",
+      "value": "0",
+      "hint": "The only gain is avoiding the HK$50m outlay in the failure state. Deduct the study price in every state.",
+      "mistakes": {
+        "5": "That is the expected saving before paying for the study.",
+        "40": "That is a total expected payoff. Compare the two approaches."
+      }
+    }
+  },
+  "week-07": {
+    "compliance-investment-appraisal": {
+      "prompt": "Expected surplus from applying",
+      "unit": "HK$ million",
+      "value": "3",
+      "hint": "Weight the project value by the chance of approval. The testing and delay bills arrive either way.",
+      "mistakes": {
+        "6": "The cost of waiting is still part of the decision.",
+        "21": "This is the expected project benefit. Deduct both certain costs.",
+        "8.4": "You weighted the costs by the approval chance. They also apply after refusal."
+      }
+    },
+    "the-safety-case-and-risk-cost": {
+      "prompt": "Annual expected loss",
+      "unit": "HK$ million",
+      "value": "2",
+      "hint": "Multiply the loss by its annual probability expressed as a fraction. Keep the size of a possible incident separate.",
+      "mistakes": {
+        "100": "That is the size of one incident. Allow for the chance that it never happens this year."
+      }
+    },
+    "the-safety-case-and-risk-cost-visual-1": {
+      "prompt": "Three-year cost with the control and HK$1m annual loss",
+      "unit": "HK$ million",
+      "value": "6",
+      "hint": "Add the one-off payment to three years of the revised expected loss.",
+      "mistakes": {
+        "3": "Include the purchase and the losses still expected after installation.",
+        "4.5": "This uses the original forecast. Replace HK$0.5m with HK$1m each year."
+      }
+    },
+    "value-of-earlier-market-readiness": {
+      "prompt": "Net gain if the full eight months are usable",
+      "unit": "HK$ million",
+      "value": "1",
+      "hint": "Multiply contribution per month by months of trading. Subtract the extra cost of starting earlier.",
+      "mistakes": {
+        "16": "That is the head start’s value before the extra work is paid for.",
+        "0.5": "Half a month is the delay that erases the gain. Enter the original gain in millions."
+      }
+    },
+    "the-safety-case-and-risk-cost-equation-1": {
+      "prompt": "Annual cost borne by the operator",
+      "unit": "HK$ thousand",
+      "value": "450",
+      "hint": "Count prevention, the premium and expected losses the insurer leaves with the operator.",
+      "mistakes": {
+        "400": "Insurance leaves some risk with the operator. Include that expected loss."
+      }
+    },
+    "u-space-utm-and-coordination-cost-equation-1": {
+      "prompt": "Full daily processing cost",
+      "unit": "HK$",
+      "value": "15000",
+      "hint": "Add the daily charge, all operation fees and wages for 20 staff-hours.",
+      "mistakes": {
+        "15": "This is a unit cost. Use the whole day’s volume.",
+        "10000": "This is the activity and labour bill. Include the daily fixed charge."
+      }
+    },
+    "regulatory-pathway-scorecard": {
+      "prompt": "Weighted score when clarity gets 75%",
+      "unit": "points",
+      "value": "3.5",
+      "hint": "Use three quarters of the clarity score and one quarter of the speed score.",
+      "mistakes": {
+        "3": "That is an equal split. Clarity carries three times the weight of speed.",
+        "2.5": "That gives speed the larger weight. Start with clarity at 75%."
+      }
+    },
+    "study-checklist": {
+      "prompt": "Expected gain from the early work",
+      "unit": "HK$ million",
+      "value": "3",
+      "hint": "Use 12 months if on time and six if delayed. Average the contributions and deduct the upfront cost once.",
+      "mistakes": {
+        "9": "This is the gain if all 12 months are usable. Include the equally likely delay.",
+        "18": "The expected contribution must still cover the HK$15m of early work."
+      }
+    }
+  },
+  "week-08": {
+    "marginal-congestion-cost-illustrative": {
+      "prompt": "Extra delay cost for the affected flight",
+      "unit": "HK$",
+      "value": "500",
+      "hint": "Value only the increase above its original wait.",
+      "mistakes": {
+        "700": "That is the original wait valued in money. Calculate the added cost.",
+        "1200": "The flight already faced a seven-minute wait. Charge only the new delay."
+      }
+    },
+    "maximum-affordable-slot-payment": {
+      "prompt": "Maximum bid for this slot",
+      "unit": "HK$",
+      "value": "500",
+      "hint": "Start from revenue. Deduct the flight’s own cost and reserve the required earnings.",
+      "mistakes": {
+        "800": "This leaves nothing after the fee. Reserve the HK$300 the operator needs to keep."
+      }
+    },
+    "what-a-bidder-can-afford": {
+      "prompt": "Maximum fee for the 8 am slot",
+      "unit": "HK$",
+      "value": "200",
+      "hint": "Compare the morning contribution before the fee with what the same aircraft earns at 9 am.",
+      "mistakes": {
+        "500": "This meets the old target but ignores the better 9 am option.",
+        "-100": "Use the stronger of the two alternatives. The HK$600 already clears the HK$300 target."
+      }
+    },
+    "coordination-cost-savings": {
+      "prompt": "Minimum daily flights for full cost recovery",
+      "unit": "flights",
+      "value": "445",
+      "hint": "Divide the daily bill by the saving on one flight. A fraction of a flight cannot cover the last part of the bill.",
+      "mistakes": {
+        "444": "Multiply that back by HK$27. You are HK$12 short."
+      }
+    },
+    "reading-the-roadmap-npv-visual-1": {
+      "prompt": "New NPV after the receipts move back one year",
+      "unit": "HK$ million",
+      "value": "22.47",
+      "round": true,
+      "hint": "Use the original cash flows to avoid rounding. Discount each receipt for one extra year. Keep the outlay at time zero.",
+      "mistakes": {
+        "7.25": "That is the value lost. Enter the remaining NPV after the delay.",
+        "27.01": "That discounts the initial outlay too. It is still due today.",
+        "29.71": "That is the value before the delay. Push each receipt back one year."
+      }
+    },
+    "spectrum-and-cross-boundary-access-absolute-facts-visual-1": {
+      "prompt": "Full months to recover the switching cost",
+      "unit": "months",
+      "value": "2",
+      "hint": "Use the difference between the two monthly totals to repay the one-off cost.",
+      "mistakes": {
+        "1": "The full old budget is unavailable for repayment. The replacement process also costs money."
+      }
+    },
+    "phased-roadmap-value": {
+      "prompt": "Present value of the year-three receipt",
+      "unit": "HK$ million",
+      "value": "37.57",
+      "round": true,
+      "hint": "Discount the HK$50m over three annual periods. Apply the discount factor each year.",
+      "mistakes": {
+        "45.45": "This accounts for a single year. The receipt arrives three years from today."
+      }
+    },
+    "study-checklist-points-7": {
+      "prompt": "Net daily saving at 400 flights",
+      "unit": "HK$",
+      "value": "-1200",
+      "hint": "Multiply the new volume by the saving per flight. Subtract the daily maintenance bill.",
+      "mistakes": {
+        "10800": "This is the gross saving before the daily charge.",
+        "15000": "That is the saving at the old volume. Use 400 flights."
+      }
+    }
+  },
+  "week-09": {
+    "market-funnel-with-capacity": {
+      "prompt": "Daily places sold",
+      "unit": "sales",
+      "value": "256",
+      "hint": "Apply the choice rate to eligible journeys. Then compare willing buyers with places.",
+      "mistakes": {
+        "300": "That is how many people want to buy. Check the seats the operator can deliver.",
+        "2000": "These trips qualify. Only a fraction choose air, and seats are limited."
+      }
+    },
+    "daily-and-annual-contribution-visual-1": {
+      "prompt": "Annual result after fixed costs",
+      "unit": "HK$ million",
+      "value": "-1.35",
+      "round": true,
+      "hint": "Compute the unrounded daily contribution, multiply by operating days and deduct the annual fixed bill.",
+      "mistakes": {
+        "23.65": "Contribution is still needed to cover the HK$25m annual bill.",
+        "8.79": "The ticket price is not all available for fixed costs. Each journey costs HK$120."
+      },
+      "note": "In millions of HK dollars, the exact result of −1.3456 rounds to −1.35."
+    },
+    "constraints-from-uam-market-studies-no-double-counting": {
+      "prompt": "Extra daily contribution from adding 20 places",
+      "unit": "HK$",
+      "value": "5600",
+      "hint": "Willing demand already exceeds capacity. Multiply the extra sales by contribution per ticket.",
+      "mistakes": {
+        "0": "That is the gain from advertising alone. Extra reliable seats can be sold to waiting buyers.",
+        "77280": "This is the total contribution at the higher capacity. Deduct the original contribution."
+      }
+    },
+    "expected-value-and-downside-risk": {
+      "prompt": "Probability-weighted annual profit",
+      "unit": "HK$ million",
+      "value": "2.2",
+      "hint": "Multiply each outcome by its probability and keep the loss negative.",
+      "mistakes": {
+        "3": "This is the most likely outcome. Include all three outcomes.",
+        "2.8": "A loss counts against the average. Check the sign of the last term."
+      }
+    },
+    "revenue-and-contribution": {
+      "prompt": "Daily contribution from paid trips",
+      "unit": "HK$",
+      "value": "71680",
+      "hint": "Deduct variable cost from each fare. Apply the difference to the trips actually served.",
+      "mistakes": {
+        "256": "That is the number of trips. Multiply it by contribution per passenger.",
+        "84000": "This would require selling all 300 requests. Only 256 are served.",
+        "102400": "This is daily sales revenue. Deduct variable costs on the same trips."
+      }
+    },
+    "acceptance-scenario-with-a-capacity-cap-visual-2": {
+      "prompt": "Share of the original 300 buyers needed to fill the route",
+      "unit": "%",
+      "value": "85.33",
+      "round": true,
+      "hint": "Divide usable capacity by the original number of buyers. Express the fraction as a percentage.",
+      "mistakes": {
+        "90": "That leaves 270 willing buyers. The route fills with fewer."
+      }
+    },
+    "the-hk350-billion-projection-and-distributional-questions-visual-1": {
+      "prompt": "Value added from this sale",
+      "unit": "HK$",
+      "value": "330",
+      "hint": "Deduct inputs bought from other firms. The operator’s own employees share in its value added.",
+      "mistakes": {
+        "280": "This is contribution after wages. Include the firm’s own labour in value added.",
+        "400": "Ticket revenue includes bought-in supplies. Remove their cost."
+      }
+    },
+    "classroom-scenarios-visual-2": {
+      "prompt": "Value of the access effect alone",
+      "unit": "HK$",
+      "value": "240000",
+      "hint": "Apply the 3% access assumption to the original price. Keep the noise effect the same in both cases.",
+      "mistakes": {
+        "160000": "That combines access with a noise penalty. Isolate access.",
+        "480000": "The rows change noise and access together. Hold noise fixed to isolate one effect."
+      }
+    },
+    "integrated-dashboard-classroom-visual-2": {
+      "prompt": "Daily contribution lost when hours shorten",
+      "unit": "HK$",
+      "value": "4480",
+      "hint": "Count the lost sales. Each loses a fare but saves the cost of carrying the traveller.",
+      "mistakes": {
+        "1920": "That is the cost saving alone. Deduct it from the lost sales revenue.",
+        "6400": "That is the loss of revenue. Allow for variable costs avoided."
+      }
+    },
+    "study-checklist": {
+      "prompt": "Annual result with 270 daily sales",
+      "unit": "HK$ thousand",
+      "value": "-52",
+      "hint": "Apply the HK$280 contribution to 270 sales on each of 330 days. Deduct the full annual fixed bill.",
+      "mistakes": {
+        "24948": "This is annual contribution in thousands. The HK$25m fixed bill still needs to be paid.",
+        "40.4": "That result needs one more place each day. Check the 270-place case."
+      }
+    }
+  },
+  "week-10": {
+    "pricing-a-noise-externality-economic-benchmark": {
+      "prompt": "Harm added by one more flight",
+      "unit": "HK$",
+      "value": "150",
+      "hint": "Compare the total harm with and without the extra flight.",
+      "mistakes": {
+        "1350": "That is the total after the flight. Some harm already existed before it."
+      }
+    },
+    "two-privacy-designs-visual-1": {
+      "prompt": "Additional annual cost per inspection",
+      "unit": "HK$",
+      "value": "12",
+      "hint": "Subtract the annual totals before dividing by the common number of inspections.",
+      "mistakes": {
+        "4": "That includes only processing. Both designs also have annual fixed costs.",
+        "8": "This is the extra fixed cost per inspection. Processing changes too.",
+        "28": "This is the full cost of the more expensive design. Deduct the original cost per inspection."
+      }
+    },
+    "electricity-related-operational-emissions": {
+      "prompt": "Electricity emissions per flight",
+      "unit": "kg CO₂e",
+      "value": "40",
+      "hint": "Multiply electricity measured at the grid meter by the emissions per kWh.",
+      "mistakes": {
+        "52": "This question counts electricity alone. Leave the separate asset allowance out."
+      }
+    },
+    "life-cycle-emissions-per-functional-unit": {
+      "prompt": "Emissions per passenger-km for the round trip",
+      "unit": "kg CO₂e",
+      "value": "2",
+      "hint": "Include both legs in emissions. Only occupied seats on the outbound leg deliver passenger-km.",
+      "mistakes": {
+        "1": "The empty return still creates emissions without adding passenger-km.",
+        "20": "This covers a whole trip per passenger. Divide by the outbound distance."
+      }
+    },
+    "funding-a-public-service-commitment": {
+      "prompt": "Required funding on the busy day",
+      "unit": "HK$",
+      "value": "10000",
+      "hint": "Combine the bill for the public missions with contribution lost on the commercial flights they displace.",
+      "mistakes": {
+        "2000": "That covers the direct bill. On a full day each public mission also displaces a sale.",
+        "8000": "That replaces lost contribution only. Public missions have a direct cost as well."
+      }
+    },
+    "worked-illustration-quieter-technology-visual-2": {
+      "prompt": "Two-year net saving after the upgrade",
+      "unit": "HK$ million",
+      "value": "-0.6",
+      "hint": "Multiply the difference in annual costs by two. Pay for the upgrade only once.",
+      "mistakes": {
+        "3": "That is the five-year gain. The aircraft now retires after two years.",
+        "2.4": "This is the saving before paying for the upgrade."
+      }
+    },
+    "privacy-control-cost": {
+      "prompt": "Annual budget with audits billed separately",
+      "unit": "HK$",
+      "value": "850000",
+      "hint": "Include governance, processing for every operation and the separate annual audit bill.",
+      "mistakes": {
+        "650000": "The 50,000 operations each incur processing costs.",
+        "800000": "The fixed payment does not include the audits in this case."
+      }
+    },
+    "two-privacy-designs-visual-2": {
+      "prompt": "Extra cost per inspection at 25,000 inspections",
+      "unit": "HK$",
+      "value": "20",
+      "hint": "Spread the extra fixed cost over this year’s lower volume. Then include the extra processing cost.",
+      "mistakes": {
+        "12": "That assumes 50,000 inspections. Half the volume leaves each inspection carrying twice the fixed share.",
+        "16": "You have the fixed share. Add the extra processing cost per inspection.",
+        "24": "Only the fixed portion per inspection doubles. Processing remains HK$4 extra."
+      }
+    },
+    "carbon-cost-scenarios-appraisal-aid-not-a-claimed-cad-tax-visual-3": {
+      "prompt": "Annual saving at the doubled carbon value",
+      "unit": "HK$",
+      "value": "3000000",
+      "hint": "Find the kilograms avoided across all operations. Use the new value of HK$2 per kg.",
+      "mistakes": {
+        "1500000": "That is the amount at HK$1 per kg. Avoided kilograms stay the same as the value per kg doubles."
+      }
+    },
+    "study-checklist-points-7": {
+      "prompt": "Annual emissions avoided",
+      "unit": "kg CO₂e",
+      "value": "400000",
+      "hint": "Calculate each annual total using its own number of flights. Subtract the proposal from the original.",
+      "mistakes": {
+        "1500000": "This holds flights constant. The proposal operates twice as many flights.",
+        "2200000": "That is the proposal’s annual total. Compare it with the original total."
+      }
+    }
+  },
+  "week-11": {
+    "seeing-the-whole-system": {
+      "prompt": "Overstatement of daily revenue",
+      "unit": "HK$",
+      "value": "12000",
+      "hint": "Find how many proposed flights cannot be sold. Each would have earned the full fare.",
+      "mistakes": {
+        "2000": "That is the cost avoided. Use the fare to measure overstated revenue.",
+        "10000": "This is the change in profit. Revenue is measured before operating costs."
+      }
+    },
+    "the-viability-test": {
+      "prompt": "Daily operating result at feasible capacity",
+      "unit": "HK$",
+      "value": "-500",
+      "hint": "Use only the flights that fit. Each contributes HK$500 before paying the fixed bill.",
+      "mistakes": {
+        "10000": "This assumes capacity for all 100 buyers. Check the limit of 79 flights.",
+        "39500": "That is contribution. Deduct the daily fixed bill."
+      }
+    },
+    "the-viability-test-visual-1": {
+      "prompt": "Minimum number left without a seat at three paying seats per flight",
+      "unit": "passengers",
+      "value": "10",
+      "hint": "Work out the reliable seats on the 30 flights. Compare with all 100 passengers.",
+      "mistakes": {
+        "0": "Four seats are installed but only three can be sold on each flight.",
+        "90": "This is how many can board. Count those left over."
+      }
+    },
+    "airport-corridor-screening-illustrative-chain-visual-1": {
+      "prompt": "Wait that makes the two journey times equal",
+      "unit": "minutes",
+      "value": "10",
+      "hint": "Start with the ground trip time. Subtract both transfers and the flight itself.",
+      "mistakes": {
+        "20": "Allow for all three parts, reaching the pad, flying and reaching the terminal.",
+        "35": "This covers the flight alone. Both ground transfers also take time."
+      }
+    },
+    "study-checklist-points-7": {
+      "prompt": "Extra contribution needed per flight",
+      "unit": "HK$",
+      "value": "6.33",
+      "round": true,
+      "hint": "Divide the daily shortfall by the 79 flights that can actually operate.",
+      "mistakes": {
+        "500": "This is the gap for a whole day. Spread it across all 79 flights.",
+        "506.33": "This is the total contribution required per flight. Each already brings in HK$500."
+      }
+    },
+    "looking-ahead-to-week-12": {
+      "prompt": "Daily operating result after losing 21 slots",
+      "unit": "HK$",
+      "value": "-500",
+      "hint": "Use the remaining slots for contribution. The fixed bill is unchanged.",
+      "mistakes": {
+        "10000": "This assumes the original capacity. Remove the 21 lost slots.",
+        "10500": "That is the contribution lost. What remains after the fixed bill?"
+      }
+    }
+  },
+  "week-12": {
+    "counting-possible-connections": {
+      "prompt": "Possible two-site links without direction",
+      "unit": "pairs",
+      "value": "190",
+      "hint": "Each site can connect to 19 others. Count A to B and B to A as the same link.",
+      "mistakes": {
+        "29": "That is after screening. Count the possible links first.",
+        "380": "This counts both directions. Each pair appears twice."
+      }
+    },
+    "digital-coordination-business-case": {
+      "prompt": "Saving in year one",
+      "unit": "HK$ thousand",
+      "value": "330",
+      "hint": "Compare annual costs and include the switch in the first year only.",
+      "mistakes": {
+        "450": "That will be the saving in year two. The first year has a switching bill.",
+        "570": "That is what the new option costs in year one. Compare it with the old budget."
+      }
+    },
+    "value-of-better-risk-evidence-illustrative-visual-1": {
+      "prompt": "Annual net saving at a HK$9m premium",
+      "unit": "HK$ million",
+      "value": "0.5",
+      "hint": "Start with the fall in premium. Deduct the annual cost of the new controls.",
+      "mistakes": {
+        "3": "This is the premium reduction needed to tie. How much remains at the offered premium?",
+        "3.5": "That is the reduction in premium before funding the controls."
+      }
+    },
+    "leasing-appraisal-risk-does-not-disappear": {
+      "prompt": "Expected cash left from the rent",
+      "unit": "HK$ thousand",
+      "value": "130",
+      "hint": "Start from the full rent due, then deduct the bills and the expected unpaid rent once each.",
+      "mistakes": {
+        "110": "The shortfall reduces collections just once.",
+        "150": "The rent due may exceed collections. Include the expected shortfall."
+      }
+    },
+    "leasing-appraisal-risk-does-not-disappear-points-6": {
+      "prompt": "NPV if resale falls to HK$8m",
+      "unit": "HK$ million",
+      "value": "-0.91",
+      "round": true,
+      "hint": "Add the net rent to the lower resale receipt. Discount the total once and deduct today’s investment.",
+      "mistakes": {
+        "0": "This was the original NPV at a HK$9m resale value. Recalculate with the lower receipt.",
+        "-1": "That is the drop in the future receipt. Discount it back to today."
+      },
+      "note": "With the lower resale value, the year-end receipt is HK$10m. Its value today is about HK$9.09m, less than the HK$10m purchase price."
+    },
+    "the-viability-test-reapplied": {
+      "prompt": "Daily operating profit before the noise charge",
+      "unit": "HK$",
+      "value": "24000",
+      "hint": "Sell no more than 160 flights. Deduct the cost of each flight and the full fixed bill.",
+      "mistakes": {
+        "40000": "This assumes the operator can serve all 200 requests. Use the actual capacity.",
+        "64000": "That is contribution. The fixed bill remains due."
+      }
+    },
+    "adding-charges-and-shocks": {
+      "prompt": "Excess charge if every request is billed",
+      "unit": "HK$",
+      "value": "2000",
+      "hint": "Apply the charge to the gap between requests and completed flights.",
+      "mistakes": {
+        "8000": "That is the correct bill. Find the excess above it.",
+        "10000": "This is the incorrect total. Subtract the correct charge on completed flights."
+      }
+    },
+    "possibilities-not-routes-visual-1": {
+      "prompt": "Unrounded estimate for 20 sites",
+      "unit": "pairs",
+      "value": "28.5",
+      "hint": "Apply the pass rate to the possible pairs. Keep the fractional part of the estimate.",
+      "mistakes": {
+        "29": "That is the rounded estimate. Show the value before rounding.",
+        "190": "Only 15% of these possible pairs are expected to pass."
+      }
+    },
+    "digital-coordination-business-case-visual-1": {
+      "prompt": "Time to recover the switching cost",
+      "unit": "months",
+      "value": "3.2",
+      "hint": "Find the saving per month from the two annual budgets. Divide the switching bill by that monthly saving.",
+      "mistakes": {
+        "0.27": "That is approximately the time in years. Convert to months before rounding.",
+        "1.6": "Use the difference in annual costs. The new system still costs money to run."
+      }
+    }
+  }
+}

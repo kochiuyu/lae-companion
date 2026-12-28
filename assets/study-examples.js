@@ -211,7 +211,7 @@
     return box;
   }
 
-  function question(cue) {
+  function question(cue,key) {
     const root=el('div','practice-case study-ui');
     root.append(line(cue.title,'example-heading'));
     if (cue.lead) root.append(line(cue.lead,'example-lead'));
@@ -223,7 +223,8 @@
       const [head,...parts]=cue.breakdown;
       root.append(table([head,...parts.map(([title,x,y])=>[title,x,y,Number((x+y).toFixed(4))])]));
     }
-    if (cue.close) root.append(line(cue.close,'practice-prompt'));
+    const prompt=window.laeStudy.numbers?.prompt(key)||cue.close;
+    if (prompt) root.append(line(prompt,'practice-prompt'));
     const reveal=el('button','study-action solid'), answer=el('div','practice-answer');
     if (cue.work) {
       const [reason,sum,decision]=cue.work;
@@ -239,6 +240,7 @@
       reveal.textContent=(show?'Hide ':'Show ')+(cue.work?'working':'explanation');
       if (show) window.laeFitEquations?.(answer);
     }
+    if (cue.work && key && window.laeStudy.numbers?.bind(root,key,reveal,answer,toggle)) return root;
     reveal.addEventListener('click',()=>toggle(answer.hidden));
     toggle(false);
     root.append(reveal,answer);

@@ -22,13 +22,26 @@ Built with [Quarto](https://quarto.org/) (`quarto preview` to preview, `quarto r
 
 - [Try a delivery](https://kochiuyu.github.io/lae-companion/#delivery) and change the van journey. The two routes tie when the van takes 12 minutes. Use the week chooser to open a lesson, a specific model, its slides or its self-check.
 - [Find a worked example](https://kochiuyu.github.io/lae-companion/?topic=CASK#examples) by keyword, week or type. Try “CASK”, “competition” or “carbon”. A result opens the model, question or walkthrough in the lesson. **Search all pages** carries the same words into the course search.
+- [Choose a weekly challenge](https://kochiuyu.github.io/lae-companion/index.html?activity=challenge#examples). Each of the 12 questions has three starting values. Work through two calculations, decide what to do and compare the outcomes. All figures are classroom examples.
 - Complete the eight Orient pages in order. The last page has ten video checkboxes. Only explicit ticks are stored in this browser. A student can clear those ticks and immediately undo the change.
 - Each weekly reading opens with a guided diagram. Follow **Try in the notes** for the interactive models, or open the practice questions and reveal one calculation at a time. **Open slide** keeps the lesson in memory. Close the slide to return to the same example, or choose **Read** to go to its source.
 - The five Review pages share a week filter. Examples include [Week 4 formulas](https://kochiuyu.github.io/lae-companion/formulas.html?week=4), [Week 3 figures](https://kochiuyu.github.io/lae-companion/figures.html?week=3) and [main readings](https://kochiuyu.github.io/lae-companion/readings.html?list=main). Search terms typed into a filter stay on the page. Self-check answers are kept only while the page is open.
 
+### Practise and discuss
+
+**Try a calculation.** The 117 worked questions accept a number or a fraction. Use the unit beside the field. For example, in a field labelled HK$ million, enter `2.5`, `HK$2.5m` or `HK$2,500,000` for the same amount. Enter a percentage as `25` or `25%`. Use **Hint** before revealing the working. **Practice** marks which questions to revisit.
+
+**Check your reasoning.** Each self-check choice has its own explanation. Open the short follow-up to test the idea, or expand **Course explanation** for the original answer. **Retry missed** lets you revisit mistakes without clearing the other questions. Work and marks stay on the open page. No scores are submitted or saved.
+
+**Use one example with three groups.** In Week 3, offer four seats over 10 km at a fixed cost of HK$1,200. Give each group a link for [two passengers](https://kochiuyu.github.io/lae-companion/week-03.html#challenge), [three passengers](https://kochiuyu.github.io/lae-companion/week-03.html#challenge-b) or [four passengers](https://kochiuyu.github.io/lae-companion/week-03.html#challenge-c). Ask which figure stays fixed as sales increase. Each group can open the comparison after making its decision. Changing the case preserves the work in the others while the page stays open.
+
 ### Maintaining the reading tools
 
 After the search index is generated, `_study.py` adds the reading tools to Home, Orient, Teach and Review. It reads the existing lesson cues, generates the matching reference links and adds a content hash to each script and stylesheet it manages. Run a full render after changing a cue, formula link or review item. Keep the original HTML and slide IDs as the fallback for direct links and printing.
+
+- Match each entry in `_practice.json` to the original week and worked slide. Use a string for the target so trailing decimal places are retained. Use `round` only when the displayed precision is intentional. Check the unit, sign and common errors against the working before publishing.
+- Each `_choices.json` entry matches a self-check ID and the original key. Include four distinct explanations and either a related worked question or a short application. Check it on both the weekly page and the combined quiz page.
+- The three settings and reading link for each challenge live in `_cases.json`. Check the inputs against the calculation and decision in `assets/study-cases.js` and the drawing in `assets/study-case-art.js`. Preserve the links ending in `#challenge`, `#challenge-b` and `#challenge-c` for the first, second and third settings. Look at ties and boundary cases as well as the numbers.
 
 The files in `assets/study-*` share the slide models in `assets/experiments.js` and `assets/scenes.js`. To add a model, give its cue a unique `lab` within the week and add a short link label to `modelNames` in `assets/study.js`. In the reading the address is `#try-<lab>`. For a worked cue the corresponding address is `#practise-<slide-id>`.
 
