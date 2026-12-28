@@ -101,3 +101,36 @@
 @media print {
   .quiz-guided .option-letter,.quiz-guided .quiz-apply,.quiz-guided .quiz-notes summary {display:none}
 }
+
+@media screen {
+  #quarto-document-content .recall {
+    margin:1rem 0 1.6rem; background:#f3f8fa;color:#163449;border:1px solid #bad5d9;
+    border-radius:1rem;overflow-wrap:anywhere;line-height:1.48;scroll-margin-top:5rem;
+  }
+  #quarto-document-content .recall summary {cursor:pointer;padding:.85rem 1rem;font-weight:750;color:#005e60}
+  .recall [hidden]{display:none!important}
+  .recall-stage,.recall > .recall-nav{padding:0 1rem 1rem}
+  .recall :focus-visible {outline:3px solid #117981;outline-offset:3px}
+  .recall-stage,.recall-answer {scroll-margin:5rem 0 1rem}
+  .recall-nav,.recall-head {display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+  .recall-nav p{flex:1 0 100%;margin:0 0 .5rem}
+  .recall-head {justify-content:space-between;font-size:.86rem;font-weight:650}
+  .recall-meter {display:flex;gap:4px;margin:.6rem 0 1rem}
+  .recall-meter i {height:5px;border-radius:4px;background:#ccdee4;flex:1}
+  .recall-meter .done {background:#00706b}
+  .recall-title {display:block;font-size:1.3rem;margin-bottom:.35rem}
+  .recall-chain {display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:.8rem}
+  .recall-chain strong {min-width:0;background:white;display:grid;align-content:center;text-align:center;padding:.85rem .45rem;border-radius:.65rem;border:1px solid #c7dbe0}
+  .recall-chain strong:last-child {background:#123951;color:#fff;border-color:#123951}
+  .recall-answer .recall-nav {margin-top:1rem}
+  #quarto-document-content .recall button {font:inherit;font-size:.95rem;font-weight:650;min-height:44px;background:#fff;color:#045b60;border:1px solid #066b6a;border-radius:.65rem;padding:.5rem .85rem;cursor:pointer}
+  #quarto-document-content .recall button.primary {color:white;background:#006664}
+  #quarto-document-content .recall button.recall-leave {border:none;background:none;text-decoration:underline}
+  #quarto-document-content .recall button:hover {color:white;background:#123951}
+  #quarto-document-content .recall a {color:#005c60;text-decoration:underline}
+  @media(max-width:620px){
+    .recall-chain {grid-template-columns:1fr;gap:.3rem}
+    .recall-chain strong {padding:.45rem}
+  }
+}
+@media print {.recall {display:none!important}}
