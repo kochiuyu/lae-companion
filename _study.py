@@ -249,6 +249,10 @@ def prepare(name, group, pages, keys, choices, cases):
         html = re.sub(r'<header id="title-block-header"[^>]*>\s*(?:<h1[^>]*>[^<]+</h1>)?\s*</header>', "", html)
     style = ["study.css", "study-" + group + ".css"]
     scripts = ["study.js", "study-" + group + ".js"]
+    if group == "home":
+        # Only the course finder projects links for classroom groups.
+        style.append("study-groups.css")
+        scripts[1:1] = ["study-qr.js", "study-groups.js"]
     if group == "week" or name in ("howto", "formulas", "quizzes"):
         style.insert(1, "study-examples.css")
         scripts.insert(1, "study-examples.js")

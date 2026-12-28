@@ -82,6 +82,12 @@
     }
     return art;
   }
+  let project;
+  function startingValue(meta,value) {
+    const u=meta.unit;
+    return u==='HK$ million'?'HK$'+value+'m':u==='HK$'?'HK$'+value:u==='%'?value+'%':
+      value+' '+(value===1?u.replace(/s$/,''):u);
+  }
   function caseChoices(i,item,meta) {
     const tile=el('div','topic-result case-tile');
     tile.dataset.type='challenge';
@@ -93,14 +99,23 @@
     group.setAttribute('aria-label',item.label+', '+meta.control);
     const label=el('span','case-options-label',meta.control);
     for (const [j,value] of meta.inputs.entries()) {
-      const u=meta.unit;
-      const amount=u==='HK$ million'?'HK$'+value+'m':u==='HK$'?'HK$'+value:u==='%'?value+'%':
-        value+' '+(value===1?u.replace(/s$/,''):u);
+      const amount=startingValue(meta,value);
       const a=link(item.href+['','-b','-c'][j],amount);
       a.setAttribute('aria-label',item.label+', '+meta.control+', '+amount);
       group.append(a);
     }
-    tile.append(title,label,group);
+    const tools=el('div','case-tools');
+    tools.append(label);
+    if (project) {
+      const b=el('button','group-launch','QR codes');
+      b.dataset.week=i+1;
+      b.setAttribute('aria-label','Project QR codes for Week '+(i+1));
+      b.setAttribute('aria-haspopup','dialog');
+      b.prepend(icon('screen'));
+      b.addEventListener('click',()=>project(i+1,b));
+      tools.append(b);
+    }
+    tile.append(title,tools,group);
     return tile;
   }
   function finder() {
@@ -269,6 +284,9 @@
     const params=new URL(location.href).searchParams;
     entry.value=(params.get('topic')||'').slice(0,140);
     if (Object.hasOwn(namesByKind,params.get('activity'))) filter.value=params.get('activity');
+    project=window.laeStudy.groupBoard?.(library,startingValue);
+    const requested=project && /^(?:[1-9]|1[0-2])$/.test(params.get('board'))?Number(params.get('board')):0;
+    if (requested) {entry.value='';filter.value='challenge';}
     let matches=[], directory=false;
     function paint(move=false) {
       const first=results.children.length;
@@ -333,6 +351,7 @@
       if (e.key==='Escape'&&!reset.hidden) {e.preventDefault();clear();}
     });
     search();
+    if (requested) project(requested);
     window.laeStudy.returnToSearch(results,entry,
       ()=>({kind:filter.value,items:results.childElementCount}),
       saved=>{

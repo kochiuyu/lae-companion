@@ -27,6 +27,14 @@ Built with [Quarto](https://quarto.org/) (`quarto preview` to preview, `quarto r
 - Each weekly reading opens with a guided diagram. Follow **Try in the notes** for the interactive models, or open the practice questions and reveal one calculation at a time. **Open slide** keeps the lesson in memory. Close the slide to return to the same example, or choose **Read** to go to its source.
 - The five Review pages share a week filter. Examples include [Week 4 formulas](https://kochiuyu.github.io/lae-companion/formulas.html?week=4), [Week 3 figures](https://kochiuyu.github.io/lae-companion/figures.html?week=3) and [main readings](https://kochiuyu.github.io/lae-companion/readings.html?list=main). Search terms typed into a filter stay on the page. Self-check answers are kept only while the page is open.
 
+### Share a challenge with the class
+
+Choose **Challenges** under **Study by topic** and select the **QR codes** button for a week. [Week 3 classroom view](https://kochiuyu.github.io/lae-companion/index.html?activity=challenge&board=3#examples) gives three groups the same flight with two, three or four tickets sold. Ask for a prediction. Students scan their own code or select the starting value below it. Neither the answer nor anyone’s marks appear on the projector.
+
+- Select a code or press **1**, **2** or **3** to enlarge it. Use **Esc** to return to all three and **Esc** again to close. Choose the week from the list or use **Page Up** and **Page Down**.
+- The codes are drawn locally, with no third-party QR service. Scanning requires internet access. In the downloaded edition, selecting a value opens the local lesson.
+- Each matrix in `assets/study-qr.js` represents the public URL ending in `week-NN.html#challenge`, `#challenge-b` or `#challenge-c`. Changing the host or these permanent URLs requires new matrices. The figures and labels come from the lesson data, so numerical edits do not change a code.
+
 ### Practise and discuss
 
 **Try a calculation.** The 117 worked questions accept a number or a fraction. Use the unit beside the field. For example, in a field labelled HK$ million, enter `2.5`, `HK$2.5m` or `HK$2,500,000` for the same amount. Enter a percentage as `25` or `25%`. Use **Hint** before revealing the working. **Practice** marks which questions to revisit.
