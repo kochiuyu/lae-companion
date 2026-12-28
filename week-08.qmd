@@ -18,7 +18,7 @@ format:
 {
   "title": {"title":"Airspace access and integration","sub":"Two flights want the 8 am window. Who gets it?"},
   "learning-objectives": {"title":"Can the highest bidder have the slot?","rows":[["Capacity","Which part of the journey limits flights at 8 am?"],["Delay","Who loses time if we admit one more flight?"],["Allocation","Which obligations come before a bid?"],["Coordination","Can better information free the missing slot?"]]},
-  "the-800-am-capacity-conflict": {"title":"Two requests, one window","lead":"Both operators meet the conditions for this route. Only one flight fits at 8 am.","rows":[["Public delivery","A time-sensitive delivery requests the slot."],["Passenger flight","A scheduled operator has paying customers waiting."]],"close":"Vote now. Give one reason for your choice and one fact that would change it."},
+  "the-800-am-capacity-conflict": {"title":"One flight must wait ten minutes","lead":"Both qualify for the route. Only one can land now. Assume no mandatory priority for this vote.","rows":[["Delivery","A public service needs the 8 am slot."],["Shuttle","Three passengers each lose HK$20 per minute."]],"close":"What would ten minutes cost the passengers? When would you let the delivery go first?","check":[["Passengers","3 × 10 × HK$20 = HK$600."],["Choice","Give the delivery the early slot if its delay would cost more. Settle ties by an agreed rule."]]},
   "the-airspace-bottleneck": {"title":"Does an empty corridor mean a flight fits?","rows":[["In the air","Check the route, separation, weather and communications."],["On the ground","Check both pads, unloading, charging and turnaround."]],"close":"Where would you spend money to make the second flight possible?","lead":"At 8 am the route could take two flights. The destination can receive only one."},
   "the-airspace-bottleneck-visual-2": {"title":"Follow the flight through four checks","path":[["Departure","Check whether the aircraft can use its departure pad at 8 am."],["Corridor","The route has room under the assumed conditions. Has the operator secured the right window?"],["Arrival","The destination can receive one flight. A second booking in the air would leave a flight without a pad."],["Turnaround","When can this aircraft unload, charge and leave? A late departure may hold up the next arrival."]],"scene":"corridor"},
   "diagnose-before-you-allocate": {"title":"Why is the aircraft waiting?","lead":"The same queue can have two causes.","rows":[["Charger busy","The aircraft cannot leave until charged. Would a second charger help?"],["Route full","A charged aircraft has no available departure window. Would the same purchase help?"]],"close":"Who else waits? Put a value on the [1]."},
@@ -68,29 +68,30 @@ format:
 
 ::: {.lesson-actions .lae-present-here}
 [Worked example](#worked-delay-screen)
+[Route case](#harbour-air)
 [Self-check](#self-check)
 :::
 
-**Two flights qualify for one slot. Who should go first?** Start with the [8 am decision](#the-800-am-capacity-conflict). Revisit your vote before the [summary](#summary) and [self-check](#self-check). All figures in the exercise are classroom examples.
+**Two flights qualify for one slot. Who should go first?** Make an [initial choice](#the-800-am-capacity-conflict), [swap the order](#slot-priority) and [assess an extra airport flight](#harbour-air). Use the [summary](#summary) and [self-check](#self-check) to review your decision. All figures are illustrative.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
 **How this week is organised**
 
-| Part | Sections | Focus |
+| Topic | Sections | Question to answer |
 |------|----------|--------|
-| Conflict & capacity | §§1–2 | 8:00 AM conflict; whole-system bottleneck; HK height / Sandbox facts |
-| Congestion & mechanisms | §§3–4 | Delay externality; queues / prices / auctions; affordable bid |
-| Networks & digital | §§5–6 | [Network effects](glossary.qmd#network-effects); [interoperability](glossary.qmd#interoperability); OFCA / AC-017 facts |
-| Roadmap & close | §§7–9 | Phased integration NPV; tool map; synthesis; study checklist |
+| Available capacity | §§1–2 | Which resource runs out at 8 am? |
+| Scarce slots | §§3–4 | What delay would another flight impose on others? |
+| Shared information | §§5–6 | How do [network effects](glossary.qmd#network-effects) and [interoperability](glossary.qmd#interoperability) affect the value of joining? |
+| Investment timing | §§7–9 | Which stage would you fund first and why? |
 
 [Class exercise](#week-8-closing-exercise)
 
-**Suggested paths** (same-page anchors)
+**Where to start**
 
-- **Core:** [Conflict & capacity (§1)](#the-800-am-capacity-conflict) → [Congestion & mechanisms (§3)](#congestion-externalities) → [Putting together (§9)](#putting-week-8-together) → [Self-check](#self-check)
-- **Networks & roadmap:** [Network effects (§5)](#network-effects-and-shared-information) → [Digital coordination (§6)](#digital-coordination-and-interoperability) → [Integration roadmap (§7)](#airspace-integration-roadmap)
-- **Exam close:** [Study checklist](#study-checklist) → [Self-check](#self-check) → [Summary](#summary)
+- **Main ideas**  [Scarcity](#the-800-am-capacity-conflict) · [Congestion](#congestion-externalities) · [The slot decision](#putting-week-8-together) · [Self-check](#self-check)
+- **Network planning**  [Value of joining](#network-effects-and-shared-information) · [Digital coordination](#digital-coordination-and-interoperability) · [When to invest](#airspace-integration-roadmap)
+- **Exam practice**  [Study checklist](#study-checklist) · [Self-check](#self-check) · [Summary](#summary)
 
 **Refreshers:** [Week 5](week-05.qmd) · [Week 7](week-07.qmd) · [Who decides what?](regulators.qmd) · [Glossary · airspace](glossary.qmd#airspace-and-traffic).
 
@@ -98,40 +99,40 @@ format:
 
 ## Learning objectives
 
-By the end of Week 8 you should be able to:
+After this week, you should be able to do five things.
 
-1. **Explain** how safe operating capacity and demand create airspace congestion.  
-2. **Compare** queues, reservations, priority rules, peak pricing, and auctions as allocation mechanisms.  
-3. **Estimate** a simple delay externality and an operator’s maximum affordable slot payment.  
-4. **Evaluate** how digital coordination and interoperability affect cost, safety, and scalability.  
-5. **Design** a phased airspace-integration roadmap with explicit evidence and decision gates.
+1. **Explain** why a queue can form even when the site has spare capacity later in the day.
+2. **Compare** waiting lists, reservations, priority rules, peak prices and auctions for the same slot.
+3. **Calculate** the delay one more flight imposes on others and the most its operator could afford to pay.
+4. **Assess** the costs and safety implications of exchanging information between different traffic systems.
+5. **Choose** what to test before allowing more types of aircraft to share airspace.
 
 ---
 
 ## 1. The 8:00 AM capacity conflict
 
-A time-sensitive public delivery and a scheduled passenger flight need the same corridor at 8 am. Suppose both meet the conditions for the route. The destination can receive only one of them.
-Make a provisional choice. Which consideration matters most to you, the order of requests, the value of the service, a price or a public obligation? Write down one new fact that would change your decision.
+It is 8 am. A public delivery and a passenger shuttle are both ready. Either can use the corridor, but the destination can receive only one now. The other must wait ten minutes.
+Which would you send first? Write down the rule you used. Would you still use it if the shuttle passengers were about to miss their connecting flight? First check whether either mission has a required priority.
 
 ### Link back to Weeks 5–7
 
-Week 5 asked whether a site was available. Week 7 asked whether the proposed operation was permitted. Now suppose both boxes are ticked. The aircraft still needs a place in the air at a time that works for both sites.
+Week 5 explained how a site runs out of capacity. Week 7 asked who is eligible to operate. Here both firms qualify, but only one can make the trip at the time requested. A **slot** reserves a time to use a particular resource.
 
 ---
 
-Start by tracing one flight from departure to its next turnaround.
+Follow one aircraft. It needs a departure time, room on the route and somewhere to land. Which reservation becomes useless if another is missing?
 
 ## 2. The airspace bottleneck
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-capacity-svg" aria-labelledby="w08-capacity-svg-title">
-<p class="wdiag-cap" id="w08-capacity-svg-title"><strong>Whole-system capacity (not drones-per-minute)</strong> — route/separation, surveillance &amp; C2, weather &amp; hours, and vertiport/charging jointly set what can be served safely. Reliable capacity is whichever link binds first. It is not a published drones-per-minute number. Cap. 448G height bands ≠ ~1,000 m policy working description. OFCA 1.4 GHz Sandbox confinement ≠ AC-017.</p>
+<p class="wdiag-cap" id="w08-capacity-svg-title"><strong>Why can an empty pad still be unavailable?</strong> A route, a communications link, the weather or a charger might limit departures before the landing pad fills. Follow the whole operation and count how many flights the firm can reliably complete in the time available.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="cap8-title cap8-desc">
-  <title id="cap8-title">Whole-system capacity (not drones-per-minute)</title>
-  <desc id="cap8-desc">Whole-system capacity diagram. Four links jointly set safe capacity: route and separation, surveillance and command-and-control, weather and hours, and vertiport or charging. An arrow says whichever binds first sets reliable capacity K. Fact discipline: Cap. 448G height bands are not the about 1,000 metre policy working description; do not invent Harbour corridor capacity; Regulatory Sandbox is not Sandbox X; OFCA 1.4 gigahertz Sandbox confinement is not AC-017. Not a drones-per-minute claim. Classroom delay numbers later are teaching screens, not published CAD capacities.</desc>
+  <title id="cap8-title">What limits the whole system?</title>
+  <desc id="cap8-desc">A feasible departure needs separation on the route, working communications, suitable weather, enough operating time and a landing site with charging capacity. Adding aircraft helps only if the other resources can support them.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="36" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Whole-system capacity</text>
-  <text x="360" y="56" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Not a drones-per-minute claim · diagnose the binding link</text>
+  <text x="360" y="36" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">What limits the whole system?</text>
+  <text x="360" y="56" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">How many flights could every part of the route support?</text>
 
   <g font-family="system-ui,Segoe UI,sans-serif">
     <rect x="28" y="78" width="150" height="64" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
@@ -141,8 +142,8 @@ Start by tracing one flight from departure to its next turnaround.
     <text x="188" y="116" text-anchor="middle" font-size="18" fill="#6b6558">·</text>
 
     <rect x="200" y="78" width="150" height="64" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-    <text x="275" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">Surveillance</text>
-    <text x="275" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">&amp; C2</text>
+    <text x="275" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">Tracking</text>
+    <text x="275" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#003366">and control</text>
 
     <text x="360" y="116" text-anchor="middle" font-size="18" fill="#6b6558">·</text>
 
@@ -158,28 +159,28 @@ Start by tracing one flight from departure to its next turnaround.
   </g>
 
   <text x="360" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#6b6558">↓</text>
-  <text x="360" y="188" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">whichever binds first sets reliable capacity</text>
+  <text x="360" y="188" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Check the smallest dependable limit.</text>
 
   <rect x="80" y="208" width="560" height="52" rx="8" fill="#003366"/>
-  <text x="360" y="232" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">Safe capacity = whole operating system</text>
-  <text x="360" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">pads, procedures, spectrum, and rules can bind before aircraft</text>
+  <text x="360" y="232" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">What if we buy one more aircraft?</text>
+  <text x="360" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">If the site is full, a larger fleet still has nowhere to land.</text>
 
   <rect x="40" y="278" width="640" height="54" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="300" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Fact discipline</text>
-  <text x="360" y="318" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Cap. 448G height ≠ ~1,000 m policy band · no published Harbour capacity</text>
+  <text x="360" y="300" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Check the units</text>
+  <text x="360" y="318" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Compare movements per hour with movements per hour.</text>
 </svg>
 </figure>
 ```
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-bind-first" aria-labelledby="w08-bind-first-title">
-<p class="wdiag-cap" id="w08-bind-first-title"><strong>Reliable capacity = whichever link binds first</strong> — route/separation, surveillance &amp; C2, weather &amp; hours, and vertiport/charging jointly set safe capacity. Diagnose the binding resource before designing auctions or prices. Cap. 448G height bands ≠ ~1,000 m policy working description</p>
+<p class="wdiag-cap" id="w08-bind-first-title"><strong>Where would the next dollar help?</strong> Put the capacity of each step into flights per hour. Improving a step that already has spare capacity cannot by itself increase departures. Start with the smallest limit and check what would become the next one.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="c8-title c8-desc">
-  <title id="c8-title">Reliable capacity = whichever link binds first</title>
-  <desc id="c8-desc">Four capacity links in a chain: route and separation, surveillance and command-and-control, weather and hours, and vertiport or charging. An arrow says whichever binds first sets reliable capacity K. A note says if pads bind first, a corridor auction allocates the wrong scarce resource. Keep Cap. 448G height bands separate from the about 1,000 metre policy working description, and Regulatory Sandbox separate from Sandbox X.</desc>
+  <title id="c8-title">The least available resource sets capacity</title>
+  <desc id="c8-desc">The smallest reliable limit in a common time period sets throughput. If all pads are occupied, another airspace slot cannot by itself increase departures.</desc>
   <rect x="12" y="12" width="696" height="366" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="38" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Reliable capacity = whichever link binds first</text>
-  <text x="360" y="56" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Whole-system view · not a drones-per-minute claim</text>
+  <text x="360" y="38" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">The least available resource sets capacity</text>
+  <text x="360" y="56" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Count flights that can be completed in the same period.</text>
 
   <!-- Four links in a row -->
   <g font-family="system-ui,Segoe UI,sans-serif">
@@ -211,28 +212,28 @@ Start by tracing one flight from departure to its next turnaround.
 
   <rect x="180" y="228" width="360" height="56" rx="8" fill="#003366"/>
   <text x="360" y="252" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">sets reliable capacity</text>
-  <text x="360" y="272" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">diagnose before you allocate</text>
+  <text x="360" y="272" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">Find the limit before allocating space.</text>
 
   <rect x="40" y="308" width="640" height="56" rx="8" fill="#ffffff" stroke="#d9d4c7"/>
-  <text x="360" y="330" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">If pads bind first, a corridor auction allocates the wrong scarce resource.</text>
-  <text x="360" y="348" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Cap. 448G height bands ≠ ~1,000 m policy band · no published Harbour capacity</text>
+  <text x="360" y="330" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">If every pad is occupied, an extra airspace slot leaves the queue unchanged.</text>
+  <text x="360" y="348" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">What would allow the next flight to leave?</text>
 
 </svg>
 </figure>
 ```
 
-Suppose there is room for two flights on the route but only one can land. Another corridor booking cannot create a second landing. Route design, separation, aircraft performance, weather, communications, surveillance, contingency plans, staffing and other users all affect capacity in the air. On the ground the limit may be the number of pads, stands or chargers, or the time needed to handle passengers. A request that cannot fit may be delayed, moved or cancelled.
+Suppose two flights fit on the route but the destination can receive only one. Adding a third place on the route leaves the same queue at the destination. The constraint can move. On a different day it might be weather, staffing, communications, monitoring, separation, unloading or a charger occupied by the previous flight.
 
-Hong Kong facts to keep straight ([Key numbers](key-figures.qmd) · [Glossary](glossary.qmd)):
+Before putting a number on capacity in Hong Kong, check what the published number describes. See [Key numbers](key-figures.qmd) and the [Glossary](glossary.qmd).
 
 - Cap. **448G** operating height limits (e.g. Category A1 **100 ft** above ground level (AGL); Category A2 **300 ft** AGL ≈ 91 m) are **not** the same as the policy working description of LAE as economic activities generally below about **1,000 m**.  
 - **Restricted flying zones** (RFZ) and Hong Kong Aeronautical Information Publication (HKAIP) special-use airspace constrain where SUA may fly; cite current CAD notices/maps, not press maps.  
 - **Sandbox X** includes controlled trials related to airspace management and simultaneous unmanned-aircraft operations — it does **not** establish a general published capacity for Victoria Harbour (or other) corridors.  
-- Keep **Sandbox ≠ Sandbox X**. Cross-boundary corridor aims are **not** day-to-day operating service on the evidence tracked here.
+- Distinguish the first Regulatory Sandbox from the later Sandbox X. A proposed corridor or limited trial cannot establish how many routine commercial services could fly each hour.
 
 ### Diagnose before you allocate
 
-- Name the resource, place and time interval. A free pad at 9 am may do little for an urgent delivery at 8 am.
+- Name the resource, place and interval. “The destination pad is occupied from 8 to 8.10” identifies a constraint you can test. “The city needs more airspace” does not.
 - Test a proposed remedy. A charger could shorten a queue of aircraft waiting for power. A charged aircraft waiting for a corridor window would still have to wait.
 
 ::: {.callout-note appearance="simple"}
@@ -241,25 +242,25 @@ Hong Kong facts to keep straight ([Key numbers](key-figures.qmd) · [Glossary](g
 
 ---
 
-What happens to the rest of the queue when one flight moves to the front? The cost it imposes on others is a [congestion externality](glossary.qmd#congestion-externality).
+Let the new flight depart at 8 am. If other people now have to wait longer, who pays for their lost minutes? That unpaid cost to other users is a [congestion externality](glossary.qmd#congestion-externality).
 
 ## 3. [Congestion externalities](glossary.qmd#congestion-externality)
 
-An operator usually sees its own crew and energy bills. It may have little reason to count the extra minutes lost by other operators and their customers. A peak slot can therefore look attractive to the operator even when moving it would save the group money.
+The operator sees its own fuel or electricity bill. A missed connection for someone on another aircraft may never appear in its accounts. This is why adding a profitable departure can make the group worse off.
 
-- Compare other users’ waiting times with and without the extra flight.
-- A congestion charge can bring part of the delay imposed on others into the operator’s decision.
-- Value the time of people, aircraft and cargo. Add schedule recovery and coordination costs only to the extent they are missing from the time values.
-- Compare a charge with reservations, quotas, priority, another route or more capacity.
+- Compare a day with the extra flight and an otherwise identical day without it. Count only the additional waiting.
+- A congestion charge gives the operator a financial reason to consider the lost time. A flexible trip might move to a quieter period.
+- Value the time of passengers, crews, aircraft and cargo. Check which recovery costs are already included before adding any more.
+- Compare a fee with reserved windows, a different route, a cap on bookings or investment in the resource that is actually full.
 - Identify any binding public obligation before offering a commercial slot.
 
 ### Marginal congestion cost (illustrative)
 
-Multiply each user’s additional wait by what a minute costs that user. Sum those amounts and add any other extra costs.
+A five-minute delay is more costly for a flight carrying a shipment about to miss a deadline. Multiply the extra wait on each affected flight by the value of a minute on that flight. Add the results to get the total delay cost $S_{\mathrm{delay}}$ in dollars. Include any other uncounted cost once.
 
 - $D_j$ measures extra minutes of waiting for flight $j$.
 - $v_j$ is the cost of one minute for that flight, in HK\$ per minute.
-- $C_{\mathrm{other}}$ covers other costs caused by the extra flight and still uncounted.
+- $C_{\mathrm{other}}$ covers other costs caused by the extra flight in HK\$, such as additional coordination time outside the delay estimate.
 - $\mathrm{MCC}$ is marginal congestion cost in HK\$ per extra flight.
 
 $$
@@ -273,30 +274,30 @@ $$
 
 - If a wait rises from 7 to 12 minutes, count 5 minutes. At HK\$100 a minute that adds HK\$500.
 - Repeat the comparison for each affected flight. The value of time can differ by crew, passenger, cargo or delivery deadline.
-- A charge equal to the extra cost would make the operator face it in full. Since the cost varies, a system might use price bands and update estimates after reviewing actual delays.
+- If operators faced a fee equal to the cost they impose, they would take this cost into account when booking. Actual delays are uncertain. Use observed waiting times to check how well a peak-period fee matches the harm.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-mcc-svg" aria-labelledby="w08-mcc-svg-title">
-<p class="wdiag-cap" id="w08-mcc-svg-title"><strong>Congestion cost is what you impose on others</strong> — marginal congestion cost sums additional delay × value of delay across affected users, then adds other incremental costs (MCC). Pricing is only one response. Reservations, quotas, priority rules, rerouting, and capacity investment may also fit. Some public-service missions need <strong>explicit priority</strong> rather than willingness to pay. Classroom delay screens only — not published CAD capacities. Do not invent corridor capacity.</p>
+<p class="wdiag-cap" id="w08-mcc-svg-title"><strong>Who waits for the extra flight?</strong> Trace each delay caused by accepting one more request. Multiply the additional minutes by what a minute costs each affected user. The sum measures the delay imposed on others. The new flight’s own expenses belong in a separate calculation.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="m5-title m5-desc">
-  <title id="m5-title">Congestion cost is what you impose on others</title>
-  <desc id="m5-desc">Marginal congestion cost sums additional delay times value of delay across affected users, then adds other incremental costs. Pricing is only one response. Some public-service missions need explicit priority rules rather than willingness to pay. Classroom delay numbers only.</desc>
+  <title id="m5-title">Who waits when one more flight departs?</title>
+  <desc id="m5-desc">For every flight affected, multiply the delay in minutes by its cost per minute. Add other costs imposed on users. Compare charges, reservations, quotas, priority and investment as ways to address the delay.</desc>
   <rect x="12" y="12" width="696" height="316" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Congestion cost is what you impose on others</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">MCC teaching identity · not published CAD capacities</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Who waits when one more flight departs?</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Measure the cost of one extra departure for other users.</text>
   <rect x="40" y="70" width="200" height="78" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="140" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Σ (Dj × vj)</text>
-  <text x="140" y="122" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Delay × value</text>
+  <text x="140" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Delay cost</text>
+  <text x="140" y="122" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Time × value</text>
   <text x="140" y="138" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">across affected users</text>
   <text x="270" y="112" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" fill="#6b6558">+</text>
   <rect x="300" y="70" width="160" height="78" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="380" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">C_other</text>
+  <text x="380" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Other costs</text>
   <text x="380" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Extra coordination</text>
   <text x="490" y="112" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" fill="#6b6558">=</text>
   <rect x="520" y="70" width="160" height="78" rx="8" fill="#003366"/>
   <text x="600" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">MCC</text>
-  <text x="600" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#F7F6F3">Marginal congestion</text>
-  <text x="360" y="174" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Responses (pricing is only one)</text>
+  <text x="600" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#F7F6F3">Extra cost imposed</text>
+  <text x="360" y="174" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Which response fits the problem?</text>
   <rect x="28" y="188" width="120" height="48" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="88" y="218" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Charge</text>
   <rect x="160" y="188" width="120" height="48" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
@@ -308,8 +309,8 @@ $$
   <rect x="556" y="188" width="136" height="48" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="624" y="218" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Invest / reroute</text>
   <rect x="60" y="258" width="600" height="52" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="280" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Public missions may need priority ≠ pure willingness to pay</text>
-  <text x="360" y="298" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Classroom delay screen · not a published CAD capacity</text>
+  <text x="360" y="280" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Should an urgent public mission take precedence over a higher bid?</text>
+  <text x="360" y="298" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">State who is delayed and how you value their time.</text>
 </svg>
 
 </figure>
@@ -329,19 +330,19 @@ $$
 | Flight 3 | HK$40/min |
 | **Total** | **HK$200/min** |
 
-The three delays cost HK\$500, HK\$300 and HK\$200. With no other cost in this example, the total is $5(100+60+40)=$ **HK\$1,000**. Reducing the extra wait from five minutes to one saves HK\$800 across the three flights.
+**How much does a minute matter?** The three flights together lose HK\$200 for every extra minute. Five minutes cost HK\$500, HK\$300 and HK\$200 respectively, or **HK\$1,000** altogether. A change that cuts the extra wait to one minute saves HK\$800 across the group.
 
-**Who pays?** If the new operator pays the airport a congestion fee, the fee affects its private calculation. In a social account covering both parties, the payment is a transfer. The people waiting still lose time. Counting both their lost time and the fee as separate resource costs would overstate the loss.
+**Who pays?** A congestion fee paid to the airport moves money from the operator to the airport. Both appear in a social account, so the payment cancels. The lost time remains. [Try allocating the two flights](#slot-priority) when no public priority is required.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-mcc-delay-svg" aria-labelledby="w08-mcc-delay-svg-title">
-<p class="wdiag-cap" id="w08-mcc-delay-svg-title"><strong>MCC delay · 5 min × HK$200/min → HK$1,000</strong> — Classroom: one extra operation delays three flights by <strong>5 min</strong> each. Delay values are <strong>HK$100 / 60 / 40</strong> per min. That totals <strong>HK$200/min</strong>. External delay ≈ 5×200 = <strong>HK$1,000</strong> when <em>C</em><sub>other</sub>=0. A peak charge near this may encourage a flexible operation to move — the response is not guaranteed. This screen excludes safety, environmental, and schedule-recovery costs.</p>
+<p class="wdiag-cap" id="w08-mcc-delay-svg-title"><strong>What is five minutes worth to three other flights?</strong> One minute costs the three affected flights HK$100, HK$60 and HK$40 respectively. Each waits five minutes. Their combined loss is five times HK$200, or HK$1,000. This is an assumed cost of delay, independent of any fee collected.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="a1-title a1-desc">
-  <title id="a1-title">MCC delay screen: five minutes times two hundred dollars per minute equals one thousand dollars external delay cost</title>
-  <desc id="a1-desc">Classroom marginal congestion cost delay screen. One additional operation delays three other flights by five minutes each. Delay values one hundred, sixty, and forty Hong Kong dollars per minute; total two hundred per minute. External delay cost five times two hundred equals one thousand Hong Kong dollars when other incremental costs are zero. Peak charge near this amount may move a flexible operation; response is not guaranteed. Excludes safety, environmental, and schedule-recovery costs.</desc>
+  <title id="a1-title">Putting a price on five minutes of delay</title>
+  <desc id="a1-desc">Three flights lose five minutes each. At HK$100, HK$60 and HK$40 per minute, they lose HK$500, HK$300 and HK$200. Their combined delay costs HK$1,000.</desc>
   <rect x="12" y="12" width="696" height="376" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">MCC delay · 5 min × HK$200/min → HK$1,000</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">One extra op delays 3 flights × 5 min (classroom)</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Putting a price on five minutes of delay</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · An extra departure delays three flights by five minutes each.</text>
   <rect x="36" y="68" width="200" height="150" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="136" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Flight 1</text>
   <text x="136" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Delay value</text>
@@ -358,11 +359,11 @@ The three delays cost HK\$500, HK\$300 and HK\$200. With no other cost in this e
   <text x="584" y="150" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#003366">HK$40/min</text>
   <text x="584" y="180" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">× 5 min</text>
   <rect x="60" y="238" width="600" height="52" rx="8" fill="#003366"/>
-  <text x="360" y="260" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Total 200/min × 5 = external delay HK$1,000  (C_other=0)</text>
-  <text x="360" y="280" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#C5A572">Peak charge ≈ MCC may move flexible ops — not guaranteed</text>
+  <text x="360" y="260" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Together they lose HK$200 per minute. Five minutes cost HK$1,000.</text>
+  <text x="360" y="280" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#C5A572">Would a peak charge make a flexible operator change its departure?</text>
   <rect x="60" y="308" width="600" height="52" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="330" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Excludes safety, environmental, and schedule-recovery costs</text>
-  <text x="360" y="348" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Public missions may need priority ≠ pure willingness to pay</text>
+  <text x="360" y="330" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">This calculation counts the delays alone.</text>
+  <text x="360" y="348" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">A public mission may deserve priority even with a lower bid.</text>
 </svg>
 
 </figure>
@@ -370,23 +371,23 @@ The three delays cost HK\$500, HK\$300 and HK\$200. With no other cost in this e
 
 ---
 
-Suppose unused reservations are free to keep. Would you book a slot before you knew whether you needed it?
+Suppose an operator can reserve an 8 am slot for free and release it at 7.59. Would you reserve it before you had a customer? What would happen if everyone did the same?
 
 ## 4. Mechanism design and slot allocation
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-mech-svg" aria-labelledby="w08-mech-svg-title">
-<p class="wdiag-cap" id="w08-mech-svg-title"><strong>Allocation families — choose with criteria</strong> — administrative (schedule, rotation, FCFS, public-service priority); posted prices (peak/off-peak); auctions (scarce windows — need safeguards); packages (linked pad + corridor + charging). High willingness to pay ≠ automatic social priority. No linked slot → reject/reschedule, not an unsafe flight.</p>
+<p class="wdiag-cap" id="w08-mech-svg-title"><strong>How should the last slot be assigned?</strong> Compare a rotation, a published peak price, an auction and a booking that pairs take-off with landing. Ask whether the winner can complete the journey and what happens to urgent requests.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="e4-title e4-desc">
-  <title id="e4-title">Allocation families — choose with criteria</title>
-  <desc id="e4-desc">Four slot allocation families: administrative rules such as schedule, rotation, first-come-first-served, or public-service priority; posted peak and off-peak prices; auctions for scarce windows with safeguards; and package allocation linking pad, corridor, and charging. High willingness to pay is not automatic social priority. Failure to obtain a linked slot means reject or reschedule, not an unsafe flight.</desc>
+  <title id="e4-title">How to choose who gets a slot</title>
+  <desc id="e4-desc">Compare a timetable or rotation, a charge, an auction and linked reservations. Check whether a public mission needs priority and whether each departure has a compatible site and charging slot.</desc>
   <rect x="12" y="12" width="696" height="356" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="36" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Allocation families — choose with criteria</text>
-  <text x="360" y="54" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Safety · efficiency · fairness · entry · transparency</text>
+  <text x="360" y="36" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">How to choose who gets a slot</text>
+  <text x="360" y="54" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">What matters most after the operating requirements are met?</text>
 
   <rect x="36" y="74" width="310" height="90" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="191" y="106" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Administrative</text>
-  <text x="191" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Schedule · rotation · FCFS</text>
+  <text x="191" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Rotation or arrival order</text>
   <text x="191" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Public-service priority</text>
 
   <rect x="374" y="74" width="310" height="90" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
@@ -405,21 +406,21 @@ Suppose unused reservations are free to keep. Would you book a slot before you k
   <text x="529" y="256" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Linked reservations</text>
 
   <rect x="36" y="296" width="648" height="56" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">High willingness to pay ≠ automatic social priority</text>
-  <text x="360" y="340" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">No linked slot → reject / reschedule — not an unsafe flight. Diagnose the bind first (Week 8 §2).</text>
+  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">What if the highest bidder carries the least urgent shipment?</text>
+  <text x="360" y="340" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Check that every allocated flight also has a place to land and charge.</text>
 
 </svg>
 </figure>
 ```
 
-**Mechanism design** asks how people will respond to a rule. In a first-come system, booking early can protect a firm’s position while preventing someone else from using a slot that may go unused.
+**Mechanism design** starts with the behaviour you want and asks which rules would encourage it. If you want unused slots returned early, compare free cancellation at any time with a refundable deposit that expires the night before. How could each affect a small operator with uncertain demand?
 
-| Family | Examples |
+| Rule | What it changes |
 |--------|----------|
-| **Administrative rules** | Schedules, rotation, first-come-first-served, historical rights, public-service priority |
-| **Posted prices** | Predictable peak and off-peak charges |
-| **Auctions** | Bids for scarce time windows or route access |
-| **Package allocation** | Linked departure, corridor, arrival, and charging reservations allocated together |
+| **Administrative rules** | A queue rewards early requests. Rotation shares access over time. A required public priority puts qualifying missions first. |
+| **Posted prices** | A known peak charge can persuade a flexible user to book later. |
+| **Auctions** | Operators submit bids. The auction rules specify who gets the slot and how much they pay. |
+| **Package allocation** | A linked reservation keeps a departure, corridor, arrival and charging time together. |
 
 - Describe one behaviour each rule could encourage. Can a new operator get access? Can a disappointed applicant verify the result?
 - If a flight cannot secure a necessary reservation, the request has to be declined or rescheduled.
@@ -427,12 +428,12 @@ Suppose unused reservations are free to keep. Would you book a slot before you k
 
 ### Maximum affordable slot payment
 
-Start with the extra revenue the slot brings in. After paying the additional costs of operating, how much must the firm keep? What remains is its ceiling for the slot payment.
+Imagine each dollar paid for a slot comes out of the flight’s remaining contribution. Start with the extra revenue, deduct the extra operating bill, then set aside the amount the firm needs to retain. The balance is the most it can pay. Use HK\$ per flight throughout.
 
 - $R_{\Delta}$ is the extra revenue, also written $\Delta R$ on the slide.
 - $C_{\Delta}$ is the extra operating cost, also written $\Delta C$.
 - $\pi_{\mathrm{req}}$ is the contribution the firm needs to retain.
-- $B_{\max}$ is the most the firm can pay and still meet that target.
+- $B_{\max}$ is the bid ceiling. A negative ceiling means even a free slot cannot meet the target on these terms.
 
 $$
 B_{\max} = R_{\Delta} - C_{\Delta} - \pi_{\mathrm{req}}
@@ -444,7 +445,7 @@ $$
 - The target may help cover fixed commitments or a required return.
 - Compare the best alternative use of the aircraft and check that all linked reservations can be honoured.
 - A commercial bid can leave out the benefits of a public delivery and the delay imposed on others.
-- **Example.** Operators A and B need different amounts to fly the same service. Start with no profitable alternative slot.
+- **Separate bidding example.** A and B earn the same revenue but have different operating costs. Each wants to retain HK\$300 and has no profitable alternative slot.
 
 | | Operator A | Operator B |
 |--|------------|------------|
@@ -487,34 +488,34 @@ These are ceilings. The auction rule determines the actual charge. A reserve pri
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-bmax-svg" aria-labelledby="w08-bmax-svg-title">
-<p class="wdiag-cap" id="w08-bmax-svg-title"><strong>B_max · bid ≠ social priority</strong> — Classroom: <em>B</em>_max = <em>R</em>_Δ − <em>C</em>_Δ − π_req. Operator A: 2,000 − 1,200 − 300 = <strong>HK$500</strong>. Operator B: 2,000 − 600 − 300 = <strong>HK$1,100</strong>. Exercise ledger: cargo 800 − 400 − 100 = <strong>HK$300</strong>; passenger 2,000 − 600 − 400 = <strong>HK$1,000</strong>. A high bid ≠ high social value. Public-service displacement needs explicit rules. Not a Civil Aviation Department (CAD) tariff.</p>
+<p class="wdiag-cap" id="w08-bmax-svg-title"><strong>Which operator can afford to bid more?</strong> Both firms expect HK$2,000 and require HK$300 in profit. A firm with HK$1,200 in extra costs could pay HK$500. Its rival with just HK$600 in costs could pay HK$1,100. A public mission may still have the stronger claim on the slot.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 380" role="img" aria-labelledby="x5-title x5-desc">
-  <title id="x5-title">Maximum affordable slot payment: operator A five hundred versus B one thousand one hundred; cargo three hundred versus passenger one thousand</title>
-  <desc id="x5-desc">Classroom B max equals incremental revenue minus incremental cost minus required contribution. Operator A: two thousand minus one thousand two hundred minus three hundred equals five hundred. Operator B: two thousand minus six hundred minus three hundred equals one thousand one hundred. Exercise ledger: cargo eight hundred minus four hundred minus one hundred equals three hundred; passenger two thousand minus six hundred minus four hundred equals one thousand. High bid is not social priority. Not a CAD tariff.</desc>
+  <title id="x5-title">What can the operator afford to bid?</title>
+  <desc id="x5-desc">From HK$2,000 in extra receipts reserve HK$300 as contribution. With costs of HK$1,200 the bid limit is HK$500. With HK$600 of costs the limit is HK$1,100. Separate cargo and passenger examples give HK$300 and HK$1,000.</desc>
   <rect x="12" y="12" width="696" height="356" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="32" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">B_max · bid ≠ social priority</text>
-  <text x="360" y="50" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">B_max = R_Δ − C_Δ − π_req (classroom)</text>
+  <text x="360" y="32" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">What can the operator afford to bid?</text>
+  <text x="360" y="50" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Extra revenue less extra cost and the contribution the operator must keep</text>
   <rect x="36" y="64" width="310" height="130" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="191" y="88" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Operator A</text>
-  <text x="191" y="110" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">R_Δ 2,000 − C_Δ 1,200 − π 300</text>
-  <text x="191" y="138" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">B_max</text>
+  <text x="191" y="110" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">2,000 − 1,200 − 300</text>
+  <text x="191" y="138" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Bid limit</text>
   <text x="191" y="166" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#003366">HK$500</text>
   <rect x="374" y="64" width="310" height="130" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="529" y="88" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Operator B</text>
-  <text x="529" y="110" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">R_Δ 2,000 − C_Δ 600 − π 300</text>
-  <text x="529" y="138" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">B_max</text>
+  <text x="529" y="110" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">2,000 − 600 − 300</text>
+  <text x="529" y="138" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Bid limit</text>
   <text x="529" y="166" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#003366">HK$1,100</text>
   <rect x="36" y="210" width="310" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="191" y="236" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Ledger · cargo</text>
+  <text x="191" y="236" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Cargo example</text>
   <text x="191" y="260" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#003366">HK$300</text>
   <text x="191" y="278" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">800 − 400 − 100</text>
   <rect x="374" y="210" width="310" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="529" y="236" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Ledger · passenger</text>
+  <text x="529" y="236" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Passenger example</text>
   <text x="529" y="260" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#003366">HK$1,000</text>
   <text x="529" y="278" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">2,000 − 600 − 400</text>
   <rect x="60" y="300" width="600" height="48" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="322" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">High bid ≠ social priority · not a CAD tariff</text>
-  <text x="360" y="338" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Safety and priority rules still bind</text>
+  <text x="360" y="322" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">A bid tells us what the operator can afford.</text>
+  <text x="360" y="338" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">How would you also account for urgency and effects on other flights?</text>
 </svg>
 
 </figure>
@@ -522,36 +523,36 @@ These are ceilings. The auction rule determines the actual charge. A reserve pri
 
 ---
 
-So far, extra users have competed for a slot. Could adding an operator also help the people already using the network? See [network effects](glossary.qmd#network-effects).
+One more aircraft can cause delay. One more firm reporting its plans can also help everyone spot that delay sooner. The second effect is an example of a [network effect](glossary.qmd#network-effects).
 
 ## 5. Network effects and shared information
 
-Suppose a new operator shares its schedule in a format the other firms understand. They can now spot conflicts that were invisible yesterday. This gain to existing users from another participant is a **positive network effect**. The new flight may still increase congestion at the destination.
+Yesterday two operators found out about a conflict only when they arrived. Today a third firm publishes its schedule in a format both can read. They can rearrange their bookings before they leave. Existing members benefit from another member joining. This is a **positive network effect**.
 
-- If more users simply divide the bill for the same software, that is a saving from scale. The network effect comes from the extra information the new participant contributes.
-- Late or misleading data can defeat the benefit. If everyone uses one platform, a new entrant may struggle to switch. Common standards can make changing suppliers easier.
+- **Try a different change.** Three firms split a HK\$900 software bill instead of two. Each saves HK\$150. That saving comes from sharing fixed costs. Ask what the new firm’s information would be worth even if the bill per firm stayed the same.
+- Late or incorrect updates can destroy the benefit. If a shared platform becomes indispensable, common standards may help a firm switch providers without losing contact with others.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-network-svg" aria-labelledby="w08-network-svg-title">
-<p class="wdiag-cap" id="w08-network-svg-title"><strong>Network effects — value ↑ and load ↑</strong> — more compatible users can improve route planning, conflict detection, and coordination. The same growth can raise congestion, cybersecurity exposure, monitoring, and complexity. Shared data ≠ automatic safety (quality, latency, coverage, governance, operational use).</p>
+<p class="wdiag-cap" id="w08-network-svg-title"><strong>Why would a firm join a shared system?</strong> The next operator adds information about routes and potential conflicts. Others may benefit from better planning. More participants can also add congestion, security risks and work for those monitoring the system. Count both effects.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="r4-title r4-desc">
-  <title id="r4-title">Network effects raise value and congestion; shared data is not automatic safety</title>
-  <desc id="r4-desc">More compatible users can raise network value and also raise congestion, cybersecurity exposure, monitoring needs, and complexity. Shared data does not automatically make a system safer — data quality, latency, coverage, governance, and operational use matter.</desc>
+  <title id="r4-title">How a larger network adds both value and delay</title>
+  <desc id="r4-desc">Each additional user may improve the information available to other operators and help identify conflicts. More users can also increase congestion, reliance on the system and the cost of oversight.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Network effects · value ↑ and load ↑</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Compatible users · shared info · not auto-safety</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">How a larger network adds both value and delay</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">What happens to existing users when another operator connects?</text>
   <rect x="28" y="68" width="320" height="100" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="188" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Can raise value</text>
-  <text x="188" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Route planning · conflict detect</text>
-  <text x="188" y="138" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Situational awareness · coordination</text>
-  <text x="188" y="156" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Common interfaces help</text>
+  <text x="188" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Possible gains</text>
+  <text x="188" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Earlier warning of conflicts</text>
+  <text x="188" y="138" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">A clearer view of nearby flights</text>
+  <text x="188" y="156" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Easier coordination</text>
   <rect x="372" y="68" width="320" height="100" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="532" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Also raise load</text>
-  <text x="532" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Congestion · cyber exposure</text>
-  <text x="532" y="138" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Monitoring · system complexity</text>
-  <text x="532" y="156" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Lock-in risk if poor standard</text>
+  <text x="532" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Extra demands</text>
+  <text x="532" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Congestion and data risks</text>
+  <text x="532" y="138" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">More staff oversight</text>
+  <text x="532" y="156" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Cost of switching systems</text>
   <rect x="60" y="188" width="600" height="48" rx="8" fill="#003366"/>
-  <text x="360" y="218" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Shared data ≠ automatic safety</text>
+  <text x="360" y="218" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">When is shared information useful?</text>
   <rect x="28" y="252" width="210" height="48" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="133" y="272" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Quality · latency</text>
   <text x="133" y="288" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Coverage · use</text>
@@ -559,10 +560,10 @@ Suppose a new operator shares its schedule in a format the other firms understan
   <text x="360" y="272" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Governance</text>
   <text x="360" y="288" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Liability · access</text>
   <rect x="482" y="252" width="210" height="48" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="587" y="272" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">≠ scale alone</text>
-  <text x="587" y="288" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Standards ≠ free</text>
+  <text x="587" y="272" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Who pays?</text>
+  <text x="587" y="288" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Cost to connect</text>
   <rect x="60" y="316" width="600" height="22" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="360" y="331" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Network effects ≠ scale or standardization</text>
+  <text x="360" y="331" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">What would one more user add after these extra costs?</text>
 </svg>
 
 </figure>
@@ -570,13 +571,13 @@ Suppose a new operator shares its schedule in a format the other firms understan
 
 ---
 
-A booking arrives marked 08:00. Is that local time or UTC? Does it refer to take-off or arrival?
+A booking arrives marked “08:00”. The receiving firm reads this as a local departure. The sender meant arrival in Coordinated Universal Time (UTC). Both computers accepted the message. Would you count that as successful coordination?
 
 ## 6. Digital coordination and interoperability
 
 Week 7 distinguished the European [U-space framework](glossary.qmd#airspace-and-traffic) from the broader idea of unmanned traffic management. Check the scope of Hong Kong demonstrations in [Key numbers](key-figures.qmd). A demonstration tells us what was tested on that occasion.
 
-- **[Interoperability](glossary.qmd#interoperability)** is the ability of authorized systems and organizations to exchange, interpret, and use information consistently.
+- **[Interoperability](glossary.qmd#interoperability)** means that the systems can exchange a booking and act on the same meaning. Try changing the time, then cancelling the flight. Does the receiver still show a reservation?
 - Agree on identifiers, time zones, message formats and what each status means. Test how the receiving system interprets a changed booking.
 - Shared standards may benefit many users. Reliable operations, testing and security still cost money.
 - Decide which participants need to read or change a record. An open standard can carry confidential data.
@@ -585,7 +586,7 @@ Week 7 distinguished the European [U-space framework](glossary.qmd#airspace-and-
 
 ### Coordination-cost savings
 
-Compare the cost of coordinating the same number of operations to the same standard under the old process and the shared system.
+A shared system replaces repeated manual work with software and oversight. The software has a daily bill even if there are few requests. To find the saving, compare the two daily bills for the same volume and standard of service.
 
 - $C_{\mathrm{legacy}}$ is the cost per day under the existing process.
 - $C_{\mathrm{interop}}$ is the cost per day under the shared system.
@@ -604,10 +605,10 @@ $$
 
 | | Less-integrated | Interoperable digital |
 |--|-----------------|------------------------|
-| Daily cost | HK$30/op → HK$30,000 | Fixed/oversight HK$12,000 + HK$3/op → HK$15,000 |
+| Daily cost | HK\$30 per operation, or HK\$30,000 | HK\$12,000 fixed including oversight, plus HK\$3 per operation, or HK\$15,000 |
 | **Monthly cost** | **HK$900,000** | **HK$450,000** |
 
-**At what volume is the change worthwhile?** Each operation saves HK\$27 before paying the new HK\$12,000 daily fixed bill. At 444 operations the saving falls HK\$12 short. At 445 it exceeds the bill by HK\$15. Try both volumes on the slide.
+**How busy must the system be?** Each operation saves HK\$27 before the new fixed bill. Divide HK\$12,000 by HK\$27 to get 444.44. At 444 operations the saving falls HK\$12 short. At 445 it exceeds the bill by HK\$15. What volumes occur on quiet days?
 
 **At 1,000 operations**, the saving is HK\$450,000 over 30 days. A one-off switching cost of HK\$900,000 would take two such months to recover before discounting. Check that security, reliability and service quality are comparable.
 
@@ -619,31 +620,31 @@ $$
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-interop-svg" aria-labelledby="w08-interop-svg-title">
-<p class="wdiag-cap" id="w08-interop-svg-title"><strong>Interop monthly cost — HK$900k → HK$450k</strong> — Classroom: 1,000 ops/day · 30 days. Less-integrated cost HK$30/op → <strong>HK$900,000</strong>/mo. Interoperable fixed HK$12k + HK$3/op → <strong>HK$450,000</strong>/mo. The saving holds only if reliability, security, and service quality hold. Interop ≠ free. Not a HK UTM or EU U-space cost estimate. <strong>OFCA 1.4 GHz</strong> = Sandbox-confined. <strong>AC-017</strong> = Sandbox X only. U-space ≠ HK law</p>
+<p class="wdiag-cap" id="w08-interop-svg-title"><strong>How much could sharing information save?</strong> At 1,000 operations a day for 30 days, HK$30 each costs HK$900,000. The alternative costs HK$12,000 a day plus HK$3 per operation, or HK$450,000 a month. Compare costs for equally reliable and secure service.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="t1-title t1-desc">
-  <title id="t1-title">Interop monthly cost Hong Kong dollar 900 thousand down to 450 thousand</title>
-  <desc id="t1-desc">Illustrative coordination costs for one thousand operations per day and thirty operating days per month. Less-integrated process costs thirty dollars per operation, or thirty thousand per day, nine hundred thousand per month. Interoperable process costs twelve thousand fixed plus three dollars per operation, or fifteen thousand per day, four hundred fifty thousand per month. Illustrative monthly saving four hundred fifty thousand only if reliability, security, and service quality hold. Not a Hong Kong UTM or European U-space cost estimate. OFCA 1.4 gigahertz band is Sandbox-confined. CAD AC-017 is Sandbox X only. U-space is not Hong Kong law. Sandbox is not Sandbox X.</desc>
+  <title id="t1-title">Savings when different systems can work together</title>
+  <desc id="t1-desc">For 1,000 daily flights at HK$30 per flight, separate systems cost HK$900,000 over 30 days. A HK$12,000 daily fee plus HK$3 per flight costs HK$450,000 over the same period.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Interop · HK$900k → HK$450k / mo</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">S_day = C_legacy − C_interop · 1,000 ops/day · 30 days</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Savings when different systems can work together</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · 1,000 flights a day over a 30-day month</text>
   <rect x="36" y="68" width="310" height="130" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="191" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Less-integrated</text>
+  <text x="191" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Separate systems</text>
   <text x="191" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">HK$30/op → HK$30,000/day</text>
   <text x="191" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">HK$900,000 / mo</text>
-  <text x="191" y="174" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Duplicate interfaces · manual entry</text>
+  <text x="191" y="174" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Staff re-enter the same data</text>
   <rect x="374" y="68" width="310" height="130" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="529" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Interoperable digital</text>
+  <text x="529" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Connected systems</text>
   <text x="529" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Fixed HK$12k + HK$3/op → HK$15k/day</text>
   <text x="529" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">HK$450,000 / mo</text>
-  <text x="529" y="174" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Saving only if reliability / security hold</text>
+  <text x="529" y="174" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Check uptime and oversight costs</text>
   <rect x="60" y="216" width="600" height="36" rx="8" fill="#003366"/>
-  <text x="360" y="240" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Illustrative saving HK$450k/mo · interop ≠ free · not a U-space estimate</text>
+  <text x="360" y="240" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">The monthly saving of HK$450,000 depends on using the system often enough.</text>
   <rect x="28" y="268" width="320" height="36" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="188" y="292" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">OFCA 1.4 GHz · Sandbox-confined</text>
+  <text x="188" y="292" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">What would the systems cost at 200 flights a day?</text>
   <rect x="372" y="268" width="320" height="36" rx="8" fill="#003366"/>
-  <text x="532" y="292" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#C5A572">AC-017 · Sandbox X only</text>
+  <text x="532" y="292" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#C5A572">Keep the daily fixed bill.</text>
   <rect x="60" y="316" width="600" height="22" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="360" y="332" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">U-space ≠ HK law · Sandbox ≠ Sandbox X</text>
+  <text x="360" y="332" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Compare reliability as well as the price.</text>
 </svg>
 
 </figure>
@@ -651,7 +652,7 @@ $$
 
 ---
 
-Cheaper processing could help operators handle requests. It cannot supply the missing landing pad. Which investment would actually allow a second flight?
+Processing a booking more cheaply does little for a passenger waiting for an occupied pad. Before spending money, identify which part of the journey the proposal will change.
 
 ## 7. Airspace-integration roadmap
 
@@ -663,17 +664,17 @@ At each stage state the proposed change, what evidence would justify it and who 
 | **2. Extended operations** | More conditions; repeated performance; interoperable services; stakeholder feedback | Approved review and updated controls |
 | **3. Scaled network** | Wider capacity only after thresholds met | Continued compliance; periodic review |
 
-Cross-boundary development also requires coordination on customs, immigration, quarantine, spectrum, data, security, liability, and emergency response (Week 7 harmonisation theme).
+For a cross-boundary proposal, ask who needs to agree on customs, immigration, quarantine, spectrum, data, security, liability and emergency response. [Week 7](week-07.qmd#coordination-and-harmonisation) explains the difference between aligning requirements and accepting another authority’s evidence.
 
 ### Phased roadmap value
 
-Calculate the extra cash received in each year less the extra cash paid. Discount each net amount to today and include the initial outlay.
+The site has to spend money now to receive future fees. A dollar available today can earn a return while the project is being built. For each year, subtract extra payments from extra receipts, then divide by the growth factor for that many years. Add those present values, including today’s outlay with a minus sign.
 
 - $I_t$ and $O_t$ are the cash received and paid in year $t$.
 - The first outlay occurs today at $t=0$.
 - $\mathrm{CF}_t$ is the difference between that year’s receipts and payments.
-- $r$ is the annual discount rate.
-- $\mathrm{NPV}$ is net present value.
+- $r$ is the annual discount rate, written 0.10 for 10%. $T$ is the final year included.
+- $\mathrm{NPV}$ is net present value, the estimated gain in today’s dollars relative to the alternative.
 
 $$
 \begin{aligned}
@@ -707,13 +708,13 @@ $$
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-roadmap-svg" aria-labelledby="w08-roadmap-svg-title">
-<p class="wdiag-cap" id="w08-roadmap-svg-title"><strong>Roadmap NPV ≈ HK$29.7M</strong> — Classroom CF @ 10%: year 0 <strong>−HK$50M</strong>; year 1 <strong>+HK$10M</strong> (PV ≈ HK$9.1M); year 2 <strong>+HK$40M</strong> (PV ≈ HK$33.1M); year 3 <strong>+HK$50M</strong> (PV ≈ HK$37.6M). PV of future nets ≈ HK$79.7M. Roadmap NPV ≈ <strong>HK$29.7M</strong>. Positive NPV under assumptions ≠ a viable market. Not a HK–GBA forecast</p>
+<p class="wdiag-cap" id="w08-roadmap-svg-title"><strong>What are the three receipts worth today?</strong> Discount year-end receipts of HK$10 million, HK$40 million and HK$50 million at 10%. Together they are worth about HK$79.7 million today. Deduct the HK$50 million investment for a net value of about HK$29.7 million. Delay a receipt and check what happens.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="s4-title s4-desc">
-  <title id="s4-title">Airspace-integration roadmap NPV about Hong Kong dollar 29.7 million under classroom cash flows</title>
-  <desc id="s4-desc">Illustrative phased cash flows at ten percent discount: year zero minus fifty million, year one plus ten million, year two plus forty million, year three plus fifty million. Present values about minus fifty, plus nine point one, plus thirty-three point one, plus thirty-seven point six million. Roadmap NPV about twenty-nine point eight million. Positive NPV under assumptions does not prove the wider market is viable.</desc>
+  <title id="s4-title">Present value of a staged investment</title>
+  <desc id="s4-desc">At 10% a year, HK$10 million, HK$40 million and HK$50 million at the ends of the next three years are worth about HK$79.7 million today. Deducting HK$50 million now gives a net present value of about HK$29.7 million.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Roadmap NPV ≈ HK$29.7M</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Classroom CF @ 10% · −50 / +10 / +40 / +50</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Present value of a staged investment</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · Cash flows in HK$ millions, discounted at 10% a year</text>
   <rect x="28" y="68" width="155" height="100" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="105" y="92" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Year 0</text>
   <text x="105" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#003366">−HK$50M</text>
@@ -731,12 +732,12 @@ $$
   <text x="615" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#003366">+HK$50M</text>
   <text x="615" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">PV ≈ HK$37.6M</text>
   <rect x="60" y="188" width="600" height="48" rx="8" fill="#003366"/>
-  <text x="360" y="210" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">PV of future nets ≈ HK$79.7M → roadmap NPV ≈ HK$29.7M</text>
-  <text x="360" y="228" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#C5A572">Attractive under these CF · still need gates / probabilities</text>
+  <text x="360" y="210" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Future receipts are worth HK$79.7 million today. Subtract HK$50 million now.</text>
+  <text x="360" y="228" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#C5A572">The estimated gain is HK$29.7 million.</text>
   <rect x="60" y="256" width="600" height="36" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="360" y="280" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Positive NPV ≠ viable market · not a HK–GBA forecast</text>
+  <text x="360" y="280" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Which payment is most vulnerable to delay?</text>
   <rect x="60" y="306" width="600" height="28" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="325" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Gates keep the option to pause, redesign, or expand</text>
+  <text x="360" y="325" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Decide what evidence would justify the next investment.</text>
 </svg>
 
 </figure>
@@ -763,56 +764,56 @@ Use the table to check whether the proposed spending would resolve the constrain
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w08-toolmap-svg" aria-labelledby="w08-toolmap-svg-title">
-<p class="wdiag-cap" id="w08-toolmap-svg-title"><strong>From bottleneck to roadmap</strong> — (1) what binds. (2) legal envelope. (3) peak-charge screen (<strong>not</strong> a tariff). (4) mechanism. (5) B_max. (6) package linked slots. (7) interoperability. (8) OFCA 1.4 GHz / AC-017 map. (9) phased gates. (10) <strong>fact discipline</strong>: Sandbox ≠ Sandbox X; <strong>U-space ≠ HK law</strong>; no invented corridor capacity. Whole-system capacity — not drones-per-minute.</p>
+<p class="wdiag-cap" id="w08-toolmap-svg-title"><strong>Before adding a departure.</strong> Identify the scarce resource and the operating conditions. Estimate the delay imposed on others and what each bidder could pay. Make sure the receiving site has a matching slot. Decide whether better coordination would justify its cost.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="k4-title k4-desc">
-  <title id="k4-title">From bottleneck to roadmap</title>
-  <desc id="k4-desc">Ten-step Week 8 tool map from bottleneck to roadmap: scarce resource diagnosis; Cap. 448G height RFZ and Sandbox rules; peak-charge screen not a tariff; mechanism choice; affordable payment; packaged linked slots; interoperability screen; OFCA 1.4 GHz or AC-017 programme map; phased roadmap gates; fact discipline keeping Sandbox separate from Sandbox X, U-space not Hong Kong law, and no invented corridor capacity.</desc>
+  <title id="k4-title">From scarce capacity to a spending decision</title>
+  <desc id="k4-desc">Identify the resource limiting departures. Choose how to allocate it, check the bid limit and connected reservations, and compare system costs. Set review dates before expanding.</desc>
   <rect x="12" y="12" width="696" height="226" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="28" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">From bottleneck to roadmap</text>
-  <text x="360" y="46" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Whole-system capacity · not drones-per-minute</text>
+  <text x="360" y="28" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">From scarce capacity to a spending decision</text>
+  <text x="360" y="46" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Which change would actually let the project serve more customers?</text>
 
   <rect x="24" y="58" width="130" height="48" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="89" y="78" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">1 · What binds?</text>
-  <text x="89" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Airspace/pad/C2</text>
+  <text x="89" y="78" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">1 · Limit</text>
+  <text x="89" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Air, site or link?</text>
 
   <rect x="162" y="58" width="130" height="48" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="227" y="78" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">2 · Envelope</text>
+  <text x="227" y="78" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">2 · Rules</text>
   <text x="227" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">448G / RFZ</text>
 
   <rect x="300" y="58" width="130" height="48" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="365" y="78" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">3 · Peak charge</text>
-  <text x="365" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">≠ tariff</text>
+  <text x="365" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Delay cost</text>
 
   <rect x="438" y="58" width="130" height="48" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="503" y="78" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">4 · Mechanism</text>
+  <text x="503" y="78" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">4 · Choice</text>
   <text x="503" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Queue/auction</text>
 
   <rect x="576" y="58" width="120" height="48" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="636" y="78" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">5 · B_max</text>
-  <text x="636" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Affordable</text>
+  <text x="636" y="78" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">5 · Bid limit</text>
+  <text x="636" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Margin left</text>
 
   <rect x="24" y="118" width="130" height="48" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="89" y="138" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">6 · Package</text>
   <text x="89" y="154" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Linked slots</text>
 
   <rect x="162" y="118" width="130" height="48" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="227" y="138" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">7 · Interop</text>
-  <text x="227" y="154" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Legacy cost</text>
+  <text x="227" y="138" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">7 · Data</text>
+  <text x="227" y="154" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">System cost</text>
 
   <rect x="300" y="118" width="130" height="48" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="365" y="138" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">8 · Spectrum</text>
   <text x="365" y="154" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">OFCA / AC-017</text>
 
   <rect x="438" y="118" width="130" height="48" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="503" y="138" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">9 · Roadmap</text>
-  <text x="503" y="154" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Gates</text>
+  <text x="503" y="138" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">9 · Timing</text>
+  <text x="503" y="154" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Review dates</text>
 
   <rect x="576" y="118" width="120" height="48" rx="8" fill="#003366"/>
   <text x="636" y="138" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#ffffff">10 · Facts</text>
-  <text x="636" y="154" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">Discipline</text>
+  <text x="636" y="154" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">Check sources</text>
 
   <rect x="40" y="182" width="640" height="40" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Sandbox ≠ Sandbox X · U-space ≠ HK law · no invented corridor capacity</text>
+  <text x="360" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">What could you test on one route before funding a larger network?</text>
 
 </svg>
 </figure>
@@ -822,7 +823,7 @@ Use the table to check whether the proposed spending would resolve the constrain
 
 ## 9. Putting Week 8 together
 
-Return to your first vote. Did you decide who deserved the flight before checking why only one would fit?
+Return to your first vote. Which flight would you let go first under a binding priority rule? If the rule did not apply, whose delay would be costlier? State where those two answers could differ.
 
 - Name the missing resource. Compare queues, reservations, priority and bids while keeping that constraint in place.
 - Put a price on the delay others face. Distinguish the cost of processing a booking from the cost of supplying another landing.
@@ -838,7 +839,7 @@ Use the [summary](#summary) to check your recommendation.
 
 ::: {.exercise-prompt}
 
-**Decision exercise.** A priority public delivery and a commercial flight both need the same corridor at 8 am. One window is available. In this scenario the priority condition is met.
+**Decision exercise.** Change the rule used in the earlier illustration. A public delivery and a commercial flight both need the corridor at 8 am. Only one fits. A public priority now applies and the delivery qualifies.
 
 1. What binds? Use the [operator A and B comparison](#what-a-bidder-can-afford){data-slide-ref="what-a-bidder-can-afford-visual-1"} only if the window is released for commercial use. At a posted fee of HK\$800, who could take the booking and still meet their target? Who bears the cost of rescheduling?
 2. If admitting an extra operation delays three flights by five minutes each, use the [delay values](#worked-delay-screen){data-slide-ref="worked-delay-screen-visual-1"} of HK\$100, HK\$60 and HK\$40 per minute to find the external cost.
@@ -893,7 +894,7 @@ For sourced programme figures and status, use [Key numbers](key-figures.qmd) and
 
 ### Looking ahead to Week 9
 
-Week 9 asks whose gains and losses count in a social assessment.
+An airport can earn more from the extra departure while passengers on other flights wait. [Week 9](week-09.qmd) extends the comparison to passengers, firms and residents together.
 
 **Preview question.** A delivery route earns a profit. Who could still be worse off?
 

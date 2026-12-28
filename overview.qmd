@@ -14,21 +14,21 @@ format:
 **Course:** 12-week Low Altitude Economics · 2026–27  
 **Instructor:** Chiu Yu Ko
 
-This is page 3 of the [Orient route](howto.qmd#complete-orient-before-week-1). Read [What is LAE?](primer.qmd) first, use this page to see the week map, then continue to [How does LAE work?](business-overview.qmd). Complete all Orient pages before Week 1.
+Page 3 of [Orient](howto.qmd#complete-orient-before-week-1) builds on [What is LAE?](primer.qmd). Follow the [airport case](#harbour-air) through the course, then continue to [How does LAE work?](business-overview.qmd).
 
-Weekly lecture pages sit under **Teach** (for example [Week 1](week-01.qmd)).
+**Your goal by Week 12.** Tell an investor or a public official whether to launch, change or stop a service. Show which calculation supports your advice and which piece of evidence could overturn it.
 
 ## Description
 
-This course is about the **economics and business strategy** of the **low-altitude economy (LAE)**.
+A demonstration flight can prove a vehicle works. A customer still has to get to the take-off site, reach the destination on time and prefer the price to the alternatives. Can a firm serve enough of those customers to cover its costs?
 
-LAE means services that use low-altitude airspace — not only the aircraft itself. Vehicle types, sites, traffic labels, and trial programmes are introduced on [What is LAE?](primer.qmd). Formal definitions sit in the [Glossary](glossary.qmd).
+The **low-altitude economy (LAE)** includes the services made possible by low-altitude airspace. Start with the task a customer needs done. Then ask who supplies the vehicles, sites, staff and permissions, and who bears the costs. [What is LAE?](primer.qmd) introduces the terms. The [Glossary](glossary.qmd) gives formal definitions.
 
-- **Where we focus:** Hong Kong and the **Greater Bay Area (GBA)** — the city cluster that includes Hong Kong, Macao, and nearby Guangdong cities.
-- **Comparators:** Selected global **advanced air mobility (AAM)** frameworks (ideas for new air services in cities). These are for comparison only. They are **not** Hong Kong law. See Objectives below and the week pages under **Teach**.
-- **What you practise:** Turn use cases into demand, unit economics, infrastructure breakeven, partnerships, regulatory roadmaps, airspace choices, sustainability, risk, and investment recommendations.
-- **How weeks work:** Each week adds tools (cost and demand measures, competition checks, infrastructure and partnership logic, and related methods). Names and formulas appear on each week page when you need them. This page does not list every acronym.
-- **Capstone:** Combine those tools into one clear business or policy strategy for a Hong Kong / GBA service that can work commercially, be accepted socially, fit policy, and scale.
+- We study Hong Kong and the **Greater Bay Area (GBA)**, including Macao and nearby cities in Guangdong.
+- Global **advanced air mobility (AAM)** programmes offer comparisons for new urban air services. Check Hong Kong requirements separately.
+- In the first six weeks, turn a customer need into a demand estimate, a cost per trip and a plan for sharing risk with partners.
+- In the next six, test that plan against approval delays, limited airspace, the effects on residents and the cost of expansion.
+- For the **capstone**, defend one business or policy proposal. Say what would make you change it.
 
 ## Objectives
 
@@ -41,16 +41,64 @@ LAE means services that use low-altitude airspace — not only the aircraft itse
 After this course, you should be able to:
 
 - Explain demand and supply for **urban air mobility** (city air services) in Hong Kong and the GBA, using simple economic tools and stakeholder analysis.
-- Size a market and judge an investment with basic cost–benefit thinking and market simulations — without mixing revenue, value added, and social benefit.
+- Size a market and evaluate an investment. Explain how sales revenue, value added and the net benefit to society differ.
 - Discuss pricing, incentives, and congestion rules that support sustainability and public acceptance.
 - Review business frameworks, value-chain roles, and the economics of regulation, using selected global cases (for example NASA, McKinsey, AiRMOUR) for comparison — not as Hong Kong law.
-- Build a clear business or policy strategy — including policy evaluation and stakeholder engagement — through scenarios and team work (capstone).
+- Defend a proposal under several scenarios and explain how you would involve the people affected.
 
 ## 12-week conceptual map
 
-This map shows how the weeks build on each other. Week titles match the course schedule.
+```{=html}
+<div class="air-map" id="harbour-air">
+<span class="air-mark">Continuing case · Fictional business</span>
+<h3>Harbour Air Mobility</h3>
+<p>Could a shuttle from Hong Kong International Airport to Central save travellers enough time to pay for itself? You advise the team through 12 decisions, from pricing the first ticket to funding a third site.</p>
+<svg class="air-city" viewBox="0 0 760 234" role="img" aria-label="A proposed shuttle links Hong Kong International Airport and Central. A schematic illustration, not a flight path.">
+<defs>
+  <linearGradient id="air-sky" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#ebe7f9"/><stop offset="1" stop-color="#fff8e2"/></linearGradient>
+  <pattern id="air-windows" width="9" height="12" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="4" height="7" rx="1" fill="#fff6da"/></pattern>
+</defs>
+<rect width="760" height="234" fill="url(#air-sky)"/>
+<circle cx="523" cy="68" r="39" fill="#f9b948"/>
+<path d="M0 106Q56 57 94 93 T169 124 Q272 78 336 132 Q400 167 490 110 L562 133 L674 76 L760 96 V182 H0Z" fill="#d4cfeb"/>
+<path d="M0 127 L164 143 L256 113 L352 149 L438 125 L481 141 L610 105 L760 132 V180 H0Z" fill="#9586bb"/>
+<rect y="159" width="760" height="75" fill="#acdcd8"/>
+<path d="M0 166H180M241 180H311m22 0h43M450 171h193M210 200h42m31 0h122m22 0h32M361 219h129" fill="none" stroke="#fff" stroke-width="3" opacity=".85" stroke-linecap="round"/>
+<path d="M366 171h63l-12 11h-41z" fill="#3e275e"/><path d="M373 170v-10h22v-6h9l7 16z" fill="white"/>
+<g fill="#46266b"><rect x="28" y="87" width="14" height="72" rx="4"/><path d="M18 80h35l-5 14H23Z"/><path d="M25 79l4-7h13l5 7z"/>
+<path d="M2 137q36-36 72-14q36-28 74-5q36-18 64 19v21H2Z"/><rect x="0" y="157" width="229" height="9" rx="3"/></g>
+<path d="M10 139h187v13H10z" fill="#c3f1e5"/><path d="M29 139v15m25-15v15m25-15v15m25-15v15m25-15v15m25-15v15m25-15v15" stroke="#51416e" stroke-width="4"/>
+<path d="M554 162v-34h23v-19h21v10h20V87l5-16h18l6 16v75M655 162v-56h21V88h24v75M708 162v-51h19V72h18v90" fill="#007368"/>
+<path d="M525 159v-15h43v-9h26v-31l28-33v89M656 162V83l8-28h19l7 28v79M704 162v-56h36v25h20v31" fill="#39205a"/>
+<path d="M595 108l26 23-26 23m26-80-26 34 26 23-26 23M674 55V26" stroke="#e6e0f8" fill="none" stroke-width="3"/>
+<path d="M674 55V26" stroke="#39205a" stroke-width="3"/><path d="M663 88h21v62h-21zM710 118h24v31h-24z" fill="url(#air-windows)"/>
+<path d="M523 161H760" stroke="#382254" stroke-width="8"/>
+<path d="M163 107Q349 -42 586 94" fill="none" stroke="#007368" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/>
+<g fill="#39205a" stroke="white" stroke-width="4"><circle cx="163" cy="107" r="8"/><circle cx="586" cy="94" r="8"/></g>
+<g transform="translate(365 34)">
+ <g class="aircraft">
+  <path d="M-51-8h23l10 8h42q17 0 27 12l-12 7h-68Z" fill="white" stroke="#39205a" stroke-width="3"/>
+  <path d="M19 2h9q10 2 15 8H26zM-45-6h14l13 17h-10z" fill="#007368"/>
+  <path d="M-16 7h27M-25 18l-6 7h54l-6-7m-46-25v-8m52 14v-15m-71 0h37m14 0h43" stroke="#39205a" fill="none" stroke-width="4" stroke-linecap="round"/>
+ </g>
+</g>
+<g font-family="system-ui,sans-serif" font-weight="700" font-size="23" fill="#321e4c">
+<text x="24" y="203">Airport</text><text x="735" y="203" text-anchor="end">Central</text>
+</g>
+</svg>
+<p class="air-caption">Illustrative figures in Hong Kong dollars. The drawing is schematic. No actual route, aircraft performance or operating permission is assumed.</p>
+<div class="air-assumptions">
+<div><strong>100 flights</strong> per day across both directions. Each has four seats.</div>
+<div><strong>HK$600 revenue</strong> per flight when three passengers each pay HK$200.</div>
+<div><strong>HK$500 left</strong> per flight after HK$100 of running costs, before fixed costs.</div>
+</div>
+<p>At that pace, HK$50,000 a day goes towards the HK$40,000 fixed bill. The operating profit is HK$10,000 a day. Cut the schedule to 80 flights and the entire surplus disappears.</p>
+<p><strong>How to use the case.</strong> Each week asks a new question. Use the figures given for that decision. Changes you try in one week do not carry over to the next. Predict what will happen, move the control, then explain what would change your recommendation. The other classroom examples use their own numbers.</p>
+<a href="week-01.html#harbour-air" class="air-journey">Start with one passenger <span aria-hidden="true">→</span></a>
+</div>
+```
 
-Click a week to open its page (notes, readings, and a Present lesson slide view). If the titles feel heavy, start with [What is LAE?](primer.qmd) in the Orient menu.
+Choose a week title to open the full lesson. The question beneath each title takes you straight to its airport decision. Keep the [primer](primer.qmd) handy for unfamiliar terms.
 
 ```{=html}
 <style>
@@ -71,51 +119,51 @@ Click a week to open its page (notes, readings, and a Present lesson slide view)
 .omap-twin-note{color:var(--muted,#5f5f5f);font-size:.88rem;margin:.15rem 0 .35rem;max-width:52rem}
 </style>
 <div class="omap" id="course-map">
-<p class="omap-cap">Week topics from the course schedule / Readings, grouped by how the outline builds.</p>
+<p class="omap-cap">The course in four stages. Start with a passenger and end with an investment decision.</p>
 <div class="omap-flow">
 <section class="omap-stage" aria-labelledby="omap-b">
 <p class="omap-stage-title" id="omap-b">Weeks 1–3 · Building blocks</p>
 <ol>
-<li><a href="week-01.qmd"><span class="wk">Week 1</span> Introduction to LAE</a></li>
-<li><a href="week-02.qmd"><span class="wk">Week 2</span> LAE Market Structure and Competition</a></li>
-<li><a href="week-03.qmd"><span class="wk">Week 3</span> Cost Structures and Revenue Management</a></li>
+<li><a href="week-01.qmd"><span class="wk">Week 1</span> Introduction to LAE</a><a class="air-week" href="week-01.html#harbour-air">Would you pay HK$200 to fly? <span aria-hidden="true">→</span></a></li>
+<li><a href="week-02.qmd"><span class="wk">Week 2</span> LAE Market Structure and Competition</a><a class="air-week" href="week-02.html#harbour-air">Will another operator reduce concentration? <span aria-hidden="true">→</span></a></li>
+<li><a href="week-03.qmd"><span class="wk">Week 3</span> Cost Structures and Revenue Management</a><a class="air-week" href="week-03.html#harbour-air">Can the same flight cost less per passenger? <span aria-hidden="true">→</span></a></li>
 </ol>
 </section>
 <div class="omap-arrow" aria-hidden="true">↓</div>
 <section class="omap-stage" aria-labelledby="omap-e">
 <p class="omap-stage-title" id="omap-e">Weeks 4–6 · Extend the use case</p>
 <ol>
-<li><a href="week-04.qmd"><span class="wk">Week 4</span> Demand Modeling in Urban Air Mobility</a></li>
-<li><a href="week-05.qmd"><span class="wk">Week 5</span> Infrastructure Economics and Management</a></li>
-<li><a href="week-06.qmd"><span class="wk">Week 6</span> LAE Strategic Partnerships and Business Models</a></li>
+<li><a href="week-04.qmd"><span class="wk">Week 4</span> Demand Modeling in Urban Air Mobility</a><a class="air-week" href="week-04.html#harbour-air">Is a full cabin worth the discount? <span aria-hidden="true">→</span></a></li>
+<li><a href="week-05.qmd"><span class="wk">Week 5</span> Infrastructure Economics and Management</a><a class="air-week" href="week-05.html#harbour-air">How many reliable slots justify a higher rent? <span aria-hidden="true">→</span></a></li>
+<li><a href="week-06.qmd"><span class="wk">Week 6</span> LAE Strategic Partnerships and Business Models</a><a class="air-week" href="week-06.html#harbour-air">Who pays when bookings fall? <span aria-hidden="true">→</span></a></li>
 </ol>
 </section>
 <div class="omap-arrow" aria-hidden="true">↓</div>
 <section class="omap-stage" aria-labelledby="omap-a">
 <p class="omap-stage-title" id="omap-a">Weeks 7–10 · Add policy layers</p>
 <ol>
-<li><a href="week-07.qmd"><span class="wk">Week 7</span> LAE Policy and Regulation</a></li>
-<li><a href="week-08.qmd"><span class="wk">Week 8</span> Airspace Access and Integration</a></li>
-<li><a href="week-09.qmd"><span class="wk">Week 9</span> Market Sizing, Barriers, Uncertainty and Social Impact</a></li>
-<li><a href="week-10.qmd"><span class="wk">Week 10</span> Sustainability Challenges in Urban Air Operations</a></li>
+<li><a href="week-07.qmd"><span class="wk">Week 7</span> LAE Policy and Regulation</a><a class="air-week" href="week-07.html#harbour-air">What is an earlier launch worth? <span aria-hidden="true">→</span></a></li>
+<li><a href="week-08.qmd"><span class="wk">Week 8</span> Airspace Access and Integration</a><a class="air-week" href="week-08.html#harbour-air">A profitable slot. A good use of time? <span aria-hidden="true">→</span></a></li>
+<li><a href="week-09.qmd"><span class="wk">Week 9</span> Market Sizing, Barriers, Uncertainty and Social Impact</a><a class="air-week" href="week-09.html#harbour-air">The route makes money. Who else gains? <span aria-hidden="true">→</span></a></li>
+<li><a href="week-10.qmd"><span class="wk">Week 10</span> Sustainability Challenges in Urban Air Operations</a><a class="air-week" href="week-10.html#harbour-air">Who gains if the first flights move? <span aria-hidden="true">→</span></a></li>
 </ol>
 </section>
 <div class="omap-arrow" aria-hidden="true">↓</div>
 <section class="omap-stage" aria-labelledby="omap-s">
 <p class="omap-stage-title" id="omap-s">Weeks 11–12 · Synthesize</p>
 <ol>
-<li><a href="week-11.qmd"><span class="wk">Week 11</span> Synthesis and Capstone Group Presentations</a></li>
-<li><a href="week-12.qmd"><span class="wk">Week 12</span> LAE Future Frontiers and Final Review</a></li>
+<li><a href="week-11.qmd"><span class="wk">Week 11</span> Synthesis and Capstone Group Presentations</a><a class="air-week" href="week-11.html#harbour-air">Can the shorter day support the business? <span aria-hidden="true">→</span></a></li>
+<li><a href="week-12.qmd"><span class="wk">Week 12</span> LAE Future Frontiers and Final Review</a><a class="air-week" href="week-12.html#harbour-air">Does a third site pay for itself? <span aria-hidden="true">→</span></a></li>
 </ol>
 </section>
 </div>
 </div>
-<p class="omap-twin-note">Schematic twin of the clickable map above — stages only; week links stay in the HTML map.</p>
+<p class="omap-twin-note">Use the four stages below to trace the reasoning behind a proposal.</p>
 ```
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="course-map-svg" aria-labelledby="course-map-svg-title">
-<p class="wdiag-cap" id="course-map-svg-title"><strong>12-week conceptual map</strong> — Weeks 1–3 building blocks; Weeks 4–6 extend the use case; Weeks 7–10 add policy layers; Weeks 11–12 synthesize. Week titles match the course schedule. Schematic stages only — use the clickable HTML map for week links. If titles feel heavy, start with <a href="primer.qmd">What is LAE?</a>.</p>
+<p class="wdiag-cap" id="course-map-svg-title"><strong>From a customer need to a decision</strong></p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="e8-title e8-desc">
   <title id="e8-title">12-week conceptual map</title>
   <desc id="e8-desc">Four stages of the course outline. Weeks 1 to 3 building blocks. Weeks 4 to 6 extend the use case. Weeks 7 to 10 add policy layers. Weeks 11 to 12 synthesize. Week titles match the course schedule. Schematic teaching map — use the clickable HTML map for links.</desc>
@@ -166,7 +214,7 @@ Click a week to open its page (notes, readings, and a Present lesson slide view)
 
 ## Course materials on this site
 
-- **Teach** menu — one article per week (notes, summary, readings, and a Present lesson slide view). Each week page ends with a short Self-check (also collected under Review).
-- **Review** menu — [Formulas](formulas.qmd), [Tables](tables.qmd), [Figures](figures.qmd), [Readings](readings.qmd), [Self-check](quizzes.qmd).
+- Under **Teach**, each lesson includes the reading, a slide presentation, a route decision and a self-check.
+- Under **Review**, revisit the [formulas](formulas.qmd), [tables](tables.qmd), [figures](figures.qmd), [readings](readings.qmd) and [self-checks](quizzes.qmd).
 
 **Next in Orient:** [How does LAE work?](business-overview.qmd).

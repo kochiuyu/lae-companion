@@ -24,7 +24,7 @@ format:
   "generalized-site-cost-screening": {"title":"Whose time goes into the site comparison?","lead":"Compare only feasible sites. Use the same day and the same number of trips.","rows":[["Owner","Allocate construction costs over time. Add daily running costs."],["Travellers","Count the extra minutes needed to reach the pad."],["Disruption","Allow for delays and interruptions."]],"close":"A lease appears on the owner’s bill. Where does the lift queue appear?"},
   "worked-illustration-two-archetypes": {"title":"What are five minutes of access time worth?","lead":"100 passenger trips a day. Each minute of access time is worth HK$15 per traveller.","numbers":[["8 min","To the roof"],["3 min","To the ground site"]],"close":"How much time would the ground site save in money terms?","check":[["Rooftop","`8 × 15 × 100 = HK$12,000` a day."],["Ground","`3 × 15 × 100 = HK$4,500` a day."],["Saving","500 minutes a day are worth HK$7,500 to the passengers. The owner receives none of that automatically."]]},
   "worked-illustration-two-archetypes-visual-1": {"title":"Can walking time overturn the ranking?","lead":"Daily costs for 100 trips, in HK$. Passengers value each minute at HK$15.","table":[["","Rooftop","Ground"],["Infrastructure","5,000","1,000"],["Operations","8,000","2,000"],["Access time","12,000","4,500"],["Total","*25,000*","*7,500*"]],"close":"Only the ground site moves. Which site costs less if reaching it now takes 15 minutes?","work":["At 15 minutes per person, access now costs passengers HK$22,500 a day.","3{,}000+100\\times15\\times15=25{,}500","The roof now wins by HK$500 a day. Its own bills have not changed."],"account":[["HK$","Site","Time","Total"],["Roof",13000,12000],["Ground",3000,22500]]},
-  "throughput-reliability-and-breakeven-capacity-use": {"title":"Which capacity number can you sell?","lead":"[1] counts movements over time. Each arrival or departure counts once.","rows":[["Design","How many movements fit in an ideal hour?"],["Reliable","How many fit after delays and downtime?"],["Paid","How many usable slots actually sell?"]],"close":"Four passengers land. The aircraft leaves empty. Count movements and passenger trips.","check":[["Movements","Two. The site handles an arrival and a departure."],["Passenger trips","Four on the arrival. The empty departure adds none."],["Revenue","The site earns per movement only under the fee arrangement assumed."]]},
+  "throughput-reliability-and-breakeven-capacity-use": {"title":"Which capacity number can you sell?","lead":"[1] counts work per period. Each arrival or departure is one movement.","rows":[["Design","How many movements fit in an ideal hour?"],["Reliable","How many can we promise after delays and downtime?"],["Commercial","After reservations, which times can we sell?"]],"close":"Four passengers land. The aircraft leaves empty. Count movements and passenger trips.","check":[["Movements","Two. The site handles an arrival and a departure."],["Passenger trips","Four on the arrival. The empty departure adds none."],["Revenue","The site earns per movement only under the fee arrangement assumed."]]},
   "breakeven-capacity-use": {"title":"What share of slots must sell?","lead":"Fixed cost *F* is HK$15,000 a day. There are `*K* = 100` reliable slots. Each sale contributes `*c* = HK$200`.","equation":"\\text{Required share}=\\frac{F}{K\\times c}","close":"How many slots can sit empty? What if only 60 remain available?","work":["Selling every slot would contribute HK$20,000. Compare that with daily fixed cost.","\\frac{15{,}000}{100\\times200}=75\\%","The site can leave 25 slots empty. With only 60 available, even a full day leaves HK$3,000 unpaid."]},
   "worked-illustration-visual-1": {"title":"How many movements pay for the site?","lab":"site","ask":"Which site can cover its fixed costs at this level of use? Find the point at which each breaks even."},
   "staged-ramp-up-and-liquidity": {"title":"How do we pay the bills before demand grows?","path":[["Opening","The lease and staff bills start as soon as the site opens."],["Growth","Which limits sales first, demand, aircraft availability or missing connections?"],["Maturity","Test whether realistic bookings can cover running costs at the planned fee."],["Funding","Estimate the shortfall until then. What could we delay if sales take longer to grow?"]]},
@@ -69,29 +69,30 @@ format:
 
 ::: {.lesson-actions .lae-present-here}
 [Worked example](#worked-illustration)
+[Route case](#harbour-air)
 [Self-check](#self-check)
 :::
 
-**A site has 80 slots a day and needs 75 sales. Can it protect five slots for public service?** Begin with [the limiting resource](#the-infrastructure-bottleneck), then use the [summary](#summary) and [self-check](#self-check) to test your recommendation.
+**A site has 80 reliable slots a day. It needs 75 sales to cover its bills. Can it reserve five for public service?** Find [what limits departures](#the-infrastructure-bottleneck), [run a queue](#turnaround-queue) and [choose an airport site](#harbour-air). Use the [summary](#summary) and [self-check](#self-check) to defend your answer.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
 **How this week is organised**
 
-| Part | Sections | Focus |
+| Topic | Sections | Question to answer |
 |------|----------|--------|
-| Bottleneck & sites | §§1–3 | Why infrastructure binds; archetypes; multi-criteria site cost |
-| Capacity & cash | §§4–7 | Throughput / reliability; breakeven use; staged ramp-up; downtime return; CAPEX/OPEX |
-| Allocation & network | §§8–9 | Scarce slots; hub / distributed / hybrid; HK–GBA hypotheses |
-| Closing | §§10–11 | Tool map; synthesis; study checklist |
+| Site choice | §§1–3 | Where do passengers or aircraft have to wait? |
+| Daily costs | §§4–7 | Can the site reliably sell enough slots to cover its bills? |
+| Access | §§8–9 | Who gets a slot at peak times and how far must customers travel? |
+| Recommendation | §§10–11 | When should the operator add a second site? |
 
 [Class exercise](#two-pad-exercise)
 
-**Suggested paths** (same-page anchors)
+**Where to start**
 
-- **Core:** [Bottleneck & sites (§1)](#the-infrastructure-bottleneck) → [Capacity & cash (§4)](#throughput-reliability-and-breakeven-capacity-use) → [Putting together (§11)](#putting-week-5-together) → [Self-check](#self-check)
-- **Allocation:** [Scarce slots (§8)](#allocating-scarce-slots) → [Network form (§9)](#network-design-hub-distributed-hybrid)
-- **Exam close:** [Study checklist](#study-checklist) → [Self-check](#self-check) → [Summary](#summary)
+- **Main ideas**  [The site](#the-infrastructure-bottleneck) · [Usable capacity](#throughput-reliability-and-breakeven-capacity-use) · [The site decision](#putting-week-5-together) · [Self-check](#self-check)
+- **Access**  [Peak slots](#allocating-scarce-slots) · [Network layout](#network-design-hub-distributed-hybrid)
+- **Exam practice**  [Study checklist](#study-checklist) · [Self-check](#self-check) · [Summary](#summary)
 
 **Refreshers:** [Glossary · vertiport / infrastructure](glossary.qmd#infrastructure) · [Week 3](week-03.qmd) · [Week 4](week-04.qmd) · [Companies & sectors](landscape.qmd).
 
@@ -99,20 +100,20 @@ format:
 
 ## Learning objectives
 
-By the end of Week 5 you should be able to:
+After this week, you should be able to do five things.
 
-1. **Compare** vertiport archetypes and identify main site-selection trade-offs.  
-2. **Estimate** how throughput, reliability, access time, and operating cost affect infrastructure viability.  
-3. **Calculate** breakeven activity and evaluate staged ramp-up under uncertain demand.  
-4. **Assess** methods for allocating scarce slots while protecting priority services.  
-5. **Evaluate** hub, distributed, and hybrid network designs for Hong Kong and the wider GBA as hypotheses, not predetermined templates.
+1. **Compare** possible landing sites from the perspectives of passengers and operators.
+2. **Estimate** how many flights a site can handle reliably and how far passengers must travel to reach it.
+3. **Calculate** the number of flights needed to cover costs. Decide whether to open in stages.
+4. **Allocate** a scarce landing slot while protecting priority services.
+5. **Test** whether Hong Kong and the wider Greater Bay Area would benefit more from one hub, several local sites or a mix.
 
 ---
 
 ## 1. The infrastructure bottleneck
 
-- The aircraft is ready. The pad clears in five minutes, passengers arrive in eight and the battery finishes charging in twelve. If these tasks run in parallel and all other requirements are met, the earliest departure is in **twelve minutes**.
-- **Which investment would help?** A second pad makes no difference to this departure. A faster charger could help until passenger access becomes the next constraint. If charging takes six minutes, the wait falls to eight.
+- **When can we leave?** The pad clears in five minutes, the passengers arrive in eight and charging finishes in twelve. The tasks run at the same time. The flight can leave in **twelve minutes** if everything else is ready. We wait for the slowest task.
+- **Where would you spend the money?** Another pad saves no time here. Cut charging to six minutes and the passengers become the constraint. The wait falls to eight minutes. This limiting step is the **bottleneck**.
 
 ::: {.callout-note appearance="simple"}
 **Classroom numbers.** Worked examples use round figures for learning, not current Hong Kong market data. Sourced programme figures stay on [Key numbers](key-figures.qmd) · [Who decides what?](regulators.qmd#standing-caveats).
@@ -120,13 +121,13 @@ By the end of Week 5 you should be able to:
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w05-bottleneck-svg" aria-labelledby="w05-bottleneck-svg-title">
-<p class="wdiag-cap" id="w05-bottleneck-svg-title"><strong>Diagnose which resource binds</strong> — pad/stand/gate; charging/energy; passenger/cargo process; airspace/procedure. Allocate the scarce resource you actually have — a pad auction cannot fix an airspace bind (and vice versa). Do not invent Harbour/GBA “drones per minute.” Trial sites ≠ permanent slots</p>
+<p class="wdiag-cap" id="w05-bottleneck-svg-title"><strong>Where is the queue forming?</strong> A second landing pad can help if aircraft are waiting to land. It may simply move the queue to a charger, a boarding gate or an airspace restriction. Ask how many extra departures the whole site could complete.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="f1-title f1-desc">
-  <title id="f1-title">Diagnose which resource binds</title>
-  <desc id="f1-desc">Four infrastructure resources that can bind: pad stand or gate; charging or energy; passenger or cargo process; airspace or procedure. Allocate the scarce resource you actually have — a pad auction cannot fix an airspace bind and vice versa. Do not invent drones-per-minute for Harbour or GBA corridors. Keep Sandbox separate from Sandbox X.</desc>
+  <title id="f1-title">Which resource limits the next flight?</title>
+  <desc id="f1-desc">An aircraft needs a free site, enough ground support and time in the airspace. Check which resource limits the next flight before deciding what to allocate.</desc>
   <rect x="12" y="12" width="696" height="346" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Diagnose which resource binds</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Aircraft may be ready while the ground or airspace is not</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Which resource limits the next flight?</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">When the aircraft is ready, what could still keep it waiting?</text>
 
   <rect x="36" y="72" width="150" height="90" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="111" y="106" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Pad / stand</text>
@@ -151,12 +152,12 @@ By the end of Week 5 you should be able to:
   <text x="360" y="186" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#6b6558">↓</text>
 
   <rect x="100" y="200" width="520" height="70" rx="8" fill="#003366"/>
-  <text x="360" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Allocate the scarce resource you actually have</text>
-  <text x="360" y="252" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">A pad auction cannot fix an airspace bind (and vice versa)</text>
+  <text x="360" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Start with the resource that limits departures.</text>
+  <text x="360" y="252" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">Selling more pad slots cannot clear a queue in the air.</text>
 
   <rect x="40" y="292" width="640" height="52" rx="8" fill="#ffffff" stroke="#d9d4c7"/>
-  <text x="360" y="314" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Do not invent “drones per minute” for Harbour or GBA corridors.</text>
-  <text x="360" y="332" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Trial sites ≠ permanent slots · Sandbox ≠ Sandbox X</text>
+  <text x="360" y="314" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Ask how many departures each part of the trip can support.</text>
+  <text x="360" y="332" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">A trial site may have no slots for regular service.</text>
 
 </svg>
 </figure>
@@ -164,8 +165,8 @@ By the end of Week 5 you should be able to:
 
 ### Link back to Weeks 2–4
 
-- Week 2 asked who controls a scarce pad. Week 3 measured the cost of using it. Week 4 found 140 ticket requests for 120 places. Before investing to close the gap, check what actually limits service. Twenty extra passengers need not mean twenty more aircraft movements.
-- Policy language in Hong Kong already names planning of facilities such as vertiports alongside spectrum, air route networks, and a smart low-altitude traffic-management system (Policy Address framing; status on [Official status](tracker.qmd) / [Timeline](dates.qmd)). That is **planning language**, not proof that a dedicated vertiport statute exists, and not proof that named corridors already operate as day-to-day commercial sites.
+- In Week 4, the operator received 140 requests for 120 seats. Filling the gap takes twenty seats. With four seats per departure and no other constraint, five extra departures suffice. How many corresponding arrivals can the other site handle?
+- Hong Kong policy discusses facilities such as vertiports alongside spectrum, air routes and traffic management. Before treating any planned site as available, check its status and what operations the documents cover. Use [Official status](tracker.qmd) and the [Timeline](dates.qmd).
 
 ::: {.callout-note appearance="simple"}
 **Trial programmes.** Keep the first Regulatory Sandbox and Sandbox X separate — see [Who decides what?](regulators.qmd#standing-caveats).
@@ -173,11 +174,11 @@ By the end of Week 5 you should be able to:
 
 ---
 
-First compare possible locations. A roof close to the customer may still take longer to reach than a ground site if queues form at the lifts.
+A roof near the office looks convenient on a map. If a lift takes ten minutes and a ground site is five minutes away on foot, which one actually shortens the journey?
 
 ## 2. Three classroom vertiport archetypes
 
-Use three classroom designs to compare access, cost and room to grow. These labels do not define official Hong Kong categories.
+A **vertiport** is a site for aircraft that take off and land vertically. Compare three possible designs. Each changes how passengers reach the aircraft, how many flights fit and how much the site costs. The names are classroom descriptions.
 
 | Archetype | Plain idea | Typical trade-off |
 |-----------|------------|-------------------|
@@ -189,22 +190,22 @@ Actual design depends on aircraft, operations, safety requirements, and local ap
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w05-archetypes" aria-labelledby="w05-archetypes-title">
-<p class="wdiag-cap" id="w05-archetypes-title"><strong>Three site types, three trade-offs</strong> — classroom vertiport archetypes: building-based (strong access; structure/safety/power upgrades), integrated hub (high capability; high cost and complexity), ground-based (often easier to expand; may mean longer customer access). Not Hong Kong statutory classes — no dedicated vertiport statute yet.</p>
+<p class="wdiag-cap" id="w05-archetypes-title"><strong>What does each site buy?</strong> A rooftop might save walking time at the price of structural work. A transport hub might improve transfers but cost more to build. A ground site might be cheaper but farther away. Compare all three for the same journey.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="c6-title c6-desc">
-  <title id="c6-title">Three site types, three trade-offs</title>
-  <desc id="c6-desc">Three classroom vertiport archetypes side by side. Building-based rooftop or elevated sites offer strong access but need structure, safety, power, and circulation upgrades. Integrated hubs add charging, processing, and maintenance at high cost and complexity. Ground-based land sites are often easier to expand but may mean longer customer access. Not Hong Kong statutory classes.</desc>
+  <title id="c6-title">Trade-offs at three types of site</title>
+  <desc id="c6-desc">A rooftop may bring users closer but needs suitable structure and power. An integrated hub has space for several functions at higher cost. A ground site may allow expansion but can be further from customers.</desc>
   <rect x="12" y="12" width="696" height="366" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="38" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Three site types, three trade-offs</text>
-  <text x="360" y="56" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Classroom archetypes · not Hong Kong statutory classes · no dedicated vertiport statute yet</text>
+  <text x="360" y="38" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Trade-offs at three types of site</text>
+  <text x="360" y="56" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Compare the room for charging, handling people and expanding later.</text>
 
   <!-- Three cards -->
   <rect x="32" y="78" width="210" height="230" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="137" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#003366">Building-based</text>
   <text x="137" y="132" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Rooftop / elevated</text>
   <rect x="52" y="150" width="170" height="70" rx="4" fill="#ffffff" stroke="#d9d4c7"/>
-  <text x="137" y="178" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Strong access</text>
+  <text x="137" y="178" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">May be close</text>
   <text x="137" y="198" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">to customers</text>
-  <text x="137" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Trade-off:</text>
+  <text x="137" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Check</text>
   <text x="137" y="270" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">structure · safety ·</text>
   <text x="137" y="286" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">power · circulation</text>
 
@@ -213,8 +214,8 @@ Actual design depends on aircraft, operations, safety requirements, and local ap
   <text x="360" y="132" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Multi-pad campus</text>
   <rect x="275" y="150" width="170" height="70" rx="4" fill="#ffffff" stroke="#d9d4c7"/>
   <text x="360" y="178" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">High capability</text>
-  <text x="360" y="198" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">charge · process · MRO</text>
-  <text x="360" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Trade-off:</text>
+  <text x="360" y="198" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">charge · board · repair</text>
+  <text x="360" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Check</text>
   <text x="360" y="270" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">high cost and</text>
   <text x="360" y="286" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">complexity</text>
 
@@ -222,14 +223,14 @@ Actual design depends on aircraft, operations, safety requirements, and local ap
   <text x="583" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#003366">Ground-based</text>
   <text x="583" y="132" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Available land site</text>
   <rect x="498" y="150" width="170" height="70" rx="4" fill="#ffffff" stroke="#d9d4c7"/>
-  <text x="583" y="178" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Easier to expand</text>
-  <text x="583" y="198" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">often</text>
-  <text x="583" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Trade-off:</text>
-  <text x="583" y="270" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">may mean longer</text>
-  <text x="583" y="286" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">access for customers</text>
+  <text x="583" y="178" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">May leave room</text>
+  <text x="583" y="198" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">for expansion</text>
+  <text x="583" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Check</text>
+  <text x="583" y="270" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">how far customers</text>
+  <text x="583" y="286" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">need to travel</text>
 
   <rect x="40" y="328" width="640" height="40" rx="8" fill="#ffffff" stroke="#d9d4c7"/>
-  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Labels organise cost / access / expandability — not Cap. 448G categories or zoning rights.</text>
+  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">A site also needs suitable land use and permission for the intended service.</text>
 
 </svg>
 </figure>
@@ -237,33 +238,33 @@ Actual design depends on aircraft, operations, safety requirements, and local ap
 
 ### Archetypes are classroom labels
 
-- Calling a site a “vertiport” in class does not create a Cap. 448G category or a zoning entitlement.
+- Calling a site a vertiport leaves its planning status and applicable operating requirements to be checked.
 - Test what each design offers a particular mission. A service carrying passengers may value access differently from one repositioning equipment.
-- For regulation and land use, stay with current SUA / aviation / planning instruments and issuer documents — not imported EU labels as if they were local statutes.
+- Use Hong Kong planning and aviation sources to assess a local site. A design used overseas can suggest questions to ask.
 
 ---
 
-Ask whether a site can support the proposed service before comparing its cost with other sites.
+Eliminate any locations that fail a requirement the service cannot do without. For the sites left, compare the consequences for passengers as well as the cost to the operator.
 
 ## 3. Site selection as a multi-criteria decision
 
-For each candidate, record the evidence on five points.
+For each candidate, collect evidence that answers five questions.
 
-- **Safety and obstacles** — approach/departure, separation, downwash/outwash, emergency response, surrounding uses.  
-- **Customer access** — door-to-door time, transfers, elevators, walking, accessibility (ties to Week 4 generalized cost).  
-- **Utilities and operations** — charging, communications, maintenance, storage, staffing, recovery.  
-- **Capacity and expandability** — pads, stands, turnaround, hours, growth.  
-- **Cost and approval** — construction/adaptation, lease, environment, community acceptance, regulatory requirements.
+- **Safety.** Can the site accommodate the approach, departure and emergency arrangements? How would airflow from the aircraft affect nearby users?
+- **Access.** Time the walk, transfers and lifts. Can a passenger with reduced mobility make the connection?
+- **Operations.** Where will aircraft charge, receive maintenance and wait if a later flight is delayed?
+- **Capacity.** How many departures can the site handle during the busiest hour? Which task slows the next one?
+- **Cost and permission.** What must be built or leased? Which decisions and local concerns could affect the opening date?
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w05-site-screen-svg" aria-labelledby="w05-site-screen-svg-title">
-<p class="wdiag-cap" id="w05-site-screen-svg-title"><strong>Site selection — five screens</strong> — safety/obstacles; customer access (Week 4 GC); utilities and operations; capacity and expandability; cost and approval. Lower <strong>generalized site cost</strong> is <strong>not</strong> automatically better if the site fails safety, capacity, or service requirements. Screening only — <strong>not</strong> a safety verdict. Hypothetical sites only.</p>
+<p class="wdiag-cap" id="w05-site-screen-svg-title"><strong>Which sites can reach the shortlist?</strong> Check safe access and obstacles first. Then compare journey time, power and staffing, the number of flights that fit and the cost and conditions of opening. A low daily bill cannot make an unsuitable site usable.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="j2-title j2-desc">
-  <title id="j2-title">Site selection — five screens</title>
-  <desc id="j2-desc">A workable site balances five criteria: safety and obstacles; customer access; utilities and operations; capacity and expandability; cost and approval. Lower generalized site cost is not automatically better if the site fails safety, capacity, or service requirements. Screening only — not a safety verdict. Hypothetical sites only.</desc>
+  <title id="j2-title">Five checks before choosing a site</title>
+  <desc id="j2-desc">Check approaches and obstacles, the full passenger trip, utilities and staff, the number of usable slots, and the costs and conditions of securing the site.</desc>
   <rect x="12" y="12" width="696" height="266" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="32" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Site selection — five screens</text>
-  <text x="360" y="50" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Balance all five · screening, not a safety verdict</text>
+  <text x="360" y="32" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Five checks before choosing a site</text>
+  <text x="360" y="50" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Check essential requirements before comparing costs.</text>
 
   <rect x="28" y="66" width="125" height="110" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="90" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Safety</text>
@@ -273,26 +274,26 @@ For each candidate, record the evidence on five points.
   <rect x="163" y="66" width="125" height="110" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="225" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Access</text>
   <text x="225" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Door-to-door</text>
-  <text x="225" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">· GC (W4)</text>
+  <text x="225" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">travel cost</text>
 
   <rect x="298" y="66" width="125" height="110" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Utilities</text>
-  <text x="360" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Charge · C2</text>
-  <text x="360" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">· staffing</text>
+  <text x="360" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Power, links</text>
+  <text x="360" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">and staff</text>
 
   <rect x="433" y="66" width="125" height="110" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="495" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Capacity</text>
   <text x="495" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Pads · hours</text>
-  <text x="495" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">· growth</text>
+  <text x="495" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">and growth</text>
 
   <rect x="568" y="66" width="125" height="110" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="630" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Cost &amp;</text>
   <text x="630" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">approval</text>
-  <text x="630" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Lease · env.</text>
+  <text x="630" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Site terms</text>
 
   <rect x="60" y="200" width="600" height="60" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="226" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Lower generalized site cost ≠ automatic win</text>
-  <text x="360" y="246" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">If safety, capacity, or service fails — reject the site</text>
+  <text x="360" y="226" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">A low cost is useful only for a workable site.</text>
+  <text x="360" y="246" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Where would passengers wait after a delay?</text>
 
 </svg>
 </figure>
@@ -300,7 +301,7 @@ For each candidate, record the evidence on five points.
 
 ### Generalized site cost (screening)
 
-Put each item on the same time basis. The formula uses a year. The example below uses a day. For access time, count the people who make the journey and the extra minutes each of them spends.
+A cheaper lease can buy a longer walk. To compare the two, value the extra minutes for each passenger and add them across the day. Include the expected cost of disruptions, such as a closure that forces a diversion. Use one period throughout. The formula is annual and the example below uses a day.
 
 $$
 \begin{aligned}
@@ -333,31 +334,31 @@ $$
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w05-site-cost-svg" aria-labelledby="w05-site-cost-svg-title">
-<p class="wdiag-cap" id="w05-site-cost-svg-title"><strong>Site cost · building HK$25k vs ground HK$7.5k/day</strong> — Classroom: <strong>100</strong> trips/day; VOT <strong>HK$15/min</strong>. Building: infra 5k + OPEX 8k + access burden 12k = <strong>HK$25,000</strong>/day. Ground: 1k + 2k + 4.5k = <strong>HK$7,500</strong>. Cheap land with weak access can wreck Week 4 mode share — access burden is paid by users, not the site owner. Hypothetical sites only.</p>
+<p class="wdiag-cap" id="w05-site-cost-svg-title"><strong>Which costs fall on the passenger?</strong> For 100 trips a day, the building site costs HK$13,000 to provide and HK$12,000 in travellers’ time. At ground level the figures are HK$3,000 and HK$4,500. The totals of HK$25,000 and HK$7,500 combine costs borne by different people.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 420" role="img" aria-labelledby="a9-title a9-desc">
-  <title id="a9-title">Generalized site cost: building twenty-five thousand per day versus ground seven thousand five hundred</title>
-  <desc id="a9-desc">Classroom generalized site cost for two archetypes. One hundred passenger-trips per day; value of access time fifteen Hong Kong dollars per minute. Building-based: infrastructure five thousand, OPEX eight thousand, access burden twelve thousand, generalized site cost twenty-five thousand per day. Ground-based: infrastructure one thousand, OPEX two thousand, access burden four thousand five hundred, generalized site cost seven thousand five hundred. Cheap land with weak access can wreck Week 4 mode share. Access burden is paid by users, not the site owner. Hypothetical sites only.</desc>
+  <title id="a9-title">A rooftop and a ground site compared</title>
+  <desc id="a9-desc">For 100 trips a day at HK$15 per minute, eight minutes of access adds HK$12,000 to the rooftop’s HK$13,000 daily site bill. Three minutes adds HK$4,500 to HK$3,000 at ground level. An extra 15 minutes per trip to the second site would reverse the ranking.</desc>
   <rect x="12" y="12" width="696" height="396" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="32" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Site cost · building HK$25k vs ground HK$7.5k/day</text>
-  <text x="360" y="50" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">100 trips/day · VOT HK$15/min (classroom)</text>
+  <text x="360" y="32" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">A rooftop and a ground site compared</text>
+  <text x="360" y="50" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · 100 trips a day and time valued at HK$15 per minute</text>
   <rect x="36" y="64" width="310" height="210" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="191" y="88" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Building-based</text>
-  <text x="191" y="112" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Infra HK$5,000 + OPEX 8,000</text>
-  <text x="191" y="132" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Access 8 min → burden HK$12,000</text>
+  <text x="191" y="112" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Site HK$5,000 + running HK$8,000</text>
+  <text x="191" y="132" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">8 minutes each cost HK$12,000</text>
   <text x="191" y="160" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Generalized site cost/day</text>
   <text x="191" y="194" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="22" font-weight="700" fill="#003366">HK$25,000</text>
-  <text x="191" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Strong access · higher site bill</text>
+  <text x="191" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Longer access and higher site costs</text>
   <rect x="374" y="64" width="310" height="210" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="529" y="88" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Ground-based</text>
-  <text x="529" y="112" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Infra HK$1,000 + OPEX 2,000</text>
-  <text x="529" y="132" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Access 3 min → burden HK$4,500</text>
+  <text x="529" y="112" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Site HK$1,000 + running HK$2,000</text>
+  <text x="529" y="132" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">3 minutes each cost HK$4,500</text>
   <text x="529" y="160" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Generalized site cost/day</text>
   <text x="529" y="194" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="22" font-weight="700" fill="#003366">HK$7,500</text>
-  <text x="529" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Cheaper screen · check access</text>
+  <text x="529" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Shorter access in this example</text>
   <rect x="60" y="294" width="600" height="40" rx="8" fill="#003366"/>
-  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Access burden paid by users — omit it → favour empty cheap land</text>
+  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">What if reaching the ground site took 15 minutes longer?</text>
   <rect x="60" y="350" width="600" height="36" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="374" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Classroom numbers · hypothetical sites only</text>
+  <text x="360" y="374" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">The time cost would rise by HK$22,500, enough to reverse the result.</text>
 </svg>
 
 </figure>
@@ -365,17 +366,17 @@ $$
 
 ---
 
-A suitable location still needs enough movements at the times customers want. Convert the timetable into a count of slots the site can sell.
+The best location on paper can still produce a long queue. [Try a single preparation bay](#turnaround-queue). What happens to the sixth group if the first aircraft needs just two extra minutes and each later aircraft does too?
 
 ## 4. Throughput, reliability, and breakeven capacity use
 
-- [**Throughput**](glossary.qmd#throughput) counts movements, passengers or missions processed in a period. State the unit. Here an aircraft that lands with four people and departs empty creates two movements and four passenger arrivals.
-- **Design capacity** counts the movements that fit under ideal conditions. **Reliable capacity** counts the ones the site can plan to deliver after realistic delays and downtime.
-- **Paid capacity** can be lower still. Subtract unpaid reservations before checking how many commercial slots can be sold.
+- [**Throughput**](glossary.qmd#throughput) is what the site handles per period. One aircraft lands with four people and departs empty. The site handles two movements but only four arriving passengers.
+- **Design capacity** assumes ideal conditions. **Reliable capacity** allows for delays, maintenance and other interruptions. From the [queue example](#turnaround-queue), a two-minute increase on every turn pushes the final flight into the next hour.
+- **Commercial capacity** counts the slots the site can offer for sale after unpaid reservations. **Sales** can be lower if customers need a different time.
 
 ### Breakeven capacity use
 
-How many paid movements would cover the daily bill? Divide that number by the reliable slots available. This is the share of all reliable movements that must earn a fee.
+Each paid movement leaves a fee after variable costs. First divide the daily fixed bill by that contribution to find the paid movements needed. Then divide by the number of reliable movements to see how much of the day has to earn a fee. Multiply the fraction by 100 to express it as a percentage.
 
 $$
 \begin{aligned}
@@ -389,7 +390,7 @@ $$
 
 - Each paid movement contributes the fee less the variable facility cost of that movement. The calculation requires a positive contribution.
 - Use a consistent denominator. If 80 movements are reliable and five are reserved without payment, 75 sales mean 93.75% of all reliable movements or 100% of the commercial slots.
-- A target over 100% means the site cannot cover its fixed costs from these fees alone. Longer opening hours help only if they add sales.
+- A target above 100% is impossible. A smaller one may also be impossible if too many slots must remain unpaid. Test against the actual saleable slots and the times requested.
 
 ### Worked illustration
 
@@ -404,24 +405,24 @@ $$
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w05-reliable-k-svg" aria-labelledby="w05-reliable-k-svg-title">
-<p class="wdiag-cap" id="w05-reliable-k-svg-title"><strong>Prefer reliable capacity over theoretical max</strong> — breakeven capacity use = fixed daily facility cost ÷ (reliable daily capacity × contribution per movement). Classroom: higher-cost site ≈ <strong>75%</strong> of reliable capacity; lower-cost ≈ <strong>20%</strong>. This is <strong>not</strong> “percent of hours in the day the facility must be open.” Weather, turnaround, and priority access cut usable capacity.</p>
+<p class="wdiag-cap" id="w05-reliable-k-svg-title"><strong>What fraction of usable slots must sell?</strong> The more expensive site needs about 75% of its reliable capacity to cover the daily bill. The other needs about 20%. Compare required sales with slots the site can actually provide, allowing for charging, weather and priority access.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="n4-title n4-desc">
-  <title id="n4-title">Prefer reliable capacity over theoretical max</title>
-  <desc id="n4-desc">Prefer reliable, serviceable capacity over theoretical maximum throughput. Breakeven capacity use equals fixed daily facility cost divided by reliable daily capacity times contribution per movement. Classroom: higher-cost site needs about 75 percent of reliable capacity; lower-cost site about 20 percent. This is not percent of clock hours.</desc>
+  <title id="n4-title">How many movements can the site promise?</title>
+  <desc id="n4-desc">Divide the fixed daily bill by the contribution from selling every dependable slot. The examples need about 75% and 20% of usable capacity. They measure movements sold, which can differ from the share of hours the site is open.</desc>
   <rect x="12" y="12" width="696" height="306" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Prefer reliable capacity over theoretical max</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Breakeven capacity use · classroom only</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">How many movements can the site promise?</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">What share of the dependable movements covers the fixed cost?</text>
   <rect x="40" y="70" width="200" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="140" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Fixed daily FC</text>
-  <text x="140" y="122" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Facility cost</text>
+  <text x="140" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Fixed cost</text>
+  <text x="140" y="122" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">per day</text>
   <text x="260" y="110" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" fill="#6b6558">÷</text>
   <rect x="280" y="70" width="180" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="370" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">K_reliable ×</text>
-  <text x="370" y="122" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">contrib / movement</text>
+  <text x="370" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Daily slots ×</text>
+  <text x="370" y="122" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">margin per slot</text>
   <text x="490" y="110" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" fill="#6b6558">=</text>
   <rect x="520" y="70" width="160" height="70" rx="8" fill="#003366"/>
-  <text x="600" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Breakeven</text>
-  <text x="600" y="122" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#F7F6F3">share of K_rel</text>
+  <text x="600" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Share needed</text>
+  <text x="600" y="122" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#F7F6F3">to break even</text>
   <rect x="36" y="162" width="300" height="80" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="186" y="192" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Higher-cost site</text>
   <text x="186" y="216" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" fill="#1a1a1a">≈ 75% of reliable capacity</text>
@@ -429,7 +430,7 @@ $$
   <text x="534" y="192" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Lower-cost site</text>
   <text x="534" y="216" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" fill="#1a1a1a">≈ 20% of reliable capacity</text>
   <rect x="60" y="262" width="600" height="40" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="288" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Not % of clock hours · weather &amp; priority cut usable capacity</text>
+  <text x="360" y="288" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Weather and priority flights can reduce the slots that customers can buy.</text>
 </svg>
 
 </figure>
@@ -437,12 +438,12 @@ $$
 
 ---
 
-Even if a mature site could cover every bill, how would the business get through the first year?
+Suppose bookings eventually reach 75 a day. If that takes two years, who pays the first year’s wages and rent?
 
 ## 5. Staged ramp-up and liquidity
 
-- A new site may pay for staff and equipment before many operators use it. Demand can grow slowly as aircraft and connecting services become available.
-- Separate the costs needed to open from upgrades that can wait for a reliable booking record.
+- **Liquidity** means having the cash to pay bills when they fall due. A site that will make money at full use can still run out of cash while customers are arriving slowly.
+- Put construction payments, wages and expected receipts on a calendar. Which upgrades can wait until there is a reliable booking record?
 
 ### Worked illustration (funding the ramp-up)
 
@@ -458,13 +459,13 @@ Even if a mature site could cover every bill, how would the business get through
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w05-ramp-svg" aria-labelledby="w05-ramp-svg-title">
-<p class="wdiag-cap" id="w05-ramp-svg-title"><strong>Staged ramp vs full hub day-one</strong> — mature <strong>80% use</strong> can show a surplus while Year-1 <strong>20% use</strong> shows a shortfall (classroom: investment <strong>HK$10M</strong>; fixed OPEX <strong>HK$2M</strong>/yr; revenue <strong>HK$4M → HK$1M</strong>). Financing must cover the ramp shortfall <strong>plus</strong> contingency. Building the full integrated hub on day one converts demand uncertainty into a <strong>sunk-cost</strong> problem. Staging is real-options thinking without the full option math.</p>
+<p class="wdiag-cap" id="w05-ramp-svg-title"><strong>Can the firm survive the first year?</strong> If customers use 20% of capacity, HK$1 million in revenue falls HK$1 million short of the annual fixed bill. At 80% use, HK$4 million covers that bill. Compare funding the early shortfall with opening a smaller facility first.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="q1-title q1-desc">
-  <title id="q1-title">Staged ramp versus full hub day-one</title>
-  <desc id="q1-desc">Classroom ramp-up: investment Hong Kong dollar 10 million; annual fixed operating cost 2 million. Mature 80 percent use: revenue 4 million, surplus 2 million. Year-1 20 percent use: revenue 1 million, shortfall 1 million. Financing must cover the shortfall plus contingency. Full integrated hub on day one converts demand uncertainty into a sunk-cost problem. Illustrative only, not Hong Kong weather downtime.</desc>
+  <title id="q1-title">When to add a larger hub</title>
+  <desc id="q1-desc">A site with HK$2 million in fixed annual running costs takes HK$4 million at 80% use and HK$1 million at 20% use. The operating surplus of HK$2 million becomes a HK$1 million shortfall before recovering the initial investment.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Staged ramp vs full hub day-one</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Investment HK$10M · fixed OPEX HK$2M/yr · classroom</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">When to add a larger hub</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · HK$10 million upfront and HK$2 million each year in fixed costs</text>
   <rect x="36" y="68" width="310" height="130" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="191" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Mature · 80% use</text>
   <text x="191" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Revenue HK$4M</text>
@@ -476,23 +477,23 @@ Even if a mature site could cover every bill, how would the business get through
   <text x="529" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Fixed OPEX HK$2M</text>
   <text x="529" y="172" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#003366">Shortfall HK$1M</text>
   <rect x="60" y="218" width="600" height="48" rx="8" fill="#003366"/>
-  <text x="360" y="248" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Fund shortfall + contingency · stage to evidence</text>
+  <text x="360" y="248" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Who funds the shortfall while traffic builds?</text>
   <rect x="60" y="286" width="600" height="42" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="312" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Full hub on day one = sunk-cost trap · stage to keep options open</text>
+  <text x="360" y="312" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">What evidence of demand would justify building the next phase?</text>
 </svg>
 
 </figure>
 ```
 
-**Connecting idea.** Staging is real-options thinking without the full option math (Week 6 returns to partnerships and payment design). Building the full integrated hub on day one turns demand uncertainty into a sunk-cost problem — the same sunk-cost logic Week 2 used for limit pricing, now applied to your own balance sheet.
+**Why stage construction?** Pay for one bay now, reserve the right to build a second and watch actual bookings. If demand disappoints, you can avoid the second outlay. This flexibility is a **real option**. Weigh it against the cost of having to expand later and any customers lost while they wait. [Week 6](week-06.qmd) puts a value on that choice.
 
 ---
 
-A site that normally sells enough slots can also lose money after closures. For the next example we change the annual cost assumption.
+Now suppose the site is busy, but bad weather closes it for part of the year. How much of the return disappears when some fees disappear but the rent stays?
 
 ## 6. Reliability scenarios (simple return screen)
 
-Subtract the operating costs of a given year from its revenue. Divide that surplus by the original investment. The answer compares one year’s earnings with the amount invested.
+If a site earns HK\$15 after operating costs for every HK\$100 invested, its simple annual return is 15%. The ratio below compares one year’s operating surplus with the original investment. A full investment decision also needs the timing of payments, later years and the required return.
 
 $$
 \begin{aligned}
@@ -520,13 +521,13 @@ $$
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w05-return-svg" aria-labelledby="w05-return-svg-title">
-<p class="wdiag-cap" id="w05-return-svg-title"><strong>Simple return under downtime stress</strong> — (adj. revenue − adj. OPEX) / investment. Classroom: investment <strong>HK$10M</strong>; revenue <strong>HK$4M</strong>; annual cost <strong>HK$2.5M</strong> → surplus <strong>HK$1.5M</strong> / <strong>15%</strong>; with illustrative <strong>20%</strong> revenue cut → surplus <strong>HK$0.7M</strong> / <strong>7%</strong>. Stress scenario ≠ claimed Hong Kong annual weather downtime. Rough screen ≠ full ROI or NPV</p>
+<p class="wdiag-cap" id="w05-return-svg-title"><strong>What if receipts fall by a fifth?</strong> On a HK$10 million investment, HK$4 million of revenue less HK$2.5 million of annual costs gives a simple return of 15%. Cut receipts to HK$3.2 million and keep costs unchanged. The return falls to 7%. This test leaves out the timing of payments.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="r1-title r1-desc">
-  <title id="r1-title">Simple return screen: 15 percent falls to 7 percent under downtime stress</title>
-  <desc id="r1-desc">Simple return equals adjusted revenue minus adjusted operating cost, divided by initial investment. Classroom: investment Hong Kong dollar 10 million; revenue without disruption 4 million; annual cost 2.5 million. No downtime: surplus 1.5 million, return 15 percent. Under an illustrative 20 percent revenue cut: surplus 0.7 million, return 7 percent. The stress scenario is not a claim about Hong Kong annual weather downtime.</desc>
+  <title id="r1-title">How downtime changes the return on investment</title>
+  <desc id="r1-desc">On HK$10 million invested, annual revenue of HK$4 million and costs of HK$2.5 million give 15%. Cutting receipts by 20% with costs unchanged leaves HK$700,000, or 7%.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Simple return · 15% → 7% under stress</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">(adj. revenue − adj. OPEX) / investment · not full NPV</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">How downtime changes the return on investment</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Compare the annual operating surplus with the amount invested.</text>
   <rect x="60" y="68" width="600" height="36" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="92" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Investment HK$10M · revenue HK$4M · annual cost HK$2.5M</text>
   <rect x="36" y="120" width="310" height="120" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
@@ -538,9 +539,9 @@ $$
   <text x="529" y="176" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Surplus HK$0.7M</text>
   <text x="529" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#003366">7%</text>
   <rect x="60" y="262" width="600" height="36" rx="8" fill="#003366"/>
-  <text x="360" y="286" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Illustrative stress · not HK annual weather downtime %</text>
+  <text x="360" y="286" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">The 20% fall in revenue is an assumption for this example.</text>
   <rect x="60" y="312" width="600" height="26" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="330" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Rough screen ≠ full ROI / NPV</text>
+  <text x="360" y="330" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">What would a full cash-flow analysis add?</text>
 </svg>
 
 </figure>
@@ -548,15 +549,17 @@ $$
 
 ---
 
-Now build the daily cost target from the initial investment and the annual operating budget.
+A cash surplus can look encouraging even when it is too small to recover the investment. How much of the original construction bill should each operating day carry?
 
 ## 7. Infrastructure CAPEX and OPEX
 
-- **Investment** may include site acquisition/adaptation; touchdown/lift-off and safety areas; parking and passenger/cargo processing; charging and energy storage; communications, lighting, security, fire protection; access and ground-transport integration; design, testing, approval, and contingency.
-- **Recurring OPEX** may include staffing and security; electricity, communications, software; inspection and maintenance reserves; lease, insurance, professional services, compliance; disruption recovery and service-level obligations.
+- **Capital expenditure (CAPEX)** pays for long-lived assets. Include the site works, pads, safety areas, passenger and cargo space, chargers, communications and ground connections. Budget separately for design, testing, approval and unexpected work.
+- **Operating expenditure (OPEX)** keeps the site running. Include staff, leases, electricity, maintenance, security, insurance, software and the work needed to recover from disruption.
 - Test the biggest cost in the actual budget. A large electricity bill and an expensive lease would call for different responses.
 
 ### Daily infrastructure cost (economic sketch)
+
+Subtract the value you expect to recover at the end. Spread the rest over useful operating days and add the day’s operating bill. The result is the daily cost you want fees or other funding to cover.
 
 $$
 \begin{aligned}
@@ -580,19 +583,19 @@ $$
 
 **Can the operator pay today’s bills while failing to recover its investment?** The smaller site needs 20 sales at HK\$200. At 18 sales it collects HK\$3,600. That leaves HK\$600 after operating costs, which falls HK\$400 short of the daily capital allocation.
 
-**Connecting idea.** Hong Kong public materials already discuss **spatial data / CSDI / data-sharing** as enabling infrastructure for LAE (HKSAR LCQ on [Readings](#readings)). That is evidence that **digital and data layers** sit beside physical pads — not evidence that physical vertiport CAPEX is already funded or that a dedicated vertiport statute exists. Shenzhen’s statute Chapter 2 ([Readings](#readings)) assigns planning / build / run roles for physical and digital low-altitude infrastructure in Shenzhen — **GBA comparator governance**, not Cap. 448G text.
+**What counts as infrastructure?** The Hong Kong Legislative Council material on the [reading list](#readings) discusses spatial data and data sharing. A booking system needs reliable information about the site as well as a physical pad. Look for separate evidence of funding for construction. Chapter 2 of the Shenzhen regulation on the [reading list](#readings) offers a comparison of planning and operating roles across the boundary.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w05-infra-cost-svg" aria-labelledby="w05-infra-cost-svg-title">
-<p class="wdiag-cap" id="w05-infra-cost-svg-title"><strong>Daily infrastructure cost — HK$15k vs HK$4k</strong> — (CAPEX − residual) ÷ useful days + daily OPEX. Classroom: higher-investment CAPEX <strong>HK$18.25M</strong> → daily economic cost <strong>HK$15,000</strong>; lower-investment CAPEX <strong>HK$3.65M</strong> → <strong>HK$4,000</strong> (10-year life, no residual, 3,650 days). Higher-cost site must earn extra demand / price / reliability / network value. Unit-cost screen ≠ cash flow or NPV. Digital/data layers ≠ funded vertiport statute</p>
+<p class="wdiag-cap" id="w05-infra-cost-svg-title"><strong>What must the dearer site earn?</strong> Spread each purchase over ten years with no resale proceeds. After adding daily operating costs, one site costs HK$15,000 a day and the other HK$4,000. Ask which extra users, higher fares or avoided delays could justify the HK$11,000 gap.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="r2-title r2-desc">
-  <title id="r2-title">Daily infrastructure cost: higher site HK$15,000 versus lower HK$4,000</title>
-  <desc id="r2-desc">Daily infrastructure cost equals CAPEX minus residual value over useful operating days, plus daily OPEX. Classroom: higher-investment CAPEX Hong Kong dollar 18.25 million yields daily economic cost 15 thousand; lower-investment CAPEX 3.65 million yields 4 thousand. Higher-cost site must earn the gap. Not a dedicated Hong Kong vertiport statute.</desc>
+  <title id="r2-title">Daily cost of two facilities</title>
+  <desc id="r2-desc">Over 3,650 days, an HK$18.25 million investment adds HK$5,000 a day and a HK$3.65 million one adds HK$1,000. Including running expenses brings the daily totals to HK$15,000 and HK$4,000.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Daily infra cost · HK$15k vs HK$4k</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">(CAPEX − residual) ÷ useful days + daily OPEX</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Daily cost of two facilities</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Spread the fall in asset value over useful days. Add daily running costs.</text>
   <rect x="60" y="68" width="600" height="32" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="360" y="89" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Illustrative: 10-year life · no residual · 3,650 useful days</text>
+  <text x="360" y="89" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Example · 3,650 useful days over ten years with no resale proceeds</text>
   <rect x="36" y="114" width="310" height="140" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="191" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Higher-investment</text>
   <text x="191" y="164" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">CAPEX HK$18.25M</text>
@@ -604,11 +607,11 @@ $$
   <text x="529" y="164" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">CAPEX HK$3.65M</text>
   <text x="529" y="186" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Alloc. HK$1k + OPEX HK$3k</text>
   <text x="529" y="218" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#003366">HK$4,000/day</text>
-  <text x="529" y="240" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Screen · not cash flow</text>
+  <text x="529" y="240" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Daily allocation</text>
   <rect x="60" y="274" width="600" height="32" rx="8" fill="#003366"/>
-  <text x="360" y="295" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Digital/data layers ≠ funded vertiport statute</text>
+  <text x="360" y="295" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Compare these costs with the number of trips each site can handle.</text>
   <rect x="60" y="316" width="600" height="22" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="360" y="331" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Unit-cost screen ≠ NPV</text>
+  <text x="360" y="331" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Check the timing of cash payments separately.</text>
 </svg>
 
 </figure>
@@ -616,7 +619,7 @@ $$
 
 ---
 
-When pads bind, [**slot allocation**](glossary.qmd#slot) decides who flies. Peak pricing and priority rules are design choices here — not a claim about any Hong Kong regulation.
+When all suitable times are taken, the next decision is who gets access. [**Slot allocation**](glossary.qmd#slot) can use prices, priority rules or both. The following example tests a design choice.
 
 ## 8. Allocating scarce slots
 
@@ -630,7 +633,7 @@ A new entrant and a regular operator want the same morning slot. A public servic
 
 ### Illustrative peak-pricing rule (design choice, not a regulation)
 
-In this example, divide requests by available slots and multiply by a charge per request per slot. Add the fixed base fee last.
+Suppose the site charges more when more customers compete for the same time. Divide requests by available slots in that time window. Multiply the ratio by a dollar amount chosen by the site. Add the base fee once per slot.
 
 $$
 \begin{aligned}
@@ -659,13 +662,13 @@ $$
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w05-slots-svg" aria-labelledby="w05-slots-svg-title">
-<p class="wdiag-cap" id="w05-slots-svg-title"><strong>Scarce slots — four controls; revenue max ≠ goal</strong> — administrative · market · priority · operational controls. Illustrative peak fee: base <strong>HK$100</strong> + congestion <strong>HK$200</strong> × (requests / slots) → <strong>2/2 → HK$300</strong>; <strong>8/2 → HK$900</strong>. Design choice, <strong>not</strong> a Hong Kong tariff. Revenue maximisation alone is <strong>not</strong> the goal of scarce infrastructure allocation</p>
+<p class="wdiag-cap" id="w05-slots-svg-title"><strong>Who should get the last slot?</strong> Under the illustrative fee, two requests for two slots cost HK$300 each. Eight requests for two slots raise the price to HK$900. Compare charging with reserving time for public missions. The answer depends on the purpose of the site.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 380" role="img" aria-labelledby="q2-title q2-desc">
-  <title id="q2-title">Scarce slots — revenue maximisation is not the goal</title>
-  <desc id="q2-desc">Four allocation controls: administrative, market-based, priority rules, and operational controls. Illustrative peak fee equals base Hong Kong dollar 100 plus congestion charge 200 times requests over available slots. Two requests over two slots equals 300; eight over two equals 900. Design choice, not a Hong Kong tariff. Revenue maximisation alone is not the goal. Sandbox is not Sandbox X and does not create a permanent commercial slot right.</desc>
+  <title id="q2-title">Four ways to manage scarce slots</title>
+  <desc id="q2-desc">Compare schedules, prices, public priority and buffers for disruption. In the example the fee equals HK$100 plus HK$200 times requests divided by slots. With two slots, two requests give HK$300 and eight give HK$900.</desc>
   <rect x="12" y="12" width="696" height="356" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Scarce slots · revenue max ≠ goal</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Admin · market · priority · ops · classroom fee</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Four ways to manage scarce slots</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Who gets a place when more operators apply than the site can serve?</text>
   <rect x="28" y="68" width="155" height="64" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="105" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Administrative</text>
   <text x="105" y="114" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Schedules · permits</text>
@@ -674,21 +677,21 @@ $$
   <text x="275" y="114" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Peak price · auction</text>
   <rect x="368" y="68" width="155" height="64" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="445" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Priority</text>
-  <text x="445" y="114" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">EMS · public-service</text>
+  <text x="445" y="114" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Urgent flights</text>
   <rect x="538" y="68" width="155" height="64" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="615" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Ops controls</text>
+  <text x="615" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Scheduling</text>
   <text x="615" y="114" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Buffers · diversions</text>
   <rect x="60" y="150" width="600" height="42" rx="8" fill="#003366"/>
   <text x="360" y="176" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Fee = HK$100 + HK$200 × (requests / slots)</text>
   <rect x="36" y="212" width="310" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="191" y="240" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">2 req / 2 slots</text>
+  <text x="191" y="240" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">2 bids, 2 slots</text>
   <text x="191" y="262" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" fill="#1a1a1a">Fee = HK$300</text>
   <rect x="374" y="212" width="310" height="70" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="529" y="240" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">8 req / 2 slots</text>
+  <text x="529" y="240" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">8 bids, 2 slots</text>
   <text x="529" y="262" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" fill="#1a1a1a">Fee = HK$900</text>
   <rect x="60" y="302" width="600" height="48" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="322" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Teaching design ≠ HK tariff · Sandbox ≠ slot right</text>
-  <text x="360" y="340" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Do not invent corridor capacity · Week 8 returns to congestion</text>
+  <text x="360" y="322" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">The fee is illustrative. It changes incentives to request a slot.</text>
+  <text x="360" y="340" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">An additional request still needs a place in the schedule.</text>
 </svg>
 
 </figure>
@@ -696,7 +699,7 @@ $$
 
 ---
 
-Slots are local; networks are not. **Hub, distributed, or hybrid** design changes access burden, GC, and which sites must clear first.
+A rule can decide who gets the last slot on one roof. Would a second site closer to the passengers be better than adding capacity to that same roof?
 
 ## 9. Network design: hub, distributed, hybrid
 
@@ -710,13 +713,13 @@ Draw a map of the neighbourhoods served. Mark the longest trip to a facility, th
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w05-network-topo" aria-labelledby="w05-network-topo-title">
-<p class="wdiag-cap" id="w05-network-topo-title"><strong>Hub, distributed, or hybrid — different GC stories</strong> — concentrated hub (shared facilities, longer access / single-site risk), distributed (better access and resilience; duplicated fixed cost), hybrid (hubs plus feeders; coordination complexity). GC per trip = (network cost bundle ÷ served trips) + access burden. Classroom check: concentrated ≈ HK$123.75 vs distributed ≈ HK$41.25 at 4,000 served trips/day — ranking can reverse. No universal Hong Kong or GBA template.</p>
+<p class="wdiag-cap" id="w05-network-topo-title"><strong>Would a second site improve the whole journey?</strong> A hub shares facilities but may make people travel farther. Local sites can shorten access and provide a fallback while duplicating bills. Trace a passenger’s journey on a normal day and once more when a site closes.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="c9-title c9-desc">
-  <title id="c9-title">Hub, distributed, or hybrid — different GC stories</title>
-  <desc id="c9-desc">Three classroom network topologies. Concentrated hub: one central site with spokes — shared facilities and high throughput, but longer access and single-site disruption risk. Distributed: several similar sites — better customer access and resilience, but duplicated fixed cost. Hybrid: a major hub plus feeder or specialised sites — coordination complexity. A strip recalls generalized cost per trip equals network cost bundle divided by served trips plus access burden, with an illustrative classroom check of about HK$123.75 concentrated versus HK$41.25 distributed.</desc>
+  <title id="c9-title">Access costs in three networks</title>
+  <desc id="c9-desc">A single hub shares facilities but concentrates disruption. Several sites can shorten access but duplicate costs. A mixed network needs coordination. With 4,000 trips in this example, the cost including access is HK$123.75 per trip at one hub and HK$41.25 with several sites.</desc>
   <rect x="12" y="12" width="696" height="376" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="36" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Hub, distributed, or hybrid — different GC stories</text>
-  <text x="360" y="54" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Classroom topologies · no universal Hong Kong or GBA template</text>
+  <text x="360" y="36" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Access costs in three networks</text>
+  <text x="360" y="54" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Compare how much each site costs and how long customers spend reaching it.</text>
 
   <!-- Concentrated hub -->
   <rect x="28" y="70" width="216" height="230" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
@@ -733,8 +736,8 @@ Draw a map of the neighbourhoods served. Mark the longest trip to a facility, th
   <line x1="152" y1="165" x2="177" y2="180" stroke="#003366" stroke-width="1.5"/>
   <text x="136" y="220" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Shared facilities ·</text>
   <text x="136" y="236" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">high throughput</text>
-  <text x="136" y="258" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Trade-off: longer access;</text>
-  <text x="136" y="274" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">single-site disruption</text>
+  <text x="136" y="258" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Longer access trips</text>
+  <text x="136" y="274" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">One site can fail</text>
 
   <!-- Distributed -->
   <rect x="252" y="70" width="216" height="230" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
@@ -749,10 +752,10 @@ Draw a map of the neighbourhoods served. Mark the longest trip to a facility, th
   <line x1="369" y1="130" x2="401" y2="140" stroke="#9a9488" stroke-width="1"/>
   <line x1="318" y1="148" x2="335" y2="176" stroke="#9a9488" stroke-width="1"/>
   <line x1="401" y1="148" x2="385" y2="176" stroke="#9a9488" stroke-width="1"/>
-  <text x="360" y="220" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Better customer access ·</text>
-  <text x="360" y="236" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">more resilience</text>
-  <text x="360" y="258" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Trade-off: duplicated fixed</text>
-  <text x="360" y="274" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">cost; thinner per site</text>
+  <text x="360" y="220" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Closer to customers</text>
+  <text x="360" y="236" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">More alternatives</text>
+  <text x="360" y="258" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">More fixed bills</text>
+  <text x="360" y="274" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Fewer trips per site</text>
 
   <!-- Hybrid -->
   <rect x="476" y="70" width="216" height="230" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
@@ -764,15 +767,15 @@ Draw a map of the neighbourhoods served. Mark the longest trip to a facility, th
   <line x1="572" y1="155" x2="538" y2="178" stroke="#003366" stroke-width="1.5"/>
   <line x1="584" y1="159" x2="584" y2="192" stroke="#003366" stroke-width="1.5"/>
   <line x1="596" y1="155" x2="630" y2="178" stroke="#003366" stroke-width="1.5"/>
-  <text x="584" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Major hubs + feeders /</text>
+  <text x="584" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Hubs linked to</text>
   <text x="584" y="246" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">specialised sites</text>
-  <text x="584" y="268" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Trade-off: coordination</text>
-  <text x="584" y="284" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">complexity</text>
+  <text x="584" y="268" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Extra staff time</text>
+  <text x="584" y="284" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">to coordinate</text>
 
   <!-- GC hint strip -->
   <rect x="28" y="316" width="664" height="56" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="338" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">GC per trip = (network cost bundle ÷ served trips) + access burden</text>
-  <text x="360" y="358" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Classroom check: concentrated ≈ HK$123.75 vs distributed ≈ HK$41.25 (4,000 served trips/day) — ranking can reverse</text>
+  <text x="360" y="338" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Cost per trip = network bill ÷ trips served + cost of reaching the site</text>
+  <text x="360" y="358" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">With 4,000 trips, one hub costs HK$123.75 per trip and multiple sites HK$41.25. Would fewer trips change the choice?</text>
 
 </svg>
 </figure>
@@ -780,7 +783,7 @@ Draw a map of the neighbourhoods served. Mark the longest trip to a facility, th
 
 ### Generalized cost per served trip
 
-Total daily costs across the network. Keep the fixed allocation, operating bills and disruption costs separate to avoid counting a fixed bill twice. Divide by the number of passenger-trips actually served, then add access time in money per passenger-trip.
+Additional sites cost more to operate but may save travellers time. Divide the network’s daily cost by passenger trips actually served. Add the money value of access time per trip. Keep the fixed allocation, operating bills and disruption costs separate so each appears once.
 
 $$
 \begin{aligned}
@@ -818,7 +821,7 @@ $$
 | Infrastructure role | Integration and specialised services | Larger network / production scale |
 | Key question | Value per scarce site | Network coverage and volume |
 
-Route-specific analysis beats predetermined templates. OHKF *Taking Flight* (infra / supporting-services segment structure) is a **think-tank** framing on [Readings](#readings) — not an HKSAR government figure ([Key numbers](key-figures.qmd)). Do not treat OHKF’s ~HK$350bn 2050 value-added projection as a vertiport CAPEX budget or as GDP.
+A network estimate needs local building costs, likely trips by time of day and measured access times. The Our Hong Kong Foundation’s *Taking Flight* report discusses the role of supporting services. Its HK\$350 billion projection concerns industry value added in 2050. It gives no construction budget for a proposed site. See [Readings](#readings) and [Key numbers](key-figures.qmd).
 
 :::: {#two-pad-exercise .lesson-exercise .exercise-inline data-slide-id="hong-kong-and-gba-infrastructure-hypotheses-activity-1"}
 
@@ -868,13 +871,13 @@ Use this sequence to check a proposed site before recommending investment.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w05-toolmap-svg" aria-labelledby="w05-toolmap-svg-title">
-<p class="wdiag-cap" id="w05-toolmap-svg-title"><strong>From site choice to slots</strong> — (1) what binds → (2) archetype → (3) criteria shortlist → (4) generalized site cost → (5) reliable capacity → (6) breakeven capacity use → (7) stage CAPEX/liquidity → (8) slot rules → (9) network on <strong>served</strong> trips → (10) Week 4 demand vs Week 3 contribution: go / redesign / wait. Site screen is <strong>not</strong> a safety verdict. Hypothetical sites only.</p>
+<p class="wdiag-cap" id="w05-toolmap-svg-title"><strong>From the site to the timetable.</strong> Find the slowest step. Shortlist suitable sites, count usable departures and work out how many must sell. Before committing the money, describe how to fund a quiet opening year and how to handle a busy morning.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="j3-title j3-desc">
-  <title id="j3-title">From site choice to slots</title>
-  <desc id="j3-desc">Ten-step Week 5 tool map from site choice to slots: bottleneck diagnosis; archetype; multi-criteria shortlist; generalized site cost screen; reliable daily capacity; breakeven capacity use; staging and liquidity; slot allocation rules; hub distributed or hybrid on served trips; Week 4 demand versus Week 3 contribution go redesign or wait. Site screen is not a safety verdict.</desc>
+  <title id="j3-title">How site choice affects slot availability</title>
+  <desc id="j3-desc">Start with required trips and the costs of getting to the site. Check reliable capacity, investment and operating costs, then decide how to allocate slots. Compare expected ticket sales with the number needed to cover the bills.</desc>
   <rect x="12" y="12" width="696" height="196" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="28" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">From site choice to slots</text>
-  <text x="360" y="46" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Ten checks · site screen ≠ safety verdict</text>
+  <text x="360" y="28" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">How site choice affects slot availability</text>
+  <text x="360" y="46" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Where might the service run out of room?</text>
 
   <rect x="24" y="58" width="130" height="48" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="89" y="78" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">1 · What binds?</text>
@@ -916,7 +919,7 @@ Use this sequence to check a proposed site before recommending investment.
   <text x="636" y="138" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#ffffff">10 · Decide</text>
   <text x="636" y="154" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">Go / redesign</text>
 
-  <text x="360" y="192" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">W4 served demand must cover W3 contribution at this site — or wait</text>
+  <text x="360" y="192" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Can enough customers buy the trips that cover this site’s daily cost?</text>
 
 </svg>
 </figure>
@@ -926,7 +929,7 @@ Use this sequence to check a proposed site before recommending investment.
 
 ## 11. Putting Week 5 together
 
-Start with a decision about one site. Would you open it now, change the design or postpone it?
+Would you open this site? State how many paying movements it needs, when customers want them and who covers the cost of any reserved slots. Check the first year as carefully as the year when bookings are strongest.
 
 - Identify one resource that limits service. Explain whether a second pad would actually remove that constraint.
 - Use a daily sales target and an opening-year budget. Test a disruption and say which movements keep priority.
@@ -963,7 +966,7 @@ Start with a decision about one site. Would you open it now, change the design o
 
 Week 6 examines agreements between the firms that use and own the site. It asks which party should invest and who should cover the cost of keeping a service ready.
 
-**Preview question.** The roof needs 75 paid movements to cover daily costs. Two operators request 45 and 35 movements respectively, all before noon. Only 60 fit. How many requests must move to the afternoon?
+**Before Week 6.** The roof needs 75 paid movements a day. Operators request 45 and 35 movements respectively before noon. Only 60 fit. How many of the requests must move to the afternoon to cover costs?
 
 If the morning sells out, the site needs 15 more sales. Of the 20 displaced flights, at most five can be lost. Check that the operators and their customers will accept the new times. Then ask who pays for the charger they share and who gets access first.
 

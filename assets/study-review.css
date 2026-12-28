@@ -251,3 +251,12 @@
   #quarto-content main .reading-mode svg {display:none}
   #quarto-content main .review-result {font-size:.82rem}
 }
+
+html[data-page=formulas] #quarto-content .level3 h3 + p {margin:.55rem 0 .35rem;color:#462768}
+.formula-reading {border-left:.24rem solid #00736a;padding:.45rem 1rem;margin:.85rem 0;background:#f2faf8;color:#192c37;border-radius:0 .65rem .65rem 0}
+.formula-reading strong {color:#005e53}
+.formula-reading p:last-child {margin:0}
+@media print {
+  .formula-reading {break-inside:avoid}
+  .lae-formulas section.level3 > p:has(.math.display) {break-after:avoid}
+}

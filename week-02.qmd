@@ -21,7 +21,7 @@ format:
   "why-market-structure-matters-in-lae-visual-1": {"title":"Who controls the trip?","path":[["Passenger","A traveller can choose rail, road or air. The journey to the pad counts."],["Operator","The operator needs paying passengers and a slot at the right time."],["Site owner","Two competing operators may both depend on one landlord."],["Entrant","If the morning slots are taken, can a new firm compete by charging less?"]],"scene":"access"},
   "what-economists-mean-by-market-structure-visual-1": {"title":"How much choice does the buyer have?","lead":"Choose the service, location and buyer before counting sellers.","rows":[["Monopoly","One seller serves the defined market."],["Oligopoly","A few sellers watch how rivals respond to a fare change."],["Perfect competition","Many sellers offer the same service. Each takes the market price."]]},
   "four-segments-four-competitive-logics": {"title":"What would the customer use instead?","table":[["Customer’s job","Alternative","What might change the choice?"],["Deliver a parcel","Road courier","Price and delivery time"],["Reach the airport","Rail or taxi","Door-to-door time"],["Inspect a site","Crewed aircraft","Cost and image quality"],["Move a patient","Helicopter","Time to treatment"]],"close":"Could the pad have one owner while passengers have several choices?"},
-  "herfindahlhirschman-index-hhi": {"title":"How concentrated is the market?","lead":"The Herfindahl–Hirschman Index (HHI) adds the squared market shares of all firms.","equation":"\\mathrm{HHI}=\\sum_i s_i^2","close":"Use percentage points for each share *s*. If one firm has 90% and the other 10%, what is the HHI?","work":["Compare two pairs of market shares. Each firm contributes its share squared.","90^2+10^2=8{,}200","Both markets have two firms. With 90% of the market, Firm A contributes 8,100 points on its own."],"account":[["Points","Firm A","Firm B","HHI"],["50 / 50",2500,2500],["90 / 10",8100,100]]},
+  "herfindahlhirschman-index-hhi": {"title":"How concentrated is the market?","lead":"Pick two sales independently. How often would both come from the same firm?","equation":"\\mathrm{HHI}=\\sum_i s_i^2","close":"The Herfindahl–Hirschman Index (HHI) uses shares in percentage points. Try 90% and 10%.","work":["Compare two pairs of market shares. Each firm contributes its share squared.","90^2+10^2=8{,}200","Both markets have two firms. With 90% of the market, Firm A contributes 8,100 points on its own."],"account":[["Points","Firm A","Firm B","HHI"],["50 / 50",2500,2500],["90 / 10",8100,100]]},
   "worked-illustration-classroom-shares-visual-1": {"title":"Does counting firms tell us enough?","lab":"market","ask":"What is the HHI here? Compare two equal firms with an 80/20 split. Why does the score change?"},
   "fixed-cost-marginal-cost-and-average-cost-per-flight": {"title":"Why is the next flight cheaper than the average?","equation":"\\mathrm{ATC}=\\frac{\\text{Daily rent}}{\\text{Flights per day}}+\\mathrm{MC}","close":"Spreading the rent cuts average total cost (ATC). Does the cost of one more flight also fall?","lead":"Rent is fixed for the day. Each flight adds the same marginal cost (MC) for energy and wear.","check":[["Rent","The same bill is shared by more flights. Rent per flight falls."],["Next flight","One more departure still uses the same energy and wear. Its marginal cost stays fixed in this example."]]},
   "worked-illustration-rooftop-rent-visual-1": {"title":"How much rent does each flight carry?","lab":"rent","ask":"Estimate each flight’s share of monthly rent. Add HK$50, then compare 20 flights a day with 200."},
@@ -77,30 +77,31 @@ format:
 
 ::: {.lesson-actions .lae-present-here}
 [Worked example](#worked-illustration-classroom-shares)
+[Route case](#harbour-air)
 [Self-check](#self-check)
 :::
 
-**Two operators, one landing pad.** The passenger sees a choice of flights. Both operators may face the same landlord. Would a third firm enter, and would a lower price help it win customers? Start with [the market](#why-market-structure-matters-in-lae), then check your answer against the [summary](#summary) and [self-check](#self-check).
+**Two operators, one landing pad.** A passenger can choose either company. Both companies have to deal with the same landlord. If Harbour Air Mobility buys a third aircraft, will fares fall? Start by [identifying the market](#why-market-structure-matters-in-lae), [test the effect of entry](#harbour-air) and revisit the [summary](#summary) and [self-check](#self-check).
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
 **How this week is organised**
 
-| Part | Sections | Focus |
+| Topic | Sections | Question to answer |
 |------|----------|--------|
-| Structure | §§1–3 | From traditional aviation to LAE; conceptual map; monopoly / oligopoly / competition; four segments |
-| Cost & concentration | §§4–6 | HHI screen; fixed vs marginal cost; economies of density |
-| Moats & place | §§7–8 | NASA-style barriers; sunk costs; limit pricing; HK / GBA |
-| Price & sharing | §§9–11 | Bertrand + scarce pads; co-opetition; global comparators |
-| Closing | §12 | Synthesis; study checklist |
+| Rivals | §§1–3 | Who offers a substitute for this trip? |
+| Shares and costs | §§4–6 | How concentrated is the market, and does the busiest operator pay less per flight? |
+| Entry | §§7–8 | Which expense or scarce site could keep out a rival? |
+| Fares and access | §§9–11 | Would sharing a roof make it easier to cut fares? |
+| Recommendation | §12 | What evidence would show that buyers have a real choice? |
 
 [Class exercise](#one-corridor-assignment)
 
-**Suggested paths** (same-page anchors)
+**Where to start**
 
-- **Core:** [Structure (§1)](#why-market-structure-matters-in-lae) (traditional aviation → LAE map) → [HHI / cost (§4)](#market-concentration-and-the-hhi-screen) → [Putting together (§12)](#putting-week-2-together) → [Self-check](#self-check)
-- **Moats & price:** [Barriers (§7)](#entry-barriers-a-nasa-style-checklist) → [Bertrand + pads (§9)](#price-competition-when-capacity-is-scarce) → [Co-opetition (§10)](#co-opetition-compete-on-service-share-the-roof)
-- **Exam close:** [Study checklist](#study-checklist) → [Self-check](#self-check) → [Summary](#summary)
+- **Main ideas**  [The market](#why-market-structure-matters-in-lae) · [Market concentration](#market-concentration-and-the-hhi-screen) · [The entry decision](#putting-week-2-together) · [Self-check](#self-check)
+- **New competitors**  [Barriers to entry](#entry-barriers-a-nasa-style-checklist) · [Price competition](#price-competition-when-capacity-is-scarce) · [Sharing a rooftop](#co-opetition-compete-on-service-share-the-roof)
+- **Exam practice**  [Study checklist](#study-checklist) · [Self-check](#self-check) · [Summary](#summary)
 
 **Orient refreshers:** [How does LAE work?](business-overview.qmd) · [Who decides what?](regulators.qmd) · [Companies & sectors](landscape.qmd). The organisation list is not market-share evidence.
 
@@ -108,52 +109,52 @@ format:
 
 ## Learning objectives
 
-By the end of Week 2 you should be able to:
+After this week, you should be able to do five things.
 
-1. **Explain** how market structure shapes competition in different LAE services (and why LAE is not one single market).  
-2. **Explain** how utilization and route density can reduce average cost when fixed costs are large.  
-3. **Identify** main barriers that make entry costly or difficult (including NASA-style categories used in class).  
-4. **Judge** whether a newcomer could match the incumbent’s price, given the expected number of flights, costs and available slots.
-5. **Evaluate** how Hong Kong and the wider GBA may contribute complementary capabilities without treating trial participation as proof of market dominance.
+1. **Identify** who competes for a particular customer and measure how sales are divided among suppliers.
+2. **Explain** why flying the same route more often can reduce average cost.
+3. **Distinguish** a cost that every operator faces from an obstacle that makes entry especially hard.
+4. **Test** whether a new operator could match a rival’s fare with the slots it can obtain.
+5. **Compare** what firms in Hong Kong and the wider Greater Bay Area could supply. Explain why a trial alone tells us little about market share.
 
 ---
 
 ## 1. Why market structure matters in LAE
 
-**Start with the seat.** A large jet can spread the cost of one departure over many fares ([Week 1 §2](week-01.qmd#how-lae-differs-from-traditional-aviation)). A four-seat shuttle needs frequent departures to put a similar number of passengers through a site.
+Put one hundred passengers through an airport. A large jet could take them in one departure. A four-seat shuttle would need at least 25, even if every seat sold. That makes access to a landing pad a potential source of market power. [Recall the four-seat example](week-01.qmd#how-lae-differs-from-traditional-aviation).
 
 - **For the operator,** more flights can spread rent over more sales. The operator also needs landing slots, charging, coordination, insurance and maintenance.
 - **For the site owner,** two rival operators mean two potential tenants. Whoever controls the scarce morning slots may have more bargaining power than either airline.
 
-A market for rides differs from a market for access to a roof. Use the [Week 1 value chain](week-01.qmd#the-lae-value-chain-who-creates-value-and-who-gets-paid) to locate the transaction. [How does LAE work?](business-overview.qmd) and [Companies & sectors](landscape.qmd) identify roles and possible suppliers.
+**What is being bought?** For passengers, the answer is a trip. For operators, it may be the right to use a roof at 8 am. A landlord can face little competition even when the operators compete fiercely. Use the [Week 1 value chain](week-01.qmd#the-lae-value-chain-who-creates-value-and-who-gets-paid), [business overview](business-overview.qmd) and [sector guide](landscape.qmd) to trace the transaction.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w02-concept-map-svg" aria-labelledby="w02-concept-map-svg-title">
-<p class="wdiag-cap" id="w02-concept-map-svg-title"><strong>From traditional aviation markets to the Week 2 map</strong> — Start from airline / airport economics students may already know (large aircraft, centralized airports, long high-altitude flights). LAE is not a mini-airline: short-distance, high-frequency; an entire ecosystem; different cost structures. Trace the Week 2 decision chain along the value-chain layers (aircraft · sites · operator · digital · supporting). Scarce pads sit on the sites layer and drive density → average cost → entry / limit price → price rivalry or sharing. Structural map only — no invented Hong Kong firm shares.</p>
+<p class="wdiag-cap" id="w02-concept-map-svg-title"><strong>Which part of the journey is scarce?</strong> A new aircraft can add seats. If every landing time is booked, buying the aircraft may add no departures. Locate the limit before deciding whom the operator competes with.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="w02-map-title w02-map-desc">
-  <title id="w02-map-title">From traditional aviation markets to the Week 2 map</title>
-  <desc id="w02-map-desc">Traditional aviation baseline: large expensive aircraft, large centralized airports, long high-altitude flights, airline network. LAE is not a mini-airline: short-distance high-frequency; whole ecosystem; different cost structures. Value-chain layers: aircraft, sites, operator, digital, supporting. Week 2 chain: define the market, screen with HHI, trace site costs and density, test entry barriers, examine price and capacity, decide whether sharing reduces cost. Scarce pads on the sites layer connect density to average cost, entry, and rivalry or co-opetition. Structural map only.</desc>
+  <title id="w02-map-title">What shapes competition?</title>
+  <desc id="w02-map-desc">Compare how large airlines and urban operators spread costs. Identify the service and its suppliers before assessing concentration, entry and the implications of sharing a site.</desc>
   <rect x="12" y="12" width="696" height="406" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
 
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">From traditional aviation markets to the Week 2 map</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Start from airline economics · then follow scarce sites through the LAE value chain</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#003366">What shapes competition?</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Compare airline economics with the cost of short urban flights.</text>
 
   <!-- Traditional baseline -->
   <rect x="28" y="66" width="320" height="100" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="188" y="88" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Traditional aviation market</text>
   <text x="188" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Large aircraft · centralized airports</text>
   <text x="188" y="126" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Long high-altitude flights · airline network</text>
-  <text x="188" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Many seats amortise aircraft cost</text>
+  <text x="188" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Many seats share one aircraft</text>
 
   <!-- LAE contrast -->
   <rect x="372" y="66" width="320" height="100" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="2"/>
-  <text x="532" y="88" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">LAE is not a mini-airline</text>
+  <text x="532" y="88" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Low-altitude services</text>
   <text x="532" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Short-distance · high-frequency</text>
-  <text x="532" y="126" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Whole ecosystem · different cost structure</text>
-  <text x="532" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Sites, charging, digital can claim a large fare slice</text>
+  <text x="532" y="126" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">More frequent stops and charging</text>
+  <text x="532" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Site and coordination fees can take much of the fare.</text>
 
   <!-- Value-chain layers -->
-  <text x="360" y="192" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Value-chain layers (who creates value / who gets paid)</text>
+  <text x="360" y="192" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Who supplies the service and who receives payment?</text>
   <rect x="28" y="202" width="120" height="44" rx="6" fill="#ffffff" stroke="#d9d4c7"/>
   <text x="88" y="228" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Aircraft</text>
   <rect x="158" y="202" width="120" height="44" rx="6" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
@@ -167,7 +168,7 @@ A market for rides differs from a market for access to a roof. Use the [Week 1 v
   <text x="620" y="228" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Supporting</text>
 
   <!-- Decision chain -->
-  <text x="360" y="274" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Week 2 decision chain — one argument, in order</text>
+  <text x="360" y="274" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">How would you assess competition on one route?</text>
 
   <rect x="28" y="286" width="100" height="52" rx="6" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="78" y="308" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">1. Define</text>
@@ -204,8 +205,8 @@ A market for rides differs from a market for access to a roof. Use the [Week 1 v
   <text x="655" y="324" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">the roof?</text>
 
   <rect x="28" y="356" width="664" height="48" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="376" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Big picture: who has bargaining power in this corridor — and why?</text>
-  <text x="360" y="394" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Scarce pads → density → ATC → entry / limit price → Bertrand or co-opetition · define the layer before HHI</text>
+  <text x="360" y="376" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Which supplier could make it hard for another operator to enter?</text>
+  <text x="360" y="394" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Consider what a competitor could do without access to the same landing site.</text>
 </svg>
 </figure>
 ```
@@ -217,18 +218,18 @@ A market for rides differs from a market for access to a roof. Use the [Week 1 v
 Would the second firm be able to double its departures if it wanted to? Check both access to the site and customers’ willingness to travel at the times available.
 
 ::: {.callout-note appearance="simple"}
-**Classroom numbers.** Worked prices, shares, costs, and capacity are illustrations, not Hong Kong market data. Sandbox selection is not market share. See [§8](#hong-kong-experimentation-and-gba-scale) for the separate programme counts.
+**Using the numbers.** All fares, shares and costs in the exercises are hypothetical. A trial list counts participants. To measure market share we need sales or another measure of actual activity. See [§8](#hong-kong-experimentation-and-gba-scale) for programme counts.
 :::
 
 ---
 
-First decide which suppliers a buyer could realistically switch between.
+A hospital can switch couriers if both meet its deadline. Could it switch to the firm that built the aircraft? That simple question tells us who belongs in the comparison.
 
 ## 2. What economists mean by “market structure”
 
 **Define the transaction.** For a hospital sending a sample across town, ask which couriers can make the lab deadline. For a flight operator renting a pad, ask which sites can offer the right location and slot. Those questions produce different lists of rivals.
 
-Three classic structures (simplified):
+Once you know what the customer can substitute, compare these three market structures.
 
 | Structure | Plain meaning | Everyday analogy (not an LAE claim) |
 |-----------|---------------|-------------------------------------|
@@ -236,37 +237,37 @@ Three classic structures (simplified):
 | **Oligopoly** | A small number of large players watch each other; one price cut can trigger responses. | A handful of mobile networks |
 | **Perfect competition** | Many small sellers of a homogeneous product; no one can raise price alone. | Many stalls selling the same simple item |
 
-**Core lesson for LAE:** there is no single market structure for the whole low-altitude economy. Last-mile logistics, passenger air taxis, industrial inspection, and emergency medical missions can look like different competitive games — even in the same city. Treat each as its own market until the evidence says otherwise.
+**A test for market power.** Could the supplier raise its price and keep enough customers for the increase to pay? An urgent delivery and a routine inspection have different substitutes. A firm that is essential for one may face several rivals for the other.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w02-compete-svg" aria-labelledby="w02-compete-svg-title">
-<p class="wdiag-cap" id="w02-compete-svg-title"><strong>Who might compete — name the market first</strong> — same OD/mission; same scarce pad/slot; same corridor–time window. Discipline: name the market (product + geography + customer + layer) before concentration. Classroom HHI shares are illustrative — not Hong Kong firm data. Sandbox selection ≠ market share. Connects to Week 5 sites and Week 8 airspace.</p>
+<p class="wdiag-cap" id="w02-compete-svg-title"><strong>What can the customer substitute?</strong> Two operators might compete for the same traveller, or for the right to use a landing site at 8 am. Those are different markets. Specify the service, customer, place and time before calculating shares.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="f3-title f3-desc">
-  <title id="f3-title">Who might compete — name the market first</title>
-  <desc id="f3-desc">Three competition questions before concentration: same origin-destination or mission; same scarce pad or slot; same corridor-time window. Discipline: name the market before computing concentration. Classroom HHI shares are illustrative, not Hong Kong firm data. Connects to Week 5 scarce sites and Week 8 airspace allocation.</desc>
+  <title id="f3-title">Who else could serve this customer?</title>
+  <desc id="f3-desc">Three questions define the market. Can someone else do the same job? Do firms need the same landing site? Do they need to use the same route at the same time?</desc>
   <rect x="12" y="12" width="696" height="316" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Who might compete — name the market first</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Product + geography + customer type · then HHI</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Who else could serve this customer?</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Start with the customer, location and service</text>
 
   <rect x="36" y="74" width="210" height="110" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="141" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Same OD /</text>
-  <text x="141" y="128" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">same mission?</text>
-  <text x="141" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Substitute trip / payload</text>
+  <text x="141" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Same trip</text>
+  <text x="141" y="128" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">or job?</text>
+  <text x="141" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Other ways to do it</text>
 
   <rect x="256" y="74" width="210" height="110" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="361" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Same scarce</text>
   <text x="361" y="128" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">pad / slot?</text>
-  <text x="361" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Infra rivals (Week 5)</text>
+  <text x="361" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Site users (Week 5)</text>
 
   <rect x="476" y="74" width="210" height="110" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="581" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Same corridor–</text>
-  <text x="581" y="128" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">time window?</text>
-  <text x="581" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Airspace bind (Week 8)</text>
+  <text x="581" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Same route</text>
+  <text x="581" y="128" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">and time?</text>
+  <text x="581" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Other flights (Week 8)</text>
 
   <rect x="36" y="210" width="650" height="100" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="244" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Discipline: name the market before concentration</text>
-  <text x="360" y="268" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">OEM ≠ vertiport landlord ≠ logistics operator — unless you blur the layer.</text>
-  <text x="360" y="290" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Classroom HHI shares are illustrative — not Hong Kong firm data. Sandbox ≠ market share.</text>
+  <text x="360" y="244" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">An aircraft maker, a landlord and a courier sell different products.</text>
+  <text x="360" y="268" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">They can depend on one another without competing for the same order.</text>
+  <text x="360" y="290" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Measure concentration using sales in the market you have defined.</text>
 
 </svg>
 </figure>
@@ -274,7 +275,7 @@ Three classic structures (simplified):
 
 ### Who might compete?
 
-Depending on the market you define, rivals may include:
+First list the parties involved in the service.
 
 - aircraft developers and manufacturers;
 - transport and logistics operators;
@@ -282,34 +283,34 @@ Depending on the market you define, rivals may include:
 - infrastructure providers (landing, charging, maintenance); and
 - supporting-service providers (finance, leasing, insurance, certification, professional services).
 
-Always say **which layer** you are analysing before you talk about “the LAE market.”
+Then draw a line between the suppliers a buyer could switch to and the firms it must deal with to complete the trip.
 
-**Connecting idea.** An OEM, a vertiport landlord, and a logistics operator count as “competitors” only if you blur the market definition. Define the **product** (e.g. last-mile B2B parcels under 5 kg on a named corridor) and the **layer** (operator vs site owner). Otherwise HHI and “dominance” become meaningless.
+Suppose a retailer wants parcels under 5 kg delivered along a particular corridor before noon. Compare operators and couriers that can meet that promise. A manufacturer supplies equipment and a landlord supplies space. Include either in the delivery market only if it also takes delivery orders.
 
 ---
 
-Structure labels (monopoly, oligopoly, competition) are empty until you name **which product and which layer** compete. LAE is not one market: logistics, inspection, passenger concepts, and emergency services follow different competitive logics (rules of rivalry).
+Keep the city and the aircraft fixed. Change the buyer from a retailer to a hospital. Would speed, reliability and the number of potential rivals still matter in the same way?
 
 ## 3. Four segments — four competitive logics
 
-Class organises early LAE battles into four families (aligned with Week 1’s value families, but now with a competition lens — who rivals whom, and on what):
+Ask two questions in each of the four applications from Week 1. What would make the buyer switch, and what stops another supplier from taking the order?
 
-1. **Last-mile logistics** — speed and cost rule; drones win when they beat road congestion on predictable B2B routes.  
-2. **Passenger air taxis** — time is the product; premium travellers may pay for minutes saved on congested corridors.  
-3. **Industrial inspection and surveying** — reliability and disruption avoidance matter; buyers pay to inspect assets without shutting ground traffic.  
-4. **Emergency medical services (EMS)** — very high willingness to pay when time and access are mission-critical.
+1. **Last-mile logistics.** A merchant may switch from a van if the drone reliably meets the dispatch deadline at a lower total cost. A rival needs enough regular orders along the route.
+2. **Passenger air taxis.** A traveller compares the fare with the time saved. A new operator needs access to convenient sites at the hours people want to travel.
+3. **Industrial inspection and surveying.** Avoiding a bridge closure can be worth more than a cheap flight. A newcomer must show that engineers can use its images.
+4. **Emergency medical services (EMS).** Rapid response may be especially valuable. A new supplier needs to show it can be ready when called. The public buyer still has a budget.
 
 Dated trial and operating examples (not market-share claims): [Use cases](usecases.qmd).
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w02-segments-svg" aria-labelledby="w02-segments-svg-title">
-<p class="wdiag-cap" id="w02-segments-svg-title"><strong>Four segments — four logics</strong> — last-mile logistics (speed/cost); passenger air taxis (time product); industrial inspection (reliability); EMS (high WTP when time/access bind). <strong>Not</strong> market-share claims. Do not import a passenger-oligopoly story into an inspection tender. EMS high WTP ≠ unlimited pricing power (budgets/procurement still bind). See <a href="usecases.qmd">Use cases</a> for dated examples only.</p>
+<p class="wdiag-cap" id="w02-segments-svg-title"><strong>Who is paying, and for what?</strong> A courier sells timely delivery. A passenger service sells a better journey. An inspection contractor sells reliable observations. A medical team may place a high value on speed and still face a purchasing limit. See <a href="usecases.qmd">Use cases</a> for examples.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="m2-title m2-desc">
-  <title id="m2-title">Four segments — four logics</title>
-  <desc id="m2-desc">Four early LAE competitive families: last-mile logistics where speed and cost rule; passenger air taxis where time is the product; industrial inspection where reliability and disruption avoidance matter; emergency medical services with very high willingness to pay when time and access are mission-critical. Do not import a passenger oligopoly story into an inspection tender. Not market-share claims. EMS high WTP does not mean unlimited pricing power.</desc>
+  <title id="m2-title">Competition in four markets</title>
+  <desc id="m2-desc">A logistics buyer compares delivery times and prices. An air taxi customer compares journeys. An inspection client looks for a reliable result. An emergency service may pay to keep a crew ready.</desc>
   <rect x="12" y="12" width="696" height="256" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="32" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Four segments — four logics</text>
-  <text x="360" y="50" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Name the market before borrowing a rivalry story</text>
+  <text x="360" y="32" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Competition in four markets</text>
+  <text x="360" y="50" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">How do customers choose between rival offers?</text>
 
   <rect x="36" y="68" width="150" height="110" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="111" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Logistics</text>
@@ -319,7 +320,7 @@ Dated trial and operating examples (not market-share claims): [Use cases](usecas
 
   <rect x="202" y="68" width="150" height="110" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="277" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Air taxi</text>
-  <text x="277" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Time product</text>
+  <text x="277" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Time saved</text>
   <text x="277" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Slots · noise</text>
   <text x="277" y="166" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">windows</text>
 
@@ -330,14 +331,14 @@ Dated trial and operating examples (not market-share claims): [Use cases](usecas
   <text x="443" y="166" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">· privacy</text>
 
   <rect x="534" y="68" width="150" height="110" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="609" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">EMS</text>
-  <text x="609" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">High WTP</text>
+  <text x="609" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Emergency</text>
+  <text x="609" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Urgency</text>
   <text x="609" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Availability</text>
   <text x="609" y="166" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">· response</text>
 
   <rect x="60" y="200" width="600" height="55" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="224" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Not market-share claims · EMS ≠ unlimited pricing power</text>
-  <text x="360" y="244" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Do not import passenger oligopoly into an inspection tender</text>
+  <text x="360" y="224" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">When minutes matter, the buyer may pay for readiness.</text>
+  <text x="360" y="244" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">For an inspection, the deciding factor could be the quality of the report.</text>
 
 </svg>
 </figure>
@@ -352,7 +353,7 @@ Dated trial and operating examples (not market-share claims): [Use cases](usecas
 | Inspection | Project / contract markets | Certified capability, data/privacy | Less pure price war; quality and safety cases matter |
 | EMS / public | Often procurement / priority rules | Availability, response time | Willingness to pay high; access may be allocated, not auctioned |
 
-**Classroom implication:** do not import a “passenger oligopoly” story into an inspection tender, or a “logistics price war” story into an EMS availability contract (Week 6 payment design).
+An inspection contractor may face intense competition when bidding for a tender, then hold the work exclusively for a year. An emergency service may instead be paid to remain available. [Week 6](week-06.qmd) explains how to compare the contracts.
 
 ---
 
@@ -360,13 +361,13 @@ Within the chosen market, two operators might split the work equally or one migh
 
 ## 4. Market concentration and the HHI screen
 
-Measure all firms using the same activity, geography and period. For example, count completed paid deliveries on one corridor in the same month. A count of companies or a list of trial participants cannot supply those shares.
+Choose a common unit, route and period. For example, count each operator’s share of paid deliveries on the same corridor last month. Two suppliers might split them evenly, or one might make nine deliveries in ten. How can we capture that difference in a single measure?
 
 ### Herfindahl–Hirschman Index (HHI)
 
-The **HHI** compresses the share distribution into one number. The score rises if you transfer business from a smaller firm to a larger one while holding the market total fixed.
+Imagine drawing two tickets independently from this market. How likely are they to come from the same firm? A supplier with half of sales accounts for a quarter of all same-market pairs by itself. A supplier with a tenth accounts for just one pair in a hundred.
 
-Square each share and add the results.
+The **Herfindahl–Hirschman Index (HHI)** uses this idea. Write each share as a number from 0 to 100. Square it and add the squares across all $N$ firms. Divide the index by 10,000 to recover the probability that the two tickets come from the same supplier.
 
 $$
 HHI = \sum_{i=1}^{N} s_i^2
@@ -374,7 +375,7 @@ $$
 
 - $s_i$ is firm $i$’s market share **in percent** in the defined market (so a pure monopoly scores $100^2 = 10{,}000$).
 - With two equal firms the score is $50^2+50^2=5{,}000$. Give one firm 90% and the other 10%. Now $90^2+10^2=8{,}200$. The number of firms stayed the same, but the larger firm alone contributes 8,100 points.
-- **Policy use in this course:** HHI is a **screen**. A high score may justify a closer look at entry conditions and conduct. It does **not** by itself prove illegal market power or dictate a regulatory response.
+- A high score is a reason to investigate. Before drawing a conclusion about prices or conduct, check the alternatives available to buyers and the barriers facing new firms.
 
 [HHI in the glossary](glossary.qmd#hhi)
 
@@ -387,17 +388,17 @@ $$
 | Shares | 25%, 25%, 25%, 25% | 80%, 20% |
 | HHI | $4 \times 25^2 = \mathbf{2{,}500}$ | $80^2 + 20^2 = 6{,}400 + 400 = \mathbf{6{,}800}$ |
 
-Case B has fewer operators and more unequal shares. To separate those effects, compare two equal firms with the 80/20 case. Keeping the firm count at two, the HHI rises from 5,000 to 6,800. These shares are hypothetical.
+Case B changes two things at once. First move from four equal firms to two equal firms. The index doubles to 5,000. Now keep two firms but move to an 80/20 split. The index rises by another 1,800. [Try a third supplier](#harbour-air) and see whether the score always falls as it grows.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w02-hhi-screen" aria-labelledby="w02-hhi-screen-title">
-<p class="wdiag-cap" id="w02-hhi-screen-title"><strong>Uneven shares raise HHI — not Sandbox “dominance”</strong> — illustrative Case A (four equal 25% shares → HHI 2,500) vs Case B (80% / 20% → HHI 6,800). HHI is a screen only. Regulatory Sandbox or Sandbox X participation is not market-share evidence.</p>
+<p class="wdiag-cap" id="w02-hhi-screen-title"><strong>What does concentration measure?</strong> Four equal sellers give a concentration index of 2,500. Two with shares of 80% and 20% give 6,800. These are assumed sales shares. A list of pilot projects cannot tell us which firms have sold the most or what prices they can sustain.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="c2-title c2-desc">
-  <title id="c2-title">Uneven shares raise HHI — not Sandbox dominance</title>
-  <desc id="c2-desc">Two classroom panels for the Herfindahl-Hirschman Index. Case A: four equal 25 percent shares give HHI 2,500. Case B: 80 percent and 20 percent shares give HHI 6,800. A note says trial selection is not market share; Sandbox or Sandbox X participation is not HHI evidence. Illustrative only.</desc>
+  <title id="c2-title">How uneven shares change market concentration</title>
+  <desc id="c2-desc">Four equal shares of 25% give a concentration index of 2,500. With one firm at 80% and the other at 20%, the sum of squared percentage shares rises to 6,800.</desc>
   <rect x="12" y="12" width="696" height="366" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="40" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Uneven shares raise HHI — not Sandbox “dominance”</text>
-  <text x="360" y="58" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Illustrative corridor shares · HHI is a screen only</text>
+  <text x="360" y="40" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">How uneven shares change market concentration</text>
+  <text x="360" y="58" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · Market concentration measured by the HHI</text>
 
   <!-- Case A panel -->
   <rect x="40" y="80" width="300" height="210" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
@@ -427,14 +428,14 @@ Case B has fewer operators and more unequal shares. To separate those effects, c
   </g>
 
   <rect x="40" y="310" width="640" height="52" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="332" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Trial selection ≠ market share</text>
-  <text x="360" y="350" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Sandbox or Sandbox X participation is not HHI evidence — classroom shares only.</text>
+  <text x="360" y="332" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Use shares of actual sales in a defined market.</text>
+  <text x="360" y="350" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">A count of projects selected for a trial cannot give these shares.</text>
 
 </svg>
 </figure>
 ```
 
-### Connecting idea: what HHI does *not* tell you
+### Can a concentrated market still be competitive? {#connecting-idea-what-hhi-does-not-tell-you}
 
 - **What did you count?** Seats, completed flights and revenue can give a firm different shares.
 - **Why did one firm grow?** It may run a dense schedule at a low cost, or it may control a scarce site. Ask who can get a slot.
@@ -442,7 +443,7 @@ Case B has fewer operators and more unequal shares. To separate those effects, c
 
 ---
 
-Cost differences can help explain why the shares persist. Start with a [fixed cost](glossary.qmd#fixed-cost) that the firm pays even on a quiet day.
+Why might the biggest supplier stay big? A firm already serving a busy route can spread its [fixed costs](glossary.qmd#fixed-cost) across more flights than a newcomer. Start with the rent.
 
 ## 5. Fixed cost, marginal cost, and average cost per flight
 
@@ -451,7 +452,7 @@ Imagine adding one flight to today’s schedule. Which bills change?
 - **Fixed cost.** The daily rooftop lease stays the same within the agreed capacity.
 - **Marginal cost (MC).** The extra energy and wear caused by one more flight. Here every flight adds the same amount.
 
-With a constant marginal cost and at least one flight, average total cost (ATC) per flight is
+The **average total cost (ATC)** answers a different question. What would each flight have to earn to cover the entire day’s bill? Divide the lease by all departures, then add the cost of operating one. This assumes every flight costs the same to add and at least one takes place.
 
 $$
 \text{ATC} = \frac{\text{Fixed costs}}{\text{Number of flights}} + \text{Marginal cost}
@@ -471,13 +472,13 @@ The rent and the flight count must cover the same period. Use monthly rent with 
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w02-atc-util" aria-labelledby="w02-atc-util-title">
-<p class="wdiag-cap" id="w02-atc-util-title"><strong>Low flights make the pad expensive</strong> — illustrative rooftop lease ≈ HK$33,333 per day and marginal cost HK$50 per flight. At 20 flights/day, average total cost is about HK$1,717; at 200 flights/day it falls to about HK$217. Classroom arithmetic only — not a Hong Kong site quote.</p>
+<p class="wdiag-cap" id="w02-atc-util-title"><strong>The same roof, more departures.</strong> Spread HK$33,333 of daily rent across 20 flights, then across 200. Add HK$50 per flight in each case. Average cost falls from about HK$1,717 to HK$217. These are teaching assumptions.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="c1-title c1-desc">
-  <title id="c1-title">Low flights make the pad expensive</title>
-  <desc id="c1-desc">Two stacked cost bars for a classroom rooftop-pad example. Low utilization at 20 flights per day: fixed cost about HK$1,667 per flight plus HK$50 marginal cost gives average total cost about HK$1,717. High utilization at 200 flights per day: fixed cost about HK$167 plus HK$50 gives average total cost about HK$217. Same daily lease about HK$33,333. Illustrative only, not Hong Kong market data.</desc>
+  <title id="c1-title">How much rent does each flight carry?</title>
+  <desc id="c1-desc">Daily rent of about HK$33,333 plus HK$50 per flight gives an average cost near HK$1,717 at 20 flights and HK$217 at 200. The cost of one more flight stays the same.</desc>
   <rect x="12" y="12" width="696" height="356" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="40" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Low flights make the pad expensive</text>
-  <text x="360" y="58" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Illustrative · rooftop lease ≈ HK$33,333 / day · MC HK$50 / flight</text>
+  <text x="360" y="40" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">How much rent does each flight carry?</text>
+  <text x="360" y="58" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · Rent of HK$33,333 per day plus HK$50 for each flight</text>
 
   <g font-family="system-ui,Segoe UI,sans-serif" font-size="11">
     <rect x="48" y="74" width="14" height="14" rx="2" fill="#C5A572"/>
@@ -506,14 +507,14 @@ The rent and the flight count must cover the same period. Use monthly rent with 
   <text x="296" y="245" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">ATC ≈ HK$217</text>
 
   <rect x="40" y="300" width="640" height="56" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="56" y="324" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Same lease, same marginal cost. Spreading fixed pad cost over more flights</text>
-  <text x="56" y="342" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">cuts average total cost sharply — classroom illustration only, not a Hong Kong site quote.</text>
+  <text x="56" y="324" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Both operators pay the same rent and the same cost for an extra flight.</text>
+  <text x="56" y="342" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Can the busier site actually handle 200 departures in a day?</text>
 
 </svg>
 </figure>
 ```
 
-**Takeaway:** high fixed site costs make low utilization deadly. Operators must earn enough reliable daily volume — subject to demand, weather, regulation, and pad throughput (Week 5 deepens infrastructure).
+**Before signing the lease**, estimate how many departures customers will buy and how many the rooftop can handle in real weather. Use the smaller figure. [Week 5](week-05.qmd) shows how to calculate site capacity.
 
 ### Connection to Week 1 and to HHI
 
@@ -521,22 +522,22 @@ In the [rooftop example](#worked-illustration-rooftop-rent), moving from 20 flig
 
 ---
 
-Can an operator lower cost by running more flights through one pad, while keeping the aircraft exactly the same size?
+Could the operator lower the cost per trip without changing the aircraft or renegotiating its rent?
 
 ## 6. Economies of density (not bigger vehicles)
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w02-density-svg" aria-labelledby="w02-density-svg-title">
-<p class="wdiag-cap" id="w02-density-svg-title"><strong>Density feedback — not automatic monopoly</strong> — more flights on shared fixed cost → lower average cost per flight (when utilization rises) → stronger position at that site if demand and permission hold. Entry, regulation, rival pads, and congestion can reverse the advantage. Schematic teaching loop — not a forecast of any Hong Kong site.</p>
+<p class="wdiag-cap" id="w02-density-svg-title"><strong>Can a busy site keep its advantage?</strong> Extra sales spread a fixed bill over more flights. Lower costs could help attract further bookings. Test where this process stops. A full pad, an alternative site or difficult connections can all change the answer.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="e7-title e7-desc">
-  <title id="e7-title">Density feedback — not automatic monopoly</title>
-  <desc id="e7-desc">Density feedback loop: more flights on shared fixed cost such as pad rent lead to lower average cost per flight when utilization rises, which can strengthen position at that site if demand and permission hold. Not an automatic monopoly: entry, regulation, rival pads, and congestion can reverse the advantage. Schematic teaching loop, not a Hong Kong site forecast.</desc>
+  <title id="e7-title">Why frequent service can attract more customers</title>
+  <desc id="e7-desc">More flights share a fixed lease, so average cost falls. The operator may win more business at that site. Congestion, an alternative site or different access terms can interrupt the process.</desc>
   <rect x="12" y="12" width="696" height="356" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Density feedback — not automatic monopoly</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">More volume on the same pad / corridor · schematic only</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Why frequent service can attract more customers</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">What could reinforce an early advantage?</text>
 
   <rect x="140" y="70" width="440" height="48" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="360" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">More flights on shared fixed cost</text>
+  <text x="360" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">More flights share the rent</text>
 
   <text x="360" y="136" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#6b6558">↓</text>
 
@@ -551,18 +552,18 @@ Can an operator lower cost by running more flights through one pad, while keepin
   <text x="360" y="288" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#7a5c1e">⚠</text>
 
   <rect x="100" y="300" width="520" height="56" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="324" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Not automatic monopoly</text>
-  <text x="360" y="344" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Entry · regulation · rival pads · congestion can reverse the advantage</text>
+  <text x="360" y="324" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">When might this stop?</text>
+  <text x="360" y="344" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">A rival site, new access rules or congestion could reduce the advantage.</text>
 
 </svg>
 </figure>
 ```
 
-Traditional airlines often chase **economies of scale** with larger aircraft. Many LAE concepts cannot “go bigger” the same way: passenger eVTOL ideas may have only a handful of seats; delivery drones carry limited payload. Hong Kong has **no dedicated eVTOL statute yet**; treat eVTOL as an industry concept pending rules ([Week 1](week-01.qmd); [Glossary · vehicles](glossary.qmd#vehicles-and-operations)).
+A larger aircraft can carry more customers on the same flight. A different strategy is to use the same site more often. This matters for delivery drones and small electric vertical take-off and landing aircraft. The latter are an industry concept. For local terminology and status see [Week 1](week-01.qmd) and the [vehicle glossary](glossary.qmd#vehicles-and-operations).
 
 [**Economies of density**](glossary.qmd#economies-of-density) arise here when more flights use the same corridor and pad. The daily lease is spread across those flights. Once the pad is full, extra departures may require a second facility or more staff.
 
-Start with a baseline flight count. A density factor of 2 means twice as many flights through the same site.
+Here “flights” means the original count. The density factor is the new count divided by that original count. A factor of two doubles the number of flights that share the rent.
 
 $$
 \text{Average cost per flight} = \frac{\text{Fixed route costs}}{\text{Flights} \times \text{Density factor}} + \text{Marginal cost}
@@ -588,13 +589,13 @@ Operator B needs customers for 500 departures and a pad that can handle them. Ch
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w02-density-trap-svg" aria-labelledby="w02-density-trap-svg-title">
-<p class="wdiag-cap" id="w02-density-trap-svg-title"><strong>Density trap · pad HK$50k/day → ATC HK$2,600 vs HK$200</strong> — Classroom: fixed pad <strong>HK$50,000/day</strong>; MC <strong>HK$100/flight</strong>. Operator A <strong>20</strong> flights/day → fixed/flight HK$2,500 + 100 = <strong>HK$2,600</strong>/flight. Operator B <strong>500</strong> flights/day → fixed/flight HK$100 + 100 = <strong>HK$200</strong>/flight. Density can crush ATC <em>if</em> volume is allowed — <strong>500 flights/day ≠ HK forecast</strong>. Illustrative only.</p>
+<p class="wdiag-cap" id="w02-density-trap-svg-title"><strong>What would a new entrant have to match?</strong> On a separate HK$50,000 daily lease, 20 flights carry HK$2,500 of rent each. At 500 flights the rent per flight is HK$100. Add HK$100 in operating costs to each. Check whether 500 departures would actually fit.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="z1-title z1-desc">
-  <title id="z1-title">Density trap: twenty flights cost two thousand six hundred per flight; five hundred flights cost two hundred per flight</title>
-  <desc id="z1-desc">Classroom density trap. Fixed pad cost fifty thousand Hong Kong dollars per day; marginal cost one hundred per flight. Operator A twenty flights per day: fixed per flight two thousand five hundred plus one hundred equals two thousand six hundred per flight. Operator B five hundred flights per day: fixed per flight one hundred plus one hundred equals two hundred per flight. Five hundred flights per day is not a Hong Kong forecast. Sandbox is not Sandbox X. No invented corridor capacity.</desc>
+  <title id="z1-title">The cost of a quiet landing site</title>
+  <desc id="z1-desc">With HK$50,000 in rent and HK$100 of running costs per flight, 20 flights cost HK$2,600 each and 500 cost HK$200 each. The comparison assumes both schedules are possible.</desc>
   <rect x="12" y="12" width="696" height="376" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Density trap · pad HK$50k/day → ATC HK$2,600 vs HK$200</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Fixed pad HK$50,000/day · MC HK$100/flight (classroom)</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">The cost of a quiet landing site</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · Rent of HK$50,000 per day and HK$100 per flight</text>
   <rect x="36" y="68" width="310" height="170" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="191" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Operator A · 20 flights/day</text>
   <text x="191" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Fixed/flight 50,000÷20 = HK$2,500</text>
@@ -608,9 +609,9 @@ Operator B needs customers for 500 departures and a pad that can handle them. Ch
   <text x="529" y="172" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Cost per flight</text>
   <text x="529" y="202" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="20" font-weight="700" fill="#003366">HK$200</text>
   <rect x="60" y="258" width="600" height="44" rx="8" fill="#003366"/>
-  <text x="360" y="286" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Density can crush ATC if volume is allowed — 500/day ≠ HK forecast</text>
+  <text x="360" y="286" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Before accepting the lower cost, check whether the site can handle 500 flights.</text>
   <rect x="60" y="320" width="600" height="40" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="346" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Illustrative only · not a Hong Kong corridor capacity</text>
+  <text x="360" y="346" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">The flight counts are assumptions for this exercise.</text>
 </svg>
 
 </figure>
@@ -618,7 +619,7 @@ Operator B needs customers for 500 departures and a pad that can handle them. Ch
 
 ---
 
-Density can lower ATC *if* volume is allowed. **Entry barriers** ask why rivals might never reach that volume — sunk pads, certification, scarce sites, and limit pricing belong on one checklist.
+The incumbent can spread its rent over today’s customers. The entrant needs a site before it can attract customers, yet it needs customers to afford the site. Which obstacle would you try to remove first?
 
 ## 7. Entry barriers: a NASA-style checklist
 
@@ -628,23 +629,23 @@ Use NASA’s 2018 urban air mobility study ([Readings](readings.qmd)) to organis
 2. **Infrastructure.** Can it get a site, electricity and ground support when customers need them?
 3. **Public acceptance.** Would noise, privacy or visual concerns constrain routes or hours?
 
-Importance varies by application and over time. Hong Kong’s institutional map (Working Group, TLB, CAD, OFCA) is on [Who decides what?](regulators.qmd); citeable programme status is on [Official status](tracker.qmd). Cap. **448G** risk-based SUA regulation and advanced-ops permissions (Week 7) are the local legal frame for light unmanned craft — distinct from US “Part 25”-style manned-aviation stories used only as comparators in Week 1.
+For small unmanned aircraft in Hong Kong, return to the local Cap. 448G framework and [Week 7](week-07.qmd). Use [Who decides what?](regulators.qmd) to identify the authority and [Official status](tracker.qmd) to check what has been decided.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w02-entry-svg" aria-labelledby="w02-entry-svg-title">
-<p class="wdiag-cap" id="w02-entry-svg-title"><strong>Entry barriers (NASA-style checklist)</strong> — (1) regulatory/certification; (2) infrastructure availability; (3) public perception. NASA UAM (2018) used here as a <strong>practical checklist</strong> — <strong>not</strong> Hong Kong law. Sunk costs raise entrant average cost; shared pads can shrink an incumbent moat. Hong Kong sandboxes are a learn-before-scale track — <strong>Sandbox ≠ Sandbox X</strong>.</p>
+<p class="wdiag-cap" id="w02-entry-svg-title"><strong>What could prevent a rival from entering?</strong> Try the three questions adapted from NASA’s 2018 study. Can the rival secure permission, find a site and win public acceptance? Use local evidence for the answers. Sharing a site could reduce the money a rival puts at risk.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="i2-title i2-desc">
-  <title id="i2-title">Entry barriers (NASA-style checklist)</title>
-  <desc id="i2-desc">Three entry barriers from a NASA UAM market checklist used as teaching practice, not Hong Kong law: regulatory and certification; infrastructure availability; public perception. Sunk costs cannot be recovered on exit and raise the entrant average cost. Sharing scarce pads can shrink an incumbent moat. Sandbox programmes are a separate Hong Kong learning track — Sandbox is not Sandbox X.</desc>
+  <title id="i2-title">What can keep a new operator out?</title>
+  <desc id="i2-desc">An entrant may have to fund tests, gain access to sites and resolve neighbourhood concerns before its first sale. Sharing the site removes only one of these obstacles.</desc>
   <rect x="12" y="12" width="696" height="296" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Entry barriers (NASA-style checklist)</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Teaching checklist · not Hong Kong law · not a forecast</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">What can keep a new operator out?</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Ask which expense comes before the first sale.</text>
 
   <rect x="36" y="70" width="200" height="120" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="136" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">1 · Certification</text>
   <text x="136" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Testing · approvals</text>
-  <text x="136" y="144" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">before paying ops</text>
-  <text x="136" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">“Valley of death”</text>
+  <text x="136" y="144" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">before launch</text>
+  <text x="136" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Upfront costs</text>
 
   <rect x="260" y="70" width="200" height="120" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">2 · Infrastructure</text>
@@ -653,14 +654,14 @@ Importance varies by application and over time. Hong Kong’s institutional map 
   <text x="360" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Land-constrained city</text>
 
   <rect x="484" y="70" width="200" height="120" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="584" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">3 · Perception</text>
+  <text x="584" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">3 · Local support</text>
   <text x="584" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Noise · privacy</text>
   <text x="584" y="144" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">visual concerns</text>
-  <text x="584" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Can shrink windows</text>
+  <text x="584" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Limits on hours</text>
 
   <rect x="60" y="214" width="600" height="80" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="244" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Sunk costs raise entrant AC · shared pads shrink the moat</text>
-  <text x="360" y="268" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">HK sandboxes = learn-before-scale track · Sandbox ≠ Sandbox X</text>
+  <text x="360" y="244" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">An entrant may find it cheaper to share an existing site.</text>
+  <text x="360" y="268" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">It still needs access when customers want to travel.</text>
 
 </svg>
 </figure>
@@ -674,7 +675,7 @@ A **sunk cost** is money the firm cannot recover. Before paying for corridor-spe
 
 ### Limit pricing
 
-An established operator may try to discourage entry by charging a price at which a newcomer expects to lose money. This is **limit pricing**. Use the entrant’s break-even cost as a reference. What matters to the newcomer is the price it expects **after entry**.
+Imagine an established firm cuts fares just as a rival considers building a pad. **Limit pricing** is an attempt to discourage entry through a low price. A newcomer should ask whether the low fare is likely to last. Before it invests, its expected receipts must cover both the entry bill and each flight’s running cost. The formula estimates the entrant’s average cost (AC) as a benchmark for that price.
 
 $$
 P_{\text{Limit}} \approx AC_{\text{Entrant}} = \frac{\text{Sunk entry cost}}{\text{Expected volume } Q} + MC
@@ -696,31 +697,31 @@ $$
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w02-limit-price-svg" aria-labelledby="w02-limit-price-svg-title">
-<p class="wdiag-cap" id="w02-limit-price-svg-title"><strong>Limit price · high sunk HK$1,200 vs shared HK$300</strong> — Classroom: entrant <em>Q</em>=<strong>10,000</strong> flights; MC <strong>HK$200</strong>. Own-pad sunk <strong>HK$10M</strong> → <em>AC</em><sub>Entrant</sub> <strong>HK$1,200</strong> / limit-style ~<strong>HK$1,190</strong>. Shared-pad sunk <strong>HK$1M</strong> → <em>AC</em> <strong>HK$300</strong> / ~<strong>HK$290</strong>. Sharing shrinks the sunk moat — arithmetic is a screen, not proof of deterrence.</p>
+<p class="wdiag-cap" id="w02-limit-price-svg-title"><strong>What price could discourage entry?</strong> At 10,000 flights and HK$200 additional cost each, a HK$10 million site commitment raises the entrant’s cost to HK$1,200 per flight. Reducing the commitment to HK$1 million lowers it to HK$300. Prices just below those levels illustrate a possibility. Firm behaviour requires evidence.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="a2-title a2-desc">
-  <title id="a2-title">Limit price: high sunk entrant average cost twelve hundred, limit about eleven ninety; shared pad three hundred, limit about two ninety</title>
-  <desc id="a2-desc">Classroom limit price and shared pads. Entrant expects ten thousand flights; marginal cost two hundred Hong Kong dollars. High sunk own-pad build-out ten million yields entrant average cost one thousand two hundred and example limit-style price about one thousand one hundred ninety. Shared pad access sunk one million yields average cost three hundred and limit about two hundred ninety. Shared pads shrink the sunk-cost moat; arithmetic is a screen, not proof of deterrence. Sandbox is not Sandbox X. Trial is not dominance. Distinct from NASA entry checklist SVG.</desc>
+  <title id="a2-title">How sharing a site changes the entry price</title>
+  <desc id="a2-desc">Over 10,000 flights, an upfront cost of HK$10 million adds HK$1,000 per flight. Sharing reduces it to HK$100. Add HK$200 per flight in both cases. The example rival prices are HK$10 below each new entrant’s average cost.</desc>
   <rect x="12" y="12" width="696" height="376" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Limit price · high sunk HK$1,200 vs shared HK$300</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Q=10,000 flights · MC HK$200 (classroom)</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">How sharing a site changes the entry price</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · 10,000 flights at an extra cost of HK$200 each</text>
   <rect x="36" y="68" width="310" height="190" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="191" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">High sunk · own pad</text>
+  <text x="191" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Build a pad</text>
   <text x="191" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Sunk HK$10,000,000</text>
-  <text x="191" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">AC_Entrant = 1,000 + 200</text>
-  <text x="191" y="170" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">AC_Entrant</text>
+  <text x="191" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">1,000 + 200</text>
+  <text x="191" y="170" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Cost per flight</text>
   <text x="191" y="198" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="20" font-weight="700" fill="#003366">HK$1,200</text>
-  <text x="191" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Limit-style ≈ HK$1,190</text>
+  <text x="191" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Rival price HK$1,190</text>
   <rect x="374" y="68" width="310" height="190" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="529" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Lower sunk · shared pad</text>
+  <text x="529" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Share a pad</text>
   <text x="529" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Sunk HK$1,000,000</text>
-  <text x="529" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">AC_Entrant = 100 + 200</text>
-  <text x="529" y="170" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">AC_Entrant</text>
+  <text x="529" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">100 + 200</text>
+  <text x="529" y="170" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Cost per flight</text>
   <text x="529" y="198" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="20" font-weight="700" fill="#003366">HK$300</text>
-  <text x="529" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Limit-style ≈ HK$290</text>
+  <text x="529" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Rival price HK$290</text>
   <rect x="60" y="278" width="600" height="40" rx="8" fill="#003366"/>
-  <text x="360" y="304" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Shared pads shrink the moat — screen ≠ proof of deterrence</text>
+  <text x="360" y="304" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Each rival charges HK$10 below the entrant’s average cost.</text>
   <rect x="60" y="334" width="600" height="28" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Sandbox ≠ Sandbox X · trial ≠ dominance</text>
+  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">For how long would it have to keep that price?</text>
 </svg>
 
 </figure>
@@ -728,15 +729,15 @@ $$
 
 ---
 
-Barrier checklists are general. Hong Kong’s answer to “learn before you scale” is the **sandbox track** — and GBA scale is a separate regional story. Keep programme names and corridor claims absolute.
+Sharing a site changes the entry bill. A trial can change how much a firm knows before paying it. Consider what a Hong Kong trial could establish and what would still have to be tested across the boundary.
 
 ## 8. Hong Kong experimentation and GBA scale
 
-Competitive strategy in this course is HK-first but GBA-aware:
+For a proposed service in the Greater Bay Area (GBA), check what each location can contribute.
 
 - **GBA strengths** often sit in aircraft, electronics, batteries, and supply chains.  
 - **Hong Kong** may contribute dense urban testing plus finance, insurance, logistics, legal, and professional services.  
-- **Sandbox X** (distinct from the earlier Regulatory Sandbox) supports controlled trials that generate evidence and reduce uncertainty — still **not** a waiver of safety rules and **not** automatic commercial approval.  
+- **Sandbox X** and the earlier Regulatory Sandbox let firms gather evidence in controlled trials. Safety requirements still apply. Selection for a trial alone gives no automatic right to sell the service.
 - Cross-boundary ideas need coordination on routes, customs, data, communications, and safety.
 
 ### Absolute programme facts (do not invent shares)
@@ -749,27 +750,27 @@ Competitive strategy in this course is HK-first but GBA-aware:
 | Trial ≠ dominance | [Who decides what?](regulators.qmd#standing-caveats) |
 
 ::: {.callout-note appearance="simple"}
-**Corridor language.** Planned or trial corridors are not day-to-day operating service — see [Who decides what?](regulators.qmd#standing-caveats).
+A proposed or trial corridor tells us where a service might run. To count a rival in today’s market, look for evidence of regular trips. [Check the corridor status](regulators.qmd#standing-caveats).
 :::
 
-Hong Kong’s service-layer role is a **strategy to build**, not an automatic outcome (same theme as Week 1 / OHKF supporting-services framing — still a think-tank projection, not government GDP).
+A forecast for Hong Kong’s supporting services suggests a possibility. Test it by identifying a service that firms in other cities would buy and the price they would pay. The Week 1 projection comes from a think tank.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w02-hk-gba-svg" aria-labelledby="w02-hk-gba-svg-title">
 <p class="wdiag-cap" id="w02-hk-gba-svg-title"><strong>How could firms work together?</strong> Hong Kong firms might test routes and arrange finance, insurance and logistics. GBA manufacturers could supply aircraft, electronics and batteries. The first Sandbox selected 38 projects. In October 2026, four Sandbox X groups also listed 38 projects. Neither count measures sales.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="t5-title t5-desc">
-  <title id="t5-title">Business roles in Hong Kong and the Greater Bay Area</title>
-  <desc id="t5-desc">A manufacturer could supply aircraft while a local firm arranges testing, finance and insurance. The first Regulatory Sandbox selected 38 projects after proposals from 72 applicants. Four Sandbox X groups listed 38 projects in October 2026. An earlier count of projects testing is a different measure. Selection alone cannot establish market dominance.</desc>
+  <title id="t5-title">Hong Kong services and regional suppliers</title>
+  <desc id="t5-desc">The diagram pairs potential Hong Kong services such as finance and insurance with regional manufacturing and supply. The first programme received proposals from 72 applicants and selected 38 projects. Counts for Sandbox X refer to a separate programme.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">HK service-layer + GBA supply</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Strategy to build · not an automatic outcome</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Hong Kong services and regional suppliers</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Which parts of the business could each location supply?</text>
   <rect x="36" y="68" width="310" height="110" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="191" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Hong Kong</text>
   <text x="191" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Dense urban testing</text>
   <text x="191" y="136" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Finance · insurance · logistics</text>
   <text x="191" y="156" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Legal · professional services</text>
   <rect x="374" y="68" width="310" height="110" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="529" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">GBA</text>
+  <text x="529" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Wider region</text>
   <text x="529" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Aircraft · electronics</text>
   <text x="529" y="136" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Batteries · supply chains</text>
   <text x="529" y="156" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Manufacturing scale</text>
@@ -778,14 +779,14 @@ Hong Kong’s service-layer role is a **strategy to build**, not an automatic ou
   <text x="133" y="232" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Proposals from 72 applicants</text>
   <rect x="255" y="192" width="210" height="52" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="214" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Sandbox X · 38 selected projects</text>
-  <text x="360" y="232" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">“~10” begun testing ≠ 38 selected</text>
+  <text x="360" y="232" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Check testing dates separately.</text>
   <rect x="482" y="192" width="210" height="52" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="587" y="214" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Trial ≠ dominance</text>
-  <text x="587" y="232" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">≠ auto commercial OK</text>
+  <text x="587" y="214" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Two programmes</text>
+  <text x="587" y="232" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Check permissions</text>
   <rect x="60" y="260" width="600" height="32" rx="8" fill="#003366"/>
-  <text x="360" y="282" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Corridor in policy talk ≠ day-to-day operating service</text>
+  <text x="360" y="282" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Customer service also needs a timetable and the required approvals.</text>
   <rect x="60" y="306" width="600" height="28" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="326" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Sandbox ≠ Sandbox X · HK services layer = hypothesis to test</text>
+  <text x="360" y="326" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Find evidence of a buyer for each proposed service.</text>
 </svg>
 
 </figure>
@@ -826,32 +827,32 @@ Even if the firms can serve all 100 people **together**, a single firm may be un
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w02-bertrand-svg" aria-labelledby="w02-bertrand-svg-title">
-<p class="wdiag-cap" id="w02-bertrand-svg-title"><strong>Scarce pads can soften price wars</strong> — with unconstrained capacity and a homogeneous product, Bertrand undercutting can push <em>P</em> toward <em>MC</em>. When pad rules leave <strong>total capacity below demand</strong>, neither firm can absorb the market by cutting price alone — scarcity <strong>may</strong> soften wars. Capacity limits do <strong>not</strong> guarantee high prices or profits. (MC = HK$100; WTP up to HK$500; demand = 100).</p>
+<p class="wdiag-cap" id="w02-bertrand-svg-title"><strong>Why might a price cut fail to attract all buyers?</strong> In the classroom example 100 people want the service. Even if one seller undercuts its rival, it cannot carry more people than its slots allow. A rival could still sell to those left waiting. Profits depend on costs as well as price.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="n2-title n2-desc">
-  <title id="n2-title">Scarce pads can soften price wars</title>
-  <desc id="n2-desc">Bertrand intuition: with unconstrained capacity and a homogeneous product, undercutting can push price toward marginal cost. When pads cap each operator so total capacity is below demand, neither firm can absorb the whole market by cutting price alone — scarcity may soften price wars. Capacity limits do not guarantee high prices or profits. Classroom screen only. Sandbox is not Sandbox X. No invented corridor capacity.</desc>
+  <title id="n2-title">When limited space reduces pressure to cut fares</title>
+  <desc id="n2-desc">If either firm can serve everyone, a small price cut could win all buyers. Limited landing space can prevent either firm from taking all the business.</desc>
   <rect x="12" y="12" width="696" height="276" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Scarce pads can soften price wars</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Bertrand teaching screen · not a profit promise</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">When limited space reduces pressure to cut fares</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">What changes if a firm cuts its fare by one dollar?</text>
   <rect x="36" y="70" width="300" height="120" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="186" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Unconstrained fleets</text>
-  <text x="186" y="126" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Undercut → P toward MC</text>
-  <text x="186" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Classroom: MC = HK$100</text>
+  <text x="186" y="126" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Price falls towards cost</text>
+  <text x="186" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Example · HK$100 cost</text>
   <text x="186" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Margins can vanish</text>
   <rect x="384" y="70" width="300" height="120" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="534" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Capacity-capped pads</text>
-  <text x="534" y="126" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Total K &lt; demand</text>
-  <text x="534" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Neither absorbs all by cutting P</text>
+  <text x="534" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Limited pad slots</text>
+  <text x="534" y="126" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Too few slots</text>
+  <text x="534" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Neither can serve all buyers</text>
   <text x="534" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Price pressure may soften</text>
   <rect x="60" y="212" width="600" height="58" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="236" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Scarcity ≠ guaranteed high P or profit</text>
-  <text x="360" y="256" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Allocation · regulation · shocks still bind · classroom capacity only</text>
+  <text x="360" y="236" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">A scarce slot can be expensive to rent.</text>
+  <text x="360" y="256" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">An operator could earn a higher fare and still lose money.</text>
 </svg>
 
 </figure>
 ```
 
-### Connecting idea: Bertrand, ATC and HHI
+### How do price, cost and concentration fit together? {#connecting-idea-bertrand-atc-and-hhi}
 
 - **Can the fare pay the rent?** In the [quiet rooftop case](#worked-illustration-rooftop-rent){data-slide-ref="worked-illustration-rooftop-rent-visual-2"}, charging HK\$50 covers each flight’s extra cost but leaves the entire lease unpaid.
 - **Can a discount win customers?** [Sharing a pad](#co-opetition-compete-on-service-share-the-roof){data-slide-ref="co-opetition-compete-on-service-share-the-roof"} may free slots for a rival and make undercutting easier.
@@ -872,13 +873,13 @@ A shared lease raises practical questions. Who pays for the charger? Who gets th
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w02-coop-svg" aria-labelledby="w02-coop-svg-title">
-<p class="wdiag-cap" id="w02-coop-svg-title"><strong>Compete on service, share the roof</strong> — compete on vehicle, app, reliability, and brand; cooperate on scarce pads, charging, or digital coordination where duplication is ruinous. Classroom rooftop: alone <strong>HK$100,000/day</strong> vs four sharing <strong>HK$25,000</strong> each (100 flights → HK$1,000 vs HK$250 rent/flight). Sharing without clear rules for access, investment, control, congestion, data, liability, and competition law can recreate conflict — not free money.</p>
+<p class="wdiag-cap" id="w02-coop-svg-title"><strong>Which costs can rivals share?</strong> Operators could share the roof and charging facilities while competing on price, punctuality and service. Agree how to allocate busy hours, handle delays and protect customer information before counting the rent saving.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="m3-title m3-desc">
-  <title id="m3-title">Compete on service, share the roof</title>
-  <desc id="m3-desc">Co-opetition: compete on vehicle, app, reliability and brand; cooperate on scarce pads, charging or digital coordination. Classroom rooftop: alone HK dollar 100,000 per day versus four operators sharing equally at HK dollar 25,000 each. Sharing without access rules can recreate conflict. Not free money. Sandbox is not Sandbox X.</desc>
+  <title id="m3-title">Sharing a roof while competing for customers</title>
+  <desc id="m3-desc">Operators can compete on service while sharing a roof and chargers. With 100 flights each and a HK$100,000 daily lease, four equal users pay HK$250 per flight in rent instead of HK$1,000.</desc>
   <rect x="12" y="12" width="696" height="296" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Compete on service, share the roof</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Co-opetition · classroom rooftop only</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Sharing a roof while competing for customers</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · Rivals rent one roof</text>
   <rect x="36" y="68" width="300" height="88" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="186" y="98" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Compete</text>
   <text x="186" y="122" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Vehicle · app · reliability · brand</text>
@@ -886,7 +887,7 @@ A shared lease raises practical questions. Who pays for the charger? Who gets th
   <rect x="384" y="68" width="300" height="88" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="534" y="98" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Cooperate</text>
   <text x="534" y="122" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Pads · charging · digital traffic</text>
-  <text x="534" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Where duplication is ruinous</text>
+  <text x="534" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Where sharing saves money</text>
   <rect x="36" y="172" width="300" height="70" rx="8" fill="#ffffff" stroke="#d9d4c7"/>
   <text x="186" y="200" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Alone</text>
   <text x="186" y="222" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">HK$100,000/day → HK$1,000/flight</text>
@@ -894,13 +895,13 @@ A shared lease raises practical questions. Who pays for the charger? Who gets th
   <text x="534" y="200" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Four share equally</text>
   <text x="534" y="222" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#F7F6F3">HK$25,000/day → HK$250/flight</text>
   <rect x="60" y="258" width="600" height="38" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="283" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Needs access rules · not free money · Sandbox ≠ Sandbox X</text>
+  <text x="360" y="283" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Who can reserve a morning slot if both firms want it?</text>
 </svg>
 
 </figure>
 ```
 
-Teaching split of a shared fixed infrastructure cost among $N$ operators:
+Suppose each of $N$ operators could lease an identical rooftop alone. With equal sharing, each now pays one part in $N$ and avoids paying the other $N-1$ parts. Assume the shared site can still handle all their flights and ignore the cost of managing the agreement.
 
 $$
 \text{Savings per operator relative to going alone} = \frac{\text{Fixed infrastructure cost} \times (N-1)}{N}
@@ -921,13 +922,13 @@ With better access, an entrant may need less [up-front investment](#worked-illus
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w02-shared-roof-svg" aria-labelledby="w02-shared-roof-svg-title">
-<p class="wdiag-cap" id="w02-shared-roof-svg-title"><strong>Shared rooftop · HK$1,000 vs HK$250/flight</strong> — Classroom Kowloon rooftop <strong>HK$100,000/day</strong>. Alone: <strong>HK$1,000</strong> rent/flight (100 flights). Four-way share: <strong>HK$25,000</strong> each → <strong>HK$250</strong> rent/flight. Sharing survives extreme land cost only if access rules work — trades lower cost floor for harder price competition.</p>
+<p class="wdiag-cap" id="w02-shared-roof-svg-title"><strong>Who gets the morning slots?</strong> At 100 departures per firm, sharing a HK$100,000 daily roof bill equally among four firms lowers rent per flight from HK$1,000 to HK$250. That calculation assumes the roof can serve all four schedules.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="a5-title a5-desc">
-  <title id="a5-title">Shared rooftop: alone one thousand dollars rent per flight versus four-way share two hundred fifty</title>
-  <desc id="a5-desc">Classroom shared Kowloon rooftop. Site cost one hundred thousand Hong Kong dollars per day. Alone: fixed cost one hundred thousand; at one hundred flights, rent one thousand per flight. Four operators share equally: twenty-five thousand each; at one hundred flights each, rent two hundred fifty per flight. Sharing survives extreme land cost only if access rules work — trades lower cost floor for harder price competition. Sandbox is not Sandbox X. Distinct from co-opetition concept SVG and density-trap ATC.</desc>
+  <title id="a5-title">Savings per flight from a shared rooftop</title>
+  <desc id="a5-desc">One operator alone pays HK$100,000 over 100 flights. Four equal users each pay HK$25,000 over 100 flights. A saving of HK$750 per flight assumes 400 flights fit on the roof.</desc>
   <rect x="12" y="12" width="696" height="376" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Shared rooftop · HK$1,000 vs HK$250/flight</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Kowloon rooftop HK$100,000/day · 100 flights each (classroom)</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Savings per flight from a shared rooftop</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · A HK$100,000 daily lease and 100 flights for each operator</text>
   <rect x="36" y="68" width="310" height="190" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="191" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Alone</text>
   <text x="191" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Fixed HK$100,000/day</text>
@@ -941,9 +942,9 @@ With better access, an entrant may need less [up-front investment](#worked-illus
   <text x="529" y="172" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Rent per flight</text>
   <text x="529" y="206" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="24" font-weight="700" fill="#003366">HK$250</text>
   <rect x="60" y="278" width="600" height="40" rx="8" fill="#003366"/>
-  <text x="360" y="304" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Lower cost floor ↔ harder price competition — if access rules work</text>
+  <text x="360" y="304" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Each operator saves HK$750 per flight if the roof can handle all 400 flights.</text>
   <rect x="60" y="334" width="600" height="28" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Classroom numbers only · Sandbox ≠ Sandbox X</text>
+  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Would the same terms work if one firm took the busiest hours?</text>
 </svg>
 
 </figure>
@@ -951,22 +952,22 @@ With better access, an entrant may need less [up-front investment](#worked-illus
 
 ---
 
-Hong Kong and GBA facts are local. **Global comparators** (NASA, EASA, mainland notices) show other institutional settings — useful for structure thinking, never as Hong Kong law or market share.
+Shared access is useful only when firms can actually use it. Comparing other jurisdictions can suggest questions to ask about approval and access in Hong Kong.
 
 ## 11. Global comparators (not Hong Kong law)
 
-Firms adapt entry strategy to how each jurisdiction sequences trials, certification, infrastructure, and deployment:
+Consider the order in which a firm can test, certify and finance a new service. Which commitments must it make before it learns whether it can operate?
 
-- **Hong Kong** — sandboxes (including **Sandbox X** for more complex trials) generate controlled evidence. Keep **Sandbox ≠ Sandbox X**.  
-- **Europe (U-space framing)** — digital traffic rules and services as a structured comparator. **U-space is not Hong Kong law** ([Glossary · airspace](glossary.qmd#airspace-and-traffic)).  
-- **USA (e.g. FAA Innovate28-style planning)** — implementation plans coordinating certification, operations, airspace, infrastructure, environment, and community engagement.
-- **Mainland / GBA** — Shenzhen’s LAE industry-promotion ordinance and NDRC diffusion notices on this week’s [Readings](#readings) illustrate **institutional** competition settings in the GBA — still not a claim about any operator’s market share.
+- **Hong Kong.** What can a firm learn in a controlled trial? The first Sandbox and Sandbox X are separate programmes. Check which one provides the evidence.
+- **Europe.** Which digital services help operators exchange traffic information? See [U-space](glossary.qmd#airspace-and-traffic) for a European example.
+- **United States.** The Federal Aviation Administration’s Innovate28 plan connects certification with operations, airspace, sites, environmental effects and community involvement. Which of these could delay entry?
+- **Mainland China.** Look at Shenzhen’s industry promotion ordinance and the National Development and Reform Commission notices in the [Readings](#readings). Which obstacles to entry might the measures change? To measure market shares you would still need sales data.
 
-Use these as **comparators** on [Who decides what?](regulators.qmd) and the course [Readings](readings.qmd) — not as plug-in Hong Kong compliance checklists.
+Use [Who decides what?](regulators.qmd) to identify the Hong Kong authority responsible for the activity. The international examples in the [Readings](readings.qmd) suggest questions to ask. Local rules determine the answer here.
 
 ---
 
-Pull the thread. Define the market. Use segment logic. Apply HHI with eyes open. Trace ATC and density. Map barriers and sandboxes. Price scarce capacity and consider co-opetition. Then refuse trial counts as dominance.
+Return to the landlord. A third operator might make ticket sales more evenly distributed. But if the roof is full at the times people want to fly, a new logo alone gives them little extra choice.
 
 ## 12. Putting Week 2 together
 
@@ -983,11 +984,11 @@ Pull the thread. Define the market. Use segment logic. Apply HHI with eyes open.
 
 Consider a hospital that needs samples delivered by noon. A low afternoon rent is little help. Sort the evidence into the five pressures below, then choose the one most likely to change your recommendation.
 
-- **Rivalry among operators.** HHI as a screen; Bertrand undercutting; scarce pads may soften a price war.
-- **Threat of new entrants.** Entry-barrier checklist, sunk costs, limit pricing, and shared pads.
-- **Bargaining power of suppliers.** Scarce pads, rooftops, and landing access; rooftop-rent and shared-roof calculations.
-- **Bargaining power of buyers.** Week 1 traveller’s maximum fare against a substitute, and the Hong Kong–Macao ceiling exercise.
-- **Threat of substitutes.** Week 1 generalized cost and mode choice.
+- **Rivalry among operators.** If one courier cuts its price, does it have enough slots to take the rival’s orders?
+- **Threat of entry.** What must a new courier spend before its first delivery? How much could it recover if it left?
+- **Bargaining power of suppliers.** Could the rooftop owner raise the morning rent without losing the courier?
+- **Bargaining power of buyers.** Could a hospital offering a year of orders negotiate a lower price?
+- **Threat of substitutes.** Could a van reach the lab by noon for less once we allow for traffic and late deliveries?
 
 ### In-class exercise: one corridor, one chain
 
@@ -1029,14 +1030,14 @@ Two operators do not establish their market shares. The landing pad may give its
 | A chooses high price | Both retain healthier margins if demand is shared. | B may take more demand; ask whether B's margin survives the cut. |
 | A chooses low price | A may take more demand; ask whether A's margin survives the cut. | Both face thinner margins; capacity and costs still bind. |
 
-This is a discussion matrix, not a numerical profit forecast. If only one landing pad is available, ask who can actually serve the extra demand before predicting a price-war winner.
+For each cell in the matrix, identify the customers who would switch and the operator with room to carry them. You would need both quantities and costs before you could predict profit.
 
 ## Summary {#summary}
 
-- Define the relevant **service, corridor, customer, and market layer** before measuring concentration. HHI is a screen, not a verdict.
-- Scarce sites and dense routes can lower average cost for an incumbent and make entry harder. Sunk cost and limit-price arithmetic show a possible mechanism, not guaranteed exclusion.
-- Spare capacity can intensify price competition; binding pad capacity or service differences may soften it, without guaranteeing profit.
-- Shared infrastructure can cut duplicated fixed cost when access, investment, and control rules work. Keep the two Hong Kong sandbox programmes and their counts separate.
+- Name the customer, service, route and period. Use market shares to measure concentration and switching evidence to assess competitive pressure.
+- A busy incumbent can spread fixed costs. An entrant must decide whether likely sales justify the money it cannot recover if it exits.
+- A lower price wins new business only if the seller can serve it. Calculate the discount on existing sales too.
+- Sharing a site can reduce rent per firm. Check who controls peak slots and who pays for extra capacity. Use the two Hong Kong trial lists separately.
 
 ---
 
@@ -1044,20 +1045,20 @@ This is a discussion matrix, not a numerical profit forecast. If only one landin
 
 1. Define a **narrow market** (product + geography + customer + layer) before talking about competition.  
 2. Explain why LAE is **not one market structure**.  
-3. Compute [**HHI**](glossary.qmd#hhi) (concentration from market shares) from percent shares and interpret it only as a **screen**.  
-4. Separate **fixed** vs **marginal** cost; compute **ATC** at low and high utilization.  
-5. Contrast **economies of scale** (bigger vehicles) with **economies of density** (more volume on the same sites).  
-6. List NASA-style barriers and give a **sunk cost** example that is hard to resell.  
-7. Compute a teaching **limit price** and show how shared pads change it.  
-8. State Bertrand $P=MC$ under unconstrained capacity — and why **pad caps** may soften wars.  
-9. Explain **co-opetition**: what is shared, what stays competitive, what governance is required.  
+3. Calculate the [Herfindahl–Hirschman Index (HHI)](glossary.qmd#hhi) from percentage shares. Explain why a high value alone cannot establish market power.
+4. Distinguish fixed and marginal cost. Calculate average total cost at two flight volumes.
+5. Compare a larger aircraft with more flights on the same corridor. Identify which savings come from density.
+6. Use the entry checklist to explain why a new operator might have to commit funds it cannot recover.
+7. Calculate the fare at which an entrant could just cover costs. Repeat with access to a shared pad.
+8. Explain why the simple Bertrand model gives $P=MC$ and how a shortage of slots could change that result.
+9. Explain how rivals could share a roof while still competing for customers. Suggest one rule for access.
 10. The first Sandbox included **38 projects** in its first batch. Proposals came from 72 applicants. The October 2026 Sandbox X lists recorded **38 selections** across four groups (15, 4, 6 and 13). Why can’t we read market shares from these figures?
-11. State the **corridor caveat**: policy / trial ≠ day-to-day operating service.  
-12. Connect the chain: scarce pads → density → ATC → entry / limit price → Bertrand or co-opetition.
+11. Give an example of evidence that a proposed corridor is carrying customers regularly.
+12. Start with a scarce pad. Follow the effect on flights, cost per flight and the lowest fare an entrant could sustain.
 
 ### Looking ahead to Week 3
 
-Week 3 turns to **cost structures and revenue management**. We separate CAPEX, fixed OPEX, and variable cost; use unit measures such as CASK; find breakeven; and see how weather and downtime change risk.
+An operator that wins a morning slot still has to choose how to sell the seats. [Week 3](week-03.qmd) follows the costs from buying the aircraft to flying the last paying passenger.
 
 - **Preview question:** how do you keep a business from failing when a multi-day storm grounds the fleet?
 

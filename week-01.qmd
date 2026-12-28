@@ -18,7 +18,7 @@ format:
 {
   "title": {"title":"Introduction to LAE","sub":"What fare would make you switch from the train?"},
   "learning-objectives": {"title":"Can an airport shuttle pay for itself?","rows":[["Passenger","How much faster is the full journey?"],["Operator","How much of each fare is left after paying partners?"],["Trial","What could we measure before committing to a route?"],["Decision","How many tickets must we sell to cover costs?"]]},
-  "one-completed-mission-visual-1": {"title":"When is the trip complete?","lead":"Think of a passenger going from the airport to Central.","path":[["Customer","The passenger wants to reach a meeting on time. The train is an option."],["Operator","Someone must organise the flight, secure permission and deliver the promised trip."],["Inputs","The operator pays for an aircraft, two sites, coordination and insurance."],["Outcome","Stop the clock at the meeting, even if the last leg is on foot. Did flying save time?"]],"scene":"mission","close":"The low-altitude economy (LAE) includes the services behind the flight."},
+  "one-completed-mission-visual-1": {"title":"When is the trip complete?","lead":"Harbour Air Mobility lands first. Will its passenger reach the meeting first?","path":[["Customer","The passenger wants to reach a meeting on time. The train is an option."],["Operator","Someone must organise the flight, secure permission and deliver the promised trip."],["Inputs","The operator pays for an aircraft, two sites, coordination and insurance."],["Outcome","Stop the clock at the meeting, even if the last leg is on foot. Did flying save time?"]],"scene":"mission","close":"The low-altitude economy (LAE) includes the services behind the flight."},
   "policy-band-vs-flying-limits-visual-1": {"title":"Which height applies?","table":[["Context","Height","What it describes"],["Hong Kong policy","About 1,000 m","Low-altitude economic activity"],["Hong Kong, Cap. 448G","A1 100 ft, A2 300 ft","Ordinary height limits above ground"],["Mainland scheme","120 m and 300 m","Airspace categories"]],"close":"For small unmanned aircraft in Hong Kong, flying above the ordinary limits requires CAD permission."},
   "how-lae-differs-from-traditional-aviation": {"title":"What changes on a four-seat shuttle?","table":[["","Typical airline route","Urban shuttle example"],["Journey","Airport to airport","Short trip across town"],["Sites","Large airports","Local pads and charging"],["Seats","Many per flight","Four per flight"]],"close":"One empty seat on this shuttle leaves a quarter of its capacity unsold."},
   "how-to-read-each-family-economically-visual-1": {"title":"Who benefits from the flight?","table":[["Service","Customer benefit","Possible obstacle"],["Cargo","Bypass a road closure","Payload limit"],["Passengers","Arrive sooner","Time to reach the pad"],["Inspection","Keep a bridge open","Privacy and safety"],["Emergency","Reach the scene sooner","Cost of standing by"]],"close":"Who would pay to keep the aircraft ready between calls?"},
@@ -36,7 +36,7 @@ format:
   "in-class-exercise-map-the-money": {"title":"Can the airport link cover its costs?","lead":"Hong Kong to Shenzhen airports. Pay HK$150 for 60 minutes by road or fly in 30. Time is worth HK$5 a minute.","rows":[["Fare","What air fare matches the road trip?"],["Daily cost","HK$6,000 plus HK$100 for each of ten four-seat flights. Partner charges included."]],"close":"Test 80% and 50% load. Keep the [1] separate.","check":[["Matching fare","`150 + 30 × 5 = HK$300`. Both trips cost HK$450 including time."],["80% load","`7,000 ÷ 32 = HK$218.75` each. Daily profit is HK$2,600."],["50% load","`7,000 ÷ 20 = HK$350` each. The day loses HK$1,000."],["Separate split","HK$100 after partners, HK$30 after other costs. Do not charge partners twice."]]},
   "summary": {"title":"Would you launch the airport link?","rows":[["Decision","How many paying passengers do you need?"],["Evidence","What would convince you they will buy tickets at that price?"]],"close":"Try 23 passengers, then 24.","lead":"You can offer 40 seats a day. The most each traveller will pay is HK$300. The day costs HK$7,000.","check":[["23 passengers","`23 × 300 = HK$6,900`. The day loses HK$100."],["24 passengers","`24 × 300 = HK$7,200`. The day earns HK$200 at 60% load."],["Decision","Look for repeat bookings at HK$300. A maximum fare alone tells us little about sales."]]},
   "in-class-exercise-map-the-money-appendix": {"title":"Map the Money","lead":"Groups of 4–5. Choose an airport shuttle or hospital delivery.","rows":[["Draw for 10 minutes","Trace the service from operator to customer and payment back to each partner."],["Discuss for 5 minutes","Who bears the cost of a cancellation?"]],"close":"Share one conflict or assumption that changes the deal.","check":[["Conflict","A clinic wants a flight on call. The operator pays for staff even when the phone never rings."],["Possible deal","A fee for being ready plus a payment per delivery. Agree what happens if the aircraft is unavailable."]]},
-  "one-completed-mission": {"title":"Where does the delivery end?","lead":"What counts as success in the [1]? A clinic needs a lab result today.","path":[["Need","The clinic wants the lab to receive the sample before collection closes."],["Inputs","The operator needs a site, trained staff, equipment, data and permission."],["Delivery","Someone must take the sample from the landing site to the lab."],["Outcome","Compare arrival at the lab with a courier’s delivery. Which option meets the deadline?"]]},
+  "one-completed-mission": {"title":"Where does the delivery end?","lead":"In the [1], a clinic needs a lab result today. Where should we stop the clock?","path":[["Need","The clinic wants the lab to receive the sample before collection closes."],["Inputs","The operator needs a site, trained staff, equipment, data and permission."],["Delivery","Someone must take the sample from the landing site to the lab."],["Outcome","Compare arrival at the lab with a courier’s delivery. Which option meets the deadline?"]]},
   "policy-band-vs-flying-limits": {"title":"What does 1,000 metres describe?","rows":[["Policy","The figure describes the broad band of economic activity under discussion."],["Operation","Which aircraft, location and activity does the proposal cover?"]],"close":"Which document would you need before promising the route to a buyer?","lead":"A proposal claims a route is allowed because the aircraft stays below 1,000 metres.","check":[["What the figure supports","It helps describe the sector. It cannot tell the operator whether this flight is permitted."],["What to check","Identify the applicable operating conditions, restrictions at the actual site and any required permissions."]]},
   "policy-band-vs-flying-limits-visual-2": {"title":"Match each height to its purpose","table":[["Figure","What does it describe?"],["About 1,000 m","Hong Kong’s policy description of the sector"],["100 ft above ground","Ordinary height limit for Category A1"],["300 ft above ground","Ordinary height limit for Category A2"]],"close":"What would you still need to check at the proposed site?","refs":[[1,"Key numbers"],[2,"Height terms"],[3,"Official status"]]},
   "scope-labels-keep-them-distinct-visual-1": {"title":"What can the word “drone” tell us?","rows":[["Drone","An everyday name for many unmanned aircraft."],["SUA","A small unmanned aircraft. Check the Hong Kong definition and weight category."],["eVTOL","An aircraft that uses electric power to take off and land vertically."]],"close":"Which term tells us whether a particular route is permitted? [1]","check":[["None alone","The first is a broad label. The second helps identify a regulatory category. The third tells us how the aircraft operates."],["Missing facts","Identify the proposed activity, location, aircraft and applicable conditions."]]},
@@ -84,83 +84,84 @@ format:
 
 ::: {.lesson-actions .lae-present-here}
 [Worked example](#illustrative-unit-economics-not-market-data)
+[Route case](#harbour-air)
 [Self-check](#self-check)
 :::
 
-**Would you switch from the train to a flying shuttle?** Start with the time you would save from door to door. Then ask how much of the fare the operator keeps and how many seats it can sell. Begin with [the service](#what-is-the-low-altitude-economy), then use the [summary](#summary) and [self-check](#self-check) to test your decision.
+**Would you pay twice the train fare to fly to a meeting?** Begin with [one passenger](#what-is-the-low-altitude-economy). Follow the minutes from the arrivals hall to the meeting room, then follow the money from the ticket to the operator. Try the [airport decision](#harbour-air), [summary](#summary) and [self-check](#self-check) when you are ready.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
 **How this week is organised**
 
-| Part | Sections | Focus |
+| Topic | Sections | Question to answer |
 |------|----------|--------|
-| Concepts | §§1–5 | What LAE is; jargon; value families; Hong Kong scale / HK$350bn attribution |
-| Tools | §§6–8 | VOT, NPV, generalized cost; classroom worked examples; how tools connect |
-| Industry & rules | §§9–12 | Value chain; entry barriers; sandboxes; GBA caveat |
-| Closing | §§13–15 | Empty-seat unit cost; technology; synthesis; exam-style checklist |
+| Value to customers | §§1–5 | Whose problem does the flight solve? |
+| Time and money | §§6–8 | When do time savings justify the fare and the investment? |
+| Suppliers and rules | §§9–12 | Who gets paid and what must happen before launch? |
+| Cost per passenger | §§13–15 | Who pays for the empty seats? |
 
 [Class exercise](#fare-coverage)
 
-**Suggested paths** (same-page anchors)
+**Where to start**
 
-- **Core:** [Concepts (§1)](#what-is-the-low-altitude-economy) → [Tools (§6)](#value-of-time-and-net-present-value) → [Putting together (§15)](#putting-week-1-together) → [Self-check](#self-check)
-- **Industry & rules:** [Value chain (§9)](#the-lae-value-chain-who-creates-value-and-who-gets-paid) → [Sandboxes (§11)](#regulatory-sandboxes-in-hong-kong) → [Empty-seat / unit cost (§13)](#the-empty-seat-problem-and-unit-cost)
-- **Exam close:** [Study checklist](#study-checklist) → [Self-check](#self-check) → [Summary](#summary)
+- **Main ideas**  [A passenger’s choice](#what-is-the-low-altitude-economy) · [Value of time](#value-of-time-and-net-present-value) · [The ticket decision](#putting-week-1-together) · [Self-check](#self-check)
+- **Service and suppliers**  [Who gets paid](#the-lae-value-chain-who-creates-value-and-who-gets-paid) · [Hong Kong trials](#regulatory-sandboxes-in-hong-kong) · [Empty seats](#the-empty-seat-problem-and-unit-cost)
+- **Exam practice**  [Study checklist](#study-checklist) · [Self-check](#self-check) · [Summary](#summary)
 
 :::
 
 ## Learning objectives
 
-By the end of Week 1 you should be able to:
+After this week, you should be able to do five things.
 
-1. **Define** LAE in plain English and distinguish it from traditional aviation.
-2. **Identify** the main business opportunities within LAE.
-3. **Map** who creates value and who gets paid in its ecosystem.
-4. **Explain** how Hong Kong's regulatory sandbox supports market development without waiving safety requirements.
-5. **Use** simple calculations to assess whether a service might be commercially viable.
+1. **Explain** what the low-altitude economy includes and how it differs from conventional aviation.
+2. **Identify** a problem worth solving for a passenger, a shipper or a public service.
+3. **Trace** a ticket payment from the traveller to the firms that make the trip possible.
+4. **Describe** what a Hong Kong trial can teach an operator and which safety obligations remain.
+5. **Estimate** the highest fare a traveller would pay and the sales the operator needs to cover costs.
 
 ---
 
 ## 1. What is the low-altitude economy?
 
-[**Low-altitude economy (LAE)**](glossary.qmd#lae) means economic activity that uses **low-altitude airspace** — together with the aircraft, physical sites, digital systems, operators, customers, and supporting services needed to deliver a mission.
+The [**low-altitude economy (LAE)**](glossary.qmd#lae) includes the businesses and public services that use low-altitude airspace, together with the people, equipment and sites that make each trip possible.
 
 ### One completed mission
 
-Imagine a passenger going from the airport to a meeting in Central. Follow the trip all the way to the meeting.
+Two passengers leave the same arrivals hall for a meeting in Central. One takes the train. The other walks to a landing site and boards a shuttle. The shuttle lands first. Who gets to the meeting first?
 
-- Someone needs a delivery, inspection, medical transfer, or similar **outcome**.  
-- An **operator** flies or manages the aircraft.  
-- The craft needs somewhere to take off and land, energy, and maintenance.  
-- Someone coordinates communications and traffic.  
-- **Customers or mission sponsors** pay for the outcome.  
-- Supporting services (finance, insurance, training, platforms) keep the operation going.
+- The **traveller** wants to reach a meeting on time. Start the clock in the arrivals hall.
+- An **operator** arranges the flight. The passenger must reach the site, check in and wait.
+- The aircraft needs a place to land, energy and maintenance. A busy pad can delay departure.
+- Traffic coordinators help the operator fit the flight around other users.
+- A **customer** buys the ticket. A **sponsor**, such as the traveller’s employer, might pay instead.
+- Insurers, finance providers and trainers support the flight. The passenger still needs to get from the landing site to the meeting room.
 
 Together, these people and services form the low-altitude economy. See [What is LAE?](primer.qmd) for other missions.
 
-**Why start with the mission?** Commercial and policy questions attach to outcomes — time saved, risk avoided, access gained — not to airframe marketing. Week 1’s quantitative tools (VOT, generalized cost, unit cost) all measure *service* performance. Weeks 5–8 later ask whether sites and airspace can deliver that performance at scale.
+**Why start with the journey?** Suppose the shuttle saves twenty minutes in the air but adds twenty minutes of walking and waiting. A customer who values only the time of arrival gains nothing. The clinic in [Orient](primer.qmd) faces the same problem when a van must take the sample to the lab. Weeks 5–8 ask whether sites and airspace let the operator keep its promise on a busy day.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w01-system-svg" aria-labelledby="w01-system-svg-title">
-<p class="wdiag-cap" id="w01-system-svg-title"><strong>LAE as a system (roles)</strong> — customers/missions → operators (under applicable permissions) → aircraft, sites/pads, digital coordination, insurance &amp; services. Roles only — not market shares or firm names. Wide definition: not only “flying cars” or “drones.” See also <a href="business-overview.qmd">How does LAE work?</a>.</p>
+<p class="wdiag-cap" id="w01-system-svg-title"><strong>Who makes one trip possible?</strong> The customer pays the operator. The operator needs an aircraft, a site, a way to coordinate with other users and services such as insurance. Trace a single payment through these roles in <a href="business-overview.qmd">How does LAE work?</a>.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="f5-title f5-desc">
-  <title id="f5-title">LAE as a system (roles)</title>
-  <desc id="f5-desc">LAE as a system of roles. Customers or missions need time savings, access, inspection, logistics, or public service. Operators deliver the flight or mission under applicable permissions and spend on inputs: aircraft, sites or pads, digital coordination, and insurance and services. Roles only — not market shares or firm names.</desc>
+  <title id="f5-title">Who delivers one completed trip?</title>
+  <desc id="f5-desc">The customer needs a quicker trip, a delivery, an inspection or a public service. The operator brings together an aircraft, a landing site, traffic coordination and insurance to do that job.</desc>
   <rect x="12" y="12" width="696" height="326" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="36" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">LAE as a system (roles)</text>
-  <text x="360" y="54" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Not market shares · not firm names</text>
+  <text x="360" y="36" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Who delivers one completed trip?</text>
+  <text x="360" y="54" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Follow the work from the customer to the suppliers</text>
 
   <rect x="140" y="70" width="440" height="50" rx="8" fill="#C5A572"/>
-  <text x="360" y="92" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#1a1a1a">Customers / missions</text>
+  <text x="360" y="92" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#1a1a1a">Customers and their needs</text>
   <text x="360" y="110" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Time · access · inspection · logistics · public service</text>
 
   <text x="360" y="138" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓</text>
 
   <rect x="140" y="148" width="440" height="46" rx="8" fill="#F7F6F3" stroke="#d9d4c7" stroke-width="1.25"/>
-  <text x="360" y="176" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Operators — deliver under applicable permissions</text>
+  <text x="360" y="176" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Operators arrange the service and secure permission</text>
 
-  <text x="360" y="214" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓ spend on inputs</text>
+  <text x="360" y="214" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Buy what the flight needs</text>
 
   <rect x="36" y="226" width="150" height="68" rx="8" fill="#F7F6F3" stroke="#d9d4c7" stroke-width="1.25"/>
   <text x="111" y="266" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Aircraft</text>
@@ -176,38 +177,38 @@ Together, these people and services form the low-altitude economy. See [What is 
   <text x="609" y="258" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Insurance</text>
   <text x="609" y="276" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">&amp; services</text>
 
-  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Wide definition: not only “flying cars” or “drones” · see also How does LAE work?</text>
+  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Which of these suppliers would still send a bill if the flight were cancelled?</text>
 
 </svg>
 </figure>
 ```
 
-That definition is deliberately wide.
+Change the customer and the test for success changes too.
 
-- If you only remember “flying cars,” you will miss most of the near-term economics: inspection, logistics, emergency response, and supporting services. OHKF projects those services as a large share of 2050 value added ([§5](#hong-kong-scale-and-how-to-read-the-hk350-billion-figure)).
-- If you only remember “drones,” you will miss passenger concepts, infrastructure, and digital traffic management. You will also blur everyday speech with Cap. 448G’s legal label **SUA** (small unmanned aircraft).
+- For an inspection, ask whether the crew can find a fault without closing the asset. For a rescue, ask how soon help arrives. Training and insurance support both jobs. See the [industry projection](#hong-kong-scale-and-how-to-read-the-hk350-billion-figure) for the role of supporting services.
+- When comparing vehicles, keep passenger aircraft, unmanned aircraft and the facilities they share in view. The legal category **small unmanned aircraft (SUA)** has a narrower meaning than the everyday word “drone”.
 
 ### Policy band vs flying limits
 
-In Hong Kong policy language, the working band is often described as airspace **generally below about 1,000 metres**. Issuers on this site include the 2024 Policy Address and LegCo paper CB(3)933/2024 ([Key numbers](key-figures.qmd); [Readings](#readings)). That **~1,000 m** figure is a **policy working description** of the *economic* field. It is **not** a Cap. 448G flying-height limit for small unmanned aircraft.
+**What counts as low altitude?** The 2024 Policy Address and Legislative Council paper CB(3)933/2024 describe the economic activity as generally taking place below about **1,000 metres**. That figure describes the sector. A pilot needs a different number. See [Key numbers](key-figures.qmd) and the [Readings](#readings).
 
-Cap. 448G sets operational height bands for ordinary categories:
+Under Cap. 448G, compare the ordinary flying limits for two small unmanned aircraft categories.
 
-- **100 ft AGL** (Category A1)
-- **300 ft AGL ≈ 91 m** (Category A2)
+- **Category A1** up to 100 ft above ground level (AGL)
+- **Category A2** up to 300 ft AGL (about 91 metres).
 
-unless CAD grants permission (G.N. 1276 of 2022; [Key numbers](key-figures.qmd)). **AGL** means above ground level.
+The figures above assume no specific permission from the Civil Aviation Department (CAD) to fly higher. See G.N. 1276 of 2022 on [Key numbers](key-figures.qmd).
 
-A student who conflates “LAE below 1,000 m” with “I may fly an SUA to 1,000 m” has mixed two layers of law and policy.
+Suppose a report counts activity at 120 metres above ground. That activity fits the policy description. It would still exceed both ordinary limits in this comparison.
 
-Keep the layers separate:
+Ask which question each number answers.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w01-altitude-layers" aria-labelledby="w01-altitude-layers-title">
-<p class="wdiag-cap" id="w01-altitude-layers-title"><strong>Keep the layers separate</strong> — the ~1,000&nbsp;m working description is policy / economic framing of LAE, <em>not</em> a Cap.&nbsp;448G flying ceiling. Ordinary SUA bands: Category&nbsp;A1 at 100&nbsp;ft AGL (≈&nbsp;30&nbsp;m) and Category&nbsp;A2 at 300&nbsp;ft AGL (≈&nbsp;91&nbsp;m). Mainland 120&nbsp;m / 300&nbsp;m (真高) labels are a different scheme (国令761), not Hong Kong Cap.&nbsp;448G. Cite <a href="key-figures.qmd">Key numbers</a> · <a href="glossary.qmd#altitude-scale">Glossary · altitude</a>.</p>
+<p class="wdiag-cap" id="w01-altitude-layers-title"><strong>What does the height refer to?</strong> The approximate 1,000 m figure describes an economic sector. An operator needs the rule for the particular flight. Compare the ordinary Hong Kong small unmanned aircraft limits here, 100 feet above ground for A1 and 300 feet for A2, with the separate Mainland categories. Check the definitions in <a href="key-figures.qmd">Key numbers</a> and <a href="glossary.qmd#altitude-scale">Glossary · altitude</a>.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 580" role="img" style="display:block;width:100%;max-width:42rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="b1-title b1-desc">
-  <title id="b1-title">Keep the layers separate</title>
-  <desc id="b1-desc">Vertical height diagram with three Hong Kong and Mainland altitude layers. About 1,000 metres is a Hong Kong policy working description of the low-altitude economy field, not a Cap. 448G flying ceiling. Cap. 448G ordinary bands are Category A1 at 100 feet above ground level (about 30 metres) and Category A2 at 300 feet (about 91 metres). Mainland 120 metre and 300 metre true-height labels under 国令761 are a different airspace scheme, not Hong Kong Cap. 448G.</desc>
+  <title id="b1-title">Policy altitude and flight limits</title>
+  <desc id="b1-desc">The tall scale marks a Hong Kong policy description of about 1,000 metres. The inset compares ordinary A1 and A2 flight limits of 100 and 300 feet above ground, about 30 and 91 metres, with the separate Mainland categories marked at 120 and 300 metres.</desc>
   <defs>
     <linearGradient id="w01-b1-sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#dce8f4"/>
@@ -258,39 +259,39 @@ Keep the layers separate:
   <line x1="84" y1="458.3" x2="216" y2="458.3" stroke="#003366" stroke-width="2.5"/>
 
   <!-- Title -->
-  <text x="246" y="44" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Keep the layers separate</text>
-  <text x="246" y="62" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Three rulers — height to approximate scale (Week 1)</text>
+  <text x="246" y="44" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Policy altitude and flight limits</text>
+  <text x="246" y="62" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Each scale answers a different question</text>
 
   <!-- Card 1: HK policy -->
   <g font-family="system-ui,Segoe UI,sans-serif">
     <rect x="246" y="74" width="434" height="68" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
-    <text x="262" y="96" font-size="13" font-weight="700" fill="#003366">1 · ~1,000 m — HK policy working description</text>
-    <text x="262" y="116" font-size="12" fill="#1a1a1a">Economic framing of the LAE field (“generally below about 1,000 metres”).</text>
-    <text x="262" y="134" font-size="12" fill="#7a5c1e" font-weight="600">≠ a Cap. 448G flying ceiling</text>
+    <text x="262" y="96" font-size="13" font-weight="700" fill="#003366">1 · Hong Kong policy scope</text>
+    <text x="262" y="116" font-size="12" fill="#1a1a1a">Low-altitude activities generally below about 1,000 m</text>
+    <text x="262" y="134" font-size="12" fill="#7a5c1e" font-weight="600">Flight limits depend on the operation.</text>
   </g>
 
   <!-- Card 2: Cap 448G -->
   <g font-family="system-ui,Segoe UI,sans-serif">
     <rect x="246" y="154" width="434" height="88" rx="8" fill="#F7F6F3" stroke="#003366" stroke-width="1.5"/>
-    <text x="262" y="176" font-size="13" font-weight="700" fill="#003366">2 · Cap. 448G ordinary flying bands (SUA)</text>
-    <text x="262" y="196" font-size="12" fill="#1a1a1a">Category A1 — 100 ft AGL (≈ 30 m)</text>
-    <text x="262" y="214" font-size="12" fill="#1a1a1a">Category A2 — 300 ft AGL (≈ 91 m)</text>
+    <text x="262" y="176" font-size="13" font-weight="700" fill="#003366">2 · Ordinary flight limits under Cap. 448G</text>
+    <text x="262" y="196" font-size="12" fill="#1a1a1a">Category A1 · 100 ft AGL (about 30 m)</text>
+    <text x="262" y="214" font-size="12" fill="#1a1a1a">Category A2 · 300 ft AGL (about 91 m)</text>
     <text x="262" y="232" font-size="11" fill="#6b6558">Higher only with CAD permission (G.N. 1276). AGL = above ground level.</text>
   </g>
 
   <!-- Card 3: Mainland -->
   <g font-family="system-ui,Segoe UI,sans-serif">
     <rect x="246" y="254" width="434" height="78" rx="8" fill="#F7F6F3" stroke="#7a6a4f" stroke-width="1.5"/>
-    <text x="262" y="276" font-size="13" font-weight="700" fill="#5a4a2f">3 · Mainland 120 m / 300 m (真高) labels</text>
-    <text x="262" y="296" font-size="12" fill="#1a1a1a">Mainland airspace scheme (国令761) — dashed lines on the stack.</text>
-    <text x="262" y="314" font-size="12" fill="#7a6a4f" font-weight="600">≠ Hong Kong Cap. 448G</text>
+    <text x="262" y="276" font-size="13" font-weight="700" fill="#5a4a2f">3 · Mainland heights of 120 m and 300 m (真高)</text>
+    <text x="262" y="296" font-size="12" fill="#1a1a1a">The dashed lines use Mainland categories under 国令761.</text>
+    <text x="262" y="314" font-size="12" fill="#7a6a4f" font-weight="600">Separate rules apply in Hong Kong.</text>
   </g>
 
   <!-- Zoom inset: 0–320 m so A1/A2/M120/M300 readable -->
   <g transform="translate(246, 348)" font-family="system-ui,Segoe UI,sans-serif">
     <rect x="0" y="0" width="434" height="192" rx="8" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-    <text x="14" y="22" font-size="12" font-weight="700" fill="#003366">Zoom: ground to ~320 m</text>
-    <text x="14" y="40" font-size="11" fill="#6b6558">Same stack, magnified — Cap. 448G solid · Mainland dashed</text>
+    <text x="14" y="22" font-size="12" font-weight="700" fill="#003366">Ground to about 320 m</text>
+    <text x="14" y="40" font-size="11" fill="#6b6558">Solid lines for Hong Kong, dashed for the Mainland</text>
 
     <!-- inset: 0 at y=170, 320 at y=52 → 118 px / 320 m -->
     <rect x="20" y="52" width="96" height="118" rx="4" fill="url(#w01-b1-sky)" stroke="#d9d4c7"/>
@@ -322,7 +323,7 @@ Keep the layers separate:
 
 Cite: [Key numbers](key-figures.qmd) · [Glossary · altitude](glossary.qmd#altitude-scale) · [Official status](tracker.qmd).
 
-Before the tools, keep **scope labels** distinct so “drone,” “SUA,” and “eVTOL” do not collapse into one legal claim.
+For the same reason, start with the type of operation before applying a legal label. The table separates the aircraft, its supporting services and the task.
 
 ### Scope labels (keep them distinct)
 
@@ -333,23 +334,23 @@ Before the tools, keep **scope labels** distinct so “drone,” “SUA,” and 
 | **Digital infrastructure** | Communications, traffic-management software, data platforms |
 | **Applications** | Logistics, inspection, emergency response, passenger transport, supporting finance and insurance |
 
-Hong Kong law’s main label for light unmanned craft is **small unmanned aircraft (SUA)** under Cap. 448G (not more than **150 kg**). Weight classes run A1 → C (Category C, above 25 kg up to 150 kg, from **18 July 2025** — [Key numbers](key-figures.qmd)). Everyday “drone” speech is **not** a Cap. 448G synonym.
+**Does “drone” tell us which rules apply?** Start with the aircraft and its mass. Hong Kong’s Small Unmanned Aircraft Order (Cap. 448G) covers small unmanned aircraft (SUA) up to 150 kg. The categories run from A1 to C. Category C covers aircraft over 25 kg and up to 150 kg from 18 July 2025. See [Key numbers](key-figures.qmd).
 
-**eVTOL** is an industry label. Hong Kong has **no dedicated eVTOL statute yet**. Heavier / passenger-oriented types sit above the SUA ceiling as **unconventional aircraft** pending rules ([Glossary · vehicles](glossary.qmd#vehicles-and-operations); [FAQ](faq.qmd)). When this note or the class outline says “eVTOL,” treat it as a technology concept under discussion — not as a completed Hong Kong licensing category.
+**Electric vertical take-off and landing (eVTOL)** describes what an aircraft can do. The label alone establishes no right to carry passengers. An aircraft over 150 kg falls outside the SUA weight range. For the status of proposals involving unconventional aircraft, see [Glossary · vehicles](glossary.qmd#vehicles-and-operations) and the [FAQ](faq.qmd).
 
-The exact altitude boundary also varies across jurisdictions. Mainland statistical / industrial-policy language for **低空经济** (low-altitude economy) is a separate frame. Do not treat it as the same metric as a Hong Kong value-added figure ([Glossary · Mainland](glossary.qmd#mainland-comparators)).
+Altitude boundaries also differ across jurisdictions. Before comparing a Mainland **低空经济** (low-altitude economy) total with a Hong Kong estimate, check which activities each includes and what each measures. See [Glossary · Mainland](glossary.qmd#mainland-comparators).
 
 ---
 
-Section 1 defined LAE as a **mission system**. The next question is how that system differs, economically, from the scheduled aviation most people already know — because those differences drive cost, demand, and regulation for the rest of the course.
+Now imagine one passenger cancels. Would a large scheduled airline and a four-seat shuttle feel the loss equally?
 
 ## 2. How LAE differs from traditional aviation
 
-Traditional scheduled aviation typically uses large, expensive aircraft, large centralized airports, and long high-altitude flights. LAE points in a different business direction:
+Compare a scheduled flight between two large airports with a frequent shuttle across a city. The shuttle operator has to solve three problems on every short trip.
 
-- **Short-distance, high-frequency** operations inside or between cities.  
-- An **entire ecosystem** — sites, charging, digital coordination, insurance, maintenance — not only an airframe.  
-- Different **cost structures**, operating models, and regulatory needs.
+- **Frequency.** How often must the shuttle leave for passengers to save time?
+- **Turnaround.** Can the site handle landing, charging, maintenance and boarding before the next departure?
+- **Costs.** Who pays for the site, traffic coordination and insurance when demand falls?
 
 **Compare two departures.** Losing one sale on a four-seat shuttle leaves a quarter of its seats empty. On a 200-seat aircraft, one empty seat is half of one per cent of capacity.
 
@@ -357,35 +358,35 @@ A small aircraft may leave more often, but each departure still needs a landing 
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w01-differs-svg" aria-labelledby="w01-differs-svg-title">
-<p class="wdiag-cap" id="w01-differs-svg-title"><strong>LAE is not a mini-airline</strong> — short-distance, high-frequency operations; an <strong>entire ecosystem</strong> (sites, charging, digital coordination, insurance, maintenance) — not only an airframe; different cost structures, operating models, and regulatory needs. <strong>Classroom implication:</strong> a fast aircraft does not automatically create a valuable *service*. Structural contrasts only — no invented Hong Kong fare data.</p>
+<p class="wdiag-cap" id="w01-differs-svg-title"><strong>What does a short flight leave unchanged?</strong> Even a ten-minute flight needs a place to land and time to prepare for the next departure. A delay on the ground can use up the customer’s entire time saving.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="i1-title i1-desc">
-  <title id="i1-title">LAE is not a mini-airline</title>
-  <desc id="i1-desc">How LAE differs from traditional aviation: short-distance high-frequency operations; an entire ecosystem of sites, charging, digital coordination, insurance and maintenance — not only an airframe; different cost structures, operating models and regulatory needs. A fast aircraft does not automatically create a valuable service. Structural contrasts only — no invented Hong Kong fare data.</desc>
+  <title id="i1-title">How low-altitude services differ from airlines</title>
+  <desc id="i1-desc">Three columns compare short, frequent trips, the services each aircraft needs and the costs of using sites in a city. Saving a few minutes in the air can be offset by the journey to the pad.</desc>
   <rect x="12" y="12" width="696" height="286" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">LAE is not a mini-airline</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Short-haul · ecosystem · different cost structure</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">How low-altitude services differ from airlines</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">What changes on a short city route?</text>
 
   <rect x="36" y="70" width="200" height="120" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="136" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Short-distance</text>
-  <text x="136" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">high-frequency</text>
+  <text x="136" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">frequent trips</text>
   <text x="136" y="150" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Inside / between</text>
   <text x="136" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">cities</text>
 
   <rect x="260" y="70" width="200" height="120" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="360" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Whole ecosystem</text>
+  <text x="360" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">More suppliers</text>
   <text x="360" y="128" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Sites · charging</text>
-  <text x="360" y="146" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">digital · insurance</text>
-  <text x="360" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Not airframe alone</text>
+  <text x="360" y="146" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">data · insurance</text>
+  <text x="360" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">and the aircraft</text>
 
   <rect x="484" y="70" width="200" height="120" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="584" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Cost · ops ·</text>
-  <text x="584" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">regulation</text>
-  <text x="584" y="150" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Not long-haul</text>
-  <text x="584" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">airline economics</text>
+  <text x="584" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Site costs</text>
+  <text x="584" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">and flight rules</text>
+  <text x="584" y="150" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Shorter legs</text>
+  <text x="584" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">fewer seats</text>
 
   <rect x="60" y="214" width="600" height="70" rx="8" fill="#003366"/>
-  <text x="360" y="242" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">A fast aircraft ≠ a valuable service</text>
-  <text x="360" y="264" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">Structural contrasts only — no invented Hong Kong fare data</text>
+  <text x="360" y="242" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">What makes a quick flight worth buying?</text>
+  <text x="360" y="264" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">Compare the whole journey with the best alternative.</text>
 
 </svg>
 </figure>
@@ -393,7 +394,7 @@ A small aircraft may leave more often, but each departure still needs a landing 
 
 ### What “different cost structure” means in practice
 
-Three contrasts matter for later weeks:
+Three costs help explain why identical fares can produce very different results.
 
 1. [**Fixed cost**](glossary.qmd#fixed-cost) per passenger. A large jet spreads aircraft cost across hundreds of seats. Many eVTOL concepts under discussion have only a handful of seats (class examples often use four). Unit cost then rises sharply unless utilization and load factor are high ([§13](#the-empty-seat-problem-and-unit-cost)).  
 2. **Ground and digital share of cost.** Vertiport fees, charging, and traffic-management services can claim a large slice of a short-trip fare ([§9](#the-lae-value-chain-who-creates-value-and-who-gets-paid)).  
@@ -403,7 +404,7 @@ To compare two services, first ask which costs change with the number of passeng
 
 ---
 
-The same airport shuttle might be described using [**LAE**](glossary.qmd#lae), [**UAM**](glossary.qmd#uam) or [**AAM**](glossary.qmd#aam). Each term draws attention to a different part of the service. Operating permission is a separate question.
+A proposal may appear in a report about the [low-altitude economy](glossary.qmd#lae), [urban air mobility (UAM)](glossary.qmd#uam) or [advanced air mobility (AAM)](glossary.qmd#aam). Check what the author includes before using the report to size your market.
 
 ## 3. LAE, UAM, and AAM
 
@@ -415,19 +416,19 @@ Use the following distinctions when comparing proposals.
 | [**UAM (urban air mobility)**](glossary.qmd#uam) | A *subset*: moving people or cargo over short distances **inside** a dense city. |
 | [**AAM (advanced air mobility)**](glossary.qmd#aam) | A broader industry label for new aircraft connecting cities to suburbs or other corridors. |
 
-**Course focus:** start **Hong Kong-first**, then expand to the **Greater Bay Area (GBA)** — the city cluster that includes Hong Kong, Macao, and nearby Guangdong cities — and selected Mainland / global comparators. EU / US / NASA-style AAM materials are **comparators**, not Hong Kong law ([Who decides what?](regulators.qmd); [Course overview](overview.qmd)).
+Start with Hong Kong, then look at the **Greater Bay Area (GBA)**, which also includes Macao and neighbouring Guangdong cities. Compare how other jurisdictions solve similar problems. For local requirements, return to [Who decides what?](regulators.qmd) and the [course overview](overview.qmd).
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w01-nested-labels" aria-labelledby="w01-nested-labels-title">
-<p class="wdiag-cap" id="w01-nested-labels-title"><strong>Nested labels, not synonyms</strong> — <strong>LAE</strong> is the umbrella; <strong>UAM</strong> is a <em>subset</em> (people or cargo over short distances inside a dense city); <strong>AAM</strong> is a broader industry label (cities to suburbs or other corridors). Keep them nested, not interchangeable. EU / US / NASA-style AAM materials are comparators, not Hong Kong law.</p>
+<p class="wdiag-cap" id="w01-nested-labels-title"><strong>Which services belong together?</strong> Use low-altitude economy for the broad set of activities in this course. Urban air mobility concerns trips in cities. Advanced air mobility can also include connections beyond cities. Check the scope before comparing figures from different studies.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="b2-title b2-desc">
-  <title id="b2-title">Nested labels, not synonyms</title>
-  <desc id="b2-desc">Nested diagram. LAE is the umbrella for economic activity in low-altitude airspace plus the supporting ecosystem. UAM is a subset inside LAE: moving people or cargo over short distances inside a dense city. AAM is a broader industry label for new aircraft connecting cities to suburbs or other corridors. Keep them nested, not interchangeable. EU, US, and NASA-style AAM materials are comparators, not Hong Kong law.</desc>
+  <title id="b2-title">Three overlapping aviation terms</title>
+  <desc id="b2-desc">Urban air mobility (UAM) includes short urban trips. The low-altitude economy (LAE) also includes services that support flights. Advanced air mobility (AAM) can describe new aircraft services between cities or from suburbs into town.</desc>
 
   <rect x="12" y="12" width="696" height="436" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
 
-  <text x="360" y="38" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Nested labels, not synonyms</text>
-  <text x="360" y="56" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Keep LAE, UAM, and AAM nested — not interchangeable</text>
+  <text x="360" y="38" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Three overlapping aviation terms</text>
+  <text x="360" y="56" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">The terms describe different parts of the same activity.</text>
 
   <!-- AAM outer dashed ellipse — room on the right for its callout -->
   <ellipse cx="304" cy="222" rx="246" ry="122" fill="#F7F6F3" stroke="#C5A572" stroke-width="2.25" stroke-dasharray="8 5"/>
@@ -455,7 +456,7 @@ Use the following distinctions when comparing proposals.
     <text x="112" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#003366">LAE</text>
     <text x="112" y="106" text-anchor="middle" font-size="11" fill="#6b6558">umbrella</text>
     <text x="112" y="122" text-anchor="middle" font-size="11" fill="#6b6558">low-altitude economy</text>
-    <text x="112" y="138" text-anchor="middle" font-size="11" fill="#6b6558">+ supporting ecosystem</text>
+    <text x="112" y="138" text-anchor="middle" font-size="11" fill="#6b6558">+ support services</text>
 
     <!-- AAM callout: right of dashed ellipse -->
     <line x1="522" y1="178" x2="580" y2="148" stroke="#C5A572" stroke-width="1.25"/>
@@ -471,8 +472,8 @@ Use the following distinctions when comparing proposals.
   <!-- Bottom chips — full width, clear of diagram -->
   <g font-family="system-ui,Segoe UI,sans-serif" font-size="11">
     <rect x="28" y="392" width="664" height="44" rx="8" fill="#F7F6F3" stroke="#d9d4c7" stroke-width="1.25"/>
-    <text x="44" y="410" fill="#1a1a1a"><tspan font-weight="700" fill="#003366">Cargo SUA</tspan> can be LAE without passenger UAM · <tspan font-weight="700" fill="#003366">City-centre passenger</tspan> = UAM inside LAE</text>
-    <text x="44" y="428" fill="#1a1a1a"><tspan font-weight="700" fill="#7a5c1e">Inter-city corridor</tspan> often AAM-style language — not automatic Hong Kong law</text>
+    <text x="44" y="410" fill="#1a1a1a">Cargo drones can serve the low-altitude economy without carrying urban passengers.</text>
+    <text x="44" y="428" fill="#1a1a1a">A link between cities might be called AAM. The name gives no permission to fly.</text>
   </g>
 </svg>
 
@@ -481,26 +482,26 @@ Use the following distinctions when comparing proposals.
 
 ### Why the nesting matters for analysis
 
-- A **cargo SUA** trial under Cap. 448G may be LAE without being passenger UAM.  
-- A **city-centre passenger** concept is UAM inside LAE.  
-- An **inter-city corridor** concept is often discussed under AAM-style language — still not automatic Hong Kong law, and not the same as claiming a GBA corridor is already day-to-day service ([§12](#working-with-the-greater-bay-area)).  
+- A **cargo** trial counts towards LAE but falls outside a study of urban passenger journeys.
+- A **city-centre passenger** shuttle fits both LAE and UAM.
+- A report might use AAM for a proposed **inter-city link**. To find out whether passengers can buy a ticket on that route today, we would need operating evidence. See [§12](#working-with-the-greater-bay-area).
 
-When a reading uses “UAM” or “AAM,” ask which part of the LAE umbrella it actually covers — and which Hong Kong legal pathway (SUA vs unconventional aircraft vs planned rules) would apply.
+If a report counts only urban passenger trips, it cannot establish how much demand there is for rural inspections. Read the boundary of the estimate before quoting the total. Check the relevant Hong Kong requirements for the specific service.
 
 ---
 
-With the umbrella terms sorted, ask what **customer problem** a service actually solves. Week 1 groups near-term opportunities into four families; later weeks test whether any one family clears cost, capacity, and acceptance screens.
+The passenger wants to arrive sooner. An inspector may care more about reaching a difficult surface safely. What improvement would each customer actually buy?
 
 ## 4. Four ways to create value in the sky
 
 An LAE service must solve a customer problem better than existing alternatives. Week 1 organises opportunities into four families:
 
-1. **Cargo and logistics** — high-priority items where speed, reliability, or access matters.  
-2. **Passenger air mobility** — premium short-distance travel where door-to-door time savings can justify the fare.  
-3. **Industrial inspection** — bridges, buildings, power assets, and remote sites with less disruption and risk.  
-4. **Emergency and public services** — medical delivery, emergency response, search and rescue, environmental monitoring.
+1. **Cargo and logistics.** A replacement part arrives before a factory runs out of stock.
+2. **Passenger travel.** The faster journey lets a traveller reach a meeting on time.
+3. **Industrial inspection.** Engineers inspect a bridge while traffic keeps moving.
+4. **Emergency and public services.** A laboratory receives a sample in time for the next test cycle. A search team can also use a flight to locate someone in difficulty.
 
-**Classroom question:** which applications create enough value to cover cost, risk, and regulatory requirements?
+For each application, identify the best alternative. What would make a customer pay enough to cover the cost and risk of changing how the job is done?
 
 ### How to read each family economically
 
@@ -511,51 +512,51 @@ An LAE service must solve a customer problem better than existing alternatives. 
 | Inspection | Lower disruption and risk vs manned access | Safety case, data / privacy, repeatability |
 | Emergency / public | Outcomes that alternatives cannot match in time | Priority rules, funding (availability vs usage), acceptance |
 
-Dated trial and operating examples on this site: [Use cases](usecases.qmd). Named organisations: [Companies & sectors](landscape.qmd). Do **not** invent firm counts or route performance here — cite those pages when you need issuer-backed examples.
+[Use cases](usecases.qmd) separates trials from operations by date. [Companies & sectors](landscape.qmd) identifies the organisations involved.
 
-Icebreaker intuition from class (not a claim that either service is operating today): an urgent medical delivery that avoids harbour road congestion, or a business-district–airport air link that cuts door-to-door time, both illustrate *why* LAE is discussed. Whether either is commercially or socially viable is exactly what Weeks 1–10 teach you to test.
+**Compare two hypothetical trips.** A sample reaches the lab just before the testing deadline. A passenger arrives ten minutes early for a meeting that starts on time. Whose saving matters more? A minute can be unusually valuable when it avoids missing a deadline. Ask what happens if the trip is late.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w01-four-families-svg" aria-labelledby="w01-four-families-svg-title">
-<p class="wdiag-cap" id="w01-four-families-svg-title"><strong>Four families · different binding constraints</strong> — <strong>Cargo</strong>: time / reliability / access → payload, weather, sites, BVLOS. <strong>Passenger</strong>: door-to-door vs MTR / taxi / Airport Express → vertiport, load factor, noise, acceptance. <strong>Inspection</strong>: lower disruption vs manned access → safety case, data/privacy, repeatability. <strong>EMS / public</strong>: time-critical outcomes → priority rules, funding, acceptance. Not market-share claims. High EMS WTP ≠ unlimited pricing. Cite Use cases for examples only</p>
+<p class="wdiag-cap" id="w01-four-families-svg-title"><strong>Which constraint matters most?</strong> A parcel must arrive on time. A traveller compares the entire journey. An inspector needs usable observations. A medical team may value minutes saved but still face a budget limit. Test a different promise in each case.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="u3-title u3-desc">
-  <title id="u3-title">Four LAE value families: cargo, passenger, inspection, EMS — different binding constraints</title>
-  <desc id="u3-desc">Four ways to create value. Cargo and logistics: time, reliability, access; binds on payload, weather, landing sites, BVLOS. Passenger mobility: door-to-door time versus MTR, taxi, Airport Express; binds on vertiport access, load factor, noise, acceptance. Inspection: lower disruption and risk; binds on safety case, data and privacy, repeatability. Emergency and public services: outcomes alternatives cannot match in time; binds on priority rules, funding, acceptance. Not market-share claims. High willingness to pay for EMS is not unlimited pricing. Cite Use cases for examples only. Sandbox is not Sandbox X.</desc>
+  <title id="u3-title">What limits each type of mission?</title>
+  <desc id="u3-desc">Cargo customers care about speed and reliability. Travellers compare entire journeys. Inspection teams need a dependable result with less disruption. Emergency services need priority and funding when every minute counts.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Four families · different binding constraints</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Value logics · not market-share claims</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">What limits each type of mission?</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Each customer needs a different result</text>
   <rect x="28" y="68" width="155" height="150" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="105" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Cargo</text>
   <text x="105" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">Time · reliability</text>
   <text x="105" y="134" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">Access vs roads</text>
-  <text x="105" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Binds: payload</text>
+  <text x="105" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Weight limit</text>
   <text x="105" y="176" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">weather · sites</text>
-  <text x="105" y="194" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">BVLOS / adv. ops</text>
+  <text x="105" y="194" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Flight approval</text>
   <rect x="198" y="68" width="155" height="150" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="275" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Passenger</text>
   <text x="275" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">Door-to-door time</text>
-  <text x="275" y="134" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">vs MTR / taxi / AE</text>
-  <text x="275" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Binds: vertiport</text>
+  <text x="275" y="134" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">vs rail or taxi</text>
+  <text x="275" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Landing slots</text>
   <text x="275" y="176" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">load factor · noise</text>
   <text x="275" y="194" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">public acceptance</text>
   <rect x="368" y="68" width="155" height="150" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="445" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Inspection</text>
   <text x="445" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">Lower disruption</text>
-  <text x="445" y="134" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">vs manned access</text>
-  <text x="445" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Binds: safety case</text>
+  <text x="445" y="134" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">vs a site visit</text>
+  <text x="445" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Safe operation</text>
   <text x="445" y="176" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">data / privacy</text>
   <text x="445" y="194" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">repeatability</text>
   <rect x="538" y="68" width="154" height="150" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="615" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">EMS / public</text>
-  <text x="615" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">Outcomes time</text>
-  <text x="615" y="134" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">alts cannot match</text>
-  <text x="615" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Binds: priority</text>
-  <text x="615" y="176" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">funding · accept.</text>
-  <text x="615" y="194" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">high WTP ≠ ∞ price</text>
+  <text x="615" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Emergency</text>
+  <text x="615" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">Minutes until</text>
+  <text x="615" y="134" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">treatment</text>
+  <text x="615" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Priority slots</text>
+  <text x="615" y="176" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">public funding</text>
+  <text x="615" y="194" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">local support</text>
   <rect x="60" y="240" width="600" height="40" rx="8" fill="#003366"/>
-  <text x="360" y="266" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Which family clears cost · risk · regulation?</text>
+  <text x="360" y="266" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Which customer would lose the most from a delay?</text>
   <rect x="60" y="298" width="600" height="36" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="322" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Not market share · cite Use cases · Sandbox ≠ X</text>
+  <text x="360" y="322" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Which constraint would you investigate first?</text>
 </svg>
 
 </figure>
@@ -563,7 +564,7 @@ Icebreaker intuition from class (not a claim that either service is operating to
 
 ---
 
-Value families are global; this course is **Hong Kong-first**. Scale claims therefore need careful attribution — especially the widely quoted HK$350 billion projection.
+One valuable trip is evidence of a possible use. To say how much the whole industry could add to Hong Kong’s economy, we need a different measure.
 
 ## 5. Hong Kong scale — and how to read the HK$350 billion figure
 
@@ -573,13 +574,13 @@ Why might LAE matter for Hong Kong? Low-altitude airspace adds a **third dimensi
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w01-ohkf-svg" aria-labelledby="w01-ohkf-svg-title">
-<p class="wdiag-cap" id="w01-ohkf-svg-title"><strong>Reading the OHKF HK$350bn figure</strong> — Our Hong Kong Foundation (2025) projects about <strong>HK$350 billion</strong> in Hong Kong LAE industry <strong>value added</strong> by <strong>2050</strong>. Private think-tank scenario — <strong>not</strong> a government target, not operator revenue, not automatic GDP, not a single-firm SOM, and not Mainland 规模 totals. Value added ≠ revenue. Attribution: name OHKF, metric, geography, horizon. Twin discipline with Week 9 `#w09-ohkf-350`.</p>
+<p class="wdiag-cap" id="w01-ohkf-svg-title"><strong>Who made the projection?</strong> Our Hong Kong Foundation’s 2025 scenario puts Hong Kong’s low-altitude industry value added at about HK$350 billion by 2050. A private projection of value added cannot tell you how many tickets one operator will sell.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="f7-title f7-desc">
-  <title id="f7-title">Reading the OHKF HK$350bn figure</title>
-  <desc id="f7-desc">Our Hong Kong Foundation private think-tank scenario projects about HK$350 billion in Hong Kong LAE industry value added by 2050. What it is: industry value-added projection for Hong Kong. What it is not: not a government target, not operator revenue, not automatic GDP, not a single-firm SOM, and not Mainland scale totals. Value added subtracts intermediate inputs. Cite OHKF, metric, geography, and horizon. Sandbox selection is not market share.</desc>
+  <title id="f7-title">What the HK$350 billion projection measures</title>
+  <desc id="f7-desc">The Our Hong Kong Foundation projection of about HK$350 billion in 2050 concerns value added across a Hong Kong industry. A forecast of ticket sales for one business would require separate evidence.</desc>
   <rect x="12" y="12" width="696" height="316" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Reading the OHKF HK$350bn figure</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Private think-tank scenario · Hong Kong · value added · 2050</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">What the HK$350 billion projection measures</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Our Hong Kong Foundation (OHKF) · An illustrative future for 2050</text>
 
   <rect x="36" y="72" width="310" height="150" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="191" y="102" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">What it is</text>
@@ -589,41 +590,41 @@ Why might LAE matter for Hong Kong? Low-altitude airspace adds a **third dimensi
   <text x="191" y="196" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">≈ HK$350bn by 2050</text>
 
   <rect x="374" y="72" width="310" height="150" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="529" y="102" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">What it is not</text>
-  <text x="529" y="128" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Not a government target</text>
-  <text x="529" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Not operator revenue / GDP</text>
-  <text x="529" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Not a single-firm SOM</text>
-  <text x="529" y="188" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Not Mainland 规模 totals</text>
-  <text x="529" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Value added ≠ revenue</text>
+  <text x="529" y="102" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Other measures</text>
+  <text x="529" y="128" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Government targets</text>
+  <text x="529" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Operator sales</text>
+  <text x="529" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">One firm’s market</text>
+  <text x="529" y="188" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Mainland totals</text>
+  <text x="529" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">These need other sources.</text>
 
   <rect x="60" y="246" width="600" height="70" rx="8" fill="#003366"/>
-  <text x="360" y="274" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Attribution: name OHKF · industry value added · Hong Kong · 2050</text>
-  <text x="360" y="296" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">Cite Key numbers / Readings · Sandbox ≠ market share</text>
+  <text x="360" y="274" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Cite the issuer, place, measure and year with the projection.</text>
+  <text x="360" y="296" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">Estimate ticket sales separately from demand and capacity.</text>
 
 </svg>
 </figure>
 ```
 
-You will also see a private **think-tank projection** from **Our Hong Kong Foundation (OHKF)** — not an HKSAR government number: that Hong Kong’s LAE-related industries could generate about **HK$350 billion** in annual **industry value added by 2050**, with a large share in supporting services.
+In September 2025, **Our Hong Kong Foundation (OHKF)** projected that Hong Kong’s low-altitude industries could generate about **HK\$350 billion of industry value added a year by 2050**. The projection gives supporting services a large role.
 
-That figure comes from **Our Hong Kong Foundation (OHKF)** (*Taking Flight: Forging a Future for Hong Kong’s Low-Altitude Economy*, September 2025). It is a **think-tank projection**, **not** an HKSAR government number.
+The source is a think tank’s report, *Taking Flight: Forging a Future for Hong Kong’s Low-Altitude Economy*. It describes one possible future. The question for a shuttle operator is how much of that activity could become paying business on its own route.
 
 ::: {.callout-important appearance="simple"}
 **Attribution rule.** When you quote **HK$350bn**, name **OHKF**, the metric (**industry value added**), the geography (**Hong Kong**), and the horizon (**2050**). Do not call it a government target, GDP, operator revenue, or a Mainland 规模 total. Cite: [Key numbers](key-figures.qmd) · [Common questions](faq.qmd) · [Official status](tracker.qmd) · [Readings](#readings).
 :::
 
-**Why the metric matters.** **Value added** subtracts intermediate inputs. It is not the same as summing ticket revenue across operators. Week 9 returns to this distinction when market-sizing meets social impact ([Week 9](week-09.qmd)).
+**What does value added count?** Suppose an operator sells a HK\$300 ticket and buys HK\$90 of services from other firms. With no other intermediate inputs, it adds HK\$210. Counting the HK\$300 ticket and the HK\$90 purchases as final output would count those purchases twice. [Week 9](week-09.qmd) distinguishes this measure from profit and social benefit.
 
 ### Services-layer hypothesis
 
-Hong Kong’s possible role is often framed as a **[service layer](glossary.qmd#supporting-services)** — finance and leasing, insurance and risk management, legal / certification / professional services, digital platforms, and international business development — next to GBA strengths in manufacturing, electronics, batteries, and large-scale testing.
+An aircraft might be assembled elsewhere in the Greater Bay Area while a Hong Kong firm finances it, arranges insurance or manages the lease. These [supporting services](glossary.qmd#supporting-services) can create local value even if the aircraft is manufactured elsewhere.
 
-Treat this as a **hypothesis to test**, not a settled fact. OHKF’s focus on supporting services in the [2050 value-added projection](glossary.qmd#industry-value-added) fits that framing — but a think-tank story is not proof of comparative advantage (being relatively better at something). You still need evidence on capability, cost, regulation, demand, and competition (Week 12 returns to leasing and service roles).
+**Why would an operator choose the Hong Kong firm?** Compare its price, expertise and ability to serve the client with a competing offer. To argue for a comparative advantage, ask what each location would have to give up to provide that service. The [2050 value-added projection](glossary.qmd#industry-value-added) alone cannot answer either question. Week 12 returns to the lease.
 
 ---
 
 ::: {.callout-note appearance="simple"}
-**Classroom numbers.** Worked examples use round figures for learning — not current Hong Kong market data. Sourced programme figures stay on [Key numbers](key-figures.qmd) · [Who decides what?](regulators.qmd#standing-caveats).
+**Using the numbers.** All worked trips and fares below are illustrative. [Harbour Air Mobility](#harbour-air) uses one set of figures. The rail, cross-boundary and ticket-sharing exercises state their own assumptions. Check [Key numbers](key-figures.qmd) and [Who decides what?](regulators.qmd#standing-caveats) for programme evidence.
 :::
 
 ## 6. Value of time and net present value
@@ -634,7 +635,7 @@ A faster trip may be valuable to a passenger and still lose money for the operat
 
 **Value of time (VOT)** is how much someone would pay to save a unit of travel or delivery time. The same person might value a minute differently on the way to a flight and on the way home.
 
-Express the saving in the same units as VOT.
+If one minute is worth HK\$5 to this passenger, each minute the service saves is worth another HK\$5. Count the minutes once, from the same starting point to the same destination.
 
 $$
 \text{Value of time saved per trip} = \text{VOT} \times \Delta T
@@ -644,11 +645,11 @@ Here $\Delta T$ is the time the alternative takes less the time the proposed ser
 
 **Try it.** At HK\$5 per minute, saving 30 minutes is worth HK\$150. This is the extra amount a traveller might pay. If the existing trip costs HK\$150, the matching fare is HK\$300.
 
-How many people would actually buy the ticket at HK\$300? That matters to an investor because only completed sales generate fare revenue.
+That HK\$300 is a ceiling for one traveller. A survey of actual bookings could tell us how many people would pay it. An investor also has to wait for those fares while paying for equipment today. How do we compare money received on different dates?
 
 ### Net present value (NPV)
 
-**Net present value (NPV)** puts the future cash and today’s outlay on a common date. Discount each future net cash flow, then subtract the initial investment.
+If you can earn 10% elsewhere, HK\$100 today could become HK\$110 next year. To compare next year’s cash with a bill due today, work backwards. Divide by 1.10 for one year or by 1.10 twice for two years. This gives **present value (PV)**. **Net present value (NPV)** deducts what you spend today.
 
 $$
 \text{NPV} = \text{PV of future net cash flows} - \text{Initial investment}
@@ -682,13 +683,13 @@ $$
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w01-vot-npv-svg" aria-labelledby="w01-vot-npv-svg-title">
-<p class="wdiag-cap" id="w01-vot-npv-svg-title"><strong>Three-step viability screen</strong> — (1) create value for customers (e.g. VOT × ΔT); (2) capture enough as operating profit (revenue − operating cost); (3) justify the initial investment (NPV). Time savings support willingness to pay, but fare, demand, costs, and investment determine financial viability. A sandbox may cut learning cost — it is <strong>not</strong> proof of NPV</p>
+<p class="wdiag-cap" id="w01-vot-npv-svg-title"><strong>Can the service pay for itself?</strong> Ask three questions in order. How much would a customer gain? How much could the operator keep after paying its bills? Are the future receipts worth enough today to cover the initial investment?</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="g3-title g3-desc">
-  <title id="g3-title">Three-step viability screen</title>
-  <desc id="g3-desc">Three-step viability screen from Week 1. Step 1: does the service create value for customers, for example via value of time times time saved. Step 2: can the operator capture enough of that value as annual operating profit equals revenue minus operating cost. Step 3: does the project justify the initial investment under net present value. Time savings support willingness to pay, but fare, demand, costs, and investment determine financial viability. A sandbox may cut learning cost — it is not proof of NPV.</desc>
+  <title id="g3-title">Time saved, customer value and investment</title>
+  <desc id="g3-desc">First value the time a customer saves. Next see what the operator can earn after costs. Finally compare future cash in today’s money with the cost of investing.</desc>
   <rect x="12" y="12" width="696" height="326" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Three-step viability screen</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Time savings ≠ automatic profit</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Time saved, customer value and investment</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">From a faster trip to a decision to invest</text>
 
   <rect x="36" y="72" width="200" height="140" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="136" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#7a5c1e">1</text>
@@ -701,7 +702,7 @@ $$
 
   <rect x="260" y="72" width="200" height="140" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#7a5c1e">2</text>
-  <text x="360" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Capture</text>
+  <text x="360" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Earn a margin</text>
   <text x="360" y="150" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Revenue − cost</text>
   <text x="360" y="174" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Fare · demand</text>
   <text x="360" y="192" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">· partners</text>
@@ -710,14 +711,14 @@ $$
 
   <rect x="484" y="72" width="200" height="140" rx="8" fill="#003366"/>
   <text x="584" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#C5A572">3</text>
-  <text x="584" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Justify invest</text>
-  <text x="584" y="150" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#ffffff">NPV screen</text>
+  <text x="584" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Invest?</text>
+  <text x="584" y="150" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#ffffff">Net present value</text>
   <text x="584" y="174" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">Cash · timing</text>
   <text x="584" y="192" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">· risk</text>
 
   <rect x="60" y="240" width="600" height="80" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="272" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Core lesson</text>
-  <text x="360" y="294" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">WTP needs capture; capture needs NPV — sandbox ≠ proof of NPV</text>
+  <text x="360" y="272" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Decision</text>
+  <text x="360" y="294" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Can the fare cover costs and leave enough cash to pay for the aircraft?</text>
 
 </svg>
 </figure>
@@ -741,7 +742,7 @@ When travellers choose among MTR, taxi, or a hypothetical air taxi, they conside
 - **Time cost** — in-vehicle time, waiting, boarding, and transfers.  
 - **Other factors** — reliability, convenience, comfort, perceived safety.
 
-Economists often combine money and time into [**generalized cost (GC)**](glossary.qmd#generalised-cost):
+Would a HK\$50 discount persuade you to wait another ten minutes? If you value each minute at HK\$5, the two changes cancel. Economists put both on one money scale using [**generalized cost (GC)**](glossary.qmd#generalised-cost).
 
 $$
 \text{Generalized cost} = \text{Ticket price} + \text{VOT} \times \text{Travel time}
@@ -753,13 +754,13 @@ All else equal, the customer prefers the option with **lower** generalized cost.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w01-gc-svg" aria-labelledby="w01-gc-svg-title">
-<p class="wdiag-cap" id="w01-gc-svg-title"><strong>Generalized cost — door-to-door</strong> — GC = ticket price + VOT × travel time (in-vehicle, wait, board, transfer). Prefer <strong>lower</strong> GC. A faster mode can charge more <strong>only up to</strong> the value of time saved. Design the <strong>complete journey</strong>, not only cruise time — access/wait friction can reverse the ranking. Week 4 returns to demand and mode choice.</p>
+<p class="wdiag-cap" id="w01-gc-svg-title"><strong>Start and finish at the same doors.</strong> Price the minutes spent reaching the site, waiting, travelling and transferring. Add that amount to the ticket price. The cheaper journey on this combined measure can have the higher fare.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="h1-title h1-desc">
-  <title id="h1-title">Generalized cost — door-to-door</title>
-  <desc id="h1-desc">Generalized cost equals ticket price plus value of time times travel time. Customers compare money cost, time cost, and other factors such as reliability. All else equal they prefer lower generalized cost. A faster mode can charge more only up to the value of the time saved. Design implication: plan the complete journey, not only cruise time in the air.</desc>
+  <title id="h1-title">Adding the costs of a whole journey</title>
+  <desc id="h1-desc">Add the fare and fees to the value of time spent travelling, waiting, boarding and transferring. Compare the same starting point and destination for both alternatives.</desc>
   <rect x="12" y="12" width="696" height="346" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Generalized cost — door-to-door</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Money + time (and more) · not cruise minutes alone</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Adding the costs of a whole journey</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Price the journey from the starting point to the destination</text>
 
   <rect x="80" y="74" width="200" height="90" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="180" y="112" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Ticket price</text>
@@ -777,8 +778,8 @@ All else equal, the customer prefers the option with **lower** generalized cost.
   <text x="360" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">GC = ticket + VOT × time</text>
 
   <rect x="60" y="272" width="600" height="70" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="300" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Prefer lower GC · faster mode can charge only up to time saved</text>
-  <text x="360" y="322" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Design the complete journey — access/wait can reverse the ranking</text>
+  <text x="360" y="300" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">For otherwise similar trips, the traveller prefers the lower total.</text>
+  <text x="360" y="322" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Would a longer transfer use up the time saved in flight?</text>
 
 </svg>
 </figure>
@@ -786,7 +787,7 @@ All else equal, the customer prefers the option with **lower** generalized cost.
 
 ### How GC connects to VOT and to fare caps
 
-Rearrange the indifference condition. If the alternative mode has generalized cost $GC_A$ and the air option takes time $T_{\text{air}}$, the maximum fare that keeps the traveller indifferent (ignoring comfort and reliability) is:
+Treat the alternative’s full cost $GC_A$ as the passenger’s budget for both time and money. The air journey already uses $T_{\text{air}}$ units of time. Subtract the value of that time and the rest is the maximum fare $P_{\max}$. Assume the journeys are equally comfortable and reliable.
 
 $$
 P_{\max} = GC_A - \text{VOT}\times T_{\text{air}}
@@ -800,7 +801,7 @@ Choose the start and end of both journeys before comparing the times. A comparis
 
 ## 8. Worked illustrations (classroom assumptions)
 
-The next two examples apply VOT and generalized cost. Figures are **illustrative** — see the **Classroom numbers** note just before [§6](#value-of-time-and-net-present-value). They are **not** claims about current Airport Express demand or any operating air-taxi fare.
+Use the next two examples to practise a different skill each time. First find the time saved. Then find the fare that makes two journeys equally attractive. The trips and prices are fictional.
 
 ### 8.1 Door-to-door friction destroys value
 
@@ -816,15 +817,15 @@ The next two examples apply VOT and generalized cost. Figures are **illustrative
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w01-door-to-door" aria-labelledby="w01-door-to-door-title">
-<p class="wdiag-cap" id="w01-door-to-door-title"><strong>Fast flight, slow door-to-door</strong> — illustrative Case&nbsp;A vs Case&nbsp;B from the table: the same 10-minute flight, but boarding/waiting 5 vs 25 minutes. Time saved vs a 45-minute alternative falls from 30 minutes (≈&nbsp;HK$500 at HK$1,000/hour) to about 10 minutes (≈&nbsp;HK$167). Not Hong Kong market data.</p>
+<p class="wdiag-cap" id="w01-door-to-door-title"><strong>What does a longer wait cost?</strong> Both flights last ten minutes. With five minutes of boarding and waiting, the traveller saves 30 minutes against a 45-minute trip. With a 25-minute wait the saving falls to ten minutes. At an illustrative HK$1,000 an hour, the value falls from HK$500 to about HK$167.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="b3-title b3-desc">
-  <title id="b3-title">Fast flight, slow door-to-door</title>
-  <desc id="b3-desc">Two illustrative journey timelines for an Airport to Central air-taxi idea. Case A smooth: 5 minutes boarding and waiting plus 10 minutes flight equals 15 minutes total, about HK$500 value of time saved versus a 45-minute alternative. Case B friction: 25 minutes boarding and waiting plus the same 10-minute flight equals 35 minutes total, about HK$167 value of time saved. Classroom assumptions only, not Hong Kong market data. Traveller time worth HK$1,000 per hour.</desc>
+  <title id="b3-title">When a faster flight means a later arrival</title>
+  <desc id="b3-desc">Both flights take ten minutes. With five minutes of waiting, the traveller saves 30 minutes against a 45-minute trip. With 25 minutes of waiting the saving is ten minutes. At HK$1,000 an hour those savings are worth HK$500 and about HK$167.</desc>
 
   <rect x="12" y="12" width="696" height="376" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
 
-  <text x="360" y="38" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Fast flight, slow door-to-door</text>
-  <text x="360" y="56" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Illustrative · same 10-minute flight · different wait · VOT HK$1,000 / hour</text>
+  <text x="360" y="38" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">When a faster flight means a later arrival</text>
+  <text x="360" y="56" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · A ten-minute flight and a traveller who values an hour at HK$1,000</text>
 
   <!-- Legend -->
   <g font-family="system-ui,Segoe UI,sans-serif" font-size="11">
@@ -843,7 +844,7 @@ The next two examples apply VOT and generalized cost. Figures are **illustrative
   <!-- Case A -->
   <g font-family="system-ui,Segoe UI,sans-serif">
     <text x="48" y="158" font-size="13" font-weight="700" fill="#003366">Case A</text>
-    <text x="48" y="174" font-size="11" fill="#6b6558">smooth</text>
+    <text x="48" y="174" font-size="11" fill="#6b6558">short wait</text>
     <!-- wait 5 min = 60px from x=160 -->
     <rect x="160" y="148" width="60" height="36" rx="4" fill="#C5A572"/>
     <text x="190" y="170" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">5</text>
@@ -853,7 +854,7 @@ The next two examples apply VOT and generalized cost. Figures are **illustrative
     <!-- end marker total 15 -->
     <line x1="340" y1="140" x2="340" y2="192" stroke="#003366" stroke-width="1.5"/>
     <text x="348" y="158" font-size="12" font-weight="700" fill="#003366">15 min total</text>
-    <text x="348" y="176" font-size="12" fill="#003366">VOT saved ≈ HK$500</text>
+    <text x="348" y="176" font-size="12" fill="#003366">Time worth HK$500</text>
     <!-- alternative dashed at 45*12=540 → x=160+540=700 -->
     <line x1="700" y1="140" x2="700" y2="192" stroke="#9a9488" stroke-width="1.5" stroke-dasharray="4 3"/>
   </g>
@@ -861,7 +862,7 @@ The next two examples apply VOT and generalized cost. Figures are **illustrative
   <!-- Case B -->
   <g font-family="system-ui,Segoe UI,sans-serif">
     <text x="48" y="248" font-size="13" font-weight="700" fill="#003366">Case B</text>
-    <text x="48" y="264" font-size="11" fill="#6b6558">friction</text>
+    <text x="48" y="264" font-size="11" fill="#6b6558">long wait</text>
     <!-- wait 25 = 300px -->
     <rect x="160" y="238" width="300" height="36" rx="4" fill="#C5A572"/>
     <text x="310" y="260" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a">25 min wait / board</text>
@@ -870,14 +871,14 @@ The next two examples apply VOT and generalized cost. Figures are **illustrative
     <text x="520" y="260" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">10 min</text>
     <!-- total 35 at x=160+420=580 -->
     <line x1="580" y1="230" x2="580" y2="282" stroke="#003366" stroke-width="1.5"/>
-    <text x="48" y="302" font-size="12" font-weight="700" fill="#003366">35 min total · VOT saved ≈ HK$167</text>
+    <text x="48" y="302" font-size="12" font-weight="700" fill="#003366">35 min total · saving worth HK$167</text>
     <line x1="700" y1="230" x2="700" y2="282" stroke="#9a9488" stroke-width="1.5" stroke-dasharray="4 3"/>
   </g>
 
   <!-- Takeaway strip -->
   <rect x="40" y="328" width="640" height="44" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="56" y="348" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Same aircraft speed. Waiting and access shrink the time saved vs a 45-minute alternative</text>
-  <text x="56" y="366" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">(30 min → 10 min) — classroom illustration only, not market data.</text>
+  <text x="56" y="348" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Against a 45-minute alternative, the time saving falls from 30 to 10 minutes.</text>
+  <text x="56" y="366" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">The flight time stays exactly the same.</text>
 </svg>
 
 </figure>
@@ -909,13 +910,13 @@ At HK\$275 the two journeys tie. Now add five minutes of boarding time only to t
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w01-ae-ceiling-svg" aria-labelledby="w01-ae-ceiling-svg-title">
-<p class="wdiag-cap" id="w01-ae-ceiling-svg-title"><strong>AE ceiling → max P = HK$275</strong> — Classroom VOT <strong>HK$10/min</strong>. Airport Express: ticket <strong>HK$115</strong> · 24 min → GC = 115 + 10×24 = <strong>HK$355</strong>. Air taxi 8 min: P + 10×8 = 355 → indifference <strong>max P = HK$275</strong>. Ceiling under stated assumptions — <strong>not</strong> a forecast. Waiting, access, reliability, comfort, and perceived safety still bind</p>
+<p class="wdiag-cap" id="w01-ae-ceiling-svg-title"><strong>Why would the passenger pay up to HK$275?</strong> In this exercise, rail costs HK$115 and takes 24 minutes. An eight-minute air trip saves 16 minutes worth HK$10 each. That allows a premium of HK$160. Add it to HK$115. Any extra time reaching the aircraft lowers that ceiling.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="v2-title v2-desc">
-  <title id="v2-title">Airport Express generalized cost three hundred fifty-five implies air-taxi maximum fare two hundred seventy-five</title>
-  <desc id="v2-desc">Classroom Airport Express screen. Value of time ten Hong Kong dollars per minute. Airport Express ticket one hundred fifteen plus ten times twenty-four minutes equals generalized cost three hundred fifty-five. Air taxi journey eight minutes: maximum price plus ten times eight equals three hundred fifty-five, so maximum price two hundred seventy-five. Ceiling under stated assumptions, not a forecast. Waiting, access, reliability, comfort, and perceived safety still bind. Sandbox is not Sandbox X. Do not invent corridor capacity.</desc>
+  <title id="v2-title">An airport traveller’s HK$275 fare ceiling</title>
+  <desc id="v2-desc">The train costs HK$115 plus 24 minutes worth HK$240. At HK$10 per minute the eight-minute flight uses HK$80 of the same HK$355 budget. The highest fare at a tie is HK$275.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">AE ceiling → max P = HK$275</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Classroom VOT HK$10/min · ceiling ≠ forecast</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">An airport traveller’s HK$275 fare ceiling</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · Value of time is HK$10 per minute</text>
   <rect x="36" y="68" width="310" height="130" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="191" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Airport Express</text>
   <text x="191" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Ticket HK$115 · 24 min</text>
@@ -923,15 +924,15 @@ At HK\$275 the two journeys tie. Now add five minutes of boarding time only to t
   <text x="191" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">GC = HK$355</text>
   <rect x="374" y="68" width="310" height="130" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="529" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Air taxi · 8 min</text>
-  <text x="529" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Match GC: P + 10×8 = 355</text>
-  <text x="529" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Indifference ceiling</text>
+  <text x="529" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">At a tie, P + 10 × 8 = 355</text>
+  <text x="529" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Highest fare at a tie</text>
   <text x="529" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">max P = HK$275</text>
   <rect x="60" y="218" width="600" height="40" rx="8" fill="#003366"/>
-  <text x="360" y="244" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Ceiling under stated assumptions · not a forecast fare</text>
+  <text x="360" y="244" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">A traveller paying HK$275 would face the same total cost either way.</text>
   <rect x="60" y="274" width="600" height="28" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="360" y="294" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Waiting · access · reliability · comfort · safety still bind</text>
+  <text x="360" y="294" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Another five minutes in the air queue would lower that fare by HK$50.</text>
   <rect x="60" y="314" width="600" height="26" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="332" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Sandbox ≠ X · no invented corridor K</text>
+  <text x="360" y="332" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Hold comfort and reliability constant.</text>
 </svg>
 
 </figure>
@@ -970,11 +971,11 @@ The first two rows ask what the passenger could pay. The next two test whether t
 
 ---
 
-Tools answered what customers might pay. The value chain asks **who receives** that payment — OEMs, sites, digital services, insurers, and the operator — and why a thin operator margin can coexist with a high ticket.
+A passenger may be willing to pay HK\$300. How much reaches the operator after the site, equipment and insurance bills are paid?
 
 ## 9. The LAE value chain — who creates value and who gets paid?
 
-Concepts and tools are in place. This section asks **who makes what** along the chain.
+Follow one ticket. For every service the operator buys, identify who provides it and whether the bill still arrives if the flight is cancelled.
 
 ### Roles
 
@@ -987,13 +988,13 @@ Concepts and tools are in place. This section asks **who makes what** along the 
 | **Customers / public agencies** | Pay for missions or sponsor public-service outcomes. |
 | **Supporting services** | Finance, leasing, insurance, certification, legal and professional services. |
 
-Roles-only money-and-value map (no firm names): [How does LAE work?](business-overview.qmd). Named organisations: [Companies & sectors](landscape.qmd).
+Trace one payment in [How does LAE work?](business-overview.qmd). Use [Companies & sectors](landscape.qmd) to find examples of firms in each role.
 
-**Verified planning fact to keep attached to UTM:** progressive implementation of Hong Kong’s Smart Low-altitude Traffic Management System is described as **from 2028** in Policy Address language tracked on [Key numbers](key-figures.qmd) (WATCH). That is a **target / planning statement**, not a claim that city-wide UTM already exists — and it is **not** the same as saying Hong Kong “has U-space.”
+**When could the operator count on digital coordination?** [Key numbers](key-figures.qmd) records a policy plan to introduce Hong Kong’s Smart Low-altitude Traffic Management System progressively from **2028**. For a business plan, check what is actually available on the proposed route. European U-space is a separate framework.
 
 ### How a ticket price might be shared
 
-One teaching decomposition of an air-taxi fare:
+The shares below illustrate one possible contract. Who would bear the loss if the operator cut the fare but the cost of using the site stayed fixed?
 
 $$
 \begin{aligned}
@@ -1003,13 +1004,13 @@ $$
 \end{aligned}
 $$
 
-Different participants may charge usage fees, lease payments, or service fees. The **operator** typically faces direct demand risk (attract customers; fill capacity). Infrastructure and platform providers may face less *direct* passenger risk, but they still depend on traffic volume and bear investment, technology, and regulatory risk.
+A passenger who cancels may cost the operator a fare. If the site earns a fee per boarding, it also loses revenue. Under a fixed lease it still collects rent today, but weak traffic could leave it without a tenant at renewal.
 
-**Core lesson:** creating value does not guarantee capturing value. Contract design and bargaining power determine how revenue is shared.
+**Who captures the saving?** If a faster handover lets passengers pay more, the operator might earn the extra fare. A site owner able to raise its fee could capture some of that gain. The contract determines how much remains.
 
 ### Illustrative unit economics (not market data)
 
-Separate from the HK$275 fare ceiling. A passenger pays **HK$300**. This table shows who keeps it.
+**Separate ticket example.** A different passenger pays **HK\$300**. The HK\$275 ceiling above applied to the earlier rail comparison. Follow this HK\$300 through the table.
 
 ```{=html}
 <table class="caption-top table fare-split">
@@ -1042,13 +1043,13 @@ The [rail comparison](#finding-a-maximum-ticket-price-against-airport-express) s
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w01-valuechain-svg" aria-labelledby="w01-valuechain-svg-title">
-<p class="wdiag-cap" id="w01-valuechain-svg-title"><strong>Create value ≠ capture it — ticket HK$300</strong> — Classroom allocation: vertiport <strong>HK$100</strong> · UTM/digital <strong>HK$20</strong> · insurance/financing <strong>HK$30</strong> · aircraft lease <strong>HK$50</strong> → partners <strong>HK$200</strong>; cash left HK$100; after energy HK$20 + M&amp;L HK$50 → operator margin <strong>HK$30</strong>. Contracts and bargaining power decide the split. UTM ≠ U-space (EU frame ≠ HK law). “From 2028” Smart LATMS = planning WATCH, not city-wide UTM today</p>
+<p class="wdiag-cap" id="w01-valuechain-svg-title"><strong>Who keeps the HK$300 ticket payment?</strong> In this separate example the site receives HK$100, coordination costs HK$20, insurance and finance take HK$30 and the lease takes HK$50. The operator has HK$100 left. After HK$20 for energy and HK$50 for labour and maintenance, the margin is HK$30.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="u2-title u2-desc">
-  <title id="u2-title">Ticket Hong Kong dollar 300 shared: partners 200 leave operator cash 100 and margin 30 — creating value is not capturing it</title>
-  <desc id="u2-desc">Classroom ticket split. Passenger pays three hundred Hong Kong dollars. Partner payments two hundred: vertiport one hundred, UTM and digital twenty, insurance and financing thirty, aircraft lease fifty. Cash left for operator one hundred; after energy twenty and maintenance and labour fifty, operator margin thirty. Creating value does not guarantee capturing value. U-space is an EU frame, not Hong Kong law. Hong Kong Smart Low-altitude Traffic Management System progressive implementation from 2028 is planning language, not city-wide UTM today. Sandbox is not Sandbox X.</desc>
+  <title id="u2-title">Where the HK$300 ticket goes</title>
+  <desc id="u2-desc">Of a HK$300 ticket, HK$100 pays for the site, HK$20 for digital coordination, HK$30 for insurance and finance, and HK$50 for the aircraft lease. Energy, maintenance and labour use another HK$70, leaving HK$30 for the operator.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Create value ≠ capture it</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Classroom ticket HK$300 · illustrative split only</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Where the HK$300 ticket goes</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Separate example · Payments from a single HK$300 ticket</text>
   <rect x="28" y="68" width="130" height="100" rx="8" fill="#003366"/>
   <text x="93" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Ticket</text>
   <text x="93" y="128" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#C5A572">HK$300</text>
@@ -1075,12 +1076,12 @@ The [rail comparison](#finding-a-maximum-ticket-price-against-airport-express) s
   <text x="200" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Partners HK$200</text>
   <text x="200" y="226" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Cash left for operator HK$100</text>
   <rect x="360" y="186" width="300" height="48" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="510" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">After energy 20 + M&amp;L 50</text>
+  <text x="510" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Energy 20 · upkeep and staff 50</text>
   <text x="510" y="226" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Operator margin HK$30</text>
   <rect x="60" y="250" width="600" height="36" rx="8" fill="#003366"/>
-  <text x="360" y="274" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Creating value ≠ capturing it · contracts decide the split</text>
+  <text x="360" y="274" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">A HK$50 increase in costs would turn this margin into a loss.</text>
   <rect x="60" y="300" width="600" height="32" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="322" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">UTM ≠ U-space · 2028 = planning WATCH · Sandbox ≠ X</text>
+  <text x="360" y="322" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Who agreed to bear that cost when the contract was signed?</text>
 </svg>
 
 </figure>
@@ -1097,7 +1098,7 @@ An [**externality**](glossary.qmd#externality) arises when an activity imposes c
 
 **Classroom challenge:** how can a service reach commercial scale while maintaining public acceptance?
 
-Acceptance is not only reputation. When communities or rules shrink the operating window, **fixed cost per flight** rises — the next classroom screen.
+Suppose residents secure a shorter operating day. Unless the rent also falls or the operator can reschedule the lost trips, fewer flights must cover the same fixed bill.
 
 ### Operating restrictions raise unit cost
 
@@ -1114,44 +1115,46 @@ A restriction can also change which passengers want to fly. [§13](#the-empty-se
 
 ---
 
-Even a clean ticket split fails if the product cannot enter. Aviation’s safety culture and certification timelines raise [**entry barriers**](glossary.qmd#entry-barrier). That is the economic reason controlled trial programmes exist — not a waiver of Cap. 448G or airworthiness duties.
+So far we have assumed the operator can fly. What would it have to pay before selling the first ticket?
 
 ## 10. Why new aviation products face high entry barriers
 
-Aviation is heavily safety-regulated. Certifying a new type for everyday public use can take many years and cost a great deal under traditional manned-aviation pathways (class often names strict airworthiness regimes such as US “Part 25”-style certification as a *comparator*, not as Hong Kong SUA law).
+A new aircraft design may take years to certify for its intended use. The engineering team, test programme and facilities all cost money during that time. US Part 25 illustrates the scale of airworthiness work in conventional aviation. Hong Kong has its own requirements for small unmanned aircraft.
 
-- **Startups.** For startups and new mission designs, waiting years before the first paying customer can use up capital. That is why **controlled trial** programmes exist: test selected applications on approved routes and conditions, collect evidence, and cut uncertainty *before* full-scale deployment — without pretending that safety rules go away.
-- **Hong Kong pathway reminder.** Light unmanned operations sit under Cap. **448G** with a risk-based approach (full effect **1 December 2022**; Category C expansion **July 2025** — [Week 7 Readings](week-07.qmd) / [Key numbers](key-figures.qmd)). That is a different legal track from traditional large-aircraft certification — but advanced operations still need prior CAD permission, and sandboxes still do not waive safety.
+- **Start-up costs.** A firm can run out of funds before it sells a ticket. An early controlled test could help it abandon a weak design before buying a fleet.
+- **Permission to test.** Hong Kong’s risk-based rules for small unmanned aircraft took full effect on 1 December 2022. Category C followed in July 2025. Advanced operations still require prior CAD permission. See [Week 7 Readings](week-07.qmd) and [Key numbers](key-figures.qmd).
 
 ---
 
-Hong Kong’s answer to “learn before you scale” is the **regulatory sandbox** track — actually more than one programme. Keep the labels separate before you treat trial evidence as a commercial franchise.
+An operator may need operating evidence before it can justify further investment. How could it collect that evidence while the service is still being assessed?
 
 ## 11. Regulatory sandboxes in Hong Kong
 
-A **regulatory sandbox** allows companies and public agencies to test selected LAE applications under controlled conditions. In economic terms it aims to:
+A **regulatory sandbox** lets firms and public agencies test selected services under controlled conditions. Follow one hypothetical medical delivery through a trial.
 
 - **Test safely** on approved routes and operating conditions.  
-- **Learn early** — evidence for firms and regulators before wider deployment.  
-- **Reduce uncertainty** — surface problems before very large irreversible investments.  
-- **Inform regulation** — trial results help shape operating and safety requirements.
+- **Observe.** The flight takes eight minutes, yet the sample misses the laboratory deadline.
+- **Investigate.** A handover log reveals a queue at collection. The operator can now test a different pickup arrangement before buying a faster aircraft.
+- **Use the evidence.** The firm can revise its service and the regulator can assess the operating procedures that a larger trial would need.
 
-**A sandbox does not remove safety requirements.** It is a controlled pathway for testing and learning.
+Safety requirements still apply throughout the trial.
 
 ### Keep two Hong Kong programmes separate
 
-Hong Kong has run more than one trial track. On this site you must **not** merge them:
+Check which Hong Kong trial programme a project belongs to before citing its status or counting projects.
 
 | Programme | How to treat it (issuer-backed counts) |
 |-----------|----------------------------------------|
 | Early **Regulatory Sandbox** | First batch: **38** pilot projects selected from **72** applicants’ proposals (GIA, 20 Mar 2025). Later Policy Address language may refer to larger counts of regularised projects — those are **different** snapshots, not a substitute for the first-batch figure. |
 | Later **Regulatory Sandbox X** (“Sandbox X”) | Distinct programme. Unchanged as of 19 Nov 2026 ([Official status](tracker.qmd)): **38** selected projects across the listed modules: UTM **15** + unconventional aircraft **4** + shared platform **6** + others **13** ([TLB](https://www.tlb.gov.hk/eng/highlights/transport/low-altitude.html)). A Policy Address snapshot of “~10” projects that had begun testing is **not** the same as this 38-project selection count ([Key numbers](key-figures.qmd) · [Official status](tracker.qmd)). |
 
-Citeable counts and issuers: [Key numbers](key-figures.qmd) · [Official status](tracker.qmd) · [Who decides what?](regulators.qmd#standing-caveats) · [FAQ](faq.qmd). Later weeks carry AC-013 (BVLOS in the first Regulatory Sandbox) and AC-017 (Sandbox X cross-boundary) — do not mix those circulars ([Week 7](week-07.qmd); [Week 8](week-08.qmd)).
+Check the date and issuer in [Key numbers](key-figures.qmd), [Official status](tracker.qmd), [Who decides what?](regulators.qmd#standing-caveats) and the [FAQ](faq.qmd). AC-013 concerns flights beyond visual line of sight in the first Sandbox. AC-017 concerns cross-boundary operations under Sandbox X. [Week 7](week-07.qmd) and [Week 8](week-08.qmd) explain why the distinction matters.
 
-With programmes named correctly, summarise economically what a sandbox can change in the **entry-barrier** sum.
+An earlier trial could reveal a costly problem while the firm can still change the design. Which parts of the cost of entry would that affect?
 
-### Entry barriers as a simple sum
+### Entry barriers as a simple sum {#entry-barriers-as-a-simple-sum}
+
+Read the next line as a checklist. To turn it into a budget, express every part in dollars for the same period. Value uncertainty through the expected cost of specific outcomes. Count each delay only once.
 
 $$
 \begin{aligned}
@@ -1169,13 +1172,13 @@ $$
 
 **Core lesson:** a sandbox may reduce **delay** and **uncertainty**, making a project easier to test and finance. It does **not** eliminate compliance or safety costs.
 
-Without early controlled trials, firms often face larger upfront commitments, slower operational learning, and greater risk of expensive redesign. With a sandbox, tests can be staged, evidence arrives earlier, and investment can be linked to milestones. The main economic value is **faster, lower-cost learning under controlled conditions**.
+**Why learn before investing?** Imagine having to change a charger after fitting it at twenty sites. Testing the design at one site first can save nineteen replacements. Staging the investment gives the firm a chance to act on what it learns.
 
-**Link to NPV.** Lower delay and uncertainty improve the *distribution* of possible NPVs (Week 9). They do not magically create positive contribution after partner payments ([§9](#illustrative-unit-economics-not-market-data)).
+**Effect on investment.** An earlier launch can bring cash forward. An unsuccessful trial may reveal that stopping now would save money. Both can make information valuable even when the operator still [loses money on each ticket](#illustrative-unit-economics-not-market-data).
 
 ---
 
-Sandbox learning is local; supply chains and corridor ideas are regional. Hong Kong’s LAE story is often told together with the **Greater Bay Area** — manufacturing and testing nearby, services in Hong Kong — but corridor language must stay evidence-disciplined.
+A trial can answer questions about one location. A service linking two cities must work at both ends. What can each city supply, and who has to agree?
 
 ## 12. Working with the Greater Bay Area
 
@@ -1188,12 +1191,12 @@ Hong Kong’s LAE development is closely connected with the wider GBA ecosystem:
 **Strategic question:** how can Hong Kong and other GBA cities combine complementary strengths rather than duplicate them?
 
 ::: {.callout-note appearance="simple"}
-**Corridor language.** Planned or trial corridors are not day-to-day operating service — see [Who decides what?](regulators.qmd#standing-caveats).
+A plan describes what the parties want to try. A trial records what they tested. To call it a regular service, look for evidence of repeat operations. See [Who decides what?](regulators.qmd#standing-caveats).
 :::
 
 ---
 
-GBA strategy does not fix aircraft economics. Many passenger concepts under discussion have few seats: unless **utilization and load factor** are high, fixed cost per passenger stays above what generalized-cost fare ceilings can support.
+Even if both cities support a service, a nearly empty flight still carries most of its costs. How much does that matter when the aircraft has only four seats?
 
 ## 13. The empty-seat problem and unit cost
 
@@ -1201,7 +1204,7 @@ Each of the four seats in this example accounts for a quarter of capacity. When 
 
 [**Utilization**](glossary.qmd#utilization) = how often the aircraft flies. [**Load factor**](glossary.qmd#load-factor) = share of seats that are filled.
 
-[Unit cost](glossary.qmd#unit-cost):
+For the cost of one paid trip, divide the bill for the period by the passengers actually carried in that period. Check whether the question asks about a passenger, an available seat or a flight.
 
 $$
 \begin{aligned}
@@ -1221,16 +1224,16 @@ $$
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w01-empty-seat-svg" aria-labelledby="w01-empty-seat-svg-title">
-<p class="wdiag-cap" id="w01-empty-seat-svg-title"><strong>Empty seats raise unit cost</strong> — cost per passenger = variable cost per passenger + daily fixed cost ÷ (flights per day × seats per flight × load factor). Utilization = how often it flies; load factor = share of seats filled. Need <strong>both</strong> frequent operations and sufficient demand — flying often with empty seats still leaves unit cost high. Classroom drivers only — not a Hong Kong fleet forecast.</p>
+<p class="wdiag-cap" id="w01-empty-seat-svg-title"><strong>Why do empty seats matter?</strong> Divide the daily fixed bill by the number of paying passengers. Flying more often spreads the bill only if the extra flights carry more customers. Add the cost of serving each passenger to get the total cost per passenger in this example.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="h2-title h2-desc">
-  <title id="h2-title">Empty seats raise unit cost</title>
-  <desc id="h2-desc">Cost per passenger equals variable cost per passenger plus daily fixed cost divided by flights per day times seats per flight times load factor. Utilization is how often the aircraft flies. Load factor is the share of seats filled. Operators need both frequent operations and sufficient demand. Flying often does not help if the aircraft repeatedly flies empty. Classroom illustration only.</desc>
+  <title id="h2-title">Why empty seats raise cost per passenger</title>
+  <desc id="h2-desc">Multiply flights by seats and the share sold. Divide fixed costs by those paying passengers, then add each passenger’s variable cost. Empty seats leave fewer people to share the bill.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Empty seats raise unit cost</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Fixed cost spreads only when seats are filled</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Why empty seats raise cost per passenger</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Who pays the daily lease when seats go empty?</text>
 
   <rect x="60" y="70" width="600" height="56" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="360" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Cost / passenger = VC/pax</text>
+  <text x="360" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Unit cost = variable cost per passenger</text>
   <text x="360" y="112" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">+ daily fixed ÷ (flights × seats × load factor)</text>
 
   <rect x="36" y="150" width="200" height="90" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
@@ -1246,8 +1249,8 @@ $$
   <text x="584" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Share of seats filled</text>
 
   <rect x="60" y="264" width="600" height="70" rx="8" fill="#003366"/>
-  <text x="360" y="292" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Need frequent flights and filled seats</text>
-  <text x="360" y="314" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">Flying often with empty seats still leaves unit cost high</text>
+  <text x="360" y="292" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">How many people share the fixed bill?</text>
+  <text x="360" y="314" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">An extra empty departure adds no paying customers.</text>
 
 </svg>
 </figure>
@@ -1274,14 +1277,14 @@ A faster charger can shorten a turnaround. When would those minutes turn into an
 
 ## 14. Technology as an economic tool
 
-Treat technology as a lever on economics, not as an end in itself:
+Before buying a technical upgrade, identify the cost it would reduce or the extra service it would let you sell.
 
-- **Aircraft technology** changes speed, range, payload, capacity, reliability, and operating cost.  
-- **Automation** may reduce crew needs and support frequency — but must still satisfy safety and regulatory requirements.  
-- **UTM and communications** support coordination and scale in complex airspace.  
-- **Infrastructure** — charging, maintenance, landing sites, passenger processing — determines actual throughput.
+- **Aircraft.** Greater range helps only if it opens a route customers want to use.
+- **Automation.** A lower crew bill depends on safe operation and the requirements that apply to the service.
+- **Traffic management.** Better coordination can reduce waiting when many aircraft share a corridor.
+- **Infrastructure.** A quicker flight may save no time for the next customer if the charger is still occupied.
 
-**Classroom lesson:** a technically impressive aircraft creates commercial value only when the **complete operating system** is safe, reliable, convenient, and affordable.
+For each improvement, name the delay or cost it removes. Then ask who receives the benefit.
 
 Cutting boarding time raises the [time saved](#door-to-door-friction-destroys-value) for existing passengers. Adding a departure can reduce [fixed cost per passenger](#the-empty-seat-problem-and-unit-cost) if it attracts extra customers. Distinguish the benefit of a shorter journey from the benefit of extra sales.
 
@@ -1291,9 +1294,9 @@ Try the airport link below. The decision turns on the number of tickets the oper
 
 ## 15. Putting Week 1 together
 
-- Treat LAE as a **system** (aircraft, infrastructure, digital coordination, operators, customers, supporting services). Value comes from time, cost or risk, access, or mission fit — commercial viability still needs willingness to pay, demand, utilization, load factor, and cost.
-- Hong Kong / GBA advantages are **hypotheses** to test with evidence. Sandboxes speed controlled learning; they do not waive safety or compliance.
-- Keep **Sandbox ≠ Sandbox X**. Attribute **HK$350bn** only to OHKF (value added, Hong Kong, 2050). Keep ~1,000 m policy language separate from Cap. 448G flying limits.
+- **Customer.** Compare the whole trip with the best alternative. What is the saving worth?
+- **Operator.** Trace the payment to the site, aircraft provider and other suppliers. How many paying passengers are needed to cover the remaining costs?
+- **Evidence.** Name the trial that supports your claim. Keep the first Sandbox separate from Sandbox X. A policy description of the sector and an industry projection tell you little about permission or sales on a particular route.
 
 ### In-class exercise: Map the Money
 
@@ -1304,7 +1307,7 @@ In groups of four or five, choose a **hypothetical Hong Kong airport shuttle** o
 3. What does each player want, and where might their incentives conflict?
 4. How could a controlled sandbox trial help the service learn, without removing safety duties?
 
-Keep the route and payments hypothetical; the exercise does not establish that either service operates commercially in Hong Kong.
+Use hypothetical routes and payments. In your answer, separate evidence that the service would help a customer from evidence that the operator could deliver it profitably.
 
 ---
 
@@ -1356,27 +1359,27 @@ For practice, use the [study checklist](#study-checklist) and [self-check](#self
 
 ### Study checklist {#study-checklist}
 
-Use this when reviewing — each item should be answerable in your own words with a formula or a cite:
+For each item, state a claim, support it with a calculation or source and name one thing that would change your answer.
 
-1. Define LAE as a **mission system**, not an airframe.  
-2. State the difference between **~1,000 m** policy language and **100 ft / 300 ft** Cap. 448G bands.  
-3. Nest **LAE ⊃ UAM** and place **AAM** as a broader industry label; name the course’s Hong Kong-first focus.  
-4. Compute $\text{VOT}\times\Delta T$ and explain why friction destroys value.  
+1. Explain the low-altitude economy by following one job from order to completion.
+2. Explain why the policy figure of about 1,000 metres answers a different question from the 100 ft and 300 ft limits.
+3. Give an example of urban air mobility (UAM), an example outside it and a reason a report might use advanced air mobility (AAM).
+4. Calculate $\text{VOT}\times\Delta T$ and explain how waiting changes the result.
 5. Compute generalized cost and a maximum fare against an alternative.  
 6. Split a ticket and show how a fare cut can erase operator margin.  
 7. Show how an operating-window cut raises fixed cost per flight.  
 8. Write the entry-barrier sum and say what a sandbox can and cannot reduce.  
-9. Keep **38 from 72 applicants** (first Sandbox batch) separate from Sandbox X’s **38 selected projects** (15+4+6+13) and the “~10 begun testing” snapshot.  
-10. Apply the empty-seat unit-cost equation and interpret utilization × load factor.  
-11. Quote OHKF **HK$350bn** with correct metric, geography, horizon, and non-government attribution.  
-12. State the GBA corridor caveat: policy discussion ≠ day-to-day operating service.
+9. Distinguish the first Sandbox’s 38 projects from 72 applicants, Sandbox X’s 38 selections (15 + 4 + 6 + 13) and the snapshot of about 10 projects that had begun testing.
+10. Show why flying more often can raise cost per paying passenger if no more people buy tickets.
+11. Attribute the HK\$350 billion projection to OHKF. Give the measure, location and year.
+12. Explain what evidence would convince you that a cross-boundary route runs regularly.
 
 ### Looking ahead to Week 2
 
-Week 2 turns to **market structure and competition**. Scarce infrastructure — for example limited landing capacity in dense districts — plus sunk costs and route density shape who can enter and who can compete.
+Suppose the airport shuttle makes a profit. Can another operator copy it if the first firm controls the only suitable landing site? Week 2 asks when customers have a real choice and when a new firm can enter.
 
-- **Preview question:** if a landing site can handle only a few movements at once, who gets access — and who is pushed out?
-- **Light prep:** skim the [Week 2](week-02.qmd) page, and watch one or two short [LAE 101 videos](videos.qmd) — Lesson 4 (*Smart Skyports*) and Lesson 3 (*Flying Taxi*).
+- **Before class.** A new entrant can use the site only after 10 am. Could it win customers who need to reach work by nine?
+- For [Week 2](week-02.qmd), revisit lessons 3 and 4 of the [LAE 101 videos](videos.qmd). Which resources would rival operators have to share?
 
 Continue: [Week 2](week-02.qmd) · [Course overview](overview.qmd).
 

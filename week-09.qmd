@@ -18,7 +18,7 @@ format:
 {
   "title": {"title":"Market size, uncertainty and social impact","sub":"An airport shuttle fills its available seats. Is that enough reason to expand?"},
   "learning-objectives": {"title":"What would you tell the neighbourhood?","rows":[["Demand","How many travellers could actually buy a seat?"],["Risk","Could the operator run short of cash despite a positive average profit?"],["Neighbours","Could [1] help put a value on noise and better access?"]]},
-  "from-commercial-value-to-social-value": {"title":"Only one of these people buys a ticket","rows":[["Traveller","I can catch a later connection and still reach the airport on time."],["Resident","I hear the first flight each morning but live too far from the pad to use it."],["Taxpayer","Part of the site is publicly funded. What else could that money have paid for?"]],"close":"Which effects would you miss by counting fares?"},
+  "from-commercial-value-to-social-value": {"title":"Only one of these people buys a ticket","rows":[["Traveller","How much of the time saving do I keep after paying?"],["Resident","I hear every flight but cannot use this route."],["Taxpayer","Could my share of the site budget do more elsewhere?"]],"close":"When the operator and passenger are counted together, what happens to the fare?","lead":"A passenger pays HK$400 to save half an hour. Each minute is worth HK$20. The alternative is free.","check":[["Time","30 × HK$20 = HK$600. The passenger keeps HK$200 after the fare."],["Together","HK$200 plus HK$400 of revenue restores HK$600 before operating costs and harm to others."]]},
   "three-lenses-keep-them-separate": {"title":"Follow a HK$400 fare","rows":[["Operator","After paying for this trip, what remains for fixed costs?"],["Society","Count the time saved and resources used. Where does the fare go?"],["Distribution","Which households gain access and which hear the flights?"]],"lead":"A passenger pays the operator HK$400 for an airport transfer.","check":[["Fare","When both parties are included, the passenger pays HK$400 and the operator receives HK$400."],["Real effects","The time saved and the resources used still matter. A resident can lose sleep without any money changing hands."]]},
   "market-sizing-visual-1": {"title":"What does ‘the market’ mean here?","table":[["Stage","Question"],["Relevant trips","How many journeys fit our definition?"],["Eligible trips","Which can use this route and schedule?"],["Willing buyers","Who would choose this offer at its fare?"],["Served trips","How many of those buyers can we carry?"]],"close":"Would you use the first number to forecast sales? Check the [1]."},
   "defining-the-potential-market": {"title":"Would you count the return trip?","lead":"Estimate one day of passenger transfers *to* the airport from a particular district.","rows":[["Include","Trips in the chosen direction, area and period, across competing modes."],["Separate","Return journeys, parcel deliveries and travellers from other districts."]],"close":"Why would counting all airport traffic overstate this opportunity?"},
@@ -67,31 +67,32 @@ format:
 
 ::: {.lesson-actions .lae-present-here}
 [Worked example](#worked-illustration-funnel-contribution)
+[Route case](#harbour-air)
 [Self-check](#self-check)
 :::
 
-**An airport shuttle fills every planned place. Should it expand?** Start with the [people affected](#from-commercial-value-to-social-value). Use the [summary](#summary) and [self-check](#self-check) to test your recommendation. The airport figures are classroom examples.
+**The shuttle sells every place. Should the city support expansion?** Start with [three people affected](#from-commercial-value-to-social-value), then [compare their gains and losses](#harbour-air). Review the [summary](#summary) and [self-check](#self-check) after you decide. The airport figures are classroom examples.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
 **How this week is organised**
 
-| Part | Sections | Focus |
+| Topic | Sections | Question to answer |
 |------|----------|--------|
-| Commercial vs social | §1 | Profit can diverge from social net benefit and distribution |
-| Market funnel | §2 | [TAM](glossary.qmd#tam) / [SAM](glossary.qmd#sam) / obtainable demand; capacity-capped contribution |
-| Constraints | §3 | Map each barrier to one model channel; avoid double counting |
-| Uncertainty | §4 | Scenarios, [Monte Carlo](glossary.qmd#monte-carlo) concept, expected value and downside |
-| Value added & equity | §§5–7 | OHKF HK\$350bn attribution; hedonic tool; distribution |
-| Close | §§8–9 | Integrated dashboard; synthesis; study checklist |
+| Two decisions | §1 | Would the firm and the community choose the same project? |
+| Market size | §2 | How much of the [total market](glossary.qmd#tam) can the operator [serve](glossary.qmd#sam)? |
+| Limits | §3 | Where does each constraint enter the calculation? |
+| Uncertainty | §4 | What can scenarios and [Monte Carlo simulation](glossary.qmd#monte-carlo) tell us about losses? |
+| Distribution | §§5–7 | Who gains access and who bears the costs? |
+| Recommendation | §§8–9 | Which finding could reverse your advice? |
 
 [Class exercise](#market-dashboard)
 
-**Suggested paths** (same-page anchors)
+**Where to start**
 
-- **Core:** [Commercial vs social (§1)](#from-commercial-value-to-social-value) → [Market funnel (§2)](#market-sizing) → [Putting together (§9)](#putting-week-9-together) → [Self-check](#self-check)
-- **Uncertainty & equity:** [Uncertainty (§4)](#uncertainty-scenarios-and-expected-value) → [HK$350bn / distribution (§5)](#the-hk350-billion-projection-and-distributional-questions) → [Equity (§7)](#social-equity-and-distributional-analysis)
-- **Exam close:** [Study checklist](#study-checklist) → [Self-check](#self-check) → [Summary](#summary)
+- **Main ideas**  [Benefits to society](#from-commercial-value-to-social-value) · [Paying customers](#market-sizing) · [The public decision](#putting-week-9-together) · [Self-check](#self-check)
+- **What could change**  [Possible losses](#uncertainty-scenarios-and-expected-value) · [Industry value added](#the-hk350-billion-projection-and-distributional-questions) · [Who benefits](#social-equity-and-distributional-analysis)
+- **Exam practice**  [Study checklist](#study-checklist) · [Self-check](#self-check) · [Summary](#summary)
 
 **Refreshers:** [Week 4](week-04.qmd) · [Key numbers](key-figures.qmd) · [Official status](tracker.qmd).
 
@@ -99,23 +100,23 @@ format:
 
 ## Learning objectives
 
-By the end of Week 9 you should be able to:
+After this week, you should be able to do five things.
 
-1. **Build** a transparent market-size estimate for a defined Hong Kong LAE use case.  
-2. **Distinguish** potential demand, serviceable demand, capacity, revenue, and value added.  
-3. **Stress-test** a business case using scenarios, sensitivity analysis, and simple probability models.  
-4. **Identify** who receives the benefits and who bears the costs of an LAE project.  
-5. **Explain** how [**hedonic valuation**](glossary.qmd#hedonic-valuation) (how attributes such as noise show up in prices) and benefit-cost analysis may inform noise, access, and equity decisions.
+1. **Estimate** the market for one Hong Kong service and show where each assumption enters.
+2. **Distinguish** people who might buy from those the firm could reach and carry. Separate ticket revenue from value added.
+3. **Test** how profit changes when one assumption moves and when several move together. Use probabilities when you can justify them.
+4. **Identify** the people who gain or lose from the service, including those who never buy a ticket.
+5. **Explain** how differences in property prices can help value noise ([hedonic valuation](glossary.qmd#hedonic-valuation)). Show where that estimate belongs in a comparison of social benefits and costs.
 
 ---
 
 ## 1. From commercial value to social value
 
-An airport passenger pays HK\$400 and saves half an hour. A resident who never uses the service hears the first flight every morning. A taxpayer helps finance the landing site. Which of those experiences appears in the operator’s sales report?
+A traveller pays HK\$400 to save half an hour on the way to the airport. A resident hears the first flight every morning. A taxpayer helps fund the landing site. The ticket appears in the sales report. Where do the other effects appear?
 
-- The operator records a sale. The passenger gives up the same money. In a social account that includes both parties, the payment is a transfer.
-- The time saved, the resources used to provide the flight and the disruption to the resident still count. The public money could also have been spent elsewhere.
-- Bring together the choices from Week 4, the facilities and payments from Weeks 5 and 6, and the conditions and usable slots from Weeks 7 and 8. Whose experience would the resulting financial model leave out?
+- **Follow the HK\$400.** The firm receives exactly what the traveller pays. If both are in the social account, that payment moves money between them. It creates no additional time or resources.
+- **Follow the half hour.** Suppose a minute is worth HK\$20 and the alternative is free. The passenger gains HK\$600 in time and pays HK\$400, leaving HK\$200. Add the operator’s HK\$400 revenue and the two gains total HK\$600 before the flight’s resource costs.
+- **Look outside the transaction.** Subtract the real resources used, the disruption to residents and the value of other uses of the public site. Include each cost once. A profitable flight can still impose more harm than the passenger gains from travelling.
 
 ### Three lenses (keep them separate)
 
@@ -123,37 +124,37 @@ An airport passenger pays HK\$400 and saves half an hour. A resident who never u
 2. **Social result.** Do the benefits, including time saved, outweigh the resources used and harm to others?
 3. **Distribution.** Would the people who gain and the people who bear the costs tell the same story?
 
-Keep the three questions separate even when one model tries to hold all three.
+An expansion proposal needs three answers. The first determines whether an operator will supply it. The second asks whether it is worth doing overall. The third tells you who might object and why.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-two-lenses" aria-labelledby="w09-two-lenses-title">
-<p class="wdiag-cap" id="w09-two-lenses-title"><strong>Profit is not social net benefit</strong> — commercial lens: can the operator cover variable cost (then fixed cost)? Social lens: do total gains exceed total costs for society, including externalities and who gains or bears burdens? A profitable service can still create social costs; an unprofitable service may create important public benefits.</p>
+<p class="wdiag-cap" id="w09-two-lenses-title"><strong>Whose accounts are we reading?</strong> Start with the operator’s revenue and costs. Then include gains to customers and effects on people who never bought a ticket. A fare is a cost to one person and a receipt for another. Count the underlying benefit and resources used once.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="d3-title d3-desc">
-  <title id="d3-title">Profit is not social net benefit</title>
-  <desc id="d3-desc">Two appraisal lenses. Commercial contribution margin asks whether the operator can cover variable cost and then fixed cost. Social benefit-cost asks whether total gains exceed total costs for society, including externalities and distribution. A profitable service can still create social costs; an unprofitable service may create important public benefits.</desc>
+  <title id="d3-title">Operator profit and benefits to society</title>
+  <desc id="d3-desc">The operator asks whether receipts will cover costs when payments fall due. A community appraisal adds effects on passengers, neighbours and public funds and asks which groups gain or lose.</desc>
   <rect x="12" y="12" width="696" height="366" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="38" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Profit is not social net benefit</text>
-  <text x="360" y="56" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Two lenses · same service · different questions</text>
+  <text x="360" y="38" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Operator profit and benefits to society</text>
+  <text x="360" y="56" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">The same service can give different answers to two questions.</text>
 
   <rect x="40" y="78" width="300" height="200" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="190" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#003366">Commercial lens</text>
+  <text x="190" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#003366">For the operator</text>
   <text x="190" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Contribution margin</text>
-  <text x="190" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Can the operator cover</text>
-  <text x="190" y="188" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">variable cost (then F)?</text>
+  <text x="190" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Do ticket sales cover</text>
+  <text x="190" y="188" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">all operating costs?</text>
   <text x="190" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Price · volume · unit cost</text>
-  <text x="190" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">cash and viability</text>
+  <text x="190" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Cash when due</text>
 
   <rect x="380" y="78" width="300" height="200" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="530" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#003366">Social lens</text>
-  <text x="530" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Benefit–cost + distribution</text>
+  <text x="530" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#003366">For the community</text>
+  <text x="530" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Benefits, costs and fairness</text>
   <text x="530" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Do total gains exceed</text>
   <text x="530" y="188" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">total costs for society?</text>
-  <text x="530" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Externalities · access</text>
-  <text x="530" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">who gains / who bears</text>
+  <text x="530" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Access, noise and delay</text>
+  <text x="530" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Who gains? Who pays?</text>
 
   <rect x="40" y="302" width="640" height="56" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="326" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Profitable ≠ socially net positive · Unprofitable ≠ worthless</text>
-  <text x="360" y="346" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Public policy asks the social question even when private NPV is clear.</text>
+  <text x="360" y="326" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">An urgent delivery can be valuable to patients even if the fee is small.</text>
+  <text x="360" y="346" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">How much would it cost to achieve the same outcome another way?</text>
 
 </svg>
 </figure>
@@ -161,23 +162,23 @@ Keep the three questions separate even when one model tries to hold all three.
 
 ---
 
-Begin with the journeys that could generate a sale. Count only the ones the firm could actually serve.
+Before totalling the gains, count the trips that could actually be made. An enquiry alone produces no time saving or ticket revenue.
 
 ## 2. Market sizing
 
-The words *market size* can refer to several counts. State which one you are using.
+A promoter points to 20,000 airport trips a day. An operator offers 320 seats. Could either number be a sales forecast? Follow travellers from those who might use the service to those who could board it.
 
 | Label | Meaning |
 |-------|---------|
-| **Potential market** | All relevant customers or trips within a clearly defined geography, period, and use case |
-| **Serviceable market** | Portion compatible with route, service level, willingness to pay, regulation, and infrastructure |
-| **Obtainable demand** | Portion the operator may realistically serve after competition and capacity constraints |
+| **Potential market** | All relevant trips in the chosen direction, area and period |
+| **Serviceable market** | Trips that the route and timetable could suit, before asking who would buy at this price |
+| **Obtainable demand** | Trips the operator can win from alternatives and serve with its reliable capacity |
 
-You may see **TAM** for total addressable market, **SAM** for serviceable available market and **SOM** for serviceable obtainable market. Definitions vary. State how you narrowed the group and where you applied the capacity limit. The [glossary](glossary.qmd) explains these labels.
+You may see **TAM** for total addressable market, **SAM** for serviceable available market and **SOM** for serviceable obtainable market. These labels vary between studies. Explain exactly where you have counted price, competition and capacity. The [glossary](glossary.qmd) gives the course definitions.
 
 ### Defining the potential market
 
-Suppose we are pricing passenger transport **to** the airport from one district on a weekday. A return trip from the airport uses a different direction and time. A parcel uses a different service. Counting both in this estimate would mix markets.
+Suppose the operator sells weekday trips **to** the airport from one district. The return from the airport is a different journey. The same person may make both, but only one belongs in this forecast. A parcel belongs in a separate cargo forecast.
 
 1. Define the service, origin, destination, customer, direction and period.
 2. Estimate relevant trips using transport, airport, logistics, public-service or survey data.
@@ -191,44 +192,44 @@ Suppose we are pricing passenger transport **to** the airport from one district 
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-funnel-svg" aria-labelledby="w09-funnel-svg-title">
-<p class="wdiag-cap" id="w09-funnel-svg-title"><strong>Sizing funnel — TAM to served demand</strong> — TAM × eligibility e → SAM; × choice share s → D_pot; D_served = min{D_pot, K}. OHKF <strong>HK$350bn</strong> is a think-tank Hong Kong <strong>industry value-added</strong> projection by 2050 — <strong>not</strong> SOM, not operator revenue, not a government target. Classroom funnel numbers are illustrative</p>
+<p class="wdiag-cap" id="w09-funnel-svg-title"><strong>How many customers can actually buy?</strong> Start with journeys on the route. Identify travellers who can use the service, ask which of them would choose it at the fare and compare that demand with the seats available. An industry projection cannot supply these answers.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="g1-title g1-desc">
-  <title id="g1-title">Sizing funnel — TAM to served demand</title>
-  <desc id="g1-desc">Week 9 sizing funnel. Total addressable market times eligibility share gives serviceable available market. Times choice share gives potential demand. Served demand equals the minimum of potential demand and reliable capacity K. OHKF HK$350 billion is a think-tank Hong Kong industry value-added projection by 2050 — not serviceable obtainable market. Classroom funnel numbers are illustrative.</desc>
+  <title id="g1-title">How many trips could the service actually sell?</title>
+  <desc id="g1-desc">Start with the relevant trips. Apply eligibility and the share willing to buy at the proposed fare. Actual sales cannot exceed the number of places available to those buyers.</desc>
   <rect x="12" y="12" width="696" height="346" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Sizing funnel — TAM to served demand</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Name the intermediates · classroom numbers are illustrative</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">How many trips could the service actually sell?</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Count trips over the same period and in the same direction.</text>
 
   <rect x="120" y="68" width="480" height="40" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="360" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">TAM  →  × eligibility e  →  SAM</text>
+  <text x="360" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">All relevant trips × eligible share</text>
 
-  <text x="360" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓ × choice share s</text>
+  <text x="360" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓ Travellers who can use the route</text>
 
   <rect x="160" y="134" width="400" height="40" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="360" y="160" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">D_pot = SAM × s</text>
+  <text x="360" y="160" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Eligible trips × share choosing air</text>
 
-  <text x="360" y="190" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓ capacity screen</text>
+  <text x="360" y="190" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓ Check available seats</text>
 
   <rect x="120" y="200" width="480" height="48" rx="8" fill="#003366"/>
-  <text x="360" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">D_served = min{D_pot, K}</text>
+  <text x="360" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">Sales = lower of requests and seats</text>
 
   <rect x="60" y="272" width="600" height="70" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="300" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">OHKF HK$350bn ≠ SOM</text>
-  <text x="360" y="322" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Think-tank Hong Kong industry value-added projection by 2050 — not operator revenue</text>
+  <text x="360" y="300" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">What would support each estimate?</text>
+  <text x="360" y="322" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">A projection of industry value added cannot tell us how many travellers will buy.</text>
 
 </svg>
 </figure>
 ```
 
-Read the calculation from the broadest market to the final sale.
+Ask three questions in order. Can the traveller use this route? Would they choose it? Is there room when they want to travel? The first two questions narrow the group. The last sets a ceiling on sales.
 
 - $TAM$ is the number of relevant journeys in a given period.
 - $e$ is the fraction that can use this service, given its coverage, timing and other limits.
 - $SAM$ counts these eligible journeys.
-- $s$ is the share of those eligible customers who would choose this offer at the assumed price.
+- $s$ is the share of eligible travellers who would choose this offer at the assumed price. If 15 in 100 would choose it, use 0.15.
 - $D_{\mathrm{pot}}$ is demand before seats run out.
 - $K$ is reliable capacity in passenger places for that period.
-- $D_{\mathrm{served}}$ counts the trips the firm can actually deliver.
+- $D_{\mathrm{served}}$ is the smaller of willing customers and places available. This assumes the two match by time and location.
 
 $$
 \begin{aligned}
@@ -241,14 +242,16 @@ D_{\mathrm{served}}
 \end{aligned}
 $$
 
-Support the choice share with evidence about fares, access time, quality and competitors. To estimate reliable capacity, check aircraft, seats, sites, hours, weather and permissions. Both demand and capacity must cover the same direction and period.
+A customer who needs an 8 am connection may have no use for a vacant seat at noon. If demand varies by hour, take the smaller count in each hour, then add. For example, 12 morning buyers and 4 afternoon buyers facing 8 seats in each period create 12 sales. Using the two daily totals alone would predict 16.
 
 ### Revenue and contribution
 
-- $p$ is the average amount received for one paying passenger-trip.
-- $v$ is the extra cost of serving it.
+Multiply **sold trips** by the fare for revenue. For the amount left to pay fixed bills, first subtract the cost of carrying an extra passenger from that fare. Both use the same count of served passengers.
+
+- $p$ is the average fare received in HK\$ per paying passenger-trip.
+- $v$ is the additional cost in HK\$ per passenger-trip.
 - $R_{\mathrm{day}}$ is total revenue in a day.
-- $\Pi_{\mathrm{var}}$ is the daily amount left to cover fixed costs.
+- $\Pi_{\mathrm{var}}$ is daily contribution in HK\$. Profit is what remains after fixed costs as well.
 
 $$
 \begin{aligned}
@@ -263,7 +266,7 @@ Use one unit consistently. A flight carrying four passengers makes four passenge
 
 ### Worked illustration (funnel → contribution)
 
-**Airport corridor example.** Start with 20,000 daily journeys. The timetable offers 320 seats. Use an 80% planning allowance for reliable sales. This is a classroom assumption about usable places. Do not multiply sold trips by a second load factor.
+**Separate airport example.** This exercise uses an HK\$400 fare and a different timetable from the [Harbour Air Mobility case](#harbour-air). Start with 20,000 journeys a day. The timetable offers 320 seats. Allow for interruptions by planning to sell at most 80% of them reliably. This assumption sets a limit on usable capacity.
 
 []{#t09-funnel-steps}
 
@@ -272,12 +275,12 @@ Use one unit consistently. A flight carrying four passengers makes four passenge
 | Relevant trips | 20,000/day |
 | Eligible time-sensitive segment | 10% → $SAM = 2{,}000$ |
 | Expected choice share | 15% → $D_{\mathrm{pot}} =$ **300** passenger-trips/day |
-| Reliable capacity | 80 flights/day × 4 seats × 80% load = **256** |
+| Reliable capacity | 80 flights/day × 4 seats × 80% usable = **256 places/day** |
 | **Served demand** | $\min\{300,256\}=$ **256** passenger-trips/day |
 
 ### Daily and annual contribution
 
-Each traveller pays HK\$400 and adds HK\$120 to the firm’s variable costs. Assume 330 operating days.
+Each traveller pays HK\$400 and costs an extra HK\$120 to carry. Assume 330 operating days. Before calculating an annual total, predict how many more places you would need if annual fixed costs came to HK\$25m.
 
 []{#t09-funnel-daily}
 
@@ -287,38 +290,38 @@ Each traveller pays HK\$400 and adds HK\$120 to the firm’s variable costs. Ass
 | Variable cost | $256 \times 120$ = HK\$30,720 | HK\$10.1M |
 | **Contribution** | **HK\$71,680** | **≈ HK\$23.7M** |
 
-Subtracting HK\$120 from HK\$400 leaves HK\$280 per passenger. At 256 trips a day this gives HK\$71,680, or HK\$23,654,400 over 330 days. If annual fixed costs were HK\$25m, the firm would still lose HK\$1,345,600 before financing and tax. Use unrounded amounts when comparing the totals.
+Each sale leaves HK\$280. At 256 trips a day that gives HK\$71,680 daily, or HK\$23,654,400 over 330 days. After the HK\$25m fixed bill, the firm loses HK\$1,345,600 before financing and tax. Each extra place sold every day adds HK\$92,400 a year. It takes **15 more places a day** to close the gap if fixed costs stay unchanged.
 
-**Advertise or add capacity?** A campaign brings 20 more willing buyers. With 256 places already taken, the firm sells no extra tickets. An extra 20 reliable places would instead raise sales to 276 and add HK\$5,600 a day in contribution. Compare that gain with the cost of providing those places.
+**Advertise or add capacity?** A campaign attracts 20 more willing buyers, but every reliable place is taken. The firm sells no extra tickets. Adding 20 reliable places instead takes sales to 276 and adds HK\$5,600 a day. Check the cost of supplying them. The original demand forecast already includes enough buyers.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-funnel-contrib-svg" aria-labelledby="w09-funnel-contrib-svg-title">
-<p class="wdiag-cap" id="w09-funnel-contrib-svg-title"><strong>Funnel → served 256/day → contrib ≈ HK$23.7M/yr</strong> — Classroom (not current corridor data): relevant trips 20,000/day → 10% eligible → <em>SAM</em>=2,000 → 15% share → <em>D</em>_pot=<strong>300</strong>; reliable capacity 80×4×80%=<strong>256</strong> → served min{300,256}=<strong>256</strong>. Fare HK$400; <em>v</em>=HK$120; 330 days → daily contribution <strong>HK$71,680</strong> ≈ annual <strong>HK$23.7M</strong>. If <em>K</em> binds, marketing to lift <em>s</em> does not raise <em>D</em>_served. OHKF <strong>HK$350bn</strong> = think-tank value-added projection only — not SOM / operator revenue</p>
+<p class="wdiag-cap" id="w09-funnel-contrib-svg-title"><strong>Where do 20,000 journeys become 256 sales?</strong> Suppose 2,000 travellers could use the route and 300 would pay. The plan can serve 256. At HK$400 a ticket and HK$120 in additional costs, the firm earns HK$71,680 towards fixed costs each day, about HK$23.7 million over 330 days.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 420" role="img" aria-labelledby="y5-title y5-desc">
-  <title id="y5-title">Funnel to contribution: served two hundred fifty-six passenger-trips per day yields about twenty-three point seven million contribution per year</title>
-  <desc id="y5-desc">Classroom funnel to contribution. Relevant trips twenty thousand per day; eligible ten percent gives SAM two thousand; choice share fifteen percent gives potential demand three hundred; reliable capacity two hundred fifty-six; served min of three hundred and two hundred fifty-six equals two hundred fifty-six. Fare four hundred, variable cost one hundred twenty, three hundred thirty operating days. Daily contribution seventy-one thousand six hundred eighty; annual about twenty-three point seven million Hong Kong dollars. If K binds, marketing to lift share does not raise served demand. OHKF three hundred fifty billion is value-added projection only, not SOM. Classroom only.</desc>
+  <title id="y5-title">From 256 daily trips to annual contribution</title>
+  <desc id="y5-desc">Of 20,000 trips, 2,000 qualify and 300 would choose this service. The 256 seats available each contribute HK$280 if sold. That amounts to HK$71,680 a day and about HK$23.7 million over 330 operating days.</desc>
   <rect x="12" y="12" width="696" height="396" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Funnel → served 256/day → contrib ≈ HK$23.7M/yr</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">fare 400 · v 120 · 330 days (classroom · not current corridor data)</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">From 256 daily trips to annual contribution</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · HK$400 per ticket with HK$120 in costs per sale, over 330 days</text>
   <rect x="28" y="68" width="130" height="88" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="93" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Trips</text>
   <text x="93" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">20,000</text>
   <text x="93" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">/day</text>
   <text x="168" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#6b6558">→</text>
   <rect x="182" y="68" width="130" height="88" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="247" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">SAM</text>
+  <text x="247" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Eligible</text>
   <text x="247" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">2,000</text>
   <text x="247" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">10% eligible</text>
   <text x="322" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#6b6558">→</text>
   <rect x="336" y="68" width="130" height="88" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="401" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">D_pot</text>
+  <text x="401" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Want to fly</text>
   <text x="401" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">300</text>
   <text x="401" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">×15% share</text>
   <text x="476" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#6b6558">→</text>
   <rect x="490" y="68" width="202" height="88" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="591" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">D_served</text>
+  <text x="591" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Can fly</text>
   <text x="591" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">256</text>
-  <text x="591" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">min{300, K=256}</text>
+  <text x="591" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Seats available</text>
   <rect x="36" y="174" width="310" height="100" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="191" y="200" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Daily contribution</text>
   <text x="191" y="224" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">(400−120)×256</text>
@@ -328,9 +331,9 @@ Subtracting HK\$120 from HK\$400 leaves HK\$280 per passenger. At 256 trips a da
   <text x="529" y="224" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">71,680 × 330</text>
   <text x="529" y="252" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#003366">≈ HK$23.7M</text>
   <rect x="60" y="292" width="600" height="40" rx="8" fill="#003366"/>
-  <text x="360" y="318" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">If K binds, marketing to lift s does not raise D_served — diagnose the lever</text>
+  <text x="360" y="318" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">With 300 willing buyers and 256 seats, attracting more buyers adds no sales.</text>
   <rect x="60" y="348" width="600" height="40" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="374" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">OHKF HK$350bn = value added only ≠ SOM · classroom capacity, not CAD-published</text>
+  <text x="360" y="374" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">What is the most it would be worth paying to carry one more passenger?</text>
 </svg>
 
 </figure>
@@ -338,26 +341,26 @@ Subtracting HK\$120 from HK\$400 leaves HK\$280 per passenger. At 256 trips a da
 
 ---
 
-Which assumption would change if a storm closed the site, or if the first day of service slipped?
+A storm could remove ten days of service. It could also make some customers switch to rail. Which count would you change for each effect?
 
 ## 3. Constraints from UAM market studies (no double counting)
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-channels-svg" aria-labelledby="w09-channels-svg-title">
-<p class="wdiag-cap" id="w09-channels-svg-title"><strong>One constraint → one model channel</strong> — demand/choice, capacity K, price/cost, timing/launch, probability. Map weather → serviceable K, acceptance → choice share, tech cost → cost model. Avoid five independent “×0.8” haircuts for the same effect. NASA-sponsored UAM studies examine interacting constraints — not a universal five-haircut recipe.</p>
+<p class="wdiag-cap" id="w09-channels-svg-title"><strong>Which number changes first?</strong> Bad weather can remove usable slots. Reluctant passengers can reduce bookings. More expensive equipment can raise costs. Recalculate the result after each change and check whether you have already counted that loss elsewhere.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="d2-title d2-desc">
-  <title id="d2-title">One constraint → one model channel</title>
-  <desc id="d2-desc">Five model channels for constraints: demand or choice, capacity K, price or cost, timing or launch, and probability. Avoid stacking independent haircuts for the same effect. NASA-sponsored UAM studies examine interacting constraints, not a universal five-haircut recipe.</desc>
+  <title id="d2-title">Where each limit enters the calculation</title>
+  <desc id="d2-desc">A barrier can affect demand, capacity, price, cost, timing or the chance of launch. A closure already removed from annual operating days should not also reduce daily capacity for the same lost day.</desc>
   <rect x="12" y="12" width="696" height="346" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="36" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">One constraint → one model channel</text>
-  <text x="360" y="54" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Map each barrier once — do not stack the same effect as five haircuts</text>
+  <text x="360" y="36" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Where each limit enters the calculation</text>
+  <text x="360" y="54" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Which part of the business would this event change?</text>
 
   <rect x="28" y="74" width="124" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="90" y="104" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Demand /</text>
   <text x="90" y="122" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">choice</text>
 
   <rect x="164" y="74" width="124" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="226" y="112" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Capacity K</text>
+  <text x="226" y="112" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Capacity</text>
 
   <rect x="300" y="74" width="124" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="362" y="104" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Price /</text>
@@ -370,19 +373,19 @@ Which assumption would change if a storm closed the site, or if the first day of
   <rect x="572" y="74" width="120" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="632" y="112" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Probability</text>
 
-  <text x="360" y="170" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">examples (primary channel)</text>
+  <text x="360" y="170" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Examples</text>
 
   <rect x="28" y="184" width="210" height="44" rx="8" fill="#ffffff" stroke="#d9d4c7"/>
-  <text x="133" y="211" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Weather → serviceable K</text>
+  <text x="133" y="211" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Weather limits capacity</text>
   <rect x="255" y="184" width="210" height="44" rx="8" fill="#ffffff" stroke="#d9d4c7"/>
-  <text x="360" y="211" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Acceptance → choice share</text>
+  <text x="360" y="211" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Trust affects demand</text>
   <rect x="482" y="184" width="210" height="44" rx="8" fill="#ffffff" stroke="#d9d4c7"/>
-  <text x="587" y="211" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Tech cost → cost model</text>
+  <text x="587" y="211" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Equipment affects cost</text>
 
   <rect x="28" y="250" width="664" height="90" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="278" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Avoid: five independent “×0.8” haircuts for the same barrier</text>
-  <text x="360" y="300" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Weather should not cut both operating days and capacity if one already captures it.</text>
-  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">NASA-sponsored UAM studies = interacting constraints — not a universal five-haircut recipe.</text>
+  <text x="360" y="278" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Suppose bad weather has already removed ten flying days.</text>
+  <text x="360" y="300" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Reducing the remaining daily capacity for those same closures counts them twice.</text>
+  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Reduce both only if some open days also have shorter operating hours.</text>
 
 </svg>
 </figure>
@@ -399,14 +402,14 @@ NASA-sponsored studies of urban air mobility (UAM) examine constraints that can 
 
 ### One channel per constraint
 
-- First identify the specific effect. A delayed launch changes the date the service can start earning money.
+- Connect each event to a specific number. A delayed opening changes the first date on which the service can earn money.
 - If a three-month delay already reduces the first year to nine months of sales, deducting another quarter of sales for the same delay would count it twice.
-- A storm could remove ten operating days and cause a separate repair bill. Both belong in the model if they are different losses.
+- A storm could remove ten operating days and cause a separate repair bill. Record the lost contribution for ten days and the cost of repairs separately.
 - Similarly, a firm might still pay rent while awaiting permission. Check whether the forecast already includes those payments.
 
 []{#t09-uam-constraints}
 
-| Constraint | Primary model channel |
+| Constraint | Which part of the forecast changes? |
 |------------|----------------------|
 | Regulatory delay | Launch date, cost, or probability |
 | Infrastructure scarcity | Reliable capacity and access |
@@ -431,13 +434,13 @@ NASA-sponsored studies of urban air mobility (UAM) examine constraints that can 
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-accept-k-svg" aria-labelledby="w09-accept-k-svg-title">
-<p class="wdiag-cap" id="w09-accept-k-svg-title"><strong>Accept 90% → 270 but K=256 binds → HK$33.8M</strong> — Classroom: <em>D</em><sub>pot</sub>=300; acceptance 90% → adjusted demand <strong>270</strong>; reliable <em>K</em>=<strong>256</strong> (§2 worked table) → served min{270,256}=<strong>256</strong>. Fare HK$400; 330 days → annual revenue <strong>HK$33.8M</strong>. Acceptance haircut does <strong>not</strong> raise served trips when <em>K</em> binds.</p>
+<p class="wdiag-cap" id="w09-accept-k-svg-title"><strong>Why do receipts stay the same?</strong> If 90% of 300 potential buyers remain, the firm still has 270 requests for 256 places. Annual revenue at HK$400 over 330 days remains about HK$33.8 million. A further loss of more than 14 requests would begin to leave seats empty.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="b3-title b3-desc">
-  <title id="b3-title">Acceptance ninety percent yields two hundred seventy demand but capacity two hundred fifty-six binds; annual revenue thirty-three point eight million</title>
-  <desc id="b3-desc">Classroom constraint treatment. Potential demand three hundred passenger-trips per day. Acceptance scenario ninety percent of potential yields adjusted demand two hundred seventy. Reliable capacity K equals two hundred fifty-six trips per day from the section 2 worked table. Served trips equal min of two hundred seventy and two hundred fifty-six equals two hundred fifty-six. Annual revenue two hundred fifty-six times four hundred Hong Kong dollars times three hundred thirty days equals thirty-three point eight million. Acceptance haircut does not raise served trips when capacity binds.</desc>
+  <title id="b3-title">Why greater acceptance may leave sales unchanged</title>
+  <desc id="b3-desc">With 90% of 300 potential buyers willing to travel there are 270 requests and 256 seats. At HK$400 a ticket for 330 days the operator earns about HK$33.8 million in annual revenue. Fourteen daily requests remain unserved.</desc>
   <rect x="12" y="12" width="696" height="376" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Accept 90% → 270 but K=256 binds → HK$33.8M</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Classroom · D_pot=300 · fare HK$400 · 330 serviceable days</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Why greater acceptance may leave sales unchanged</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · 300 potential buyers, HK$400 a ticket and 330 days</text>
   <rect x="28" y="68" width="155" height="120" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="105" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Acceptance</text>
   <text x="105" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">90% of potential</text>
@@ -445,8 +448,8 @@ NASA-sponsored studies of urban air mobility (UAM) examine constraints that can 
   <text x="105" y="170" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">adjusted demand</text>
   <text x="198" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#7a5c1e">→</text>
   <rect x="216" y="68" width="155" height="120" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="293" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Reliable K</text>
-  <text x="293" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">from §2 table</text>
+  <text x="293" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Seats</text>
+  <text x="293" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Per day</text>
   <text x="293" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#003366">256</text>
   <text x="293" y="170" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">trips/day</text>
   <text x="386" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#7a5c1e">→</text>
@@ -454,50 +457,50 @@ NASA-sponsored studies of urban air mobility (UAM) examine constraints that can 
   <text x="481" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Served</text>
   <text x="481" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">min{270, 256}</text>
   <text x="481" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#003366">256</text>
-  <text x="481" y="170" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">K still binds</text>
+  <text x="481" y="170" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">All seats sold</text>
   <text x="574" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#7a5c1e">→</text>
   <rect x="592" y="68" width="100" height="120" rx="8" fill="#003366"/>
   <text x="642" y="110" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#C5A572">Annual</text>
   <text x="642" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">HK$33.8M</text>
-  <text x="642" y="162" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#C5A572">rev</text>
+  <text x="642" y="162" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#C5A572">Sales</text>
   <rect x="60" y="208" width="600" height="52" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">256 × HK$400 × 330 days = HK$33.8M annual revenue</text>
-  <text x="360" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Acceptance haircut does not raise served trips when K binds</text>
+  <text x="360" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Even with 30 fewer requests, 14 people still cannot board.</text>
   <rect x="60" y="278" width="600" height="40" rx="8" fill="#003366"/>
-  <text x="360" y="304" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Map acceptance → choice; capacity → K — one channel each</text>
+  <text x="360" y="304" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">At what acceptance rate would sales fall below 256?</text>
   <rect x="60" y="334" width="600" height="28" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Tech and compliance costs → cost model, not another revenue haircut</text>
+  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Divide 256 by 300 to find the threshold.</text>
 </svg>
 
 </figure>
 ```
 
-**Find the turning point.** Of 300 willing buyers, at least 256 must remain for every place to sell. That requires just over 85% to stay. At 90% there are 14 buyers without seats. At 85% the service has one seat without a buyer. These two outcomes differ by 15 buyers but only one sale.
+**When do sales fall?** The service needs 256 of the 300 buyers to stay, or about 85.33%. At 90%, 270 people still want a place and 14 miss out. At 85%, 255 want one and one seat is empty. A difference of 15 buyers produces a difference of just one sale.
 
 ---
 
-The resulting estimate is still conditional on what we assumed. Compare named scenarios, then use a [Monte Carlo simulation](glossary.qmd#monte-carlo) to explore repeated draws from the same assumptions.
+So far each example has changed one assumption. What happens in a year when two things go wrong together? Start with named scenarios. A [Monte Carlo simulation](glossary.qmd#monte-carlo) can then repeat the exercise across many possible years.
 
 ## 4. Uncertainty, scenarios, and expected value
 
-Which inputs could move together? A cheaper rival could change demand and [willingness to pay (WTP)](glossary.qmd#wtp). Bad weather can affect demand, capacity and the cost of recovery at several sites on the same day.
+A cheaper rival can affect both the number who choose air and their [willingness to pay (WTP)](glossary.qmd#wtp). A storm can close several sites and raise costs on the same day. Separate estimates for each site could understate the chance of a bad year for the whole network.
 
 - Start with a plausible base case, downside and upside. Check one input at a time to isolate its effect.
 - Combine related changes for a scenario. Use probabilities only when you can explain what they represent.
 
 ### Monte Carlo (concept)
 
-In a [**Monte Carlo**](glossary.qmd#monte-carlo) simulation the computer draws inputs according to the probabilities you specify and calculates the outcome each time. In the slide example one draw represents one possible year.
+Imagine a bag of ten cards. Two say “strong”, five “ordinary” and three “weak”. Draw one card, record the year’s profit and put it back. In a [**Monte Carlo**](glossary.qmd#monte-carlo) simulation a computer repeats that experiment using the probabilities you specify.
 
 - Start with a 20% chance of earning HK\$5m, a 50% chance of earning HK\$3m and a 30% chance of losing HK\$1m.
 - The slide keeps the sequence fixed so the class can compare the same first ten draws with a longer run. Those ten give two strong years, four ordinary years and four losses. The sample average is HK\$1.8m.
 - The first 1,000 draws give 299 losses (29.9%). The first 10,000 give 2,940 (29.4%). Increasing the number of draws need not bring every successive result closer to 30%.
 - Other outputs include median [net present value](glossary.qmd#npv), the chance of running short of cash and the result near the bottom of the range.
-- More draws can reduce sampling noise. They cannot tell us whether we chose realistic probabilities or modelled related shocks correctly.
+- More draws help the average settle around the value implied by the assumptions. They cannot establish that three weak cards in ten was the right assumption in the first place.
 
 ### Expected value and downside risk
 
-Let $s$ index the possible years, $\Pr(s)$ denote the chance of each and $\Pi_s$ the annual profit. Multiply each profit, including a negative result, by its probability and add.
+There is a shortcut when we know all three outcomes. Count the strong year twice, the ordinary year five times and the weak year three times, then divide by ten. More generally, each scenario $s$ has probability $\Pr(s)$ and annual profit $\Pi_s$. The sum of these weighted profits is expected profit $E[\Pi]$ in dollars per year.
 
 $$
 \begin{aligned}
@@ -515,11 +518,11 @@ $$
 <figure class="wdiag wdiag-svg" id="w09-uncertainty-svg" aria-labelledby="w09-uncertainty-svg-title">
 <p class="wdiag-cap" id="w09-uncertainty-svg-title"><strong>Uncertainty and expected value.</strong> Multiply each scenario’s profit by its probability and add the results. Compare the base, downside and upside cases. A Monte Carlo simulation reveals how assumptions affect the range of outcomes. Check the chance of a loss and how much cash the downside requires. All figures are illustrative.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="j5-title j5-desc">
-  <title id="j5-title">Uncertainty — scenarios and expected value</title>
-  <desc id="j5-desc">Use a base case, downside and upside scenarios, sensitivity analysis, and probability ranges where justified. Monte Carlo simulation samples uncertain inputs and recalculates the model to show a distribution of outcomes. Simulation does not make weak assumptions accurate; it makes their implications visible. Expected profit equals the sum over scenarios of probability times profit. Also look at probability of loss and downside cash needs.</desc>
+  <title id="j5-title">What would each scenario earn?</title>
+  <desc id="j5-desc">Describe a central, a weak and a strong outcome. Multiply each profit by its probability and add the results. Also report the chance of losing money and cash needed in the weak outcome.</desc>
   <rect x="12" y="12" width="696" height="306" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Uncertainty — scenarios and expected value</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Make weak assumptions visible — do not pretend they are accurate</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">What would each scenario earn?</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Specify which assumptions change in each possible outcome.</text>
 
   <rect x="36" y="70" width="200" height="90" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="136" y="104" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Base</text>
@@ -534,11 +537,11 @@ $$
   <text x="584" y="128" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">If demand holds</text>
 
   <rect x="100" y="182" width="520" height="50" rx="8" fill="#003366"/>
-  <text x="360" y="214" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">E[Π] = Σ Pr(s) × Π_s</text>
+  <text x="360" y="214" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Weight each profit by its probability.</text>
 
   <rect x="60" y="252" width="600" height="55" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="276" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Monte Carlo shows a distribution — not proof</text>
-  <text x="360" y="294" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Also check Pr(loss) and downside cash needs</text>
+  <text x="360" y="276" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">What is the chance of a loss?</text>
+  <text x="360" y="294" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">How much cash would the firm need to survive it?</text>
 
 </svg>
 </figure>
@@ -546,7 +549,7 @@ $$
 
 ### Three-scenario example
 
-**Separate annual example.** Each possible year has a cost of HK\$5m. These are the simulated profits above. Do not apply this cost to the airport example.
+**A separate firm with three possible years.** Its annual costs are HK\$5m in each case. These outcomes supply the cards in the simulation. The figures are independent of the airport calculation.
 
 | Scenario | Probability | Revenue | Profit |
 |----------|-------------|---------|--------|
@@ -554,46 +557,46 @@ $$
 | Base | 50% | HK\$8M | HK\$3M |
 | Weak | 30% | HK\$4M | −HK\$1M |
 
-Expected revenue is $0.2(10)+0.5(8)+0.3(4)=7.2$ million HK dollars. Subtracting HK\$5m gives **HK\$2.2m of expected profit**. Only a weak year loses money, so the **probability of loss is 30%**.
+Average revenue is $0.2(10)+0.5(8)+0.3(4)=7.2$ million HK dollars. After HK\$5m of costs, **expected annual profit is HK\$2.2m**. No individual year pays exactly that amount. A weak year still loses HK\$1m and has a **30% probability**.
 
 **Is HK\$1m enough cash for the weak year?** If the firm pays every bill before receiving any of the HK\$4m of sales, it needs access to HK\$5m up front. The final loss tells us little about the peak cash need. As in Week 8, the dates of receipts and payments matter.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-scenario-ev-svg" aria-labelledby="w09-scenario-ev-svg-title">
-<p class="wdiag-cap" id="w09-scenario-ev-svg-title"><strong>Scenario EV · E[Π] HK$2.2M · Pr(loss) 30%</strong> — Classroom: annual cost <strong>HK$5M</strong>. Strong 20% (rev 10M / Π 5M); Base 50% (8M / 3M); Weak 30% (4M / −1M). E[rev] <strong>HK$7.2M</strong>; E[Π] <strong>HK$2.2M</strong>; Pr(loss) <strong>30%</strong>. Positive expected profit can coexist with material loss probability — check downside cash.</p>
+<p class="wdiag-cap" id="w09-scenario-ev-svg-title"><strong>Would you finance this risk?</strong> The three outcomes give annual profits of HK$5 million, HK$3 million and a loss of HK$1 million. Weighting by 20%, 50% and 30% gives an expected profit of HK$2.2 million. Ask who could fund the HK$1 million loss if the weak year occurs.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 420" role="img" aria-labelledby="a4-title a4-desc">
-  <title id="a4-title">Scenario expected profit two point two million with thirty percent probability of loss</title>
-  <desc id="a4-desc">Classroom scenario expected value. Annual cost five million Hong Kong dollars. Strong twenty percent: revenue ten million, profit five million. Base fifty percent: revenue eight million, profit three million. Weak thirty percent: revenue four million, profit minus one million. Expected revenue seven point two million; expected profit two point two million; probability of loss thirty percent. Positive expected profit can coexist with material loss probability. OHKF three hundred fifty billion is value-added projection only.</desc>
+  <title id="a4-title">Expected profit and the chance of loss</title>
+  <desc id="a4-desc">With HK$5 million of costs, the firm earns HK$5 million with 20% probability, HK$3 million with 50% probability and loses HK$1 million with 30% probability. The mean profit is HK$2.2 million.</desc>
   <rect x="12" y="12" width="696" height="396" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="32" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Scenario EV · E[Π] HK$2.2M · Pr(loss) 30%</text>
-  <text x="360" y="50" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Annual cost HK$5M (classroom)</text>
+  <text x="360" y="32" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Expected profit and the chance of loss</text>
+  <text x="360" y="50" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · Annual costs stay at HK$5 million.</text>
   <rect x="28" y="64" width="216" height="160" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="136" y="88" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Strong · 20%</text>
   <text x="136" y="112" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Revenue HK$10M</text>
   <text x="136" y="134" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Profit</text>
   <text x="136" y="162" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="20" font-weight="700" fill="#003366">HK$5M</text>
-  <text x="136" y="196" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Upside path</text>
+  <text x="136" y="196" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">High sales</text>
   <rect x="252" y="64" width="216" height="160" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="88" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Base · 50%</text>
   <text x="360" y="112" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Revenue HK$8M</text>
   <text x="360" y="134" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Profit</text>
   <text x="360" y="162" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="20" font-weight="700" fill="#003366">HK$3M</text>
-  <text x="360" y="196" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Modal case</text>
+  <text x="360" y="196" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Most likely</text>
   <rect x="476" y="64" width="216" height="160" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="584" y="88" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Weak · 30%</text>
   <text x="584" y="112" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Revenue HK$4M</text>
   <text x="584" y="134" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Profit</text>
   <text x="584" y="162" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="20" font-weight="700" fill="#003366">−HK$1M</text>
-  <text x="584" y="196" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Loss path</text>
+  <text x="584" y="196" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Shortfall</text>
   <rect x="60" y="244" width="280" height="56" rx="8" fill="#003366"/>
-  <text x="200" y="268" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#C5A572">E[rev] = HK$7.2M</text>
-  <text x="200" y="288" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">E[Π] = HK$2.2M</text>
+  <text x="200" y="268" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#C5A572">Mean sales HK$7.2M</text>
+  <text x="200" y="288" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">Mean profit HK$2.2M</text>
   <rect x="380" y="244" width="280" height="56" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
   <text x="520" y="268" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Probability of loss</text>
-  <text x="520" y="288" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Pr(loss) = 30%</text>
+  <text x="520" y="288" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">30%</text>
   <rect x="60" y="318" width="600" height="64" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="360" y="342" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Positive E[Π] can coexist with material Pr(loss) — check downside cash</text>
-  <text x="360" y="364" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Expected value does not show how bad the downside can be</text>
+  <text x="360" y="342" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">The expected profit is positive, but the weakest outcome loses HK$1 million.</text>
+  <text x="360" y="364" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Would the project survive that loss?</text>
 </svg>
 
 </figure>
@@ -601,13 +604,13 @@ Expected revenue is $0.2(10)+0.5(8)+0.3(4)=7.2$ million HK dollars. Subtracting 
 
 ---
 
-We have estimated the sales and profit of one service. A figure for [industry value added](glossary.qmd#industry-value-added) answers a different question.
+The operator forecasts ticket sales. A supplier forecasts revenue from the operator. If we add both sets of sales, have we counted part of the same output twice? That is why economists also report [industry value added](glossary.qmd#industry-value-added).
 
 ## 5. The HK\$350 billion projection — and distributional questions
 
 A **2025** report by **Our Hong Kong Foundation (OHKF)** projects that Hong Kong’s LAE-related industries could generate approximately **HK\$350 billion** in annual industry **value added** by **2050**, with **supporting services** contributing the majority ([Readings](#readings) · [Key numbers](key-figures.qmd)).
 
-When quoting the projection, include the source, year, geography and measure.
+Before using the projection in a proposal, identify who made it, the year it describes, where it applies and what has been counted.
 
 - OHKF is a think tank. Its scenario does not set a government target or guarantee an outcome.
 - **Value added** is the value of output less intermediate inputs purchased from other firms. Adding it to total sales would count some of the same activity twice.
@@ -615,16 +618,16 @@ When quoting the projection, include the source, year, geography and measure.
 - The industry figure includes supporting activities such as research, finance and insurance. One operator cannot book that entire amount as revenue.
 - Check who gains access or employment and who bears the impact of noise, land use and public spending.
 
-**One ticket, two measures.** Suppose the HK\$120 variable cost consists of HK\$70 in purchased inputs and HK\$50 of the firm’s own wages. On a HK\$400 ticket, value added is HK\$330. The firm still pays its staff, leaving HK\$280 of contribution. Each number answers a different question.
+**One ticket, two measures.** Of the HK\$120 variable cost, suppose HK\$70 pays other firms for inputs and HK\$50 pays this firm’s staff. A HK\$400 ticket creates HK\$330 of value added here. Wages are part of that value. Paying the staff leaves HK\$280 to cover fixed costs. Use the first figure to discuss production and the second to discuss the operator’s finances.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-ohkf-350" aria-labelledby="w09-ohkf-350-title">
-<p class="wdiag-cap" id="w09-ohkf-350-title"><strong>HK$350bn is not “the market”</strong> — Our Hong Kong Foundation (2025) projects about <strong>HK$350 billion</strong> in Hong Kong LAE industry <strong>value added</strong> by <strong>2050</strong>. Private think-tank scenario — <strong>not</strong> a government target, not GDP, not operator revenue, not a single-firm SOM, and not Mainland 规模 totals. Value added ≠ revenue ≠ obtainable demand; distribution still matters.</p>
+<p class="wdiag-cap" id="w09-ohkf-350-title"><strong>What can the HK$350 billion figure support?</strong> Our Hong Kong Foundation’s 2025 projection concerns the value added by Hong Kong’s low-altitude industry by 2050. To estimate the revenue of a single firm, build up its sales from likely customers, capacity and fares.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="d1-title d1-desc">
-  <title id="d1-title">HK$350bn is not “the market”</title>
-  <desc id="d1-desc">Our Hong Kong Foundation projects about HK$350 billion in Hong Kong LAE industry value added by 2050. It is a private think-tank scenario projection, not a government target, not GDP, not operator revenue, and not a single firm SOM. Geography is Hong Kong only; do not merge with Mainland scale totals.</desc>
+  <title id="d1-title">What a value-added forecast can tell us</title>
+  <desc id="d1-desc">The Our Hong Kong Foundation scenario projects industry value added for Hong Kong in 2050. Government targets, ticket sales of an operator and measures covering the Mainland refer to other questions.</desc>
   <rect x="12" y="12" width="696" height="346" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="38" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">HK$350bn is not “the market”</text>
+  <text x="360" y="38" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">What a value-added forecast can tell us</text>
   <text x="360" y="56" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Our Hong Kong Foundation · industry value added by 2050 · Hong Kong only</text>
 
   <rect x="200" y="78" width="320" height="70" rx="8" fill="#003366"/>
@@ -643,16 +646,16 @@ When quoting the projection, include the source, year, geography and measure.
 
   <rect x="368" y="188" width="150" height="56" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="443" y="214" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Operator</text>
-  <text x="443" y="232" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">revenue / SOM</text>
+  <text x="443" y="232" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">ticket sales</text>
 
   <rect x="534" y="188" width="150" height="56" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="609" y="214" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Mainland</text>
   <text x="609" y="232" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">规模 totals</text>
 
   <rect x="36" y="268" width="648" height="72" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="294" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Private think-tank scenario — not realised cash</text>
-  <text x="360" y="316" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Value added ≠ revenue ≠ obtainable demand. Distribution still matters:</text>
-  <text x="360" y="334" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">who gains access · who gets jobs · who bears noise, privacy, land-use, fiscal cost</text>
+  <text x="360" y="294" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">The estimate describes value added across a whole industry.</text>
+  <text x="360" y="316" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">For a route decision, investigate who gains access or finds work.</text>
+  <text x="360" y="334" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Who experiences the noise, gives up land or helps pay for the site?</text>
 
 </svg>
 </figure>
@@ -660,11 +663,11 @@ When quoting the projection, include the source, year, geography and measure.
 
 ---
 
-A neighbour’s experience may change even if they never buy a ticket. Could house prices tell us something about that change? [Hedonic valuation](glossary.qmd#hedonic-valuation) is one way to investigate.
+The resident in the opening example may never board a flight. Could changes in local house prices tell us how much proximity to a landing site matters? [Hedonic valuation](glossary.qmd#hedonic-valuation) uses price differences to investigate that question.
 
 ## 6. Hedonic valuation (illustrative tool)
 
-A flat close to a landing site could be noisier and have better transport access. To estimate how each attribute relates to the price, compare many properties while accounting for other differences.
+Imagine two similar flats. One is closer to the landing site. It may be noisier and have better access to transport. A higher price for that flat would not by itself tell us that buyers like noise. Look for properties that let us separate those two effects.
 
 - Collect information on size, age, location, schools, amenities, transport links and noise exposure.
 - Check whether the sample contains comparable homes with different noise exposure at similar levels of access.
@@ -673,6 +676,8 @@ A flat close to a landing site could be noisier and have better transport access
 
 ### Illustrative specification
 
+The equation compares homes with similar recorded characteristics. Using the logarithm of price makes a small change easier to read as an approximate percentage. The important question is which differences we have been able to hold constant.
+
 $$
 \begin{aligned}
 \ln(P_{i})
@@ -680,17 +685,17 @@ $$
 \end{aligned}
 $$
 
-- $P_i$ is the price or rent of property $i$. The model uses its natural logarithm.
-- $N_i$ measures noise exposure.
-- $A_i$ measures access to the service.
-- $X_i$ represents other property and neighbourhood characteristics.
-- $\beta$ is the estimated association between noise and log price after accounting for the included characteristics. A causal claim needs a credible way to separate noise from other influences.
+- $P_i$ is the sale price in dollars of home $i$, or rent measured over one common period. $\ln$ denotes the natural logarithm.
+- $N_i$ measures exposure, such as the number of early flights heard each morning. State the unit before interpreting the estimate.
+- $A_i$ measures access, for example minutes saved getting to the airport.
+- $X_i$ collects other features, such as size and age. The terms $\delta X_i$ allow for their effects. The baseline is $\alpha$ and the unexplained part is $\varepsilon_i$.
+- $\beta$ measures the association with one extra unit of noise exposure, and $\gamma$ the association with one unit of access. For example, if $\beta=-0.01$ per early flight, one more would be associated with about 1% lower price, holding recorded features fixed. This is an illustrative coefficient. A causal interpretation needs stronger evidence.
 
-A housing study can inform a discussion of mitigation. It cannot stand in for asking residents what matters to them.
+Suppose noisier flats are also older and the model omits age. It could then attribute part of the price effect of age to the flights. Inspect the available comparisons before using the estimate to justify compensation.
 
 ### Classroom scenarios
 
-**Classroom comparison.** Start with an HK\$8m apartment. Apply both effects to its original price and add the changes. The percentages below are invented for discussion.
+**Separate arithmetic exercise.** Start with an HK\$8m apartment. These percentages are invented for discussion. Apply both to the original price and add the changes directly. They are not estimates from the logarithmic equation.
 
 | Scenario | Assumed effects | Implied value |
 |----------|-----------------|---------------|
@@ -703,13 +708,13 @@ To estimate either effect here we would need local transactions and measures of 
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-hedonic-svg" aria-labelledby="w09-hedonic-svg-title">
-<p class="wdiag-cap" id="w09-hedonic-svg-title"><strong>Hedonic dial — noise vs access on HK$8M</strong> — classroom scenarios only: higher noise / limited access (−4% / 0%) → <strong>HK$7.68M</strong>; lower noise / useful access (−1% / +3%) → <strong>HK$8.16M</strong>. Percentages are <strong>hypothetical dials</strong>, not Hong Kong drone-noise coefficients. Property capitalization ≠ full social cost. Do <strong>not</strong> transfer aviation-noise β mechanically to drone / eVTOL</p>
+<p class="wdiag-cap" id="w09-hedonic-svg-title"><strong>How might two households value the same site?</strong> Start with an HK$8 million home. A hypothetical 4% noise discount puts it at HK$7.68 million. With a 1% noise discount and a 3% access benefit, both measured against the starting price, the value is HK$8.16 million. These assumptions illustrate a method. Local effects require local evidence.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="r5-title r5-desc">
-  <title id="r5-title">Hedonic dial: noise versus access on an HK dollar 8 million baseline</title>
-  <desc id="r5-desc">Illustrative hedonic scenarios on a Hong Kong dollar 8 million baseline apartment. Higher noise and limited access: noise minus 4 percent, access 0 percent, implies 7.68 million. Lower noise and useful access: noise minus 1 percent, access plus 3 percent, implies 8.16 million. Percentages are hypothetical classroom dials, not Hong Kong drone-noise coefficients. Do not transfer aviation-noise beta mechanically to drone or eVTOL operations.</desc>
+  <title id="r5-title">Noise, access and the price of a home</title>
+  <desc id="r5-desc">Start with a home worth HK$8 million. A hypothetical 4% noise penalty reduces its value to HK$7.68 million. A 1% penalty combined with an illustrative 3% access benefit gives HK$8.16 million using the assumed additive changes.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Hedonic dial · noise vs access on HK$8M</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">ln(P) = α + βN + γA + δX + ε · classroom % only</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Noise, access and the price of a home</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Illustration · Start with an HK$8 million home.</text>
   <rect x="36" y="68" width="310" height="140" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="191" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Higher noise · limited access</text>
   <text x="191" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Noise −4% · access 0%</text>
@@ -721,10 +726,10 @@ To estimate either effect here we would need local transactions and measures of 
   <text x="529" y="144" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">8M × 1.02</text>
   <text x="529" y="176" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">HK$8.16M</text>
   <rect x="60" y="228" width="600" height="48" rx="8" fill="#003366"/>
-  <text x="360" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Competing effects · capitalization ≠ full social cost</text>
-  <text x="360" y="268" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#C5A572">Hypothetical % · not HK drone / eVTOL β</text>
+  <text x="360" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Noise and shorter access can affect prices in opposite directions.</text>
+  <text x="360" y="268" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#C5A572">What other differences between homes might explain the price gap?</text>
   <rect x="60" y="294" width="600" height="36" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="318" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Do not transfer aviation-noise β mechanically to drone / eVTOL</text>
+  <text x="360" y="318" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">To estimate a local effect, compare similar properties and account for those differences.</text>
 </svg>
 
 </figure>
@@ -732,11 +737,11 @@ To estimate either effect here we would need local transactions and measures of 
 
 ---
 
-An average change in property prices can hide households whose situation worsens. Separate the groups before discussing compensation.
+A neighbourhood average could rise while households closest to the departure path lose sleep. Who enjoys the improved access, and who bears the noise?
 
 ## 7. Social equity and distributional analysis
 
-For each group, identify a benefit, a possible cost and the alternative to this service.
+Compare each group with its best alternative if the service does not expand. A tenant, a homeowner and a passenger may all experience the same flight differently.
 
 | Dimension | Questions |
 |-----------|-----------|
@@ -754,17 +759,17 @@ For each group, identify a benefit, a possible cost and the alternative to this 
 - Report how many complaints received a response, how long it took and what changed.
 - Keep evidence about the first Regulatory Sandbox and Sandbox X separate. Establish the stage of any proposed route before assuming regular service.
 
-**Who funds the remedy?** A reserved public slot can displace a traveller. A payment for readiness can use money needed for another service. Identify who bears the cost and who benefits in each case.
+**Who funds the remedy?** A reserved public slot can delay a traveller. A readiness payment uses money that could fund something else. A property value estimate may already reflect expected future noise. Before adding annual noise costs as well, check whether both measures describe the same harm.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-equity-svg" aria-labelledby="w09-equity-svg-title">
-<p class="wdiag-cap" id="w09-equity-svg-title"><strong>Who gains and who bears costs?</strong> — screen access, exposure, opportunity, public finance, and public services. Ask who receives each benefit and who bears each cost. An <strong>emergency medical services (EMS) label does not guarantee equity</strong> — define measurable outcomes. Week 6 availability payments and Week 8 public-service priority already encode distributional choices.</p>
+<p class="wdiag-cap" id="w09-equity-svg-title"><strong>Who might be missing from the average?</strong> Look for people who cannot reach a site, residents who hear the flights and taxpayers who fund a service. Ask what improves for each group, what they give up and how those changes could be measured.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="i4-title i4-desc">
-  <title id="i4-title">Who gains and who bears costs?</title>
-  <desc id="i4-desc">Five equity dimensions for social-impact assessment: access; exposure; opportunity; public finance; public services. Ask who receives each benefit and who bears each cost. An EMS label does not guarantee equitable outcomes — define measurable outcomes. Week 8 public-service priority and Week 6 availability payments already encode distributional choices.</desc>
+  <title id="i4-title">Who benefits and who bears the costs?</title>
+  <desc id="i4-desc">Look separately at affordability, exposure to noise and privacy risks, jobs and training, public spending and access to services. Compare how outcomes vary by neighbourhood.</desc>
   <rect x="12" y="12" width="696" height="266" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="32" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Who gains and who bears costs?</text>
-  <text x="360" y="50" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Distributional screen · measurable outcomes</text>
+  <text x="360" y="32" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Who benefits and who bears the costs?</text>
+  <text x="360" y="50" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Define an outcome you can measure for each group.</text>
 
   <rect x="28" y="66" width="125" height="100" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="90" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Access</text>
@@ -784,16 +789,16 @@ For each group, identify a benefit, a possible cost and the alternative to this 
   <rect x="433" y="66" width="125" height="100" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="495" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Public</text>
   <text x="495" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">finance</text>
-  <text x="495" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Subsidies · AP</text>
+  <text x="495" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Subsidies</text>
 
   <rect x="568" y="66" width="125" height="100" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="630" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Public</text>
   <text x="630" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">services</text>
-  <text x="630" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">EMS · logistics</text>
+  <text x="630" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Response time</text>
 
   <rect x="60" y="192" width="600" height="70" rx="8" fill="#003366"/>
-  <text x="360" y="220" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">EMS label ≠ automatic equity</text>
-  <text x="360" y="242" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">Define measurable outcomes · Weeks 6 &amp; 8 already encode distribution</text>
+  <text x="360" y="220" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Who can use the emergency service?</text>
+  <text x="360" y="242" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">Compare response times by neighbourhood before and after the change.</text>
 
 </svg>
 </figure>
@@ -843,48 +848,48 @@ Now bring the customer, operator and resident into the same recommendation.
 | Uncertainty | Ranges, distributions, correlations, $E[\Pi]$, $\Pr(\Pi < 0)$ |
 | Social impact | Benefits, costs, affected groups, mitigation and who pays |
 
-Do not use unexplained barrier toggles. Each scenario assumption should change a **specific** model input and include a source or justification.
+For every scenario, name the exact input that changes and explain why. For instance, reducing reliable places from 256 to 180 changes the capacity limit. It leaves willingness to pay untouched unless you have separate evidence about demand.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w09-dashboard-svg" aria-labelledby="w09-dashboard-svg-title">
-<p class="wdiag-cap" id="w09-dashboard-svg-title"><strong>Five-panel dashboard</strong> — Market (trips · <em>e</em> · <em>s</em>) · Capacity (flights · seats · days → reliable <em>K</em>) · Economics (<em>p</em> · <em>v</em> · fixed · Π<sub>var</sub>) · Uncertainty (ranges · correlations · E[Π] and Pr(Π &lt; 0)) · Social (benefits · costs · groups · who pays). Each scenario must change a <strong>named</strong> input — no unexplained barrier toggles. OHKF <strong>HK$350bn</strong> = think-tank industry <strong>value-added</strong> only (not SOM / revenue / GDP / gov target)</p>
+<p class="wdiag-cap" id="w09-dashboard-svg-title"><strong>What would you report to the panel?</strong> Show the customer count, reliable capacity and contribution from each sale. Then show how deep a loss could be and who outside the firm benefits or bears a cost. Identify which finding could reverse your recommendation.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="s5-title s5-desc">
-  <title id="s5-title">Five-panel integrated dashboard: market, capacity, economics, uncertainty, social</title>
-  <desc id="s5-desc">Classroom integrated dashboard with five linked panels. Market: relevant trips, eligibility e, choice share s. Capacity: flights, capacity per flight, serviceable days to reliable K. Economics: price p, variable cost v, fixed cost, contribution. Uncertainty: ranges, distributions, correlations, expected profit and probability of loss. Social impact: benefits, costs, affected groups, mitigation and who pays. Each scenario must change a named model input. OHKF Hong Kong dollar 350 billion is think-tank industry value-added only.</desc>
+  <title id="s5-title">Five questions before recommending a project</title>
+  <desc id="s5-desc">Estimate who could buy, how much capacity is reliable, how much each sale contributes, what could go wrong and who would be affected. Trace one changed assumption through each calculation.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Five-panel dashboard</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Five questions before recommending a project</text>
   <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Each scenario changes a named input</text>
   <rect x="28" y="68" width="125" height="118" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="90" y="92" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Market</text>
-  <text x="90" y="114" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">Trips · e · s</text>
-  <text x="90" y="134" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">TAM → SAM</text>
-  <text x="90" y="154" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">→ D_pot</text>
+  <text x="90" y="114" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">Which trips?</text>
+  <text x="90" y="134" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Who qualifies?</text>
+  <text x="90" y="154" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Who buys?</text>
   <rect x="163" y="68" width="125" height="118" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="225" y="92" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Capacity</text>
   <text x="225" y="114" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">Flights · seats</text>
   <text x="225" y="134" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Serviceable days</text>
-  <text x="225" y="154" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">→ reliable K</text>
+  <text x="225" y="154" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Usable slots</text>
   <rect x="298" y="68" width="125" height="118" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="92" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Economics</text>
-  <text x="360" y="114" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">p · v · fixed</text>
+  <text x="360" y="114" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">Fare and costs</text>
   <text x="360" y="134" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Contribution</text>
-  <text x="360" y="154" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Π_var screen</text>
+  <text x="360" y="154" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Fixed bills</text>
   <rect x="433" y="68" width="125" height="118" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="495" y="92" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Uncertainty</text>
-  <text x="495" y="114" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">Ranges · corr.</text>
-  <text x="495" y="134" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">E[Π] and</text>
-  <text x="495" y="154" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Pr(Π &lt; 0)</text>
+  <text x="495" y="114" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">What varies?</text>
+  <text x="495" y="134" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Mean profit</text>
+  <text x="495" y="154" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Risk of loss</text>
   <rect x="568" y="68" width="124" height="118" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="630" y="92" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Social</text>
   <text x="630" y="114" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">Benefits · costs</text>
   <text x="630" y="134" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Groups · who pays</text>
   <text x="630" y="154" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Mitigation</text>
   <rect x="60" y="206" width="600" height="40" rx="8" fill="#003366"/>
-  <text x="360" y="232" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">No unexplained barrier toggles · name the input you change</text>
+  <text x="360" y="232" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Choose one assumption, change it and follow the consequences.</text>
   <rect x="60" y="262" width="600" height="32" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="360" y="284" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">OHKF HK$350bn = value added only · not SOM / revenue / GDP</text>
+  <text x="360" y="284" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Would a shorter operating day cost sales or just remove empty seats?</text>
   <rect x="60" y="308" width="600" height="26" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="326" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Classroom figures are illustrative — not CAD-published capacity</text>
+  <text x="360" y="326" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Whose answer would be different from the operator’s?</text>
 </svg>
 
 </figure>
@@ -909,7 +914,7 @@ Do not use unexplained barrier toggles. Each scenario assumption should change a
 
 ## 9. Putting Week 9 together
 
-Write the first two sentences of your recommendation. Give a decision on expansion and the strongest reason someone in another group might disagree.
+Write the opening two sentences of your recommendation. First name the action and the number that supports it. Then state whose experience that number leaves out, and what evidence would change your decision.
 
 - State the service, corridor, customer, period, choice share and useful capacity. Give the number of paying passengers.
 - Name one downside, explain which assumptions change and calculate its effect on contribution or cash.

@@ -4,6 +4,8 @@ Runs after Quarto, including for a partial build. No network or external Python
 packages. Generate the homepage and revision data from the actual slide cues,
 so the interactive examples have a single set of assumptions.
 """
+import _harbour
+import _terms
 import base64
 import hashlib
 import json
@@ -139,8 +141,11 @@ def search_study(cases):
     # answers or create duplicates on an incremental render.
     destinations = {name + ".html": case for name, case in cases.items()}
     old_challenges = {key + "#challenge" for key in destinations}
+    airport = {href: (title, words) for href, title, words in _harbour.search_records()}
     updated = []
     for row in entries:
+        if row["href"] in airport:
+            continue
         if row is home:
             for key, (section, text) in targets.items():
                 href = "index.html" + ("#" + key if key else "")
@@ -153,6 +158,10 @@ def search_study(cases):
                 section = "Weekly challenge · " + case["title"]
                 updated.append({**row, "href": href, "objectID": href, "section": section,
                                 "text": section + "\n" + case["description"]})
+    for href, (section, words) in airport.items():
+        lesson = next((row for row in entries if row["href"] == href.split("#")[0]), None)
+        if lesson:
+            updated.append({**lesson, "href": href, "objectID": href, "section": section, "text": words})
     if updated != entries:
         file.write_text(json.dumps(updated, ensure_ascii=False), encoding="utf-8")
 
@@ -244,6 +253,8 @@ def prepare(name, group, pages, keys, choices, cases):
     html = re.sub(r"<!-- study:start -->.*?<!-- study:end -->\n?", "", original, flags=re.S)
     html = re.sub(r'(<html\b)(?: data-study="[^"]+" data-page="[^"]+")?',
                   rf'\1 data-study="{group}" data-page="{name}"', html, count=1)
+    html = _harbour.insert(html, name, pages)
+    html = _terms.insert(html, name)
     if name == "index":
         # The hand-drawn opening already has a semantic h1. Some Quarto
         # builds also emit both a default title and an empty header.
@@ -264,7 +275,10 @@ def prepare(name, group, pages, keys, choices, cases):
     if group == "week" or name == "quizzes":
         style.append("study-feedback.css")
         scripts.append("study-feedback.js")
+    if group == "week" or name == "overview":
+        style.append("study-harbour.css")
     if group == "week":
+        scripts.append("study-harbour.js")
         style.append("study-challenge.css")
         scripts.extend(["study-cases.js", "study-case-art.js", "study-challenge.js"])
     links = [f'<link rel="stylesheet" href="{version(css)}">' for css in style]

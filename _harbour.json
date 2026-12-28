@@ -1,0 +1,528 @@
+[
+  {
+    "topic": "Passenger value",
+    "question": "Would you pay HK$200 to fly?",
+    "bridge": "Begin at the airport arrivals hall. Your meeting starts in Central. The train is cheaper. Does the shuttle save enough time to justify its fare?",
+    "facts": "The train costs HK$100 for 50 minutes door to door. The HK$200 shuttle takes 20 minutes including transfers, plus the wait. You value a minute at HK$5.",
+    "control": "Wait for the shuttle",
+    "unit": "min",
+    "range": [
+      0,
+      25,
+      1
+    ],
+    "start": 5,
+    "stops": [
+      5,
+      10,
+      15
+    ],
+    "ask": "At what wait would you take the train instead?",
+    "answer": "At a 10-minute wait, the flight saves 20 minutes. That saves HK$100 of time, exactly the fare difference. Above 10 minutes I would take the train, assuming equal comfort and reliability.",
+    "trap": "Subtract the wait from the time saved. A 20-minute journey before waiting does not guarantee a 30-minute saving.",
+    "deep": "What is a reliable connection worth?",
+    "limit": "Consider a certain 10-minute wait versus equal chances of waiting 0 or 20 minutes. Both average 10 minutes. If the longer wait also means missing a meeting worth HK$400, the uncertain service adds HK$200 in expected loss. Count this separately only if the value of time excludes that loss.",
+    "next": "If several firms could offer this trip, who would actually win the passengers?",
+    "ref": "w01-pmax",
+    "slide": "door-to-door-friction-destroys-value-visual-1",
+    "brief": "Train, HK$100 for 50 min. Shuttle, HK$200 for 20 min plus waiting. Each minute is worth HK$5.",
+    "exam": {
+      "task": "A courier saves 15 minutes on each urgent parcel. It charges HK$90 more than a van. The clinic values saved time at HK$4 per minute. Would you recommend switching?",
+      "reasoning": "Stay with the van on time savings alone. Fifteen minutes are worth HK$60, so the clinic would give up HK$30 per parcel. If faster arrival also avoids a repeat test worth more than HK$30 on average, the answer could change.",
+      "evidence": "Compare clinic handover to lab receipt. Ask whether the time valuation already includes missed tests."
+    }
+  },
+  {
+    "topic": "Market entry",
+    "question": "Will another operator reduce concentration?",
+    "bridge": "Harbour Air Mobility wants to enter the airport shuttle market. First decide which sales belong in the calculation. Here we count air shuttle tickets on this route for one month.",
+    "facts": "Before entry, two rivals sell 70% and 30% of the tickets. Every percentage point Harbour wins comes from the 70% operator. Compare concentration using the Herfindahl–Hirschman Index (HHI). Square each percentage and add the results.",
+    "control": "Harbour’s share",
+    "unit": "%",
+    "range": [
+      0,
+      70,
+      5
+    ],
+    "start": 20,
+    "stops": [
+      0,
+      35,
+      60
+    ],
+    "ask": "Which split gives the lowest concentration?",
+    "answer": "Before entry the index is 70² + 30² = 5,800. Harbour wins 35 percentage points, splitting the leading position equally with the incumbent. The shares 35, 35 and 30 give 3,350. If Harbour wins 60 points, the shares become 60, 10 and 30. The index rises to 4,600 even though three firms still sell tickets.",
+    "trap": "The number of firms is only part of the story. Squaring gives a large share more weight. Splitting a dominant firm’s sales evenly gives the biggest fall here.",
+    "deep": "Should the train count as a rival?",
+    "limit": "If a small air fare increase sends many travellers to the train, an air-only definition may miss an important competitive constraint. Collect switching evidence and recalculate shares using the wider market’s total. Do not add rail passengers to the numerator alone.",
+    "next": "Even a large market share can leave empty seats. What does each offered seat cost?",
+    "ref": "w02-hhi",
+    "slide": "worked-illustration-classroom-shares-visual-1",
+    "brief": "Two operators have 70% and 30%. Harbour wins share from the original 70% firm. Square and add all three shares.",
+    "exam": {
+      "task": "A new operator takes ten points of market share from the 30% firm instead of the 70% firm. Which entry pattern reduces concentration more?",
+      "reasoning": "The shares become 70, 20 and 10, giving 5,400. Taking ten points from the larger firm gives 60, 30 and 10, or 4,600. Both fall from 5,800. The second fall is larger because the leading seller loses more weight.",
+      "evidence": "Define the market and period first. A lower index alone cannot tell you what happened to fares."
+    }
+  },
+  {
+    "topic": "Unit cost",
+    "question": "Can the same flight cost less per passenger?",
+    "bridge": "The team proposes 100 flights a day between the airport and Central. Each flight offers four seats. Vary the number sold on every flight while the schedule stays fixed.",
+    "facts": "Each flight covers 20 km in this model. The daily bill is HK$40,000 plus HK$100 per flight. A ticket costs HK$200. An extra passenger adds no cost.",
+    "control": "Seats sold per flight",
+    "unit": "",
+    "range": [
+      0,
+      4,
+      1
+    ],
+    "start": 3,
+    "stops": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "ask": "Which cost changes when the third passenger boards?",
+    "answer": "The schedule costs HK$40,000 + 100 × HK$100 = HK$50,000. Each day it offers 100 × 4 × 20 = 8,000 seat-km. Dividing gives HK$6.25 per available seat-kilometre (CASK). Going from two to three sales per flight cuts the cost per paying passenger from HK$250 to about HK$166.67. Daily profit moves from a HK$10,000 loss to a HK$10,000 gain.",
+    "trap": "Use all offered seats for CASK. Use only paying customers for cost per passenger. With no customers the second ratio is undefined.",
+    "deep": "Would you cancel a lightly booked departure?",
+    "limit": "With one ticket sold, flying brings in HK$200 and costs HK$100 more than cancellation if the ticket would be refunded. That HK$100 contribution helps pay the fixed bill. Check whether the aircraft must fly anyway for the next service and whether other costs can actually be avoided.",
+    "next": "Can a lower fare fill more seats without giving away too much revenue?",
+    "ref": "w03-cask",
+    "slide": "worked-illustration-utilization-and-cask-visual-1",
+    "brief": "100 flights × 4 seats × 20 km. Cost HK$50,000 a day at any load. Fare HK$200.",
+    "workshop": {
+      "id": "seats-in-flight",
+      "anchor": "unit-economics-cask-and-mission-kilometres",
+      "slide": "unit-economics-cask-and-mission-kilometres",
+      "name": "Capacity and sales",
+      "title": "Which cost falls as seats fill?",
+      "facts": "Five seats travel 8 km. The flight costs HK$800 at any occupancy. Each paying passenger travels the full distance.",
+      "brief": "Five seats, 8 km, HK$800 for the flight. Change the number of tickets sold.",
+      "control": "Paying passengers",
+      "range": [
+        0,
+        5,
+        1
+      ],
+      "start": 2,
+      "stops": [
+        0,
+        2,
+        3,
+        5
+      ],
+      "unit": "",
+      "ask": "When a third passenger boards, do the 40 available seat-km change?",
+      "answer": "Three people now travel 24 passenger-km. The cost per passenger-km falls from HK$50 to about HK$33.33. Offering each seat-km still costs HK$20 because the aircraft, distance and bill are unchanged.",
+      "tip": "If carrying a passenger requires extra energy, the cost in the numerator changes too. The number of available seat-kilometres still stays fixed."
+    },
+    "exam": {
+      "task": "A flight has already sold three tickets. The last seat could earn HK$80 but costs HK$15 in extra handling. Would you sell it for less than the average cost per passenger?",
+      "reasoning": "Yes, if the flight will run anyway and the offer displaces no other sale. The extra passenger contributes HK$65. Existing fixed costs will be paid under either choice.",
+      "evidence": "Ask whether accepting the offer prevents a later full-fare sale. Compare HK$65 with the expected contribution of waiting."
+    }
+  },
+  {
+    "topic": "Pricing",
+    "question": "Is a full cabin worth the discount?",
+    "bridge": "At HK$200, the airline expects 300 buyers a day. The sales team wants to cut the fare until all 400 seats fill. Finance wants to know how much those seats will earn.",
+    "facts": "In this pricing test each HK$1 cut attracts two more buyers per day. All pay the new fare. The 100 scheduled flights cost HK$50,000 in total. Switch between requests and revenue at the same fare.",
+    "control": "Fare per ticket",
+    "unit": "HK$",
+    "range": [
+      100,
+      250,
+      5
+    ],
+    "start": 200,
+    "stops": [
+      150,
+      175,
+      200
+    ],
+    "ask": "Which fare earns the most? Will it fill every seat?",
+    "answer": "At HK$175, 350 buyers pay HK$61,250. Profit is HK$11,250. Cutting to HK$150 fills all 400 seats but earns only HK$60,000. I would test HK$175 before paying for more capacity.",
+    "trap": "The extra 50 sales at HK$150 bring in HK$7,500. The HK$25 cut on 350 earlier sales costs HK$8,750.",
+    "deep": "Where does the best fare come from?",
+    "limit": "Between HK$150 and HK$250, daily revenue is fare times (700 − 2 × fare). It peaks at HK$175. Below HK$150 the service is full, so a cut only lowers receipts. If each passenger adds cost or different customers receive different discounts, the best fare can change.",
+    "next": "Keep the original HK$200 fare and three bookings per flight for the next decision. Which site would you rent?",
+    "ref": "w04-served-funnel",
+    "slide": "worked-illustration-airport-service-prices-visual-2",
+    "brief": "HK$200 attracts 300 buyers. Each HK$1 cut adds two. Daily capacity is 400 seats at a cost of HK$50,000.",
+    "exam": {
+      "task": "At HK$200, a service sells 300 tickets. A promotion cuts the price to HK$190 for everyone. How many sales would beat the original revenue?",
+      "reasoning": "Original revenue is HK$60,000. Dividing by 190 gives 315.79, so at least 316 paid bookings are needed. The demand rule predicts 320, worth HK$60,800. That fits the 400 seats.",
+      "evidence": "Use a strict inequality for “beat”. A campaign costing more than HK$800 would wipe out the gain if other costs stay fixed."
+    }
+  },
+  {
+    "topic": "Site choice",
+    "question": "How many reliable slots justify a higher rent?",
+    "bridge": "Site A has a lower rent but fewer reliable slots. Site B can handle all 100 flights and costs HK$5,000 more a day. Compare the sites at the original HK$200 fare.",
+    "facts": "Each flight sells three tickets and costs HK$100 to run. Daily fixed costs are HK$40,000 at site A and HK$45,000 at site B. Assume sufficient buyers for any available flight.",
+    "control": "Flights at site A",
+    "unit": "flights",
+    "range": [
+      70,
+      100,
+      1
+    ],
+    "start": 85,
+    "stops": [
+      80,
+      90,
+      95
+    ],
+    "ask": "When does the dearer site stop being worth the premium?",
+    "answer": "Site B earns 100 × HK$500 less HK$45,000, or HK$5,000 a day. At 90 flights, site A earns the same amount. Below 90, the extra flights at site B are worth more than the rent premium if those seats actually sell. With 95 flights at site A, I would take the cheaper lease and keep the extra HK$2,500.",
+    "trap": "Losing a flight costs HK$500 in contribution. The HK$100 running cost is saved, so counting the full HK$600 fare income overstates the loss.",
+    "deep": "What does an average hide?",
+    "limit": "Other contracts may make reliability valuable even when flights average 90 a day. Compare a site that always delivers 90 with one that delivers 80 or 100 with equal probability. A commitment to at least 85 flights a day exposes only the second to penalties. Ask how many slots are reliably available each hour.",
+    "next": "If a bad day costs the operator bookings, would an airport contract share that risk?",
+    "ref": "w05-be-cap",
+    "slide": "worked-illustration-downtime-stress-visual-1",
+    "brief": "Each flight contributes HK$500. Site A costs HK$40,000 daily. Site B offers 100 flights for HK$45,000.",
+    "workshop": {
+      "id": "turnaround-queue",
+      "anchor": "throughput-reliability-and-breakeven-capacity-use",
+      "slide": "throughput-reliability-and-breakeven-capacity-use",
+      "name": "The queue at one bay",
+      "title": "Can six flights leave in an hour?",
+      "facts": "One preparation bay serves one aircraft at a time. At minutes 0, 10, 20, 30, 40 and 50, a new aircraft and its four passengers are ready. Depart as soon as preparation ends. Count departures at minute 60.",
+      "brief": "One bay, six aircraft, four people each. Arrivals every 10 min from minute 0. Include departures at minute 60.",
+      "control": "Time in the bay",
+      "range": [
+        6,
+        16,
+        1
+      ],
+      "unit": "min",
+      "start": 12,
+      "stops": [
+        8,
+        10,
+        12
+      ],
+      "ask": "Raise preparation time from ten to twelve minutes. How long does the last group wait before preparation starts?",
+      "answer": "At 12 minutes per turn, the six departures occur at minutes 12, 24, 36, 48, 60 and 72. The last group arrives at minute 50 and starts preparation at 60. Its four passengers each wait ten minutes in the queue. Five flights leave by the end of the hour.",
+      "tip": "With turns of exactly ten minutes, the last flight leaves at minute 60. There is no time to recover from a late arrival. A second bay helps only if other facilities can also handle the extra departures."
+    },
+    "exam": {
+      "task": "A site needs 75 paying departures and offers 80 reliable slots. Eight slots must go to unpaid emergency cover. Each sale contributes HK$200. Can a queue of willing customers close the gap?",
+      "reasoning": "Only 72 slots can earn fees. The site is three sales short, or HK$600 a day, even if every commercial slot sells. Negotiate funding for standby capacity or find additional reliable slots.",
+      "evidence": "Give both the slot count and the money shortfall. Extra requests alone cannot raise capacity."
+    }
+  },
+  {
+    "topic": "Contract design",
+    "question": "Who pays when bookings fall?",
+    "bridge": "Return to the original HK$40,000 fixed bill. The airport could buy the whole service and collect the fares itself. Harbour can take that contract or sell tickets directly. The airport pays only if the team remains available.",
+    "facts": "Three passengers at HK$200 mean direct sales of HK$600 per flight. The airport offers HK$30,000 a day plus HK$250 per flight. Both options cost HK$40,000 a day plus HK$100 per flight. Assume no deductions.",
+    "control": "Daily flights",
+    "unit": "flights",
+    "range": [
+      60,
+      100,
+      1
+    ],
+    "start": 80,
+    "stops": [
+      70,
+      86,
+      100
+    ],
+    "ask": "At what volume would you prefer direct sales?",
+    "answer": "Direct sales earn HK$350 more per flight but forgo HK$30,000 a day. Dividing 30,000 by 350 gives 85.71. I would prefer direct sales from 86 flights. At 80 flights the airport contract earns HK$2,000 more.",
+    "trap": "Compare alternative receipts. Adding ticket sales to the airport payment would count money that belongs to the airport.",
+    "deep": "Could a deduction reverse the decision?",
+    "limit": "At 80 flights a HK$2,000 deduction removes the entire contract advantage. A larger deduction makes direct sales preferable. Ask who controls the cause of a closure and how the agreement treats a day when the crew is ready but the site is closed.",
+    "next": "A contract cannot bring the launch forward on its own. Which delay is worth paying to remove?",
+    "ref": "w06-ra",
+    "slide": "worked-illustration-payment-design-and-risk-visual-1",
+    "brief": "Direct, HK$600 a flight. Contract, HK$30,000 plus HK$250 a flight. Cost, HK$40,000 plus HK$100 a flight.",
+    "workshop": {
+      "id": "own-lease-partner",
+      "anchor": "three-business-model-archetypes",
+      "slide": "three-business-model-archetypes-visual-1",
+      "name": "Harbour Air Mobility · Contract choice",
+      "title": "Own, lease or hire a partner?",
+      "facts": "Compare the same airport flights under three possible deals. Own for HK$40,000 a day plus HK$100 per flight. Lease for HK$30,000 plus HK$220. Pay a partner HK$8,000 plus HK$520. Each option brings in the same HK$600 per flight.",
+      "brief": "Daily cost plus cost per flight in HK$. Own 40,000 + 100 each. Lease 30,000 + 220. Partner 8,000 + 520. Each flight earns 600.",
+      "control": "Daily flights",
+      "range": [
+        50,
+        100,
+        1
+      ],
+      "unit": "",
+      "start": 80,
+      "stops": [
+        60,
+        80,
+        100
+      ],
+      "ask": "At 80 flights, is the lowest-cost contract profitable? What if demand falls to 60?",
+      "answer": "At 80 flights the fares bring in HK$48,000. Leasing costs HK$47,600, leaving HK$400. Owning breaks even and the partner would cost HK$49,600. At 60 flights the partner costs least at HK$39,200 but receipts are only HK$36,000. All three deals lose money.",
+      "tip": "The partner has the lowest cost through 73 flights, leasing from 74 to 83 and owning from 84. Compare service quality, exit rights and minimum commitments before deciding. These are alternative ways to supply a flight. The airport sales contract later in the lesson uses the original cost assumptions."
+    },
+    "exam": {
+      "task": "The airport offers HK$2,000 more than direct sales at 80 flights. There is a one-in-four chance of an HK$8,000 deduction under that contract. Which would you take?",
+      "reasoning": "The expected deduction is HK$2,000, so the two options tie on expected operating profit. On a deduction day the contract leaves HK$6,000 less than direct sales. If cash is tight, seek a smaller deduction or favour direct sales.",
+      "evidence": "Distinguish an average from the loss on a bad day. Find out who can prevent the missed target."
+    }
+  },
+  {
+    "topic": "Readiness",
+    "question": "What is an earlier launch worth?",
+    "bridge": "Harbour could pay HK$70,000 for extra staff to prepare its documentation sooner. Imagine the airport site might still be unavailable. Only days when the service can actually operate generate income.",
+    "facts": "Under direct sales, each extra operating day earns HK$60,000 in fares and costs HK$50,000. The preparation fee is paid even if launch stays on the original date. Ignore discounting over this short period.",
+    "control": "Extra days actually flown",
+    "unit": "days",
+    "range": [
+      0,
+      14,
+      1
+    ],
+    "start": 4,
+    "stops": [
+      0,
+      7,
+      10
+    ],
+    "ask": "How many extra days would justify spending the money?",
+    "answer": "Seven days earn back the fee. I would pay only if I expect more than seven extra days of operations at this margin. Finishing paperwork ten days early earns nothing if the site opens on the original date.",
+    "trap": "The extra staff improve readiness. The fee buys neither permission nor a guaranteed launch date.",
+    "deep": "Value the uncertainty",
+    "limit": "Suppose there is a 60% chance of gaining ten days and a 40% chance of gaining none. The expected gain is six days, worth HK$60,000. Paying HK$70,000 would lose HK$10,000 on average. Confirm what permissions and site commitments the specific service would need.",
+    "next": "Even after the team is ready, another operator wants the same morning slot. How much should Harbour bid?",
+    "ref": "w07-readiness",
+    "slide": "value-of-earlier-market-readiness-visual-1",
+    "brief": "Pay HK$70,000 to prepare sooner. Each extra operating day earns HK$10,000 after costs. The site could open late.",
+    "exam": {
+      "task": "The paperwork could finish 12 days earlier. A site delay would absorb five of those days. Should Harbour spend HK$70,000 to prepare sooner?",
+      "reasoning": "Seven extra operating days at HK$10,000 each recover the fee exactly. There is no margin for another lost day. Seek a firm site date or a lower fee before committing on financial grounds alone.",
+      "evidence": "Count usable days and tell the reader which costs are paid even when the launch slips."
+    }
+  },
+  {
+    "topic": "Scarce slots",
+    "question": "Should Harbour take the extra slot?",
+    "bridge": "Harbour can add one departure for a HK$350 slot fee. That flight makes two other users wait. The operator wants at least HK$100 left after paying for the slot.",
+    "facts": "The flight earns HK$600 and costs HK$100 to run. Each delayed user values a minute at HK$30. Assume the fare equals the new passengers’ total benefit. The site keeps the slot fee and incurs no extra cost.",
+    "control": "Delay per affected user",
+    "unit": "min",
+    "range": [
+      0,
+      15,
+      1
+    ],
+    "start": 10,
+    "stops": [
+      5,
+      8,
+      10
+    ],
+    "ask": "Can the flight be worth buying for Harbour yet leave everyone together worse off?",
+    "answer": "The most Harbour will pay is HK$600 less HK$100 running cost and HK$100 required contribution, or HK$400. At HK$350 the firm keeps HK$150. A ten-minute delay costs others 2 × 10 × HK$30 = HK$600. That exceeds the HK$500 of benefit after running costs. The net loss to society is HK$100. I would look for another time.",
+    "trap": "A fee received by the site is paid by the operator. It changes their individual accounts. Only actual resources used in collecting or providing access consume value in this comparison.",
+    "deep": "Where is the cut-off?",
+    "limit": "Two users lose HK$60 together per minute. The HK$500 benefit runs out after 8 minutes and 20 seconds. Shorter delays pass this narrow test. Add any displaced service, unpriced benefits and other harms before recommending priority.",
+    "next": "Whose gains and losses should count when deciding about the whole route?",
+    "ref": "w08-bmax",
+    "slide": "worked-delay-screen-visual-1",
+    "brief": "Benefit HK$600, running cost HK$100, fee HK$350. Keep at least HK$100. Two users lose HK$30 each per minute.",
+    "workshop": {
+      "id": "slot-priority",
+      "anchor": "mechanism-design-and-slot-allocation",
+      "slide": "the-800-am-capacity-conflict",
+      "name": "One slot at 8 am",
+      "title": "Who should fly first?",
+      "facts": "A public delivery and a passenger flight both qualify for the corridor. One can leave at 8 am, the other at 8.10. Three passengers each lose HK$20 per minute if delayed. Vary the total cost of delaying the delivery. Assume no mandatory priority applies.",
+      "brief": "Two eligible flights, 10 minutes apart. Three passengers each lose HK$20 per minute. Change the total cost of delaying the delivery.",
+      "control": "Cost of delaying delivery",
+      "range": [
+        0,
+        1200,
+        50
+      ],
+      "unit": "HK$",
+      "start": 750,
+      "stops": [
+        300,
+        600,
+        900
+      ],
+      "ask": "Is the highest bidder necessarily the flight that saves the most by going first?",
+      "answer": "Delaying the passenger flight costs 3 × 10 × HK$20 = HK$600. Giving the first slot to the delivery is worth doing if its delay would cost more than HK$600. At HK$750 the saving is HK$150. A commercial bid can miss the benefit to the public.",
+      "tip": "Apply eligibility and any required priority first. At a tie, use a published rule, such as rotation. If delay estimates are private, ask who can verify a claim of urgency."
+    },
+    "exam": {
+      "task": "The site raises the slot price from HK$350 to HK$450. Keep the ten-minute delay and the minimum HK$100 contribution. What changes?",
+      "reasoning": "Harbour would retain HK$50, below its minimum, and decline. If the flight still ran, the net social loss would remain HK$100. The extra fee changes who receives the money. It does not change the time others lose.",
+      "evidence": "State separately whether the flight would run and what it would be worth if it ran."
+    }
+  },
+  {
+    "topic": "Social value",
+    "question": "The route makes money. Who else gains?",
+    "bridge": "Return to the original 100 daily flights. For this welfare test, replace the Week 4 pricing forecast with a fictional survey. The 300 passengers would pay HK$240 on average for the trip given their alternatives. They pay HK$200. Residents also hear the flights.",
+    "facts": "Harbour spends HK$50,000 and collects HK$60,000 each day. Treat operating costs as resources used. Vary the cost of noise to residents per flight.",
+    "control": "Average harm per flight",
+    "unit": "HK$",
+    "range": [
+      0,
+      400,
+      10
+    ],
+    "start": 150,
+    "stops": [
+      100,
+      220,
+      300
+    ],
+    "ask": "How much harm would erase the combined gain?",
+    "answer": "Passengers keep HK$40 each, or HK$12,000 a day. The operator earns HK$10,000. At HK$220 of harm on each of 100 flights, the combined daily gain of HK$22,000 disappears. The operator still reports a profit.",
+    "trap": "Adding ticket income to the passengers’ entire valuation counts the fares twice. Subtract the fare from passenger value before adding profit.",
+    "deep": "Does the total settle the decision?",
+    "limit": "An average hides where harm falls. A positive total does not mean residents receive compensation. Ask who is exposed at each hour and which neighbourhood would benefit from moving flights. Test how sensitive the survey estimate is to the choice of alternative.",
+    "next": "If a small group of early flights causes most of the harm, can you move those flights?",
+    "ref": "w09-contrib",
+    "slide": "worked-illustration-funnel-contribution-visual-1",
+    "brief": "300 passengers gain HK$40 each after fares. Harbour earns HK$10,000 a day. Residents hear 100 flights.",
+    "exam": {
+      "task": "Residents bear HK$25,000 of harm each day. A subsidy of HK$5,000 a day goes to Harbour. Does the subsidy make the service worthwhile for society?",
+      "reasoning": "With unchanged service and no collection costs, the subsidy adds HK$5,000 to the operator and costs taxpayers HK$5,000. Daily social value stays at HK$12,000 plus HK$10,000 less HK$25,000, a loss of HK$3,000.",
+      "evidence": "Name the payer and recipient. Explain what change in the actual service could create a real benefit."
+    }
+  },
+  {
+    "topic": "Quieter mornings",
+    "question": "Who gains if the first flights move?",
+    "bridge": "Of 100 flights, 20 early flights cause HK$700 of harm each. The other 80 cause HK$100 each. Together that is Week 9’s HK$220 average. Assume spare later slots and no lost ticket sales.",
+    "facts": "Each move saves HK$600 of harm, costs Harbour HK$200 in extra staffing and costs passengers HK$100 in convenience. Initial operating profit is HK$10,000. Initial net social gain is zero.",
+    "control": "Flights moved later",
+    "unit": "flights",
+    "range": [
+      0,
+      20,
+      1
+    ],
+    "start": 10,
+    "stops": [
+      0,
+      10,
+      20
+    ],
+    "ask": "Would the operator and residents choose the same timetable?",
+    "answer": "Moving all 20 flights saves residents 20 × (HK$700 − HK$100) = HK$12,000 a day. Passengers give up HK$2,000 and the operator spends HK$4,000. The daily gain to society rises by HK$6,000 while operating profit falls to HK$6,000. I would negotiate how to share the cost.",
+    "trap": "The relevant saving is the difference between an early flight and its replacement. Moving a flight leaves HK$100 of harm at the new time.",
+    "deep": "What would make the change acceptable?",
+    "limit": "A payment of HK$200 per moved flight would just reimburse the operator. If it came from the beneficiaries without collection costs, it would redistribute the gain. Check whether the later slots displace other users, and whether other residents now hear the aircraft.",
+    "next": "What if later slots are unavailable and the airline must actually cancel flights?",
+    "ref": "w10-noise",
+    "slide": "worked-illustration-quieter-technology-visual-1",
+    "brief": "Each later flight avoids HK$600 of harm and costs HK$200 for staff and HK$100 in convenience. Initial net gain is zero.",
+    "workshop": {
+      "id": "charging-per-passenger",
+      "anchor": "ghg-inventory-and-life-cycle-assessment",
+      "slide": "electricity-related-operational-emissions",
+      "name": "Comparing charging emissions",
+      "title": "Can a fuller cabin change the ranking?",
+      "facts": "One four-seat flight draws 50 kWh from the grid. Compare two illustrative grids, at 0.8 and 0.2 kg of carbon dioxide equivalent (CO₂e) per kWh. A comparable ground trip accounts for 6 kg per passenger on the same energy-use basis.",
+      "brief": "Four seats, 50 kWh per flight. Grids emit 0.8 or 0.2 kg CO₂e/kWh. The ground trip emits 6 kg a person.",
+      "control": "Passengers carried",
+      "range": [
+        1,
+        4,
+        1
+      ],
+      "unit": "",
+      "start": 2,
+      "stops": [
+        1,
+        2,
+        4
+      ],
+      "ask": "What minimum load beats the ground option on each grid?",
+      "answer": "Charging creates 40 kg per flight on the first grid and 10 kg on the second. With four passengers, that is 10 and 2.5 kg per person. Only the second grid can beat 6 kg with four seats. It needs at least two passengers.",
+      "tip": "This test covers trip energy alone. Check whether charging losses are included, what passengers do before and after the flight and whether a ground trip is actually avoided. Manufacturing and disposal belong in a full life-cycle comparison."
+    },
+    "exam": {
+      "task": "A later flight would displace a delivery worth HK$350 in net benefits. Should the team still move that early flight?",
+      "reasoning": "The move saves HK$600 of noise harm at a cost of HK$300 in staffing and passenger inconvenience. Forgoing HK$350 from the delivery changes the net gain from HK$300 to a loss of HK$50. Keep looking for a spare time.",
+      "evidence": "Include the best forgone use of the slot. Check whether the delivery can move and at what cost."
+    }
+  },
+  {
+    "topic": "Investment decision",
+    "question": "Can a shorter day pay?",
+    "bridge": "The panel now learns that the site could close two hours earlier. At ten flights an hour, the original 100 departures fall to 80. There are no replacement slots. The board wants HK$5,000 a day above operating costs.",
+    "facts": "Start with three HK$200 tickets per flight. Each departure brings in HK$600 and costs HK$100 to operate. The daily fixed bill is HK$40,000. Change the schedule first, then the number of passengers.",
+    "control": "Flights per day",
+    "unit": "",
+    "range": [
+      60,
+      100,
+      1
+    ],
+    "start": 80,
+    "stops": [
+      79,
+      80,
+      81,
+      90,
+      100
+    ],
+    "ask": "Would you sign a lease that guarantees only 80 flights?",
+    "answer": "Each departure contributes HK$500 towards the HK$40,000 daily bill. Divide 40,000 by 500 to get 80 flights. At 79, Harbour loses HK$500. At 81, it earns HK$500. For the board’s target, add HK$5,000 to the bill before dividing. I would seek evidence of 90 usable departures with three sales each, or renegotiate the lease.",
+    "trap": "A queue at the booking desk does not create an extra departure. If we cannot fly more often, could we meet the profit target by selling some of the fourth seats?",
+    "deep": "Check the second assumption",
+    "limit": "At 80 departures, the target requires HK$562.50 of contribution per flight. Add HK$100 to get the fare revenue needed, then divide by HK$200. That is 3.3125 passengers on average. Sell 265 tickets across 320 seats, filling the fourth seat on 25 of the 80 flights. Check whether those 25 extra tickets would sell at the same fare.",
+    "next": "Suppose the original service recovers. Should Harbour spend the next dollar on a third site?",
+    "ref": "w11-viability",
+    "slide": "worked-illustration-capacity-shock-visual-1",
+    "brief": "HK$200 per ticket. HK$40,000 daily cost plus HK$100 per flight. The board wants HK$5,000 profit.",
+    "exam": {
+      "task": "An investor expects 90 daily flights, with three passengers on each. What happens if the operator has to cancel one flight and refund all three tickets?",
+      "reasoning": "The plan meets the HK$5,000 target exactly. A cancellation loses HK$600 of revenue but saves HK$100 of costs. Profit falls to HK$4,500. The operation still makes money but misses the investment target.",
+      "evidence": "Distinguish break-even from the investor’s target. State how many passengers could be rebooked before relying on your estimate."
+    }
+  },
+  {
+    "topic": "Network expansion",
+    "question": "Does a third site pay for itself?",
+    "bridge": "Harbour is back to 100 flights a day. A proposed third site adds 20 new departures but competes for aircraft and crews. Some original departures have to be cancelled. Their passengers cannot rebook.",
+    "facts": "Keep three HK$200 tickets and HK$100 of running costs per departure, so each contributes HK$500. The new site adds HK$6,000 in daily fixed costs. Original profit is HK$10,000 a day. Leave the setup bill aside for now.",
+    "control": "Original flights lost",
+    "unit": "",
+    "range": [
+      0,
+      20,
+      1
+    ],
+    "start": 10,
+    "stops": [
+      0,
+      8,
+      10,
+      20
+    ],
+    "ask": "When could the expanded company be profitable but worse off?",
+    "answer": "Ten displaced flights cost HK$5,000 of contribution. The new flights add HK$10,000 but the site costs HK$6,000. Profit falls by HK$1,000 to HK$9,000 a day. I would redesign the schedule to lose fewer than eight flights. If that fails, withdraw the expansion proposal and keep the original service.",
+    "trap": "Each lost flight costs HK$500 and the expansion has HK$4,000 left after paying the new fixed bill. At eight displaced flights the two plans tie. A positive profit for the whole company can hide a loss on the expansion.",
+    "deep": "Make the investment decision",
+    "limit": "If only four flights are displaced, expansion adds HK$2,000 per operating day. For 300 days that is HK$600,000. Treat this as a single year-end cash receipt with no other flows. At 10% it is worth about HK$545,455 today. A HK$550,000 setup bill would erase the gain.",
+    "next": "Return to the first passenger. Which change would make this service worth buying, operating and supporting?",
+    "ref": "w12-links",
+    "slide": "counting-possible-connections-visual-1",
+    "brief": "20 new flights. Each contributes HK$500. The site costs HK$6,000 extra per day. Original profit HK$10,000.",
+    "exam": {
+      "task": "A redesigned expansion loses six original flights. Set-up costs HK$300,000 today. Assume 300 operating days, one year-end payment and a 10% discount rate. Should it proceed?",
+      "reasoning": "Fourteen net extra departures add HK$7,000 a day before the new fixed bill, or HK$1,000 after it. The year-end HK$300,000 is worth about HK$272,727 today. The project loses about HK$27,273 in present value, so I would renegotiate or decline.",
+      "evidence": "State the time horizon. Further years or a resale value could change the decision. Include them only if supported by the question."
+    }
+  }
+]

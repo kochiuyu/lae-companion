@@ -27,6 +27,16 @@ Built with [Quarto](https://quarto.org/) (`quarto preview` to preview, `quarto r
 - Each weekly reading opens with a guided diagram. Follow **Try in the notes** for the interactive models, or open the practice questions and reveal one calculation at a time. **Open slide** keeps the lesson in memory. Close the slide to return to the same example, or choose **Read** to go to its source.
 - The five Review pages share a week filter. Examples include [Week 4 formulas](https://kochiuyu.github.io/lae-companion/formulas.html?week=4), [Week 3 figures](https://kochiuyu.github.io/lae-companion/figures.html?week=3) and [main readings](https://kochiuyu.github.io/lae-companion/readings.html?list=main). Search terms typed into a filter stay on the page. Self-check answers are kept only while the page is open.
 
+### Follow one route through the course
+
+[Harbour Air Mobility](https://kochiuyu.github.io/lae-companion/overview.html#harbour-air) is a fictional shuttle from Hong Kong International Airport to Central. Each week builds on one earlier decision. **Route case** opens that week's question. Read the stated assumptions, predict the result and try another setting. Other examples are independent exercises. The five-seat aircraft in [Week 3](https://kochiuyu.github.io/lae-companion/week-03.html#seats-in-flight) illustrates a different cost question from the four-seat shuttle.
+
+For a large display, choose **Project case** or **Project example**. Use the arrow keys or Page Up and Page Down to change the assumption. Press **A** to reveal the result and **Esc** to return. These views are also available in **Notes** on the corresponding slides. No extra slide numbers are needed.
+
+The optional **Terms in this lesson** panel gives short, contextual definitions before the main reading. Edit the page lists and definitions in `_terms.py`. For example, the Week 2 meaning of ATC is average total cost, while the Week 5 aviation reference uses air traffic control. These panels work without a connection and stay outside the slide sections.
+
+To edit this material, keep `_harbour.json`, the calculations in `assets/study-harbour.js` and the lesson in agreement. The JSON holds the weekly assumptions, transfer questions and additional examples. The build uses `_harbour.py` from `_study.py` to insert the material in each lesson and index it for search. The page styles live in `assets/study-harbour.css`. Keep existing section IDs when revising text and copy updated diagrams and teaching tables to `figures.qmd` and `tables.qmd`. Check the slide reference numbers after moving links in a lesson.
+
 ### Share a challenge with the class
 
 Choose **Challenges** under **Study by topic** and select the **QR codes** button for a week. [Week 3 classroom view](https://kochiuyu.github.io/lae-companion/index.html?activity=challenge&board=3#examples) gives three groups the same flight with two, three or four tickets sold. Ask for a prediction. Students scan their own code or select the starting value below it. The opening view gives the starting values without revealing any answers. Student responses and marks stay on their own devices.

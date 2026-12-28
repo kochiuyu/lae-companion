@@ -156,6 +156,14 @@
     return area;
   }
 
+  // On the review page a quiz may be the first use of a maths font.
+  // Measure again when the real glyphs replace the browser's fallback.
+  document.fonts?.addEventListener('loadingdone', () => {
+    for (const item of document.querySelectorAll('main .practice-case')) {
+      if (item.getClientRects().length) window.laeFitEquations?.(item);
+    }
+  });
+
   function formula(tex) {
     const math=el('span','math display'), box=el('div','practice-math');
     box.append(math);

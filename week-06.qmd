@@ -42,7 +42,7 @@ format:
   "term-sheet-thinking-risk-to-the-best-party-visual-2": {"title":"Who should bear a missed inspection?","path":[["Control","Was the crew absent, or did the buyer deny access to the site?"],["Absorb","Which party could fund a replacement visit while the cause is checked?"],["Insure","Does the policy cover this type of failure? What remains unpaid?"],["Price","Would a higher fee to transfer this risk be worth it to the authority?"]]},
   "summary": {"title":"Could we sign today?","rows":[["Delivery","Who takes the call and who guarantees the report?"],["Payment","Will a quiet month or performance deduction put that team out of business?"],["Evidence","What still needs permission before the service can expand?"]],"close":"Week 7 tests which promises the operator can keep.","refs":[[1,"Trial figures"],[2,"Regulator roles"]]},
   "link-back-to-weeks-35": {"title":"Whose costs are we modelling?","rows":[["Operator","Include the HK$200 in the cost of the flight."],["Site owner","Count the same HK$200 as a receipt."],["Customer","Compare the whole trip with the best alternative."]],"close":"If the businesses merge, what happens to the fee?","lead":"The landing site charges HK$200 for each movement. Follow the payment.","check":[["Combined accounts","One business pays what the other collects. The internal fee cancels."],["Resources","The staff time, site and energy required for the movement still cost money."]]},
-  "three-business-model-archetypes": {"title":"What would you outsource?","lead":"Follow the roles in [1].","rows":[["Keep","Which capability must the operator control to deliver the promise?"],["Buy","Which service could a specialist provide more reliably?"]],"close":"If a flight is cancelled, who owes the buyer a replacement report and who pays for the second visit?"},
+  "three-business-model-archetypes": {"title":"What would you outsource?","lead":"Follow one request in [1]. Start with the Friday deadline.","rows":[["Keep","Which capability must the operator control to deliver the promise?"],["Buy","Which service could a specialist provide more reliably?"]],"close":"If the specialist cancels, who still owes the report and who pays for the second visit?"},
   "worked-illustration-three-archetypes-visual-2": {"title":"Same revenue, different profit","lead":"Each company collects HK$1m per month. Compare profit before tax and financing in this example.","bars":[["Owner","467","HK$467k"],["Integrator","100","HK$100k"],["Platform","117","HK$117k"]],"close":"Can the owner earn the most profit but the lowest return on capital?","check":[["Missing input","We know monthly profits. How much did each firm invest?"],["Comparison","A larger profit can represent a smaller return if it requires much more capital. Use the same period for all three."]]},
   "value-for-money-test-and-limits-visual-1": {"title":"Does a public–private partnership help?","path":[["Specify","What service must remain available, and for whom?"],["Allocate","Who controls construction, delivery and performance risk?"],["Price","How much does each party charge for taking that risk?"],["Compare","Would the public alternative deliver the same quality for less?"]],"lead":"A public buyer wants bridge reports for two years. A private partner offers to handle the whole service.","close":"Which risk will the buyer still carry if the contractor fails?"},
   "usage-vs-availability-payments-visual-1": {"title":"A month with few calls","table":[["Payment","Who feels the shortfall?"],["Pay per use","The provider earns less when calls fall."],["Availability","The customer pays for verified readiness."],["Hybrid","A fixed fee protects standby capacity. Usage pays for activity."]],"close":"The crew is available, but bad weather closes the route. Does the buyer still owe a fee?","check":[["Define readiness","A staffed site and a route open for flight are different promises."],["Agree on relief","Specify which conditions excuse performance, how they are recorded and what remains payable."]]},
@@ -65,30 +65,31 @@ format:
 
 ::: {.lesson-actions .lae-present-here}
 [Worked example](#worked-illustration-payment-design-and-risk)
+[Route case](#harbour-air)
 [Self-check](#self-check)
 :::
 
-**Would you pay a bridge inspection crew for a month in which nobody calls?** Start with [who promises the service](#choosing-the-commercial-architecture). Use the [summary](#summary) and [self-check](#self-check) after negotiating the payment. The figures in this case are classroom assumptions.
+**Would you pay a bridge inspection crew for a month in which nobody calls?** Start with [the promise to the buyer](#choosing-the-commercial-architecture). Compare [owning, leasing and hiring](#own-lease-partner). Then [negotiate for the airport](#harbour-air). Check your decision against the [summary](#summary) and [self-check](#self-check). All figures are illustrative.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
 **How this week is organised**
 
-| Part | Sections | Focus |
+| Topic | Sections | Question to answer |
 |------|----------|--------|
-| Architecture | §§1–2 | Why commercial design next; three archetypes; economic-profit screen |
-| Public deals & pay | §§3–4 | PPP value-for-money test; usage vs availability payments |
-| Flexibility & sharing | §§5–6 | Real options / staging; co-opetition and facility cost |
-| Institutions & close | §§7–10 | Comparators; term-sheet principle; tool map; synthesis |
-| Checklist | — | Study checklist |
+| Who does the work? | §§1–2 | Should the operator buy equipment or hire a provider? |
+| Public purchasing | §§3–4 | What should a buyer pay for days when the crew stands ready? |
+| Options | §§5–6 | When does it pay to wait, share or expand? |
+| Contract terms | §§7–10 | Which party can best prevent each loss? |
+| Recommendation | Checklist | What could invalidate the agreement you recommend? |
 
 [Class exercise](#bridge-inspection-contract)
 
-**Suggested paths** (same-page anchors)
+**Where to start**
 
-- **Core:** [Architecture (§1)](#choosing-the-commercial-architecture) → [PPP / payments (§3)](#publicprivate-partnerships-ppp) → [Putting together (§10)](#putting-week-6-together) → [Self-check](#self-check)
-- **Flexibility & share:** [Staging / options (§5)](#contractual-flexibility-and-real-options) → [Co-opetition (§6)](#co-opetition-and-shared-facilities)
-- **Exam close:** [Study checklist](#study-checklist) → [Self-check](#self-check) → [Summary](#summary)
+- **Main ideas**  [The business](#choosing-the-commercial-architecture) · [Public contracts](#publicprivate-partnerships-ppp) · [The contract decision](#putting-week-6-together) · [Self-check](#self-check)
+- **Options**  [Waiting to invest](#contractual-flexibility-and-real-options) · [Sharing facilities](#co-opetition-and-shared-facilities)
+- **Exam practice**  [Study checklist](#study-checklist) · [Self-check](#self-check) · [Summary](#summary)
 
 **Refreshers:** [How does LAE work?](business-overview.qmd) · [Week 5](week-05.qmd) · [Glossary · PPP](glossary.qmd#business-and-economics) · [Key numbers](key-figures.qmd).
 
@@ -96,26 +97,26 @@ format:
 
 ## Learning objectives
 
-By the end of Week 6 you should be able to:
+After this week, you should be able to do five things.
 
-1. **Compare** asset-intensive, service-based, and platform-oriented LAE business models.  
-2. **Explain** when a public–private partnership may be appropriate — and what it does not solve.  
-3. **Design** payment mechanisms and key performance indicators (KPIs) that align service quality, affordability, and commercial viability.  
-4. **Allocate** demand, weather, operational, regulatory, and financing risks to the parties best able to manage them.  
-5. **Evaluate** phased investment and contractual flexibility under uncertain market development.
+1. **Compare** earning money by owning equipment, operating a service or matching buyers with providers.
+2. **Explain** when a public buyer and a private operator should share responsibilities and which costs remain.
+3. **Write** payment terms and choose measures of performance that protect service quality while keeping the service affordable.
+4. **Assign** the risks of weak demand, bad weather, disruption, approval delays and financing to the parties best able to manage them.
+5. **Value** the option to delay an investment or change the contract as the market develops.
 
 ---
 
 ## 1. Choosing the commercial architecture
 
-Imagine a buyer who needs a bridge inspection report by Friday. **Team A** owns the aircraft and employs the crew. **Team B** sells the report and hires a specialist to fly. Both teams promise the same result.
+A bridge owner needs an inspection report by Friday. **Team A** owns the aircraft and employs the crew. **Team B** sells the report and hires a specialist to fly. Both have promised to deliver the same report by the same date. Would they quote the same price?
 
-- Who pays an idle crew in a quiet month? Team A does. Team B needs to check what minimum payments it has promised its supplier.
-- Who takes the buyer’s call when a report is late? Team B still has to deal with the buyer even if a supplier caused the delay.
+- **A quiet month.** Team A pays its crew even if there are no orders. Team B might save money, unless it has guaranteed the supplier a minimum payment.
+- **A missed deadline.** Team B must still answer to the buyer. If the specialist caused the delay, can Team B recover the cost of a second visit?
 
 ### Link back to Weeks 3–5
 
-Weeks 3 to 5 established the cost of service, likely demand and usable capacity. The next decision is how to divide the work, its rewards and the risks when the plan goes wrong.
+Weeks 3 to 5 established costs, demand and usable capacity. Contracts decide which of these costs a firm must pay when demand disappoints. A simple test is to cross out one booking and trace each payment that disappears with it.
 
 ::: {.callout-note appearance="simple"}
 **Trial programmes.** Keep the first Regulatory Sandbox and Sandbox X separate — see [Who decides what?](regulators.qmd#standing-caveats).
@@ -123,47 +124,47 @@ Weeks 3 to 5 established the cost of service, likely demand and usable capacity.
 
 ---
 
-Trace a single booking. Who owns the aircraft, who promises the report and who introduces the buyer to the operator?
+A business model explains who provides the service, who pays and how the provider earns enough to continue. Follow one inspection request from the buyer to the crew. Which tasks could change hands without changing what the buyer receives?
 
 ## 2. Three business-model archetypes
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w06-arch-svg" aria-labelledby="w06-arch-svg-title">
-<p class="wdiag-cap" id="w06-arch-svg-title"><strong>Architecture choice shifts risk — not Cap. 448G</strong> — Own/integrate (more CAPEX and utilization risk); Contract/PPP (share design–build–operate–finance); Orchestrate (platform needs liquidity, trust, governance). “Asset-light” is a slogan, not a risk transfer. Architecture does not remove Cap. 448G permission needs (Week 7).</p>
+<p class="wdiag-cap" id="w06-arch-svg-title"><strong>Who takes the risk of a quiet month?</strong> An owner still pays for an idle aircraft. A contractor may promise payment for readiness. A booking platform depends on buyers and operators finding one another. Compare the commitments before choosing a business model.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="e3-title e3-desc">
-  <title id="e3-title">Architecture choice shifts risk — not Cap. 448G</title>
-  <desc id="e3-desc">Three business-model architecture choices. Own or integrate: control assets and bear more CAPEX and utilization risk. Contract or PPP: share design, build, operate, or finance with partners. Orchestrate: a platform coordinates parties and needs liquidity, trust, and governance. Architecture changes risk allocation; it does not remove Cap. 448G permission needs.</desc>
+  <title id="e3-title">Who owns the equipment and carries the risk?</title>
+  <desc id="e3-desc">An owner pays for the assets even when they sit idle. A firm working with partners depends on contract terms. A platform depends on other firms and on the reliability of shared systems.</desc>
   <rect x="12" y="12" width="696" height="356" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="36" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Architecture choice shifts risk — not Cap. 448G</text>
-  <text x="360" y="54" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Three classroom archetypes · real firms often mix them</text>
+  <text x="360" y="36" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Who owns the equipment and carries the risk?</text>
+  <text x="360" y="54" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">After a cancellation, which payments are still due?</text>
 
   <rect x="28" y="74" width="214" height="200" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="135" y="104" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Own / integrate</text>
+  <text x="135" y="104" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Own</text>
   <text x="135" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Control assets</text>
-  <text x="135" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Bear more CAPEX and</text>
+  <text x="135" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">More investment and</text>
   <text x="135" y="188" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">utilization risk</text>
-  <text x="135" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Asset-intensive</text>
-  <text x="135" y="248" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">operator flavour</text>
+  <text x="135" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Risk of idle</text>
+  <text x="135" y="248" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">equipment</text>
 
   <rect x="254" y="74" width="214" height="200" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="361" y="104" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Contract / PPP</text>
-  <text x="361" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Share design, build,</text>
-  <text x="361" y="160" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">operate, or finance</text>
-  <text x="361" y="188" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">with partners</text>
-  <text x="361" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Service-integrator</text>
-  <text x="361" y="248" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">flavour · payout risk</text>
+  <text x="361" y="104" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Partner</text>
+  <text x="361" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Agree who builds,</text>
+  <text x="361" y="160" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">runs or funds</text>
+  <text x="361" y="188" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">the service</text>
+  <text x="361" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Payments to</text>
+  <text x="361" y="248" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">suppliers</text>
 
   <rect x="480" y="74" width="214" height="200" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="587" y="104" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Orchestrate</text>
-  <text x="587" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Platform coordinates</text>
-  <text x="587" y="160" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">parties</text>
-  <text x="587" y="188" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Needs liquidity, trust,</text>
-  <text x="587" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">governance</text>
-  <text x="587" y="240" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Network &amp; cyber risk</text>
+  <text x="587" y="104" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Coordinate</text>
+  <text x="587" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">A platform brings</text>
+  <text x="587" y="160" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">firms together</text>
+  <text x="587" y="188" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Needs clear rules</text>
+  <text x="587" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">and trust</text>
+  <text x="587" y="240" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Network failures</text>
 
   <rect x="28" y="298" width="666" height="52" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="322" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">“Asset-light” is a slogan, not a risk transfer</text>
-  <text x="360" y="340" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Architecture changes who bears risk — Cap. 448G permission needs remain (Week 7).</text>
+  <text x="360" y="322" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Using a partner reduces some upfront spending.</text>
+  <text x="360" y="340" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">How much control over the service will the buyer retain?</text>
 
 </svg>
 </figure>
@@ -171,16 +172,16 @@ Trace a single booking. Who owns the aircraft, who promises the report and who i
 
 | Archetype | Core idea | Typical exposure |
 |-----------|-----------|------------------|
-| **Asset-intensive operator** | Owns or finances major aircraft and infrastructure; controls more of the operating system | High capital and utilization risk; potentially greater control and value capture |
-| **Service integrator** | Promises an outcome (e.g. delivery availability, inspection coverage) while leasing assets or contracting operators | Lower asset ownership; high coordination and performance risk |
-| **Platform orchestrator** | Connects customers, operators, infrastructure, and data services | Fewer physical assets; software, cybersecurity, compliance, customer acquisition, and network risk |
+| **Asset-intensive operator** | Runs the flights with its own or financed equipment | Can control the schedule, but must cover the aircraft bill even in quiet months |
+| **Service integrator** | Promises a finished report and arranges for specialists to do some of the work | Pays suppliers and must coordinate their work to meet the deadline |
+| **Platform orchestrator** | Runs a marketplace connecting buyers and operators | Needs reliable suppliers, enough buyers and a way to resolve disputes |
 
 - A business can combine these roles. Compare the examples in [How does LAE work?](business-overview.qmd).
-- An integrator can hire another firm to fly and still face deductions or refunds if the work fails. A platform needs enough reliable operators to attract buyers, and enough buyers for those operators to keep participating.
+- An integrator can hire another firm to fly and still owe its customer a refund. A marketplace can own no aircraft and still lose buyers if there is no crew available on Friday.
 
 ### Monthly economic-profit screen
 
-Take one month. Subtract internal running costs, the month’s share of asset costs and payments to suppliers from revenue. Put each expense in one category only.
+Imagine all three firms receive the same amount from customers. How much does each keep? First subtract cash operating expenses (OPEX) such as wages. Allow for using up the value of equipment and software. Subtract the suppliers’ share. Count each expense once, even if it appears on two invoices.
 
 $$
 \begin{aligned}
@@ -191,15 +192,15 @@ $$
 \end{aligned}
 $$
 
-- An owner has to finance equipment. A quiet month leaves the assets idle, and the price they could fetch on resale may change.
+- The owner must finance the aircraft. If orders fall, the aircraft sits idle. How much could the owner recover by selling it?
 - A service integrator might pay a supplier to provide the aircraft and crew together. If the payment already covers the crew, charging the integrator a second crew bill would understate profit.
-- A platform needs trusted information, secure systems and a way to settle complaints.
-- For a return on capital comparison, find out how much each firm invested. The highest profit need not give the highest return.
+- A platform may have little equipment but still spend heavily on software, security and resolving complaints.
+- This is a simplified profit comparison. A full measure of economic profit would also charge for what invested funds could earn elsewhere. Compare that forgone return before favouring the firm with the largest cash surplus.
 
 ### Worked illustration (three archetypes)
 
 - Suppose each firm takes in HK\$1m per month before partner payments. Ignore tax and financing. The symbol **k** means one thousand.
-- The table measures what remains for each firm after the three expense categories. Check which costs could fall in a quiet month.
+- First, predict which firm can keep the most from its sales. Then check which payments are contractually fixed for the month.
 
 | | Asset-intensive | Service integrator | Platform |
 |--|-----------------|--------------------|----------|
@@ -209,17 +210,17 @@ $$
 | **Economic profit** | **HK$467k** | **HK$100k** | **HK$117k** |
 | Character | High capital & utilization exposure | Supplier dependency | Network & governance risk |
 
-**Test a quiet month.** Halve sales revenue to HK\$500,000. For one month, hold every cost in the table fixed. The owner loses HK\$33,000, the integrator HK\$400,000 and the platform HK\$383,000. Would the supplier payments really stay fixed? The answer depends on what each firm agreed.
+**What if sales halve?** At HK\$500,000 of sales, with costs fixed for one month, the owner loses HK\$33,000, the integrator HK\$400,000 and the platform HK\$383,000. Now let the integrator’s HK\$800,000 supplier bill fall in proportion to sales. It pays HK\$400,000 plus HK\$100,000 internally and breaks even. One clause reverses the ranking.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w06-archetype-profit-svg" aria-labelledby="w06-archetype-profit-svg-title">
-<p class="wdiag-cap" id="w06-archetype-profit-svg-title"><strong>Same HK$1M revenue → profit 467k / 100k / 117k</strong> — Classroom: each model earns <strong>HK$1M</strong> monthly revenue (tax &amp; financing omitted). Asset-intensive: cash OPEX 200k + asset alloc. 333k → economic profit <strong>HK$467k</strong>. Service integrator: cash 100k + partner payouts 800k → <strong>HK$100k</strong>. Platform: cash 150k + software alloc. 33k + partner payouts 700k → <strong>HK$117k</strong>. “Asset-light” ≠ higher profit or lower risk — compare cash, allocation, partner payouts</p>
+<p class="wdiag-cap" id="w06-archetype-profit-svg-title"><strong>Who keeps the HK$1 million?</strong> In the monthly exercise the owner keeps about HK$467,000 after running costs and an allowance for the asset. The service organiser keeps HK$100,000 and the platform about HK$117,000 after costs and partner payments. Compare payment dates and capital at risk as well as these surpluses.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="y2-title y2-desc">
-  <title id="y2-title">Three archetypes: same one million revenue yields economic profit four hundred sixty-seven, one hundred, and one hundred seventeen thousand</title>
-  <desc id="y2-desc">Classroom three archetypes. Each model earns one million Hong Kong dollars monthly revenue. Asset-intensive economic profit four hundred sixty-seven thousand after cash opex two hundred thousand and asset allocation three hundred thirty-three thousand. Service integrator profit one hundred thousand after cash one hundred thousand and partner payouts eight hundred thousand. Platform profit one hundred seventeen thousand after cash one hundred fifty thousand, software allocation thirty-three thousand, and partner payouts seven hundred thousand. Asset-light does not guarantee higher profit or lower risk. Classroom only.</desc>
+  <title id="y2-title">Three ways to earn the same revenue</title>
+  <desc id="y2-desc">Each firm earns HK$1 million a month. After operating costs, asset costs and partner payments, the owner keeps about HK$467,000, the service integrator HK$100,000 and the platform HK$117,000 in the example.</desc>
   <rect x="12" y="12" width="696" height="376" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Same HK$1M revenue → profit 467k / 100k / 117k</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Monthly · tax &amp; financing omitted (classroom)</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Three ways to earn the same revenue</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · HK$1 million a month in sales before tax and financing costs</text>
   <rect x="28" y="68" width="216" height="200" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="136" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Asset-intensive</text>
   <text x="136" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Cash OPEX 200k</text>
@@ -245,9 +246,9 @@ $$
   <text x="584" y="214" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#003366">HK$117k</text>
   <text x="584" y="246" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Network &amp; governance</text>
   <rect x="60" y="288" width="600" height="40" rx="8" fill="#003366"/>
-  <text x="360" y="314" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">“Asset-light” ≠ higher profit or lower risk — compare cash, allocation, payouts</text>
+  <text x="360" y="314" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">The same sales leave different amounts after partner payments and asset costs.</text>
   <rect x="60" y="344" width="600" height="28" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="364" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Classroom only · profit screen ≠ risk verdict</text>
+  <text x="360" y="364" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Whose profit would fall the most if sales halved?</text>
 </svg>
 
 </figure>
@@ -255,59 +256,59 @@ $$
 
 ---
 
-The buyer of a service may be a public authority. When would a [public–private partnership](glossary.qmd#ppp) give that buyer better value?
+The bridge authority wants Friday inspections to remain available for years. Would one long contract for equipment, staffing and maintenance serve it better than buying each separately?
 
 ## 3. Public–private partnerships (PPP)
 
 In a [**public–private partnership (PPP)**](glossary.qmd#ppp), a public authority and a private party agree on long-term duties and risks for delivering a service. Compare other ways of dividing responsibility in the [business glossary](glossary.qmd#business-and-economics).
 
-- Start with the service people should receive and how it will be measured after the facility opens.
+- Specify the service first. For a bridge, is success a crew ready within two hours, a report delivered by Friday or both?
 - The private party may design, finance, build, operate or maintain the facility, or coordinate other suppliers.
 - The public authority specifies outcomes and checks affordability, access, performance and accountability.
 - The authority, users or both may pay for the service.
 
 ### Value-for-money test and limits
 
-- **Compare like with like.** Price an alternative using ordinary procurement for the same service quality, coverage and term. Include maintenance and the expected cost of risks that remain with the public.
-- A lower construction bid may still mean higher costs over the whole agreement. What will the buyer pay for standby cover or major repairs?
+- **Compare the same promise.** Estimate what the same coverage, quality and duration would cost if the authority bought the inputs separately. Include maintenance and the expected cost of the risks it would still bear.
+- A cheaper construction bid may make the whole service more expensive. An illustrative HK\$1m construction saving disappears if the buyer then spends an extra HK\$250,000 a year for four years on repairs, ignoring discounting.
 - Check how the authority would identify a failure and what it could do about it.
 - A funding agreement cannot establish demand or grant operating rights. Check the applicable permissions separately.
-- Hong Kong’s trial programmes (first **Regulatory Sandbox** vs later **Sandbox X**) create controlled learning settings; they are **not** themselves a PPP template and must not be merged ([Key numbers](key-figures.qmd); [Who decides what?](regulators.qmd#standing-caveats); first-batch **38 of 72** on [Readings](#readings)).
+- Distinguish an agreement to supply a service from an opportunity to test one. For the first Regulatory Sandbox and the later Sandbox X, see [Key numbers](key-figures.qmd) and [Who decides what?](regulators.qmd#standing-caveats). The [readings](#readings) document the first batch of 38 projects from 72 proposals.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w06-ppp-svg" aria-labelledby="w06-ppp-svg-title">
-<p class="wdiag-cap" id="w06-ppp-svg-title"><strong>PPP reallocates roles and risk — does not invent demand</strong> — a public–private partnership allocates who designs, finances, builds, operates, and who bears volume vs performance risk. It does <strong>not</strong> invent demand, create landing rights, or replace Cap. 448G permissions. Calling a site a “PPP vertiport” does <strong>not</strong> create a dedicated HK vertiport statute</p>
+<p class="wdiag-cap" id="w06-ppp-svg-title"><strong>Who is responsible for which promise?</strong> A public authority and a private partner can divide the work of designing, financing, building and operating the service. Identify who loses money when bookings disappoint and who pays when the service fails.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="p3-title p3-desc">
-  <title id="p3-title">PPP reallocates roles and risk — does not invent demand</title>
-  <desc id="p3-desc">A public-private partnership allocates design, finance, build, and operate roles and who bears volume versus performance risk. It does not invent demand, create landing rights, or replace Cap. 448G permissions. Calling a site a PPP vertiport does not create a dedicated Hong Kong vertiport statute. Sandbox is not Sandbox X.</desc>
+  <title id="p3-title">How a public–private partnership divides the work</title>
+  <desc id="p3-desc">A public buyer and a private partner divide design, financing, construction and operations. The contract must identify who bears low traffic, missed targets and the cost of the promised service.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">PPP reallocates roles &amp; risk — not demand</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Long-term deal · not a vertiport statute</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">How a public–private partnership divides the work</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Which tasks would a public buyer put in a long-term contract?</text>
   <rect x="28" y="68" width="155" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="105" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Design</text>
   <text x="105" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Scope · standards</text>
   <rect x="198" y="68" width="155" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="275" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Finance</text>
-  <text x="275" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Who pays CAPEX</text>
+  <text x="275" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Funds upfront</text>
   <rect x="368" y="68" width="155" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="445" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Build</text>
   <text x="445" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Delivery risk</text>
   <rect x="538" y="68" width="155" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="615" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Operate</text>
-  <text x="615" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">KPIs · readiness</text>
+  <text x="615" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Service checks</text>
   <rect x="60" y="158" width="600" height="48" rx="8" fill="#003366"/>
-  <text x="360" y="188" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Allocate volume risk · performance risk · payment source</text>
+  <text x="360" y="188" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Who pays if traffic is low or service falls short?</text>
   <rect x="28" y="226" width="210" height="58" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="133" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">≠ invent demand</text>
-  <text x="133" y="268" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Traffic still uncertain</text>
+  <text x="133" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Demand</text>
+  <text x="133" y="268" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Still uncertain</text>
   <rect x="255" y="226" width="210" height="58" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="360" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">≠ landing rights</text>
-  <text x="360" y="268" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Cap. 448G still binds</text>
+  <text x="360" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Permission</text>
+  <text x="360" y="268" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Check separately</text>
   <rect x="482" y="226" width="210" height="58" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="587" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">≠ vertiport statute</text>
-  <text x="587" y="268" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Label ≠ new law</text>
+  <text x="587" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Site use</text>
+  <text x="587" y="268" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Check the rules</text>
   <rect x="60" y="302" width="600" height="30" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="322" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Sandbox ≠ Sandbox X · not a PPP template</text>
+  <text x="360" y="322" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Which risks can the provider manage better than the public buyer?</text>
 </svg>
 
 </figure>
@@ -315,24 +316,24 @@ In a [**public–private partnership (PPP)**](glossary.qmd#ppp), a public author
 
 ---
 
-A service contract needs a payment rule. Begin with a month when nobody calls. Is the buyer still getting something it asked for?
+Consider two months with zero completed inspections. In June the crew was ready but nobody called. In July the crew failed to answer a request. Should those months earn the same payment?
 
 ## 4. Usage vs availability payments
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w06-pay-svg" aria-labelledby="w06-pay-svg-title">
-<p class="wdiag-cap" id="w06-pay-svg-title"><strong>Who bears demand risk?</strong> — Usage payment: cash follows traffic / missions → operator (or special-purpose vehicle, SPV) bears more demand risk. Availability payment: cash follows agreed readiness / service level → public sponsor often bears more demand risk; provider keeps performance risk via KPIs and deductions. Hybrids exist. Availability pays for readiness — not a free weather hedge</p>
+<p class="wdiag-cap" id="w06-pay-svg-title"><strong>What triggers payment?</strong> A fee per mission puts more of the risk of low use on the operator. Paying for readiness shifts some of that risk to the buyer. The operator can still lose income by failing the agreed service standard.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="c10-title c10-desc">
-  <title id="c10-title">Who bears demand risk?</title>
-  <desc id="c10-desc">Two payment designs. Usage payment: cash follows traffic or missions, so the operator or special-purpose vehicle (SPV) bears more demand risk. Availability payment: cash follows agreed readiness or service level, so the public sponsor often bears more demand risk while the provider keeps performance risk through KPIs and deductions. An arrow notes hybrids exist. Availability pays for readiness, not a free weather hedge.</desc>
+  <title id="c10-title">Who bears the risk of fewer orders?</title>
+  <desc id="c10-desc">A provider paid per job earns less when demand falls. A readiness fee protects part of the payment if the provider meets its obligations. A contract can combine the two methods.</desc>
   <rect x="12" y="12" width="696" height="376" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="36" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Who bears demand risk?</text>
-  <text x="360" y="54" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Payment design is a risk allocation — not a slogan</text>
+  <text x="360" y="36" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Who bears the risk of fewer orders?</text>
+  <text x="360" y="54" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Which payments continue on a quiet day?</text>
 
   <!-- Usage panel -->
   <rect x="36" y="72" width="300" height="200" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="186" y="98" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#003366">Usage payment</text>
-  <text x="186" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">R = price × quantity</text>
+  <text x="186" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Sales = price × jobs</text>
   <!-- flow: traffic -> cash -> operator -->
   <rect x="70" y="140" width="90" height="36" rx="4" fill="#ffffff" stroke="#d9d4c7"/>
   <text x="115" y="162" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Traffic /</text>
@@ -340,37 +341,37 @@ A service contract needs a payment rule. Begin with a month when nobody calls. I
   <text x="175" y="168" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#6b6558">→</text>
   <rect x="190" y="140" width="110" height="36" rx="4" fill="#003366"/>
   <text x="245" y="162" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="600" fill="#ffffff">Cash</text>
-  <text x="186" y="206" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Operator / SPV bears</text>
+  <text x="186" y="206" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">The operator bears</text>
   <text x="186" y="226" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">more demand risk</text>
-  <text x="186" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Volume down → cash down</text>
+  <text x="186" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Fewer jobs mean lower pay</text>
 
   <!-- Availability panel -->
   <rect x="384" y="72" width="300" height="200" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="534" y="98" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#003366">Availability payment</text>
-  <text x="534" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">R ≈ A − deductions (+ optional usage)</text>
+  <text x="534" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Readiness fee plus use less deductions</text>
   <rect x="418" y="140" width="100" height="36" rx="4" fill="#ffffff" stroke="#d9d4c7"/>
   <text x="468" y="162" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Agreed</text>
   <text x="468" y="176" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">readiness</text>
   <text x="530" y="168" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#6b6558">→</text>
   <rect x="548" y="140" width="100" height="36" rx="4" fill="#C5A572"/>
   <text x="598" y="162" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="600" fill="#1a1a1a">Cash</text>
-  <text x="534" y="206" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Public sponsor often bears</text>
+  <text x="534" y="206" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">The buyer often bears</text>
   <text x="534" y="226" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">more demand risk</text>
-  <text x="534" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Provider keeps performance risk (KPIs / D)</text>
+  <text x="534" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">The provider still has to meet its targets.</text>
 
   <!-- Hybrid arrow -->
   <text x="360" y="292" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" fill="#003366">↕</text>
-  <text x="360" y="312" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Hybrids exist</text>
+  <text x="360" y="312" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Combine both</text>
 
   <rect x="36" y="328" width="648" height="44" rx="8" fill="#ffffff" stroke="#d9d4c7"/>
-  <text x="360" y="348" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Availability pays for readiness — not a free weather hedge. Write relief and deductions explicitly.</text>
-  <text x="360" y="364" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Classroom payment figures only — not Civil Aviation Department or other government tariffs.</text>
+  <text x="360" y="348" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Does the provider keep its fee when weather interrupts service?</text>
+  <text x="360" y="364" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Find the clause that sets the deduction and any exceptions.</text>
 
 </svg>
 </figure>
 ```
 
-Under usage pricing the fee per completed mission is $p$. Under an availability agreement, payment begins with the fee for keeping the service ready. Deduct any charge for failed performance and add any separate payment for actual work.
+Under usage pricing the operator earns $R_U$ by charging $p$ per completed mission. Under a readiness agreement it earns $R_A$ for keeping the service available, less any deductions and plus any separate payment for work done. Both revenues are in dollars for the same period.
 
 $$
 \begin{aligned}
@@ -386,9 +387,9 @@ R_A &= A - D + u \times q
 \end{aligned}
 $$
 
-- $A$ is the agreed readiness fee for the period.
-- $D$ is the amount deducted for missed obligations.
-- $u$ is any additional payment per completed mission.
+- $A$ is the readiness fee in dollars for the period.
+- $D$ is the total in dollars deducted for missed obligations in that period.
+- $u$ is the extra payment in dollars per completed mission. Set it to zero for a pure availability agreement.
 - $q$ is the number of completed missions in the same period.
 
 ### Who bears which risk
@@ -410,17 +411,17 @@ $$
 
 **Why does the mixed result stay at HK\$150,000 before deductions?** Its HK\$200 charge per mission exactly covers the extra cost of that mission. The readiness payment exceeds fixed costs by HK\$150,000. At 100 completed calls or even none, that difference stays the same if the provider remains available.
 
-**Apply a deduction.** At HK\$150,000 the surplus disappears. A HK\$200,000 deduction leaves a HK\$50,000 loss. Under usage pricing alone, completing 100 missions brings in HK\$100,000 against HK\$520,000 of costs, a HK\$420,000 loss.
+**What would change the result?** A HK\$150,000 deduction wipes out the mixed contract’s surplus. A HK\$200,000 deduction leaves a HK\$50,000 loss. Compare a usage contract at HK\$1,000 per mission. It needs 625 missions to cover HK\$500,000 because each leaves HK\$800. With 100 missions, it loses HK\$420,000.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w06-pay-result-svg" aria-labelledby="w06-pay-result-svg-title">
-<p class="wdiag-cap" id="w06-pay-result-svg-title"><strong>Usage-only −260k vs A+usage +150k</strong> — Classroom: monthly fixed cost <strong>HK$500k</strong>; variable cost <strong>HK$200</strong>/mission; actual missions = <strong>300</strong>. Usage-only (HK$1,000/mission): revenue HK$300k − cost HK$560k → <strong>loss HK$260k</strong>. Availability HK$650k + usage HK$200/mission: revenue HK$710k − same cost → <strong>profit HK$150k</strong> (before deductions). Availability stabilises cash but deductions can wipe the “profit” column — design <em>D</em> with <em>A</em>. Not a Civil Aviation Department (CAD) tariff.</p>
+<p class="wdiag-cap" id="w06-pay-result-svg-title"><strong>Who pays for quiet hours?</strong> At 300 missions, total costs are HK$560,000. HK$1,000 per mission leaves a loss of HK$260,000. A HK$650,000 readiness fee plus HK$200 per mission gives a HK$150,000 surplus before deductions. More than HK$150,000 in penalties would erase it.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="y3-title y3-desc">
-  <title id="y3-title">Payment design: usage-only loss two hundred sixty thousand versus availability plus usage profit one hundred fifty thousand</title>
-  <desc id="y3-desc">Classroom payment design. Monthly fixed cost five hundred thousand, variable cost two hundred per mission, three hundred missions. Usage-only at one thousand per mission: revenue three hundred thousand, costs five hundred sixty thousand, loss two hundred sixty thousand. Availability six hundred fifty thousand plus usage two hundred per mission: revenue seven hundred ten thousand, same costs, profit one hundred fifty thousand before deductions. Availability stabilises cash but deductions can wipe the profit column. Classroom only. Not a Civil Aviation Department tariff.</desc>
+  <title id="y3-title">Payments for readiness and for completed jobs</title>
+  <desc id="y3-desc">Three hundred missions cost HK$560,000 in total. A fee of HK$1,000 per mission produces a HK$260,000 loss. A HK$650,000 readiness payment plus HK$200 per mission gives a HK$150,000 gain before any deductions.</desc>
   <rect x="12" y="12" width="696" height="376" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Usage-only −260k vs A+usage +150k</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">F=500k · VC=200/mission · 300 missions (classroom)</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Payments for readiness and for completed jobs</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · HK$500,000 fixed, HK$200 per mission and 300 missions</text>
   <rect x="36" y="68" width="310" height="180" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="191" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Usage-only</text>
   <text x="191" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">HK$1,000 / mission</text>
@@ -430,15 +431,15 @@ $$
   <text x="191" y="220" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#003366">Loss HK$260k</text>
   <rect x="374" y="68" width="310" height="180" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="529" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Availability + usage</text>
-  <text x="529" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">A HK$650k + u HK$200</text>
+  <text x="529" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">HK$650k + HK$200 per job</text>
   <text x="529" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Revenue 650k + 60k = HK$710k</text>
   <text x="529" y="164" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Cost same HK$560k</text>
   <text x="529" y="192" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Operating result</text>
   <text x="529" y="220" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#003366">Profit HK$150k</text>
   <rect x="60" y="268" width="600" height="40" rx="8" fill="#003366"/>
-  <text x="360" y="294" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Before deductions · design D with A — KPI miss can wipe the “profit” column</text>
+  <text x="360" y="294" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">How large a deduction would remove the gain under the second contract?</text>
   <rect x="60" y="324" width="600" height="40" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="350" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Not a CAD tariff · availability ≠ free weather hedge</text>
+  <text x="360" y="350" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Check which targets apply on a day of bad weather.</text>
 </svg>
 
 </figure>
@@ -446,18 +447,18 @@ $$
 
 ---
 
-The parties can also decide how much to commit now. Would a trial tell them something that changes the next investment?
+A contract can change more than the payment. What if the authority can inspect one bridge first and add a second only after seeing how well the service works?
 
 ## 5. Contractual flexibility and real options
 
-A **real option** is the ability to change an investment decision when new information arrives. A buyer can test one bridge first and decide later whether to add a second route. Learning has value only if the buyer can still act on it.
+Suppose the first bridge is easy to inspect but the second needs costly extra equipment. An agreement that lets the buyer choose later whether to proceed has value. Economists call that opportunity a **real option**. A trial is most useful when the result can still change what you do.
 
 - State what will trigger a decision, when notice is due, who may withdraw and which payments survive.
 - If requirements change, agree who assesses the impact and how the parties can revise the service, timing or payment.
 
 ### Decision-tree screen
 
-For each possible outcome, choose the best action available at that point. Multiply its net payoff by the chance of that outcome and add the results.
+Work backwards. For each possible result $s$, ask what you would choose after seeing it. Take the net gain in dollars from that choice, including the cost of any study, and weight it by the chance of that result, $\Pr(s)$. Add the weighted gains. The result is the average payoff across many repetitions.
 
 $$
 \begin{aligned}
@@ -471,7 +472,7 @@ $$
 - If investment is compulsory before any news arrives, include every possible loss from the commitment.
 - If a study comes first, include its fee even on the branch where you decide to walk away.
 - Keep the option of doing nothing now as a separate comparison. It pays zero in the example.
-- Test the value of the information against any cost of delay or lost business. Discount future amounts when dates matter.
+- A good forecast can still cost too much. Include business lost while waiting. If cash arrives at different dates, compare amounts at the same date using a discount rate.
 - Think of Week 5’s second pad. Waiting to observe bookings helps only if the later construction decision remains open.
 
 ### Worked illustration (value of staging)
@@ -484,22 +485,22 @@ $$
 | Unfavourable net | −HK$50M | Do not invest → −HK$5M |
 | **Expected value** | $0.5(50)+0.5(-50)=$ **HK$0** | $0.5(45)+0.5(-5)=$ **HK$20M** |
 
-**Why pay for the study?** In the bad outcome you avoid a HK\$50m loss. At a 50% chance, that protection is worth HK\$25m on average. Subtract the HK\$5m fee to get the HK\$20m gain over committing now.
+**Why spend HK\$5m?** Good news lets you invest and keep HK\$45m after the study. Bad news lets you stop with only the HK\$5m study bill to pay. Taking the average gives HK\$20m. Another way to see it is that the study avoids a HK\$50m loss half the time. That protection is worth HK\$25m before the fee.
 
 **Try a 5% chance of success.** Committing loses HK\$45m on average. The study loses only HK\$2.5m, but walking away for zero beats both. At 10% the study ties walking away. At 90% it ties immediate investment. These thresholds rely on the study resolving all uncertainty.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w06-options-svg" aria-labelledby="w06-options-svg-title">
-<p class="wdiag-cap" id="w06-options-svg-title"><strong>Stage · expand · abandon — flexibility ≠ free</strong> — contractual real options (milestone gates, expansion after demand is proven, break clauses). Waiting has costs: option fees, delay, lost position, inflation, or expiring approvals. Classroom: commit now (HK$50M) expected value <strong>HK$0</strong> vs pay <strong>HK$5M</strong> to wait then decide → expected value <strong>HK$20M</strong></p>
+<p class="wdiag-cap" id="w06-options-svg-title"><strong>What is the right to wait worth?</strong> A staged contract can let the buyer expand after bookings are proven or leave if a test fails. Compare what that flexibility saves with the fee for reserving it, the earnings forgone while waiting and the risk of losing a site.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 350" role="img" aria-labelledby="p2-title p2-desc">
-  <title id="p2-title">Stage · expand · abandon — flexibility ≠ free</title>
-  <desc id="p2-desc">Contractual real options: stage, expand after demand is proven, or abandon. Flexibility is not free — option fees, delay, lost position, inflation, or expiring approvals. Classroom: commit now expected value HK dollar zero versus pay HK dollar 5 million to wait then decide expected value HK dollar 20 million. Sandbox learning is not an automatic expansion option.</desc>
+  <title id="p2-title">When is the right to wait worth buying?</title>
+  <desc id="p2-desc">Immediate commitment gives equal chances of gaining or losing HK$50 million. Waiting reveals the outcome and lets the firm skip the loss. The expected gain of HK$25 million less the HK$5 million fee leaves HK$20 million.</desc>
   <rect x="12" y="12" width="696" height="326" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Stage · expand · abandon — flexibility ≠ free</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Contractual real options · classroom HK$50M</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">When is the right to wait worth buying?</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · When is it worth waiting before committing HK$50 million?</text>
   <rect x="36" y="68" width="200" height="72" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="136" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Stage</text>
-  <text x="136" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Milestone gates</text>
+  <text x="136" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Review in stages</text>
   <rect x="260" y="68" width="200" height="72" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Expand</text>
   <text x="360" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">After demand proven</text>
@@ -515,8 +516,8 @@ $$
   <text x="534" y="210" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" fill="#F7F6F3">Expected value = HK$20M</text>
   <text x="534" y="230" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#C5A572">Decide after information</text>
   <rect x="60" y="266" width="600" height="54" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="290" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Fees · delay · approvals cost — flexibility ≠ free</text>
-  <text x="360" y="308" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Sandbox learning ≠ automatic expansion option</text>
+  <text x="360" y="290" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">The HK$20 million already allows for the HK$5 million fee.</text>
+  <text x="360" y="308" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">What decision could the new information actually change?</text>
 </svg>
 
 </figure>
@@ -524,11 +525,11 @@ $$
 
 ---
 
-Flexibility helps one party; scarce roofs force sharing. [**Co-opetition**](glossary.qmd#co-opetition) returns from Week 2: shared facilities can cut unit cost — and harden price competition.
+Suppose the first season confirms a need for another charger. Would you buy one alone or invite your closest rival to share? This is the [co-opetition](glossary.qmd#co-opetition) problem from Week 2.
 
 ## 6. Co-opetition and shared facilities
 
-Two rivals need a charger. They could fund and maintain one together while competing for travellers. This combination is called **co-opetition**.
+Two operators can maintain one charger together and still compete for travellers. This mix of cooperation on equipment and rivalry for customers is called **co-opetition**.
 
 - **Share.** Agree on access to chargers, pads, essential operating information and compatible systems.
 - **Compete.** Each operator makes its own decisions on prices, service and customers.
@@ -538,7 +539,7 @@ Two rivals need a charger. They could fund and maintain one together while compe
 
 ### Facility cost per movement
 
-Divide the facility’s daily fixed cost by the combined movements of all operators. Add the cost of handling one more movement.
+If a second operator doubles use of a charger without needing new equipment, the same fixed bill is spread twice as far. Each additional use still consumes power. Divide the fixed bill by all movements and add the variable cost per movement.
 
 $$
 \begin{aligned}
@@ -553,7 +554,7 @@ $$
 - The resulting average describes what the facility costs. The fee the owner charges is a separate decision.
 - Compare equal shares, charges per use and a higher fee during the busiest hour.
 - Check whether traffic can double without a second pad, new crew or extra delays.
-- **Assumptions (illustrative):** fixed facility cost HK$40,000/day; variable HK$100/movement.
+- **Separate facility example.** Assume a site costs HK\$40,000 a day plus HK\$100 per movement. These are costs for handling aircraft at the site. The [airport case](#harbour-air) uses a separate budget for flying the service.
 - Suppose each operator otherwise needs its own site for 50 movements. Sharing one site eliminates a daily fixed bill of HK\$40,000. Who receives that saving?
 
 | | 50 movements/day | 100 shared movements/day |
@@ -562,17 +563,17 @@ $$
 | + Variable | HK$100 | HK$100 |
 | **Facility cost/movement** | **HK$900** | **HK$500** (~44% lower) |
 
-Operator ticket cost still needs aircraft, staff, load factor, and contract data. Movements ≠ seats or passenger tickets.
+Together the two operators save HK\$400 per movement. One aircraft arriving and leaving uses two movements. Its passenger fare must also cover the aircraft, crew and any empty seats. Before recommending sharing, check that both firms can get the times they need.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w06-facility-svg" aria-labelledby="w06-facility-svg-title">
-<p class="wdiag-cap" id="w06-facility-svg-title"><strong>Shared facility $/move — 50→100: HK$900→HK$500</strong> — fixed/M + variable. Classroom: fixed <strong>HK$40,000</strong>/day; variable <strong>HK$100</strong>/movement. At <strong>50</strong> moves: <strong>HK$900</strong>/move; at <strong>100</strong> shared: <strong>HK$500</strong>/move (~44% lower). Facility cost ≠ operator ticket. Movements ≠ seats. Write access / priority / information-firewall rules before celebrating the HK$500 line</p>
+<p class="wdiag-cap" id="w06-facility-svg-title"><strong>How much does sharing save?</strong> Divide HK$40,000 daily rent by 50 movements and add HK$100 each. The result is HK$900 per movement. At 100 movements the cost falls to HK$500. That saving depends on the site being able to accommodate both schedules.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="r3-title r3-desc">
-  <title id="r3-title">Shared facility cost per movement: HK$900 at 50 moves falls to HK$500 at 100</title>
-  <desc id="r3-desc">Shared facility cost per movement equals fixed facility cost over total movements plus variable cost per movement. Classroom: fixed Hong Kong dollar 40 thousand per day and variable 100 per movement. At 50 movements: 900 per movement. At 100 shared movements: 500 per movement, about 44 percent lower. Movements are not seats. Sharing is not free access — write access and priority rules first.</desc>
+  <title id="r3-title">Sharing fixed costs across more movements</title>
+  <desc id="r3-desc">Daily fixed costs of HK$40,000 add HK$800 to each of 50 movements or HK$400 to each of 100. With HK$100 of extra cost per movement, total cost falls from HK$900 to HK$500 each.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Shared $/move · 50→100: HK$900→HK$500</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Fixed/M + variable · facility cost ≠ operator ticket</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Sharing fixed costs across more movements</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Divide the daily rent by movements, then add handling per movement.</text>
   <rect x="60" y="68" width="600" height="32" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="89" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Fixed HK$40,000/day · variable HK$100/movement</text>
   <rect x="36" y="114" width="310" height="120" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
@@ -585,9 +586,9 @@ Operator ticket cost still needs aircraft, staff, load factor, and contract data
   <text x="529" y="200" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#003366">HK$500/move</text>
   <text x="529" y="222" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">~44% lower unit cost</text>
   <rect x="60" y="254" width="600" height="36" rx="8" fill="#003366"/>
-  <text x="360" y="278" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Write access / priority / firewall before celebrating HK$500</text>
+  <text x="360" y="278" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Does the shared site have enough room at peak times?</text>
   <rect x="60" y="306" width="600" height="28" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="325" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Movements ≠ seats · sharing ≠ free access</text>
+  <text x="360" y="325" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Agree who can reserve the busiest slots.</text>
 </svg>
 
 </figure>
@@ -595,18 +596,18 @@ Operator ticket cost still needs aircraft, staff, load factor, and contract data
 
 ---
 
-A partner may bring experience from another market. Identify what that experience establishes and which requirements still need a local check.
+A supplier points to its experience operating abroad. Which parts of that experience would help deliver an inspection here, and what local evidence would the buyer still need?
 
 ## 7. Institutional approaches (comparators)
 
-| Setting | Partnership / entry flavour (simplified) |
+| Setting | What the comparison helps you investigate |
 |---------|------------------------------------------|
 | **Hong Kong — Sandbox X** (distinct from the earlier Regulatory Sandbox) | Controlled trials for project concepts, operations, infrastructure, emergency response, cross-boundary procedures |
 | **European U-space** | Regulatory and digital-service frame for unmanned operations in designated airspace |
 | **United States** | Federal Aviation Administration (FAA) / interagency coordination of certification, operations, airspace, infrastructure, environment, community engagement |
 | **GBA collaboration** | May combine manufacturing, operating, testing, finance, logistics, and professional services across jurisdictions |
 
-These are **not** simple rankings of “speed.” Each creates different evidence needs, partnership opportunities, and entry risks ([Who decides what?](regulators.qmd)). Cross-boundary corridors remain **not** day-to-day operating service on the evidence tracked here.
+For example, a supplier may already know how to exchange flight data. That tells you little about its ability to obtain a suitable local slot. Check [who decides what](regulators.qmd) and distinguish cross-boundary proposals and trials from routine operations.
 
 - The European example raises a question about coordination. Who would provide each service here?
 - A comparison with U-space cannot establish operating rights in Hong Kong.
@@ -614,43 +615,43 @@ These are **not** simple rankings of “speed.” Each creates different evidenc
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w06-institutions-svg" aria-labelledby="w06-institutions-svg-title">
-<p class="wdiag-cap" id="w06-institutions-svg-title"><strong>Institutions ≠ speed ranking</strong> — HK <strong>Sandbox X</strong> (controlled trials; distinct from earlier Regulatory Sandbox) · EU <strong>U-space</strong> (digital-service frame) · US <strong>FAA</strong> / interagency · <strong>GBA</strong> collaboration. Different evidence needs and entry risks — <strong>not</strong> a ranking of “who is fastest.” U-space ≠ HK law</p>
+<p class="wdiag-cap" id="w06-institutions-svg-title"><strong>What can a comparison establish?</strong> A local trial, an overseas rule for information services and a regional cooperation agreement answer different questions. Check the aircraft, operating conditions, decision maker and date before applying anything to the proposed route.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="t4-title t4-desc">
-  <title id="t4-title">Institutional comparators: Hong Kong Sandbox X, European U-space, United States FAA, GBA collaboration — not a speed ranking</title>
-  <desc id="t4-desc">Four institutional flavours. Hong Kong Sandbox X: controlled trials, distinct from the earlier Regulatory Sandbox. European U-space: digital-service frame for unmanned operations — not Hong Kong law. United States: FAA and interagency coordination of certification, operations, airspace, and community engagement. GBA collaboration: manufacturing, operating, testing, finance, and services across jurisdictions. These are not rankings of speed. Each creates different evidence needs and entry risks. Cross-boundary corridors are not day-to-day operating service. Sandbox is not Sandbox X.</desc>
+  <title id="t4-title">Comparing institutional arrangements</title>
+  <desc id="t4-desc">The comparison covers Hong Kong trials, the European U-space framework, US coordination and potential regional roles. They describe different tasks. Compare the evidence needed for one specified decision.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Institutions ≠ speed ranking</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Different evidence / entry flavours · not “who is fastest”</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Comparing institutional arrangements</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">What evidence would you need in each setting?</text>
   <rect x="28" y="68" width="155" height="130" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="105" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">HK Sandbox X</text>
   <text x="105" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">Controlled trials</text>
-  <text x="105" y="136" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Concepts · ops</text>
-  <text x="105" y="156" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Infra · EMS · XB</text>
-  <text x="105" y="178" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">≠ earlier Sandbox</text>
+  <text x="105" y="136" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Proposals and tests</text>
+  <text x="105" y="156" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Sites and services</text>
+  <text x="105" y="178" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Later programme</text>
   <rect x="198" y="68" width="155" height="130" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="275" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">EU U-space</text>
-  <text x="275" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">Digital-service frame</text>
-  <text x="275" y="136" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Unmanned ops</text>
+  <text x="275" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">Digital services</text>
+  <text x="275" y="136" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Drone flights</text>
   <text x="275" y="156" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Designated airspace</text>
-  <text x="275" y="178" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">≠ HK law</text>
+  <text x="275" y="178" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">European rules</text>
   <rect x="368" y="68" width="155" height="130" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="445" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">US · FAA</text>
   <text x="445" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">Interagency</text>
-  <text x="445" y="136" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Cert · ops · airspace</text>
-  <text x="445" y="156" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Infra · environment</text>
+  <text x="445" y="136" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Flight standards</text>
+  <text x="445" y="156" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Sites and impacts</text>
   <text x="445" y="178" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Community</text>
   <rect x="538" y="68" width="154" height="130" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="615" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">GBA collab.</text>
-  <text x="615" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">Cross-jurisdiction</text>
+  <text x="615" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Regional links</text>
+  <text x="615" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#1a1a1a">Different rules</text>
   <text x="615" y="136" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Make · operate · test</text>
   <text x="615" y="156" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Finance · logistics</text>
-  <text x="615" y="178" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Professional svc</text>
+  <text x="615" y="178" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Advisory services</text>
   <rect x="60" y="218" width="600" height="40" rx="8" fill="#003366"/>
-  <text x="360" y="244" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Different evidence needs · not a “fastest” ranking</text>
+  <text x="360" y="244" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">These examples concern different decisions in different places.</text>
   <rect x="60" y="274" width="600" height="28" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="360" y="294" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Corridor ≠ day-to-day service · U-space ≠ HK law</text>
+  <text x="360" y="294" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">A trial programme and a rule for designated airspace answer different questions.</text>
   <rect x="60" y="314" width="600" height="26" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="332" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Sandbox ≠ Sandbox X · corridor capacity not assumed</text>
+  <text x="360" y="332" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Which approval would this route need next?</text>
 </svg>
 
 </figure>
@@ -658,12 +659,12 @@ These are **not** simple rankings of “speed.” Each creates different evidenc
 
 ---
 
-Put the most important promises on one page. A **term sheet** records what each party is offering and the conditions attached.
+Put the promises on one page. A **term sheet** records who must do what, by when, how the buyer will check it and what happens if the promise is missed.
 
 ## 8. Term-sheet thinking (risk to the best party)
 
-- **For each risk**, ask who can prevent or reduce the loss, who can finance it and what that party would charge to accept it.
-- Start with a quiet month, bad weather, unavailable slots, an interrupted power supply, a missed report or a change in operating conditions. Record what evidence would distinguish a failure from an event beyond the provider’s control.
+- Ask which party can reduce the chance of each loss. Then ask who can afford the loss if it happens. Those can be different parties.
+- If the report is late, a booking record could show that no slot was available. A roster might show the crew never arrived. Write the evidence and the payment consequences into the agreement before choosing the price.
 
 :::: {#bridge-inspection-contract .lesson-exercise .exercise-inline data-slide-id="term-sheet-thinking-risk-to-the-best-party"}
 
@@ -708,39 +709,39 @@ Compare what each side would want in the agreement.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w06-termsheet-svg" aria-labelledby="w06-termsheet-svg-title">
-<p class="wdiag-cap" id="w06-termsheet-svg-title"><strong>Term-sheet — risk → best party + price</strong> — allocate each risk to who can control, absorb, mitigate, or insure it — and <strong>price</strong> the transfer. Public typically wants reliable mission / value for money / strong KPIs; operator wants clear scope / bankable cash / controllable targets. For each row (demand, weather, safety, regulatory…): name owner, KPI/relief, price. Do not dump all risk on government or operator by default. Term sheet ≠ Cap. 448G permission</p>
+<p class="wdiag-cap" id="w06-termsheet-svg-title"><strong>Who is best placed to handle a disruption?</strong> Identify who can prevent the event, who can bear the loss and what the other party will charge for accepting it. Specify how to measure a failure and how payments change when one occurs.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="s1-title s1-desc">
-  <title id="s1-title">Term-sheet: allocate each risk to the best party and price the transfer</title>
-  <desc id="s1-desc">Allocate each risk to the party best able to control, absorb, mitigate, or insure it — and price the transfer. Public authority typically wants reliable mission outcomes, value for money, strong KPIs, and flexibility. Operator typically wants clear scope, bankable cash flow, controllable targets, and priced risk. A term sheet is not Cap. 448G permission.</desc>
+  <title id="s1-title">What belongs in a contract?</title>
+  <desc id="s1-desc">A public buyer needs reliable service within budget. The provider needs clear duties, dependable payment and terms for events it cannot control. Agree who acts and who pays for each risk.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Term-sheet · risk → best party + price</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Control · absorb · mitigate · insure — then price transfer</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">What belongs in a contract?</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Who can reduce each risk, and what would that party charge?</text>
   <rect x="28" y="68" width="320" height="100" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="188" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Public authority wants</text>
   <text x="188" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Reliable mission · value for money · budget</text>
-  <text x="188" y="136" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Strong KPIs · adapt service</text>
-  <text x="188" y="154" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Transfer where value improves</text>
+  <text x="188" y="136" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Service targets and flexibility</text>
+  <text x="188" y="154" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Value for the public</text>
   <rect x="372" y="68" width="320" height="100" rx="8" fill="#003366"/>
   <text x="532" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Operator wants</text>
-  <text x="532" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#F7F6F3">Clear scope · bankable cash</text>
-  <text x="532" y="136" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#F7F6F3">Controllable KPIs · fair relief</text>
+  <text x="532" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#F7F6F3">Clear terms and reliable pay</text>
+  <text x="532" y="136" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#F7F6F3">Targets it can meet</text>
   <text x="532" y="154" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#C5A572">Accept only priced risk</text>
   <rect x="28" y="184" width="155" height="58" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="105" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Demand / volume</text>
-  <text x="105" y="226" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Owner · KPI · $</text>
+  <text x="105" y="226" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Who pays?</text>
   <rect x="198" y="184" width="155" height="58" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="275" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Weather / downtime</text>
-  <text x="275" y="226" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Owner · KPI · $</text>
+  <text x="275" y="226" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Who pays?</text>
   <rect x="368" y="184" width="155" height="58" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="445" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Safety / liability</text>
-  <text x="445" y="226" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Owner · KPI · $</text>
+  <text x="445" y="226" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Who pays?</text>
   <rect x="538" y="184" width="155" height="58" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="615" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Regulatory / law</text>
-  <text x="615" y="226" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Owner · KPI · $</text>
+  <text x="615" y="226" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Who pays?</text>
   <rect x="60" y="260" width="600" height="36" rx="8" fill="#003366"/>
-  <text x="360" y="284" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Do not dump all risk on government or operator by default</text>
+  <text x="360" y="284" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Pick one disruption. Write down who acts and who pays.</text>
   <rect x="60" y="310" width="600" height="26" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="328" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Term sheet ≠ Cap. 448G permission</text>
+  <text x="360" y="328" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">How would the fee change if the other party took that risk?</text>
 </svg>
 
 </figure>
@@ -767,17 +768,17 @@ Use this sequence to check the consistency of your term sheet. An attractive fee
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w06-toolmap-svg" aria-labelledby="w06-toolmap-svg-title">
-<p class="wdiag-cap" id="w06-toolmap-svg-title"><strong>From architecture to term sheet</strong> — (1) archetype → (2) profit screen → (3) PPP value-for-money test → (4) payment design → (5) risk allocation → (6) real-options gates → (7) co-opetition → (8) access/charging → (9) Week 4 demand × Week 5 capacity reality check → (10) <strong>fact discipline</strong>: Sandbox ≠ Sandbox X; no corridor-operations claim.</p>
+<p class="wdiag-cap" id="w06-toolmap-svg-title"><strong>Read a contract from the last clause back to the first.</strong> Start with the payment due on a bad day. Check who owns the equipment, who guarantees demand, who must restore service and whether either party can leave. Recalculate the proposal with those commitments in place.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="j4-title j4-desc">
-  <title id="j4-title">From architecture to term sheet</title>
-  <desc id="j4-desc">Ten-step Week 6 tool map from architecture to term sheet: archetype; profit screen; PPP go/no-go; payment design; risk allocation; real-options gates; co-opetition boundary; access and charging rules; Week 4 and 5 reality check; fact discipline keeping Sandbox separate from Sandbox X and no corridor-ops claim.</desc>
+  <title id="j4-title">From business model to agreed terms</title>
+  <desc id="j4-desc">Start with the business model, calculate the profit after supplier payments and decide how to pay for use and readiness. Check sharing and exit terms against demand, capacity and the evidence for the proposed operation.</desc>
   <rect x="12" y="12" width="696" height="246" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="30" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">From architecture to term sheet</text>
-  <text x="360" y="48" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Ten checks · refuse empty availability promises</text>
+  <text x="360" y="30" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">From business model to agreed terms</text>
+  <text x="360" y="48" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">What, exactly, are you promising to deliver?</text>
 
   <rect x="24" y="60" width="130" height="52" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="89" y="82" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">1 · Archetype</text>
-  <text x="89" y="98" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Own / integrate</text>
+  <text x="89" y="82" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">1 · Model</text>
+  <text x="89" y="98" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Own or hire?</text>
 
   <rect x="162" y="60" width="130" height="52" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="227" y="82" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">2 · Profit</text>
@@ -789,34 +790,34 @@ Use this sequence to check the consistency of your term sheet. An attractive fee
 
   <rect x="438" y="60" width="130" height="52" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="503" y="82" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">4 · Payment</text>
-  <text x="503" y="98" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Usage / AP</text>
+  <text x="503" y="98" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Jobs or readiness</text>
 
   <rect x="576" y="60" width="120" height="52" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="636" y="82" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">5 · Risk</text>
-  <text x="636" y="98" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Who bears</text>
+  <text x="636" y="98" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Who pays?</text>
 
   <rect x="24" y="124" width="130" height="52" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="89" y="146" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">6 · Options</text>
-  <text x="89" y="162" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Stage / gate</text>
+  <text x="89" y="162" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">When to wait</text>
 
   <rect x="162" y="124" width="130" height="52" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="227" y="146" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">7 · Co-opete</text>
-  <text x="227" y="162" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Share vs rival</text>
+  <text x="227" y="146" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">7 · Sharing</text>
+  <text x="227" y="162" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Which costs?</text>
 
   <rect x="300" y="124" width="130" height="52" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="365" y="146" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">8 · Access</text>
   <text x="365" y="162" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Charging rules</text>
 
   <rect x="438" y="124" width="130" height="52" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="503" y="146" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">9 · Reality</text>
-  <text x="503" y="162" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">W4 demand · W5 capacity</text>
+  <text x="503" y="146" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">9 · Sales</text>
+  <text x="503" y="162" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Buyers and slots</text>
 
   <rect x="576" y="124" width="120" height="52" rx="8" fill="#003366"/>
   <text x="636" y="146" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#ffffff">10 · Facts</text>
-  <text x="636" y="162" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">Sandbox ≠ X</text>
+  <text x="636" y="162" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">Check sources</text>
 
   <rect x="50" y="198" width="620" height="48" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="228" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">No corridor-ops claim · profit screen ≠ risk verdict</text>
+  <text x="360" y="228" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Can the provider deliver on a bad day and still cover costs?</text>
 
 </svg>
 </figure>
@@ -826,7 +827,7 @@ Use this sequence to check the consistency of your term sheet. An attractive fee
 
 ## 10. Putting Week 6 together
 
-Return to the bridge report due on Friday. Name the party accountable for the deadline, the evidence of delivery and the payment if no inspection is requested.
+Return to the report due on Friday. A useful recommendation should let the authority determine its payment in both the quiet month and the month when the crew fails to answer.
 
 - Compare direct ownership, a service integrator and a platform. If a public partnership is proposed, price the best comparable way to deliver the same service.
 - Test the agreement in a quiet month and after a missed target. Specify the rule for shared equipment when both operators need it.
@@ -867,7 +868,7 @@ Review the [summary](#summary) before drafting your recommendation.
 
 Week 7 asks what an operator can promise before receiving permission. It covers the two Sandbox programmes, operations [beyond visual line of sight](glossary.qmd#bvlos), the evidence for a safety case and digital traffic management.
 
-**Preview question.** If a longer inspection route required a separate permission, how would you write the start date into the agreement?
+**Preview question.** If extending the inspection route required separate permission, when should the buyer start paying for readiness? Compare a contract that starts on a fixed date with one that starts only after approval.
 
 Continue: [Week 7](week-07.qmd) · [Course overview](overview.qmd).
 

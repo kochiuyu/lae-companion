@@ -1,6 +1,6 @@
 ---
 title: "Formulas"
-subtitle: "65 formulas with classroom examples"
+subtitle: "65 questions, calculations and decisions"
 as_of: "2026-12-27"
 page-layout: article
 toc: true
@@ -13,7 +13,7 @@ format:
     body-classes: "page-prose lae-formulas"
 ---
 
-Choose an example and predict the result. Use the slide controls to step through the reasoning or press **A** to reveal an answer. Use your browser’s **Back** button to return here.
+Start with the question above each formula. Estimate the answer before reading the calculation, then use **Try here** for a second example. All amounts are illustrative. Each example has its own assumptions unless it refers to the [airport case](overview.qmd#harbour-air).
 
 <p class="hub-card-title">Jump by theme</p>
 
@@ -28,55 +28,89 @@ Choose an example and predict the result. Use the slide controls to step through
 
 ### Value of time saved {#w01-vot}
 
+**How much is an earlier arrival worth to this passenger?**
+
+The traveller’s value of time (VOT) puts a price on each hour or minute. Multiply by the time saved $\Delta T$ against the best alternative, using the same unit throughout.
+
 $$
 \text{Value of time saved per trip} = \text{VOT} \times \Delta T
 $$
 
-Match the units first. If the traveller’s value of time (VOT) is in dollars per hour, divide the minutes saved by 60 to get $\Delta T$ in hours.
+::: {.formula-reading}
+**Example.** At HK\$240 an hour, saving 15 minutes is worth HK\$60. If check-in takes ten minutes longer than planned, only five minutes of that saving remain, worth HK\$20.
+:::
 
 [[Value a 30-minute saving](week-01.html?present=1&teach=1&slide=value-of-time-vot){.lae-try} [Read the section](week-01.qmd#value-of-time-vot){.lae-formula-note aria-label="Read the section in Week 1 on Value of time saved"}]{.lae-formula-links}
 
 ### Net present value (NPV) {#w01-npv}
 
+**How much could you pay today for the cash a project will produce?**
+
+Present value (PV) converts future net cash into today’s dollars at the required return. Zero net present value means the investment just earns that return.
+
 $$
 \text{NPV} = \text{PV of future net cash flows} - \text{Initial investment}
 $$
 
-PV means present value. Discount future receipts and payments to today. Zero NPV means the investment just earns the required return.
+::: {.formula-reading}
+**Example.** At a 10% return, a single HK\$1,100 receipt next year is worth HK\$1,000 today. Paying HK\$950 leaves HK\$50 of value. A year’s delay cuts the value of the receipt to about HK\$909. The same price is now too high.
+:::
 
 [[Discount a future receipt](week-01.html?present=1&teach=1&slide=net-present-value-npv){.lae-try} [Read the section](week-01.qmd#net-present-value-npv){.lae-formula-note aria-label="Read the section in Week 1 on Net present value (NPV)"}]{.lae-formula-links}
 
 ### Annual operating profit {#w01-op-profit}
 
+**Can the service pay its running costs over a whole year?**
+
+Match a year’s revenue with the costs of operating in that year. Count rent on closed days if the lease still runs.
+
 $$
 \text{Annual operating profit} = \text{Annual revenue} - \text{Annual operating cost}
 $$
 
-A route can cover its annual bills and still earn too little to justify buying an aircraft. Check the investment separately.
+::: {.formula-reading}
+**Example.** HK\$1.5 million in sales less HK\$1.4 million in costs leaves HK\$100,000. That does not tell us whether to buy a HK\$5 million aircraft.
+:::
 
 [[Test the airport link for a year](week-01.html?present=1&teach=1&slide=a-three-step-viability-screen-visual-1){.lae-try} [Read the section](week-01.qmd#a-three-step-viability-screen){.lae-formula-note aria-label="Read the section in Week 1 on Annual operating profit"}]{.lae-formula-links}
 
 ### Generalized cost (short form) {#w01-gc}
 
+**Which trip costs less once time has a price?**
+
+Use the traveller’s value of time (VOT), for example in HK\$ per minute, to turn the entire journey into money. Include access, waiting and transfers on both routes. This simple comparison holds comfort and reliability constant.
+
 $$
 \text{Generalized cost} = \text{Ticket price} + \text{VOT} \times \text{Travel time}
 $$
 
-Value of time (VOT) converts minutes into money. Include waiting and transfers on both trips when comparing them door to door.
+::: {.formula-reading}
+**Example.** A HK\$90 ticket plus 35 minutes at HK\$4 per minute costs HK\$230 in total. A cheaper HK\$70 trip taking 45 minutes costs HK\$250.
+:::
 
 [[Change the waiting time](week-01.html?present=1&teach=1&slide=door-to-door-friction-destroys-value-visual-1){.lae-try} [Read the section](week-01.qmd#generalized-cost-and-mode-choice){.lae-formula-note aria-label="Read the section in Week 1 on Generalized cost (short form)"}]{.lae-formula-links}
 
 ### Maximum fare against an alternative {#w01-pmax}
 
+**How much could the operator charge before the traveller switches?**
+
+Start with the alternative’s fare plus the value of its travel time, $\mathrm{GC}_A$. Multiply the air trip’s door-to-door minutes $T_{\text{air}}$ by the traveller’s value of time (VOT) in HK\$ per minute. Subtracting this time cost leaves the highest competitive fare $P_{\max}$ in HK\$.
+
 $$
 P_{\max} = GC_A - \text{VOT}\times T_{\text{air}}
 $$
 
-Start with the full cost of alternative $A$, including time. Deduct the value of the time spent flying, waiting and travelling to and from the aircraft. A negative ceiling means even a free flight loses on this comparison.
+::: {.formula-reading}
+**Example.** If the alternative costs HK\$350 including time, and air takes 25 minutes at HK\$6 per minute, the fare ceiling is HK\$200. Each extra minute cuts that ceiling by HK\$6.
+:::
 
 [[Find the fare that matches the train](week-01.html?present=1&teach=1&slide=how-gc-connects-to-vot-and-to-fare-caps){.lae-try} [Read the section](week-01.qmd#how-gc-connects-to-vot-and-to-fare-caps){.lae-formula-note aria-label="Read the section in Week 1 on Maximum fare against an alternative"}]{.lae-formula-links}
 
 ### Ticket-price decomposition {#w01-ticket-share}
+
+**Who keeps each dollar of the fare?**
+
+Assign each cost to one ticket in HK\$. Include any fee for unmanned traffic management (UTM) where applicable. The operator keeps the margin left after these costs. If the fee is charged per flight, divide it among the paying passengers first.
 
 $$
 \begin{aligned}
@@ -86,11 +120,17 @@ $$
 \end{aligned}
 $$
 
-List each payment once. If all other costs stay fixed, a fare cut comes straight out of the operator’s margin. These classroom amounts are illustrative.
+::: {.formula-reading}
+**Example.** If the listed costs total HK\$180 on a HK\$200 fare, the margin is HK\$20. A 10% discount removes the entire margin if costs stay fixed.
+:::
 
 [[Follow a HK\$300 ticket](week-01.html?present=1&teach=1&slide=illustrative-unit-economics-not-market-data-visual-1){.lae-try} [Read the section](week-01.qmd#how-a-ticket-price-might-be-shared){.lae-formula-note aria-label="Read the section in Week 1 on Ticket-price decomposition"}]{.lae-formula-links}
 
 ### Entry-barrier sum {#w01-entry}
+
+**What would a new operator have to spend or give up to enter?**
+
+Measure each obstacle in HK\$ at a common date. Include lost earnings from waiting and any extra cost of uncertainty. Only add costs the entrant actually faces. Recoverable assets can reduce the amount permanently at risk.
 
 $$
 \begin{aligned}
@@ -99,11 +139,17 @@ $$
 \end{aligned}
 $$
 
-Count a delay cost once. For example, leave rent already in the budget out of the allowance for uncertainty. Distinguish Sandbox from Sandbox X. A trial can reveal a cost without removing a safety obligation.
+::: {.formula-reading}
+**Example.** With HK\$90,000 of investment, HK\$8,000 of compliance work and HK\$2,000 of lost earnings, entry already costs HK\$100,000. Add only risks missing from those estimates.
+:::
 
 [[Check a delayed launch budget](week-01.html?present=1&teach=1&slide=entry-barriers-as-a-simple-sum){.lae-try} [Read the section](week-01.qmd#entry-barriers-as-a-simple-sum){.lae-formula-note aria-label="Read the section in Week 1 on Entry-barrier sum"}]{.lae-formula-links}
 
 ### Cost per passenger (unit cost) {#w01-unit-cost}
+
+**How much of the day’s bill must each paying passenger carry?**
+
+Load factor is the fraction of seats sold. Multiply it by seats offered per day to count the paying passengers. Allocate any cost incurred per departure separately if it is outside these two cost categories.
 
 $$
 \begin{aligned}
@@ -113,7 +159,9 @@ $$
 \end{aligned}
 $$
 
-The denominator counts paying passengers. If a cost arises on every flight regardless of seats sold, first spread it across that flight’s passengers.
+::: {.formula-reading}
+**Example.** Ten four-seat flights at 75% occupancy carry 30 passengers. With HK\$3,000 fixed and HK\$20 per person, each costs HK\$120. At 50% occupancy the same bills cost HK\$170 per person.
+:::
 
 [[Fill the empty seats](week-01.html?present=1&teach=1&slide=illustrative-comparison-visual-1){.lae-try} [Read the section](week-01.qmd#the-empty-seat-problem-and-unit-cost){.lae-formula-note aria-label="Read the section in Week 1 on Cost per passenger (unit cost)"}]{.lae-formula-links}
 
@@ -123,61 +171,97 @@ The denominator counts paying passengers. If a cost arises on every flight regar
 
 ### Herfindahl–Hirschman Index (HHI) {#w02-hhi}
 
+**Do the firms have similar shares, or does one dominate?**
+
+Define the market first. Give each firm $i$ a percentage share $s_i$, such as 25 for a quarter of sales. Square the shares and add across all $N$ firms. Squaring puts extra weight on the largest sellers. One firm alone scores 10,000.
+
 $$
 HHI = \sum_{i=1}^{N} s_i^2
 $$
 
-Define the market first. Square each firm’s percentage share $s_i$ and add across all $N$ firms. A single firm with 100% scores 10,000.
+::: {.formula-reading}
+**Example.** Two equal firms score 50² + 50² = 5,000. At 90% and 10% the same number of firms scores 8,200. Entry conditions still matter.
+:::
 
 [[Change the market shares](week-02.html?present=1&teach=1&slide=worked-illustration-classroom-shares-visual-1){.lae-try} [Read the section](week-02.qmd#herfindahlhirschman-index-hhi){.lae-formula-note aria-label="Read the section in Week 2 on Herfindahl–Hirschman Index (HHI)"}]{.lae-formula-links}
 
 ### Average total cost per flight (ATC) {#w02-atc}
 
+**How much must a typical flight earn to cover its share of all costs?**
+
+Average total cost (ATC) spreads fixed bills over flights in the same period. This shortcut assumes each flight adds the same running cost.
+
 $$
 \text{ATC} = \frac{\text{Fixed costs}}{\text{Number of flights}} + \text{Marginal cost}
 $$
 
-Match the rent period to the flight count. Each extra flight can reduce the rent per flight while still costing the same amount to run.
+::: {.formula-reading}
+**Example.** Daily rent of HK\$6,000 over 20 flights adds HK\$300 each. With HK\$100 of running cost per flight, the average is HK\$400. A 21st flight with no extra rent costs just HK\$100 more to operate.
+:::
 
 [[Spread one lease over more flights](week-02.html?present=1&teach=1&slide=worked-illustration-rooftop-rent-visual-1){.lae-try} [Read the section](week-02.qmd#fixed-cost-marginal-cost-and-average-cost-per-flight){.lae-formula-note aria-label="Read the section in Week 2 on Average total cost per flight (ATC)"}]{.lae-formula-links}
 
 ### Average cost with density {#w02-density}
 
+**What does a busier route save if it needs no new facilities?**
+
+The density factor multiplies the original flight count once. A factor of 1.5 means 50% more flights on the same infrastructure.
+
 $$
 \text{Average cost per flight} = \frac{\text{Fixed route costs}}{\text{Flights} \times \text{Density factor}} + \text{Marginal cost}
 $$
 
-Multiply the original flight count by the density factor once. More traffic lowers the fixed cost per flight only while the same facilities can handle it.
+::: {.formula-reading}
+**Example.** At HK\$9,000 fixed, increasing from 20 to 30 flights cuts the fixed share from HK\$450 to HK\$300 per flight. The marginal cost still has to be paid. A second lease could erase the saving.
+:::
 
 [[Double traffic on one route](week-02.html?present=1&teach=1&slide=economies-of-density-not-bigger-vehicles-equation-1){.lae-try} [Read the section](week-02.qmd#economies-of-density-not-bigger-vehicles){.lae-formula-note aria-label="Read the section in Week 2 on Average cost with density"}]{.lae-formula-links}
 
 ### Limit price / entrant average cost {#w02-limit}
 
+**Could a newcomer recover its upfront cost at the prevailing price?**
+
+Estimate the entrant’s average cost $\mathrm{AC}_{\text{Entrant}}$ before it commits. Spread the upfront cost over expected sales $Q$ and add the marginal cost (MC) per sale. The result gives a rough price threshold $P_{\text{Limit}}$ in HK\$ per sale.
+
 $$
 P_{\text{Limit}} \approx AC_{\text{Entrant}} = \frac{\text{Sunk entry cost}}{\text{Expected volume } Q} + MC
 $$
 
-Compare the fare with the entrant’s average cost at expected sales $Q$. A price below that cost can deter entry if the entrant expects it to last.
+::: {.formula-reading}
+**Example.** HK\$600,000 spread over 3,000 sales plus HK\$80 per sale gives HK\$280. A lasting HK\$250 price could discourage entry. After the fee is sunk the same price still pays more than the extra cost of serving each buyer.
+:::
 
 [[Test the incumbent’s low fare](week-02.html?present=1&teach=1&slide=limit-pricing){.lae-try} [Read the section](week-02.qmd#limit-pricing){.lae-formula-note aria-label="Read the section in Week 2 on Limit price / entrant average cost"}]{.lae-formula-links}
 
 ### Bertrand price under unconstrained capacity {#w02-bertrand}
 
+**Why would either firm cut its price again?**
+
+Compare price $P$ with marginal cost (MC) in HK\$ per trip. If both firms supply identical trips at the same constant cost and either could serve all buyers, a cheaper offer can attract the entire market. The incentive to undercut ends when price reaches cost.
+
 $$
 P = MC \quad \text{(unconstrained capacity, homogeneous product)}
 $$
 
-Assume identical services and the same constant marginal cost (MC). Either firm must be able to serve the whole market. An operator with no free seats gains little from cutting its price.
+::: {.formula-reading}
+**Example.** If each trip costs HK\$90 and both firms ask HK\$120, a HK\$119 offer can win buyers profitably. That argument breaks down when the cheaper operator is full.
+:::
 
 [[Give one rival a full schedule](week-02.html?present=1&teach=1&slide=bertrand-intuition){.lae-try} [Read the section](week-02.qmd#bertrand-intuition){.lae-formula-note aria-label="Read the section in Week 2 on Bertrand price under unconstrained capacity"}]{.lae-formula-links}
 
 ### Savings from sharing fixed infrastructure {#w02-share}
 
+**How much fixed spending disappears if firms use one site?**
+
+Each of $N$ operators used to rent a whole facility. Under equal sharing each pays one part of the rent split $N$ ways. Subtract the shared payment from the original bill in HK\$ per period. The calculation assumes the facility can handle everyone.
+
 $$
 \text{Savings per operator relative to going alone} = \frac{\text{Fixed infrastructure cost} \times (N-1)}{N}
 $$
 
-Each of $N$ firms replaces a separate site with an equal share of one site. Check access rights and any additional investment before counting the saving.
+::: {.formula-reading}
+**Example.** Three separate HK\$90,000 leases become one shared lease at that price. Each firm now pays HK\$30,000 and saves HK\$60,000 before coordination costs.
+:::
 
 [[Divide the cost of a shared site](week-02.html?present=1&teach=1&slide=co-opetition-compete-on-service-share-the-roof-equation-1){.lae-try} [Read the section](week-02.qmd#co-opetition-compete-on-service-share-the-roof){.lae-formula-note aria-label="Read the section in Week 2 on Savings from sharing fixed infrastructure"}]{.lae-formula-links}
 
@@ -187,6 +271,10 @@ Each of $N$ firms replaces a separate site with an equal share of one site. Chec
 
 ### Daily economic cost {#w03-daily-econ}
 
+**What share of an aircraft’s cost belongs to one operating day?**
+
+Allocate the expected fall in asset value over useful operating days, then add daily operating expenses (OPEX). Distinguish this allocation from the dates on which cash changes hands.
+
 $$
 \text{Daily economic cost}
 =
@@ -194,21 +282,33 @@ $$
 + \text{Daily OPEX}
 $$
 
-Spread the fall in the aircraft’s value over the days it can work. A smaller number of days raises the daily cost even if running costs are unchanged.
+::: {.formula-reading}
+**Example.** Buy an aircraft for HK\$1 million and expect HK\$200,000 on resale. Spread HK\$800,000 over 1,000 operating days and add HK\$500 daily running costs. The result is HK\$1,300 a day. With only 800 days, it rises to HK\$1,500.
+:::
 
 [[Price one operating day](week-03.html?present=1&teach=1&slide=a-simple-daily-economic-cost-approximation){.lae-try} [Read the section](week-03.qmd#a-simple-daily-economic-cost-approximation){.lae-formula-note aria-label="Read the section in Week 3 on Daily economic cost"}]{.lae-formula-links}
 
 ### CASK (cost per available seat-kilometre) {#w03-cask}
 
+**What does it cost to offer one seat for one kilometre?**
+
+Count every seat offered, including empty ones. For a mixed fleet add each flight’s seat count times its distance. Dividing the cost of those flights by that total gives cost per available seat-kilometre (CASK).
+
 $$
 CASK = \frac{\text{Operating cost for the period}}{\text{Available seats} \times \text{Kilometres flown}}
 $$
 
-Count all seats offered, including empty ones. If routes differ in length, sum the seat-kilometres of the individual flights.
+::: {.formula-reading}
+**Example.** A five-seat aircraft flying 8 km offers 40 seat-km. HK\$800 divided by 40 is HK\$20 per available seat-km even if only two people board.
+:::
 
 [[Change how often the aircraft flies](week-03.html?present=1&teach=1&slide=worked-illustration-utilization-and-cask-visual-1){.lae-try} [Read the section](week-03.qmd#cask-cost-per-available-seat-kilometre){.lae-formula-note aria-label="Read the section in Week 3 on CASK (cost per available seat-kilometre)"}]{.lae-formula-links}
 
 ### Cost per mission-kilometre {#w03-mission-km}
+
+**How much does it cost to fly one kilometre of mission work?**
+
+Compare similar payloads and service standards. Specify whether positioning flights are included, and also report cost per completed delivery.
 
 $$
 \text{Cost per mission-km}
@@ -216,11 +316,17 @@ $$
 \frac{\text{Operating cost for the period}}{\text{Total mission-kilometres}}
 $$
 
-Flying farther can make cost per kilometre fall while total cost rises. Also compare cost per completed delivery at a similar payload.
+::: {.formula-reading}
+**Example.** HK\$900 over 60 mission-km gives HK\$15 per km. A detour costing HK\$100 more over 80 km total lowers the ratio to HK\$12.50 while raising the bill.
+:::
 
 [[Check a longer parcel route](week-03.html?present=1&teach=1&slide=cost-per-mission-kilometre){.lae-try} [Read the section](week-03.qmd#cost-per-mission-kilometre){.lae-formula-note aria-label="Read the section in Week 3 on Cost per mission-kilometre"}]{.lae-formula-links}
 
 ### Revenue per flight {#w03-rev-flight}
+
+**Does selling the last seat increase receipts?**
+
+Multiply seats offered by the load factor, the fraction sold, to count paying passengers. Use the average fare actually collected after discounts, in HK\$ per passenger.
 
 $$
 \text{Revenue per flight}
@@ -228,11 +334,17 @@ $$
 \text{Seats} \times \text{Load factor} \times \text{Average fare}
 $$
 
-Use the average fare actually collected. Filling a seat can raise revenue, but cutting the price for existing buyers can undo that gain.
+::: {.formula-reading}
+**Example.** Three HK\$200 sales earn HK\$600. Filling all four seats at HK\$140 each earns HK\$560. The fourth passenger does not make up for the lower fares.
+:::
 
 [[Discount the last seat or all four](week-03.html?present=1&teach=1&slide=revenue-management-not-fill-every-seat-equation-1){.lae-try} [Read the section](week-03.qmd#revenue-management-not-fill-every-seat){.lae-formula-note aria-label="Read the section in Week 3 on Revenue per flight"}]{.lae-formula-links}
 
 ### Breakeven units {#w03-be}
+
+**How many sales pay for the costs that continue even on a quiet day?**
+
+Subtract variable cost from revenue for the same unit. The remainder is contribution. With positive fixed costs and zero or negative contribution, no volume breaks even.
 
 $$
 \text{Breakeven units}
@@ -240,11 +352,17 @@ $$
 \frac{\text{Fixed cost}}{\text{Revenue per unit} - \text{Variable cost per unit}}
 $$
 
-Subtract the variable cost of one sale from its price. If that leaves zero or less, even a full schedule cannot cover a positive fixed bill.
+::: {.formula-reading}
+**Example.** Each HK\$75 order uses HK\$45 of resources. At HK\$30 contribution each, 30 orders cover a HK\$900 fixed bill. A HK\$10 discount cuts contribution to HK\$20, raising the target to 45 orders.
+:::
 
 [[Test whether more sales can help](week-03.html?present=1&teach=1&slide=breakeven-volume){.lae-try} [Read the section](week-03.qmd#breakeven-volume){.lae-formula-note aria-label="Read the section in Week 3 on Breakeven units"}]{.lae-formula-links}
 
 ### Required missions per day {#w03-missions-day}
+
+**Can the timetable deliver enough whole missions?**
+
+Divide the day’s fixed cost by contribution per mission. Round up only at the end, then compare the requirement with usable capacity and paying demand.
 
 $$
 \text{Required missions per day}
@@ -252,11 +370,17 @@ $$
 \frac{\text{Fixed daily cost}}{\text{Contribution margin per mission}}
 $$
 
-Use fixed cost per day and contribution per mission. Round the quotient up, then check whether the site can actually deliver that many missions.
+::: {.formula-reading}
+**Example.** HK\$4,000 divided by HK\$300 is 13.33. A pad offering 13 missions falls HK\$100 short. The fourteenth gives a HK\$200 surplus.
+:::
 
 [[Round up to a whole flight](week-03.html?present=1&teach=1&slide=breakeven-volume-equation-1){.lae-try} [Read the section](week-03.qmd#breakeven-volume){.lae-formula-note aria-label="Read the section in Week 3 on Required missions per day"}]{.lae-formula-links}
 
 ### Profit under a mixed-revenue sketch {#w03-mixed-profit}
+
+**Which receipts and costs survive a day of cancellations?**
+
+Separate readiness payments, earnings from completed work and covered losses. Deduct premiums and credits only once. Keep receipts and expenses on the same time basis.
 
 $$
 \begin{aligned}
@@ -265,7 +389,9 @@ $$
 \end{aligned}
 $$
 
-Separate lost usage fees from costs saved on cancelled missions. Check whether readiness payments, insurance or service credits change the result.
+::: {.formula-reading}
+**Example.** The month brings HK\$8,000 for readiness, HK\$2,000 for trips and HK\$500 from insurance. Deduct HK\$9,000 fixed, HK\$800 variable and HK\$300 for premiums and credits. Profit is HK\$400. If the policy excludes this event, the firm loses HK\$100.
+:::
 
 [[Change the number of flying days](week-03.html?present=1&teach=1&slide=worked-illustration-five-grounded-days-visual-1){.lae-try} [Read the section](week-03.qmd#profit-under-a-mixed-revenue-sketch){.lae-formula-note aria-label="Read the section in Week 3 on Profit under a mixed-revenue sketch"}]{.lae-formula-links}
 
@@ -275,15 +401,25 @@ Separate lost usage fees from costs saved on cancelled missions. Check whether r
 
 ### Linear demand (classroom) {#w04-linear}
 
+**How many trips would people request at each fare?**
+
+Start with the requests $a$ predicted at a zero fare. Raising the fare $P$ by one dollar loses $b$ requests in this model. Subtract the lost requests to get $Q$ for the period. Stop at zero requests and stay near the observed price range.
+
 $$
 Q = a - bP
 $$
 
-At a zero fare the model predicts $a$ requests. Each one-dollar increase in fare $P$ reduces requests by $b$. Stop at zero trips.
+::: {.formula-reading}
+**Example.** With 700 requests at a zero fare and two lost per dollar, HK\$200 produces 300 requests. A HK\$10 cut attracts 20 more.
+:::
 
 [[Try two fares with equal revenue](week-04.html?present=1&teach=1&slide=worked-illustration-airport-service-prices-visual-2){.lae-try} [Read the section](week-04.qmd#linear-demand-classroom-form){.lae-formula-note aria-label="Read the section in Week 4 on Linear demand (classroom)"}]{.lae-formula-links}
 
 ### Potential LAE passenger-trips {#w04-funnel}
+
+**How many existing journeys might switch to air?**
+
+Start with one-way trips over the same period. The corridor share tells us how many pass through the proposed service area. Apply the share likely to choose a low-altitude service to that smaller group.
 
 $$
 \text{Potential LAE passenger-trips}
@@ -291,11 +427,17 @@ $$
 \text{Relevant trips} \times \text{Corridor share} \times \text{Mode share}
 $$
 
-Start with relevant journeys, counting a return trip as two. Apply the share choosing air only to the journeys on the corridor. Seats may run out before everyone can travel.
+::: {.formula-reading}
+**Example.** Of 5,000 daily trips, 20% follow the corridor. If 8% of those switch, that leaves 80 potential passenger trips, before checking capacity.
+:::
 
 [[Trace a day’s passenger trips](week-04.html?present=1&teach=1&slide=a-four-step-travel-demand-frame-and-a-simple-funnel){.lae-try} [Read the section](week-04.qmd#managerial-demand-funnel){.lae-formula-note aria-label="Read the section in Week 4 on Potential LAE passenger-trips"}]{.lae-formula-links}
 
 ### Served passenger-trips (capacity screen) {#w04-served-funnel}
+
+**Which travellers can actually get a seat?**
+
+Compare potential demand and available seats in the same direction at the same time. An empty return seat cannot serve a passenger waiting on the outward leg.
 
 $$
 \text{Served passenger-trips}
@@ -303,67 +445,105 @@ $$
 \min\{\text{Potential demand},\ \text{Available capacity}\}
 $$
 
-Match demand and seats for the same direction and time. An empty return seat cannot serve a passenger waiting on the outbound leg.
+::: {.formula-reading}
+**Example.** With 80 potential buyers and 65 seats, 65 can board. Adding 20 seats allows only 15 extra sales unless more buyers appear.
+:::
 
 [[Change the flight schedule](week-04.html?present=1&teach=1&slide=worked-illustration-demand-vs-capacity-visual-2){.lae-try} [Read the section](week-04.qmd#managerial-demand-funnel){.lae-formula-note aria-label="Read the section in Week 4 on Served passenger-trips (capacity screen)"}]{.lae-formula-links}
 
 ### Generalized cost (door-to-door) {#w04-gc}
 
+**Which journey costs less after allowing for the whole trip?**
+
+Generalized cost (GC) is measured in HK\$ per journey. Multiply the value of time (VOT) in HK\$ per minute by all the minutes spent reaching the destination. Add fares and any other costs once. Estimates vary with the traveller.
+
 $$
 GC = \text{Fare} + VOT \times \text{Door-to-door time} + \text{Other monetized burdens}
 $$
 
-Use the same start and end points for both journeys. Include access, transfers and waiting, and avoid adding a charge already in the fare.
+::: {.formula-reading}
+**Example.** A HK\$180 fare plus 30 minutes at HK\$4 per minute costs HK\$300. Add a separate HK\$25 transfer fee and the comparison becomes HK\$325.
+:::
 
 [[Add a wait to the air taxi](week-04.html?present=1&teach=1&slide=worked-illustration-taxi-vs-air-mobility-visual-2){.lae-try} [Read the section](week-04.qmd#generalized-cost-and-door-to-door-comparison){.lae-formula-note aria-label="Read the section in Week 4 on Generalized cost (door-to-door)"}]{.lae-formula-links}
 
 ### Own-price elasticity {#w04-ed}
 
+**How strongly do customers respond to a change in fare?**
+
+Own-price elasticity $E_d$ measures the percentage change in requests for a 1% change in price. It has no units. For this exercise measure both changes against their starting values and hold other conditions fixed. Count requests when capacity limits sales.
+
 $$
 E_d = \frac{\%\ \text{change in quantity demanded}}{\%\ \text{change in price}}
 $$
 
-Use percentage changes from the same starting point. A negative value means fare and demand moved in opposite directions. A change in trips sold may also reflect capacity.
+::: {.formula-reading}
+**Example.** A fall from HK\$200 to HK\$180 is −10%. A rise from 300 to 345 requests is +15%. Elasticity is −1.5. Ticket sales may rise by less if seats run out.
+:::
 
 [[Measure a fare cut’s effect](week-04.html?present=1&teach=1&slide=elasticity-of-demand){.lae-try} [Read the section](week-04.qmd#elasticity-of-demand){.lae-formula-note aria-label="Read the section in Week 4 on Own-price elasticity"}]{.lae-formula-links}
 
 ### Total revenue across products {#w04-rev-sum}
 
+**How much does a mix of ticket types earn?**
+
+For ticket type $i$, multiply its fare $P_i$ in HK\$ by sales at that fare $Q_i(P_i)$. Add receipts across all $n$ types for the period. If buyers switch to the cheaper ticket, remove them from the original product.
+
 $$
 \text{Total revenue} = \sum_{i=1}^{n} P_i Q_i(P_i)
 $$
 
-Work out revenue for each ticket type before adding. If a buyer switches to a cheaper ticket, remove the original sale from the expensive group.
+::: {.formula-reading}
+**Example.** Ten flexible fares at HK\$300 and 20 basic fares at HK\$180 earn HK\$6,600. Two customers trading down reduce revenue by HK\$240 without changing passenger numbers.
+:::
 
 [[Compare one fare with two](week-04.html?present=1&teach=1&slide=worked-illustration-uniform-vs-two-products-visual-2){.lae-try} [Read the section](week-04.qmd#heterogeneity-and-differentiated-products){.lae-formula-note aria-label="Read the section in Week 4 on Total revenue across products"}]{.lae-formula-links}
 
 ### Scenario demand with acceptance {#w04-accept}
 
+**How does reluctance to fly change the forecast?**
+
+Apply the willing share to potential buyers only if that group has yet to decide whether to fly. Applying a preference twice understates demand.
+
 $$
 \text{Scenario demand} = \text{Base demand} \times \text{Acceptance adjustment}
 $$
 
-Explain the share of potential travellers willing to fly. If the starting estimate already includes that choice, applying the same share again loses customers twice.
+::: {.formula-reading}
+**Example.** If 70% of 500 eligible travellers accept the service, 350 remain. With 300 seats, even 60% acceptance would fill the schedule.
+:::
 
 [[Change willingness to fly](week-04.html?present=1&teach=1&slide=transparent-acceptance-adjustment-visual-2){.lae-try} [Read the section](week-04.qmd#transparent-acceptance-adjustment){.lae-formula-note aria-label="Read the section in Week 4 on Scenario demand with acceptance"}]{.lae-formula-links}
 
 ### Served quantity under shocks {#w04-qserved}
 
+**When does a fall in demand leave sales unchanged?**
+
+Compare requested trips $Q_{\text{demand}}$ with usable places $Q_{\text{capacity}}$ at the same time and in the same direction. The smaller number sets sales $Q_{\text{served}}$. Recheck both if weather or access changes.
+
 $$
 Q_{\text{served}} = \min\{Q_{\text{demand}},\ Q_{\text{capacity}}\}
 $$
 
-Ask which side limits sales first. A fall in demand can shorten the queue without reducing bookings if demand still exceeds capacity.
+::: {.formula-reading}
+**Example.** Requests fall from 150 to 125 while capacity stays at 120. The queue shrinks, but sales stay at 120. The next ten lost requests cost five sales.
+:::
 
 [[Cut demand on a full route](week-04.html?present=1&teach=1&slide=scenario-analysis-and-shocks){.lae-try} [Read the section](week-04.qmd#scenario-analysis-and-shocks){.lae-formula-note aria-label="Read the section in Week 4 on Served quantity under shocks"}]{.lae-formula-links}
 
 ### Revenue under served quantity {#w04-r}
 
+**What receipts remain after disrupted service?**
+
+To find revenue $R$ in HK\$, multiply the fare $P$ by trips actually served $Q_{\mathrm{served}}$. Add payments promised even if no one travels. Deduct only refunds or credits still included in the total.
+
 $$
 R = P \times Q_{\text{served}} + \text{Committed revenue} - \text{Refunds and credits}
 $$
 
-Multiply the fare $P$ by the trips actually served. If those trips already exclude refunded bookings, do not deduct the same fares again. Check any separate compensation against the contract.
+::: {.formula-reading}
+**Example.** Eight completed trips at HK\$200 plus HK\$500 for readiness less HK\$50 in late-service credits gives HK\$2,050. A cancelled trip already left out of the eight needs no further deduction.
+:::
 
 [[Account for cancellations](week-04.html?present=1&teach=1&slide=scenario-analysis-and-shocks-equation-1){.lae-try} [Read the section](week-04.qmd#scenario-analysis-and-shocks){.lae-formula-note aria-label="Read the section in Week 4 on Revenue under served quantity"}]{.lae-formula-links}
 
@@ -372,6 +552,10 @@ Multiply the fare $P$ by the trips actually served. If those trips already exclu
 [Full Week 5 notes](week-05.qmd) · 6 formulas
 
 ### Generalized site cost {#w05-site}
+
+**Could cheap land make the journey more expensive overall?**
+
+Compare feasible sites in HK\$ per year at the same traffic level. Combine annual equipment costs, operating expenses (OPEX), customer access costs and expected disruption. A traveller’s time matters here even though it never appears on the site’s invoice.
 
 $$
 \begin{aligned}
@@ -383,11 +567,17 @@ $$
 \end{aligned}
 $$
 
-Compare feasible sites over the same period and at the same traffic level. Cheap land can cost passengers time. Add their access costs and expected disruption to the cost of building and running the site.
+::: {.formula-reading}
+**Example.** A site saves HK\$120,000 per year in rent but adds HK\$8 to each of 20,000 journeys. With all else equal, the move costs HK\$40,000 more overall.
+:::
 
 [[Move a site farther from passengers](week-05.html?present=1&teach=1&slide=worked-illustration-two-archetypes-visual-1){.lae-try} [Read the section](week-05.qmd#generalized-site-cost-screening){.lae-formula-note aria-label="Read the section in Week 5 on Generalized site cost"}]{.lae-formula-links}
 
 ### Breakeven capacity use {#w05-be-cap}
+
+**What fraction of reliable slots must earn revenue?**
+
+Calculate the contribution earned if all dependable slots sell. Divide the fixed bill by this amount, provided it is positive. Multiply by 100 to express the required share as a percentage. Above 100%, even a full site would lose money.
 
 $$
 \begin{aligned}
@@ -399,11 +589,17 @@ $$
 \end{aligned}
 $$
 
-Start with what each movement earns after variable cost. If the required share of reliable capacity exceeds 100%, selling every usable slot still leaves a shortfall.
+::: {.formula-reading}
+**Example.** At HK\$100 contribution per movement, 80 slots could earn HK\$8,000. HK\$6,000 of fixed costs requires 75% of usable slots, or 60 movements.
+:::
 
 [[Compare two sites at the same usage](week-05.html?present=1&teach=1&slide=worked-illustration-visual-1){.lae-try} [Read the section](week-05.qmd#breakeven-capacity-use){.lae-formula-note aria-label="Read the section in Week 5 on Breakeven capacity use"}]{.lae-formula-links}
 
 ### Simple return screen {#w05-return}
+
+**How does a year’s surplus compare with the investment?**
+
+Adjust annual receipts and operating costs for downtime. Divide the difference by the initial outlay. The timing of future cash and resale value require a separate appraisal.
 
 $$
 \begin{aligned}
@@ -413,11 +609,17 @@ $$
 \end{aligned}
 $$
 
-Ask which expenses continue when the site closes. This simple return compares one year’s surplus with the initial investment and ignores when cash arrives.
+::: {.formula-reading}
+**Example.** HK\$1.2 million of revenue less HK\$1 million of running costs gives HK\$200,000. Against HK\$4 million invested, the simple annual return is 5%.
+:::
 
 [[Vary the revenue lost to closures](week-05.html?present=1&teach=1&slide=worked-illustration-downtime-stress-visual-1){.lae-try} [Read the section](week-05.qmd#reliability-scenarios-simple-return-screen){.lae-formula-note aria-label="Read the section in Week 5 on Simple return screen"}]{.lae-formula-links}
 
 ### Daily infrastructure cost {#w05-daily-infra}
+
+**How much of a long-lived site should one day of service pay for?**
+
+From capital expenditure (CAPEX), deduct expected resale value. Spread the difference over useful operating days. Then add daily operating expenses (OPEX).
 
 $$
 \begin{aligned}
@@ -429,11 +631,17 @@ $$
 \end{aligned}
 $$
 
-Subtract the expected resale value from the investment (CAPEX) before spreading it over operating days. Add one day’s operating expenses (OPEX).
+::: {.formula-reading}
+**Example.** HK\$6 million less HK\$1 million of resale proceeds over 2,000 days gives HK\$2,500 a day. With HK\$4,000 of operating expenses, the total is HK\$6,500. Without resale proceeds it rises to HK\$7,000.
+:::
 
 [[Find a site’s daily cost](week-05.html?present=1&teach=1&slide=daily-infrastructure-cost-economic-sketch){.lae-try} [Read the section](week-05.qmd#daily-infrastructure-cost-economic-sketch){.lae-formula-note aria-label="Read the section in Week 5 on Daily infrastructure cost"}]{.lae-formula-links}
 
 ### Illustrative peak slot fee {#w05-slot-fee}
+
+**How would a busy hour change the price of access?**
+
+Compare requests with usable slots for the same period. The ratio has no units. It scales the congestion rate in HK\$ per slot, leaving the base fee unchanged. This classroom rule requires at least one slot. A higher fee does not increase physical capacity.
 
 $$
 \begin{aligned}
@@ -447,11 +655,17 @@ $$
 \end{aligned}
 $$
 
-Compare requests and slots in the same period. Doubling the ratio doubles the congestion component, while the base fee stays fixed in this teaching example.
+::: {.formula-reading}
+**Example.** With a HK\$100 base and HK\$40 congestion rate, 30 requests for 20 slots produce a HK\$160 fee. At 20 requests it is HK\$140.
+:::
 
 [[Raise the number of requests](week-05.html?present=1&teach=1&slide=illustrative-peak-pricing-rule-design-choice-not-a-regulation-visual-1){.lae-try} [Read the section](week-05.qmd#illustrative-peak-pricing-rule-design-choice-not-a-regulation){.lae-formula-note aria-label="Read the section in Week 5 on Illustrative peak slot fee"}]{.lae-formula-links}
 
 ### Network cost bundle and GC per trip {#w05-gc-trip}
+
+**How much access time must a second site save?**
+
+Divide the fixed bill, operating expenses (OPEX) and disruption costs by trips served in the same period. Add the value of each traveller’s access time and expenses to get generalized cost (GC) in HK\$ per trip. Exclude any fixed costs already counted in OPEX.
 
 $$
 \begin{aligned}
@@ -465,7 +679,9 @@ $$
 \end{aligned}
 $$
 
-Divide the daily network cost by the trips actually served. Then add the value of each traveller’s access time. How much shorter must the walk be to justify a more expensive site?
+::: {.formula-reading}
+**Example.** HK\$30,000 across 200 trips plus HK\$25 access cost gives HK\$175 per trip. A new site adding HK\$10 per trip must save more than two minutes at HK\$5 per minute to improve the result.
+:::
 
 [[Compare one hub with local sites](week-05.html?present=1&teach=1&slide=generalized-cost-per-served-trip-visual-1){.lae-try} [Read the section](week-05.qmd#generalized-cost-per-served-trip){.lae-formula-note aria-label="Read the section in Week 5 on Network cost bundle and GC per trip"}]{.lae-formula-links}
 
@@ -474,6 +690,10 @@ Divide the daily network cost by the trips actually served. Then add the value o
 [Full Week 6 notes](week-06.qmd) · 5 formulas
 
 ### Monthly economic profit {#w06-econ-profit}
+
+**How much of the monthly receipts does this firm retain?**
+
+Start with one month’s receipts in HK\$. Allow for cash operating expenses (OPEX), the cost of using assets that month and payments to partners. Check whether the partner already pays for crew. For a full economic comparison, charge for the next best use of people, assets and funds as well.
 
 $$
 \begin{aligned}
@@ -484,11 +704,17 @@ $$
 \end{aligned}
 $$
 
-Separate the firm’s own costs from services already in a supplier’s fee. An aircraft supplied with its crew can make a second crew charge a duplicate.
+::: {.formula-reading}
+**Example.** HK\$90,000 of receipts less HK\$40,000 to run the service, HK\$12,000 for the asset and HK\$30,000 for partners leaves HK\$8,000 before any omitted opportunity costs.
+:::
 
 [[Check a supplier invoice](week-06.html?present=1&teach=1&slide=monthly-economic-profit-screen){.lae-try} [Read the section](week-06.qmd#monthly-economic-profit-screen){.lae-formula-note aria-label="Read the section in Week 6 on Monthly economic profit"}]{.lae-formula-links}
 
 ### Usage-based revenue {#w06-ru}
+
+**Who loses income when a customer cancels?**
+
+The provider earns a price $p$ in HK\$ for each completed mission. Multiply by the number completed $q$ to find usage revenue $R_U$ in the contract period. A crew on standby can still cost money when no customer calls.
 
 $$
 \begin{aligned}
@@ -497,11 +723,17 @@ R_U &= p \times q
 \end{aligned}
 $$
 
-The buyer pays $p$ for each of $q$ completed missions. When volume falls to zero, the provider loses all usage revenue while still paying the standby crew.
+::: {.formula-reading}
+**Example.** At HK\$600 per job, 50 completed jobs earn HK\$30,000. Ten cancellations cut receipts by HK\$6,000. Profit falls by less if some running costs are saved.
+:::
 
 [[Test a month with no calls](week-06.html?present=1&teach=1&slide=usage-vs-availability-payments){.lae-try} [Read the section](week-06.qmd#usage-vs-availability-payments){.lae-formula-note aria-label="Read the section in Week 6 on Usage-based revenue"}]{.lae-formula-links}
 
 ### Availability-based component {#w06-ra}
+
+**How much does the buyer pay for readiness and use?**
+
+The provider earns an availability fee $A$ for being ready. Subtract deductions $D$ for missed obligations. Add the usage fee $u$ in HK\$ for each of $q$ completed missions. The payment $R_A$ covers the whole period.
 
 $$
 \begin{aligned}
@@ -510,11 +742,17 @@ R_A &= A - D + u \times q
 \end{aligned}
 $$
 
-Start with the readiness fee $A$. Subtract deductions $D$ for missed obligations. Add the agreed fee $u$ for each of $q$ completed missions.
+::: {.formula-reading}
+**Example.** A HK\$30,000 fee, a HK\$2,000 deduction and 80 jobs at HK\$250 give HK\$48,000. With no jobs and the same deduction, the provider still earns HK\$28,000. The buyer bears some of the demand risk.
+:::
 
 [[Pay for a crew on standby](week-06.html?present=1&teach=1&slide=usage-vs-availability-payments-equation-1){.lae-try} [Read the section](week-06.qmd#usage-vs-availability-payments){.lae-formula-note aria-label="Read the section in Week 6 on Availability-based component"}]{.lae-formula-links}
 
 ### Expected project value (decision tree) {#w06-epv}
+
+**What is it worth to learn before committing?**
+
+A state $s$ is one possible outcome, with probability $\Pr(s)$. Weight each payoff in HK\$ by that probability and add across all states. If the decision comes before the evidence, use the same action in each state. If a study can change the decision, compare the two expected values before paying for it.
 
 $$
 \begin{aligned}
@@ -525,11 +763,17 @@ $$
 \end{aligned}
 $$
 
-Decide what to do with the information you would have in each outcome. Weight each resulting payoff by its probability. If you buy a study first, pay for it even if you later walk away.
+::: {.formula-reading}
+**Example.** An investment earns HK\$100 in a good state and loses HK\$60 otherwise. With equal chances it is worth HK\$20. Perfect information lets you skip the loss, raising value to HK\$50 before fees. The most to pay is HK\$30.
+:::
 
 [[Change the chance of success](week-06.html?present=1&teach=1&slide=worked-illustration-value-of-staging-visual-1){.lae-try} [Read the section](week-06.qmd#decision-tree-screen){.lae-formula-note aria-label="Read the section in Week 6 on Expected project value (decision tree)"}]{.lae-formula-links}
 
 ### Shared facility cost per movement {#w06-facility}
+
+**Which users help spread the shared bill?**
+
+Count all movements using the common site. Divide the fixed bill by that number, then add the cost of each extra movement. Savings depend on spare capacity and the fee agreement.
 
 $$
 \begin{aligned}
@@ -541,7 +785,9 @@ $$
 \end{aligned}
 $$
 
-Use all movements at the common site in the denominator. Sharing lowers fixed cost per movement only if the additional users fit. Who keeps the saving depends on the fee agreement.
+::: {.formula-reading}
+**Example.** A HK\$12,000 lease spread over 60 movements costs HK\$200 each. With HK\$30 in handling, each costs HK\$230. At 100 movements it falls to HK\$150 if the same site suffices.
+:::
 
 [[Share a site between operators](week-06.html?present=1&teach=1&slide=facility-cost-per-movement-visual-1){.lae-try} [Read the section](week-06.qmd#facility-cost-per-movement){.lae-formula-note aria-label="Read the section in Week 6 on Shared facility cost per movement"}]{.lae-formula-links}
 
@@ -551,6 +797,10 @@ Use all movements at the common site in the denominator. Sharing lowers fixed co
 
 ### Net readiness value {#w07-readiness}
 
+**How many extra trading days does early preparation buy?**
+
+Count only the contribution that arrives sooner because the service can actually start. Deduct the extra readiness and launch costs, including extra fixed bills during that period.
+
 $$
 \begin{aligned}
 \text{Net readiness value}
@@ -559,11 +809,17 @@ $$
 \end{aligned}
 $$
 
-Count months when the operator can actually earn extra contribution. Receiving a decision earlier brings no trading advantage if the site is still closed.
+::: {.formula-reading}
+**Example.** Twelve days of extra contribution at HK\$2,000 earn HK\$24,000. Spending HK\$20,000 gains HK\$4,000. If a site delay consumes four of those days, the gain becomes a HK\$4,000 loss.
+:::
 
 [[Shorten the head start](week-07.html?present=1&teach=1&slide=value-of-earlier-market-readiness-visual-1){.lae-try} [Read the section](week-07.qmd#value-of-earlier-market-readiness){.lae-formula-note aria-label="Read the section in Week 7 on Net readiness value"}]{.lae-formula-links}
 
 ### Trial value {#w07-trial}
+
+**Which costly decision could a trial change?**
+
+Weight the avoided redesign and delay costs by their likelihood. Count any other information only if it improves a separate decision. Pay for the trial even if its finding is disappointing.
 
 $$
 \begin{aligned}
@@ -574,11 +830,17 @@ $$
 \end{aligned}
 $$
 
-Avoiding an expensive redesign is one benefit of learning. Count other information benefits only if they improve a different decision. Subtract the full cost of the trial.
+::: {.formula-reading}
+**Example.** A one-in-four chance to avoid HK\$80,000 of rework is worth HK\$20,000. A HK\$15,000 trial adds HK\$5,000 if it always catches the problem. If it catches only half of the cases, the expected saving falls to HK\$10,000.
+:::
 
 [[Change what the trial can detect](week-07.html?present=1&teach=1&slide=value-of-a-controlled-trial-visual-1){.lae-try} [Read the section](week-07.qmd#value-of-a-controlled-trial){.lae-formula-note aria-label="Read the section in Week 7 on Trial value"}]{.lae-formula-links}
 
 ### Compliance investment appraisal {#w07-comp}
+
+**How much of the project’s value depends on approval?**
+
+Assume rejection leaves no project value. Multiply the value if approved $V_{\mathrm{proj}}$ by the chance of approval. From this expected value $V_{\mathrm{appr}}$, subtract compliance spending $C_{\mathrm{comp}}$ to get $V_{\mathrm{net}}$. Subtract any further delay loss $C_{\mathrm{delay}}$ to get $V_{\mathrm{comp}}$. Use HK\$ at the same date throughout.
 
 $$
 \begin{aligned}
@@ -588,11 +850,17 @@ V_{\mathrm{comp}} &= V_{\mathrm{net}} - C_{\mathrm{delay}}
 \end{aligned}
 $$
 
-Apply the approval probability to the payoff that depends on approval. Deduct costs incurred in either outcome in full.
+::: {.formula-reading}
+**Example.** A 60% chance of earning HK\$100,000 is worth HK\$60,000 before costs. Deduct HK\$25,000 for compliance and HK\$5,000 for delay if both are unavoidable. This leaves HK\$30,000. If the project value already reflects the later start, omit the second deduction.
+:::
 
 [[Put a value on the application](week-07.html?present=1&teach=1&slide=compliance-investment-appraisal){.lae-try} [Read the section](week-07.qmd#compliance-investment-appraisal){.lae-formula-note aria-label="Read the section in Week 7 on Compliance investment appraisal"}]{.lae-formula-links}
 
 ### Expected loss {#w07-eloss}
+
+**How large is a financial exposure on average?**
+
+Multiply the probability of each event $j$ in the period by the loss in HK\$ if it occurs. Add the distinct losses, counting each consequence once. Keep a separate check on severe hazards and the measures needed to control them.
 
 $$
 \begin{aligned}
@@ -602,11 +870,17 @@ $$
 \end{aligned}
 $$
 
-Use one time period. A small expected loss can hide a severe outcome. Assess the hazard and the evidence for each control separately.
+::: {.formula-reading}
+**Example.** A 1% annual chance of losing HK\$500,000 gives HK\$5,000 of expected annual loss. A firm with HK\$10,000 in reserve could still fail if the event occurred.
+:::
 
 [[Distinguish a loss from its average](week-07.html?present=1&teach=1&slide=the-safety-case-and-risk-cost){.lae-try} [Read the section](week-07.qmd#the-safety-case-and-risk-cost){.lae-formula-note aria-label="Read the section in Week 7 on Expected loss"}]{.lae-formula-links}
 
 ### Risk cost {#w07-risk-cost}
+
+**Which costs remain with the operator after insurance?**
+
+Combine prevention spending, the insurance premium and expected losses still borne by the operator. Exclude losses reimbursed by the insurer.
 
 $$
 \begin{aligned}
@@ -617,11 +891,17 @@ $$
 \end{aligned}
 $$
 
-Include prevention, insurance and losses the firm still bears. A covered claim paid by the insurer is not another cost to the operator.
+::: {.formula-reading}
+**Example.** The operator spends HK\$20,000 a year on controls and HK\$6,000 on insurance. A further HK\$2,000 of expected uncovered losses brings the total to HK\$28,000. A cheaper policy could cost more overall if it leaves a larger share of losses uncovered.
+:::
 
 [[Add up the operator’s risk costs](week-07.html?present=1&teach=1&slide=the-safety-case-and-risk-cost-equation-1){.lae-try} [Read the section](week-07.qmd#the-safety-case-and-risk-cost){.lae-formula-note aria-label="Read the section in Week 7 on Risk cost"}]{.lae-formula-links}
 
 ### Daily coordination cost {#w07-coord}
+
+**How much human work remains after automation?**
+
+Multiply the daily count of operations $q$ by the digital fee in HK\$ per operation. Charge for the hours of oversight $h$ at the staff cost per hour, including time spent checking exceptions. Add the fixed system bill for the day.
 
 $$
 \begin{aligned}
@@ -632,11 +912,17 @@ $$
 \end{aligned}
 $$
 
-Multiply the fee by the number of operations $q$ and the hourly wage by staff hours $h$. Count the cost of reviewing exceptions. Use EU U-space as a comparison only, separate from Hong Kong requirements.
+::: {.formula-reading}
+**Example.** A daily platform charge of HK\$800 plus 200 operations at HK\$2 and three hours at HK\$180 costs HK\$1,740. Saving an hour cuts HK\$180 if that time can be released.
+:::
 
 [[Include the time spent on exceptions](week-07.html?present=1&teach=1&slide=u-space-utm-and-coordination-cost-equation-1){.lae-try} [Read the section](week-07.qmd#u-space-utm-and-coordination-cost){.lae-formula-note aria-label="Read the section in Week 7 on Daily coordination cost"}]{.lae-formula-links}
 
 ### Weighted pathway score {#w07-score}
+
+**Which priority drives the ranking?**
+
+Give each criterion $k$ a score $s_k$ on a common scale, with higher scores for better outcomes. Use weights $w_k$ that add to one. The result is a score on the original scale. A high score cannot excuse a failed legal or safety requirement.
 
 $$
 \begin{aligned}
@@ -645,7 +931,9 @@ $$
 \end{aligned}
 $$
 
-Put each score $s_k$ on the same scale. Choose weights $w_k$ that add up to one. Recalculate after changing a priority to see whether the ranking holds.
+::: {.formula-reading}
+**Example.** On a five-point scale, scores of 5 for time and 2 for cost yield 3.8 with weights 60% and 40%. Reversing the weights lowers the score to 3.2.
+:::
 
 [[Swap two priorities](week-07.html?present=1&teach=1&slide=regulatory-pathway-scorecard){.lae-try} [Read the section](week-07.qmd#regulatory-pathway-scorecard){.lae-formula-note aria-label="Read the section in Week 7 on Weighted pathway score"}]{.lae-formula-links}
 
@@ -655,6 +943,10 @@ Put each score $s_k$ on the same scale. Choose weights $w_k$ that add up to one.
 
 ### Marginal congestion cost (MCC) {#w08-mcc}
 
+**How much extra cost does one more flight impose on others?**
+
+One more flight delays user $j$ by $D_j$ minutes. Multiply by their value of time $v_j$ in HK\$ per minute. Add up the delays in money terms $S_{\mathrm{delay}}$, then include other costs imposed on neighbours and operators $C_{\mathrm{other}}$. This is the marginal congestion cost (MCC) of one extra flight.
+
 $$
 \begin{aligned}
 S_{\mathrm{delay}} &= \sum_j \left( D_j \times v_j \right) \\
@@ -662,31 +954,49 @@ S_{\mathrm{delay}} &= \sum_j \left( D_j \times v_j \right) \\
 \end{aligned}
 $$
 
-For each affected flight, multiply the extra minutes $D_j$ by that flight’s cost per minute $v_j$. Include other incremental costs once. If corridor capacity is unknown, say so.
+::: {.formula-reading}
+**Example.** One user loses three minutes at HK\$10 per minute, another two at HK\$25. The delays cost HK\$80. HK\$15 of extra handling for others brings the total to HK\$95. A change in timing that avoids the queue can cut this cost.
+:::
 
 [[Delay three other flights](week-08.html?present=1&teach=1&slide=worked-delay-screen-visual-1){.lae-try} [Read the section](week-08.qmd#marginal-congestion-cost-illustrative){.lae-formula-note aria-label="Read the section in Week 8 on Marginal congestion cost (MCC)"}]{.lae-formula-links}
 
 ### Maximum affordable slot payment {#w08-bmax}
 
+**How much can the operator afford to pay for this slot?**
+
+Compare the slot with the best available alternative. Take the extra revenue $R_\Delta$, subtract extra costs $C_\Delta$ before the slot fee and reserve the contribution required $\pi_{\mathrm{req}}$. The balance is the most to bid $B_{\max}$ in HK\$ for this slot.
+
 $$
 B_{\max} = R_{\Delta} - C_{\Delta} - \pi_{\mathrm{req}}
 $$
 
-Use the extra revenue and cost of this particular slot. Reserve the contribution $\pi_{\mathrm{req}}$ the operator needs to keep. Would another departure time leave it better off?
+::: {.formula-reading}
+**Example.** A departure earning HK\$900 with HK\$300 in extra costs must retain HK\$150. The maximum bid is HK\$450. A higher payment misses the target even if the flight still covers its direct costs.
+:::
 
 [[Set a ceiling on a slot bid](week-08.html?present=1&teach=1&slide=maximum-affordable-slot-payment){.lae-try} [Read the section](week-08.qmd#maximum-affordable-slot-payment){.lae-formula-note aria-label="Read the section in Week 8 on Maximum affordable slot payment"}]{.lae-formula-links}
 
 ### Coordination-cost saving {#w08-sday}
 
+**Is coordination cheaper after integrating the systems?**
+
+Compare the current system’s cost $C_{\mathrm{legacy}}$ with the cost after the systems can exchange information $C_{\mathrm{interop}}$. For the same service, the difference $S_{\mathrm{day}}$ is the saving in HK\$ per day. Include staff oversight and provider fees. Allow separately for the changeover.
+
 $$
 S_{\mathrm{day}} = C_{\mathrm{legacy}} - C_{\mathrm{interop}}
 $$
 
-Compare the daily bills for the same service. A saving on each flight must first cover the new fixed cost before the operator benefits.
+::: {.formula-reading}
+**Example.** A fall from HK\$1,800 to HK\$1,500 saves HK\$300 a day. A HK\$9,000 changeover takes 30 operating days to recover before discounting.
+:::
 
 [[Compare 444 flights with 445](week-08.html?present=1&teach=1&slide=what-to-count-visual-1){.lae-try} [Read the section](week-08.qmd#coordination-cost-savings){.lae-formula-note aria-label="Read the section in Week 8 on Coordination-cost saving"}]{.lae-formula-links}
 
 ### Phased roadmap NPV {#w08-npv}
+
+**Is a delayed expansion still worth funding?**
+
+For period $t$, subtract cash outflows $O_t$ from inflows $I_t$ to find cash flow $CF_t$. Express each amount in today’s HK\$ at a discount rate $r$ per period. Add through the final period $T$ for net present value (NPV). A payment today, at $t=0$, enters in full.
 
 $$
 \begin{aligned}
@@ -698,7 +1008,9 @@ $$
 \end{aligned}
 $$
 
-In each year $t$, subtract outflows from inflows. Discount a delayed receipt for one extra year at rate $r$. Today’s investment stays at its full value.
+::: {.formula-reading}
+**Example.** Pay HK\$1,000 today and receive HK\$1,210 in two years. At 10% a year the receipt is worth HK\$1,000 today, so NPV is zero. One year of delay makes the receipt worth about HK\$909, a loss of HK\$91 in present value.
+:::
 
 [[Delay every receipt by one year](week-08.html?present=1&teach=1&slide=reading-the-roadmap-npv-visual-1){.lae-try} [Read the section](week-08.qmd#phased-roadmap-value){.lae-formula-note aria-label="Read the section in Week 8 on Phased roadmap NPV"}]{.lae-formula-links}
 
@@ -707,6 +1019,10 @@ In each year $t$, subtract outflows from inflows. Discount a delayed receipt for
 [Full Week 9 notes](week-09.qmd) · 4 formulas
 
 ### Market funnel with capacity {#w09-funnel}
+
+**How many potential journeys can turn into paid trips?**
+
+Start with the total addressable market (TAM) in trips per day. The eligible fraction $e$ gives the serviceable available market (SAM). Multiply by the share $s$ that would choose the service to get potential demand $D_{\mathrm{pot}}$. Seats reliably available $K$ limit trips sold $D_{\mathrm{served}}$.
 
 $$
 \begin{aligned}
@@ -719,11 +1035,17 @@ D_{\mathrm{served}}
 \end{aligned}
 $$
 
-Keep the eligible share $e$ of total trips, then the share $s$ choosing this service. Check reliable capacity $K$. OHKF’s HK\$350 billion projection measures value added. It cannot tell us how many tickets will sell.
+::: {.formula-reading}
+**Example.** Of 10,000 trips, 20% qualify and 15% of those choose the service. That leaves 300 potential buyers. With 260 seats, 40 cannot board. An industry value-added forecast cannot supply these counts.
+:::
 
 [[Find the binding limit on sales](week-09.html?present=1&teach=1&slide=market-funnel-with-capacity){.lae-try} [Read the section](week-09.qmd#market-funnel-with-capacity){.lae-formula-note aria-label="Read the section in Week 9 on Market funnel with capacity"}]{.lae-formula-links}
 
 ### Daily revenue and contribution {#w09-contrib}
+
+**How much ticket income is left for fixed costs?**
+
+Multiply passengers carried $D_{\mathrm{served}}$ by fare $p$ to get daily revenue $R_{\mathrm{day}}$. Deduct variable cost $v$ in HK\$ per passenger for everyone carried. The contribution $\Pi_{\mathrm{var}}$ has to cover the fixed bills before the firm earns a profit.
 
 $$
 \begin{aligned}
@@ -734,11 +1056,17 @@ R_{\mathrm{day}}
 \end{aligned}
 $$
 
-Use the number of paying passengers for both fare revenue and variable costs. Each fare $p$ less the extra cost $v$ contributes to fixed costs. What remains after those bills is profit.
+::: {.formula-reading}
+**Example.** At HK\$250 a ticket and HK\$90 variable cost per passenger, 200 passengers contribute HK\$32,000. With HK\$35,000 of daily fixed bills the firm loses HK\$3,000.
+:::
 
 [[Turn requests into contribution](week-09.html?present=1&teach=1&slide=revenue-and-contribution){.lae-try} [Read the section](week-09.qmd#revenue-and-contribution){.lae-formula-note aria-label="Read the section in Week 9 on Daily revenue and contribution"}]{.lae-formula-links}
 
 ### Expected profit across scenarios {#w09-ev}
+
+**What is the probability-weighted outcome?**
+
+For each scenario $s$, multiply its profit $\Pi_s$ in HK\$ by its probability $\Pr(s)$. Keep losses negative. To get the expected profit $E[\Pi]$, cover all outcomes once, with probabilities adding to one.
 
 $$
 \begin{aligned}
@@ -747,11 +1075,17 @@ E[\Pi]
 \end{aligned}
 $$
 
-Keep losses negative and check that scenario probabilities add up to one. The average need not be a result the business could actually earn in a single year.
+::: {.formula-reading}
+**Example.** A 75% chance of gaining HK\$40,000 and a 25% chance of losing HK\$20,000 give HK\$25,000 expected profit. There is still a one-in-four chance of loss.
+:::
 
 [[Average three possible profits](week-09.html?present=1&teach=1&slide=expected-value-and-downside-risk){.lae-try} [Read the section](week-09.qmd#expected-value-and-downside-risk){.lae-formula-note aria-label="Read the section in Week 9 on Expected profit across scenarios"}]{.lae-formula-links}
 
 ### Hedonic log-price specification (illustrative) {#w09-hedonic}
+
+**How do prices differ between homes with different noise exposure?**
+
+For home $i$, compare the natural log of its price $P_i$ in HK\$ with noise $N_i$ in decibels, access time $A_i$ in minutes and other features $X_i$, such as floor area. The intercept $\alpha$ sets the baseline. The coefficients $\beta$, $\gamma$ and $\delta$ describe associations with the other factors held constant. The unexplained part is $\varepsilon_i$.
 
 $$
 \begin{aligned}
@@ -760,7 +1094,9 @@ $$
 \end{aligned}
 $$
 
-Compare similar homes. Relate log price to noise $N$, access $A$ and other features $X$. The noise coefficient can pick up omitted features such as age. This classroom model supplies no causal estimate for Hong Kong.
+::: {.formula-reading}
+**Example.** A hypothetical noise coefficient of −0.02 corresponds to roughly 2% lower prices per extra decibel, other things equal. If noisier homes are also older and we omit age, the coefficient can pick up part of that difference. A causal claim needs stronger evidence.
+:::
 
 [[Spot an omitted property feature](week-09.html?present=1&teach=1&slide=illustrative-specification){.lae-try} [Read the section](week-09.qmd#illustrative-specification){.lae-formula-note aria-label="Read the section in Week 9 on Hedonic log-price specification (illustrative)"}]{.lae-formula-links}
 
@@ -770,6 +1106,10 @@ Compare similar homes. Relate log price to noise $N$, access $A$ and other featu
 
 ### Efficient noise charge (benchmark) {#w10-noise}
 
+**How much additional disturbance does one more flight cause?**
+
+Measure how much one additional flight increases the harm to other people at this place and time. In this model the charge $C^*_{\mathrm{noise}}$ in HK\$ per flight equals the marginal external cost of noise ($\mathrm{MEC}_{\mathrm{noise}}$). The amount below is a classroom assumption.
+
 $$
 \begin{aligned}
 C^{*}_{\mathrm{noise}}
@@ -777,11 +1117,17 @@ C^{*}_{\mathrm{noise}}
 \end{aligned}
 $$
 
-Use the harm one more flight causes other people. This economic benchmark gives a price to that extra noise. The figures are classroom examples, separate from any official charge.
+::: {.formula-reading}
+**Example.** If total harm rises from HK\$2,000 to HK\$2,080, the extra flight adds HK\$80. A quieter departure time might have a different marginal cost.
+:::
 
 [[Price the additional noise](week-10.html?present=1&teach=1&slide=pricing-a-noise-externality-economic-benchmark){.lae-try} [Read the section](week-10.qmd#pricing-a-noise-externality-economic-benchmark){.lae-formula-note aria-label="Read the section in Week 10 on Efficient noise charge (benchmark)"}]{.lae-formula-links}
 
 ### Privacy-control cost {#w10-priv}
+
+**Which privacy costs rise with the number of operations?**
+
+Start with fixed spending on data protection $F_{\mathrm{gov}}$. Add the cost $v$ of handling data for each of $q$ operations, then any extra audit and incident costs $A$. Use HK\$ for the same period to find the total privacy cost $C_{\mathrm{priv}}$.
 
 $$
 \begin{aligned}
@@ -790,11 +1136,17 @@ C_{\mathrm{priv}}
 \end{aligned}
 $$
 
-Add the governance bill to the cost $v$ of processing each of $q$ operations. Include audits and incidents in $A$ only when the governance bill excludes them.
+::: {.formula-reading}
+**Example.** A monthly HK\$3,000 governance budget, 250 operations at HK\$4 and a HK\$600 audit cost HK\$4,600. Another 100 operations add HK\$400 under the same arrangements.
+:::
 
 [[Separate fixed and processing costs](week-10.html?present=1&teach=1&slide=privacy-control-cost){.lae-try} [Read the section](week-10.qmd#privacy-control-cost){.lae-formula-note aria-label="Read the section in Week 10 on Privacy-control cost"}]{.lae-formula-links}
 
 ### Operational electricity emissions {#w10-eop}
+
+**What emissions come from the electricity used on a flight?**
+
+Multiply the electricity drawn at the meter $E_{\mathrm{kWh}}$ in kilowatt-hours (kWh) by the grid factor $f_{\mathrm{grid}}$ in kilograms of carbon dioxide equivalent (CO₂e) per kWh. The result $e_{\mathrm{op}}$ gives electricity emissions in kg CO₂e. Battery readings can omit charging losses, and this calculation excludes manufacturing.
 
 $$
 \begin{aligned}
@@ -803,11 +1155,17 @@ e_{\mathrm{op}}
 \end{aligned}
 $$
 
-Measure electricity per operation at the meter. Multiply by the grid factor in kilograms of CO₂ equivalent per kWh. Battery readings can omit charging losses. Other life-cycle emissions need a separate calculation.
+::: {.formula-reading}
+**Example.** Drawing 30 kWh at 0.4 kg CO₂e per kWh gives 12 kg CO₂e. With three passengers that is 4 kg each, before allowing for any empty return.
+:::
 
 [[Start from the electricity meter](week-10.html?present=1&teach=1&slide=electricity-related-operational-emissions){.lae-try} [Read the section](week-10.qmd#electricity-related-operational-emissions){.lae-formula-note aria-label="Read the section in Week 10 on Operational electricity emissions"}]{.lae-formula-links}
 
 ### Life-cycle emissions per functional unit {#w10-efu}
+
+**How do we compare services over their full useful lives?**
+
+Add the emissions in kg CO₂e from the vehicle $E_{\mathrm{v}}$, batteries $E_{\mathrm{b}}$, infrastructure $E_{\mathrm{i}}$, operations $E_{\mathrm{o}}$ and end of life $E_{\mathrm{e}}$. Divide by lifetime service $U$ to get emissions per unit of service $e_{\mathrm{FU}}$. Compare both alternatives using the same unit, such as one passenger travelling one kilometre.
 
 $$
 \begin{aligned}
@@ -816,11 +1174,17 @@ e_{\mathrm{FU}}
 \end{aligned}
 $$
 
-Include the vehicle, batteries, infrastructure, operation and end of life. Divide by lifetime service $U$, such as passenger-kilometres. An empty return adds emissions without carrying a passenger.
+::: {.formula-reading}
+**Example.** If those stages total 50,000 kg CO₂e over 250,000 passenger-km, the result is 0.2 kg per passenger-km. Empty returns add emissions without adding passenger-km.
+:::
 
 [[Count the empty return leg](week-10.html?present=1&teach=1&slide=life-cycle-emissions-per-functional-unit){.lae-try} [Read the section](week-10.qmd#life-cycle-emissions-per-functional-unit){.lae-formula-note aria-label="Read the section in Week 10 on Life-cycle emissions per functional unit"}]{.lae-formula-links}
 
 ### Net contribution after public-service commitment {#w10-ps}
+
+**Does a public-service commitment leave the operator able to cover its costs?**
+
+Each remaining commercial flight $Q_C$ earns a contribution $m_C$. Add the public payment $P_{\mathrm{PS}}$, then charge for the public flights $Q_P$ at $c_P$ each. Deduct the fixed bill $F$ for the period to find profit $\Pi_{\mathrm{net}}$ in HK\$. Count displaced commercial sales only once.
 
 $$
 \begin{aligned}
@@ -829,7 +1193,9 @@ $$
 \end{aligned}
 $$
 
-Count the remaining commercial flights. Add their contribution and the public payment, then deduct public-service costs and fixed bills. If fewer commercial sales already capture displacement, do not deduct the loss again.
+::: {.formula-reading}
+**Example.** Eight commercial flights contribute HK\$500 each. Add HK\$900 for public service. Deduct HK\$200 for each of two public flights and HK\$4,000 fixed. This leaves HK\$500. If ten commercial flights could have sold, that alternative would have earned HK\$1,000.
+:::
 
 [[Fund 20 public missions](week-10.html?present=1&teach=1&slide=funding-a-public-service-commitment){.lae-try} [Read the section](week-10.qmd#funding-a-public-service-commitment){.lae-formula-note aria-label="Read the section in Week 10 on Net contribution after public-service commitment"}]{.lae-formula-links}
 
@@ -838,6 +1204,10 @@ Count the remaining commercial flights. Add their contribution and the public pa
 [Full Week 11 notes](week-11.qmd) · 1 formula
 
 ### Operating viability test {#w11-viability}
+
+**Can the flights that actually operate support the proposal?**
+
+Compare flight requests $D$ with reliable slots $K$ for the day. The smaller count gives flights served $D_{\mathrm{served}}$. For each, subtract variable cost $v$ from receipts $p$ in HK\$. Deduct the daily fixed bill $F$ once to find operating profit $\Pi_{\mathrm{op}}$.
 
 $$
 \begin{aligned}
@@ -848,7 +1218,9 @@ D_{\mathrm{served}}
 \end{aligned}
 $$
 
-Match requests $D$ to reliable slots $K$ for the same day. Each flight earns price $p$ less variable cost $v$ towards fixed cost $F$. In Week 12, repeat the test after a shock.
+::: {.formula-reading}
+**Example.** Of 100 requested flights, 90 can operate. Three tickets at HK\$200 give HK\$600 per flight. After HK\$100 of variable cost, each contributes HK\$500. The day brings HK\$45,000 less HK\$40,000 fixed, leaving HK\$5,000. Extra requests cannot add another flight.
+:::
 
 [[Test a plan with only 79 slots](week-11.html?present=1&teach=1&slide=the-viability-test){.lae-try} [Read the section](week-11.qmd#the-viability-test){.lae-formula-note aria-label="Read the section in Week 11 on Operating viability test"}]{.lae-formula-links}
 
@@ -858,17 +1230,27 @@ Match requests $D$ to reliable slots $K$ for the same day. Each flight earns pri
 
 ### Possible undirected links {#w12-links}
 
+**How many possible site pairs need to be screened?**
+
+Each of $N$ sites can connect to $N-1$ others. A return trip goes between the same two places. Divide by two to count each pair once and get the number of possible links $L$. Count directions separately when demand differs.
+
 $$
 \begin{aligned}
 L &= \frac{N(N-1)}{2}
 \end{aligned}
 $$
 
-Count A to B and B to A once. A new site adds one possible link to each existing site. This gives quadratic growth in possible pairs. Actual flights still need demand and feasible routes.
+::: {.formula-reading}
+**Example.** Six sites give 6 × 5 ÷ 2 = 15 pairs. Adding a seventh creates six more. Investigate demand and constraints before putting any pair on a timetable.
+:::
 
 [[Add a site to the network](week-12.html?present=1&teach=1&slide=counting-possible-connections-visual-1){.lae-try} [Read the section](week-12.qmd#counting-possible-connections){.lae-formula-note aria-label="Read the section in Week 12 on Possible undirected links"} [Glossary · network effects](glossary.qmd#network-effects)]{.lae-formula-links}
 
 ### Digital-coordination net saving {#w12-snet}
+
+**What does switching save after the transition bill?**
+
+Start with the cost of the existing system $C_{\mathrm{legacy}}$. Subtract the new running cost $C_{\mathrm{dig}}$ and the changeover bill $C_{\mathrm{trans}}$ to get the saving $S_{\mathrm{net}}$ in HK\$ for that year. Include staff who handle exceptions and deduct a one-time charge only when it occurs.
 
 $$
 \begin{aligned}
@@ -877,11 +1259,17 @@ S_{\mathrm{net}}
 \end{aligned}
 $$
 
-Deduct the switching bill in the period when it is paid. Check ongoing costs for exception handling, monitoring and support before counting the recurring saving.
+::: {.formula-reading}
+**Example.** An annual bill falls from HK\$120,000 to HK\$80,000. A HK\$50,000 transition makes year one HK\$10,000 more expensive. Year two saves HK\$40,000 if the costs hold.
+:::
 
 [[Compare year one with year two](week-12.html?present=1&teach=1&slide=digital-coordination-business-case){.lae-try} [Read the section](week-12.qmd#digital-coordination-business-case){.lae-formula-note aria-label="Read the section in Week 12 on Digital-coordination net saving"}]{.lae-formula-links}
 
 ### Lessor leasing appraisal {#w12-lease}
+
+**Will the aircraft owner recover the purchase price?**
+
+For each year $t$, start with rent due $R_t$. Subtract financing payments $F_t$, maintenance $M_t$, insurance $I_t$ and unrecovered rent $L_t$. Discount the owner’s cash flows $\mathrm{CF}_{L,t}$ and resale proceeds $V_T$ at annual rate $r$ through year $T$. Subtract the initial outlay $P_0$ once for net present value (NPV) in HK\$. If you include borrowing, use the owner’s initial cash contribution and required return on equity.
 
 $$
 \begin{aligned}
@@ -895,7 +1283,9 @@ $$
 \end{aligned}
 $$
 
-Start with rent due $R_t$ and deduct the expected shortfall $L_t$ once. Include the terminal resale value $V_T$ once. Match the discount rate to the financing costs included in cash flow. The owner bears the resale risk.
+::: {.formula-reading}
+**Example.** Pay HK\$100,000 today with no borrowing. Collect HK\$20,000 after costs and sell for HK\$85,000 in one year. At 10% the HK\$105,000 is worth about HK\$95,455 today. The owner falls short by about HK\$4,545.
+:::
 
 [[Change the resale value](week-12.html?present=1&teach=1&slide=leasing-appraisal-risk-does-not-disappear-points-6){.lae-try} [Read the section](week-12.qmd#leasing-appraisal-risk-does-not-disappear){.lae-formula-note aria-label="Read the section in Week 12 on Lessor leasing appraisal"}]{.lae-formula-links}
 

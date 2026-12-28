@@ -505,3 +505,35 @@
     #fig-lightbox.reading-lightbox .fig-lightbox-stage {padding:0}
   }
 }
+
+/* Keep definitions with the decision, including in the downloaded readings. */
+@media screen {
+  #quarto-document-content > .lesson-terms {
+    margin:1rem 0;padding:0 .9rem;border:1px solid var(--line);
+    background:var(--soft);border-radius:.65rem;scroll-margin-top:6rem;
+    font:1rem/1.5 var(--sans);color:var(--ink);
+  }
+  #quarto-document-content > .lesson-terms summary {
+    font-size:.98rem;font-weight:650;line-height:1.55;
+    color:var(--violet);cursor:pointer;padding:.7rem 0;
+  }
+  .lesson-terms summary span {margin-left:.45em;color:var(--mute);font-size:.92rem;font-weight:400}
+  .lesson-terms summary::marker {color:var(--teal)}
+  #quarto-document-content > .lesson-terms[open] {background:var(--paper)}
+  .lesson-terms[open] > summary {border-bottom:1px solid var(--line)}
+  #quarto-document-content .lesson-terms dl {
+    display:grid;grid-template-columns:max-content minmax(0,1fr);
+    margin:.25rem 0 .5rem;gap:0 1rem;
+  }
+  #quarto-document-content .lesson-terms :is(dt,dd) {
+    margin:0;line-height:1.5;font-size:.97rem;padding:.5rem 0;overflow-wrap:anywhere;
+  }
+  .lesson-terms dt {font-weight:700;color:var(--teal)}
+  .lesson-terms dd:not(:last-child) {border-bottom:1px solid var(--line)}
+  @media(max-width:590px) {
+    .lesson-terms summary span {display:block;margin-left:1.05rem}
+    #quarto-document-content .lesson-terms dl {grid-template-columns:minmax(0,1fr)}
+    #quarto-document-content .lesson-terms dt {padding-bottom:0}
+    #quarto-document-content .lesson-terms dd {padding-top:.08rem}
+  }
+}

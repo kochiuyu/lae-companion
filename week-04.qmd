@@ -20,7 +20,7 @@ format:
   "learning-objectives": {"title":"Would you cut the airport fare?","rows":[["Customer","How much is a shorter journey worth?"],["Bookings","At a lower fare, how many more people would ask to fly?"],["Seats","How many of those requests can you accept?"],["Earnings","After serving the extra trips, what is left?"]]},
   "would-customers-actually-choose-it": {"title":"Can a faster flight lose to the train?","lead":"The flight is quick. A passenger must still get from the hotel to the airport terminal.","rows":[["Before take-off","Reach the pad, check in and wait."],["After landing","Collect bags and transfer to the terminal."]],"close":"What would the train have to beat, the flight time or the whole journey?"},
   "link-back-to-week-3-and-week-1": {"title":"How many customers must say yes?","rows":[["Customer","Compare this fare with the best alternative using [1]."],["Operator","Keep the 30 flights. How many paying passengers would cover the day?"]],"close":"Can the aircraft carry them? Would they buy?","lead":"Week 3 ended with 30 four-seat departures and 48 sales at HK$450. Costs were HK$23,000.","work":["All 30 departures together offer 120 seats. Round up to a whole ticket.","\\left\\lceil\\frac{23{,}000}{450}\\right\\rceil=52","Four more buyers would cover costs. There is room for them, but will they pay HK$450?"],"account":[["Seats","Sold","Empty","Offered"],["Today",48,72],["Target",52,68]]},
-  "willingness-to-pay-and-a-simple-demand-curve": {"title":"Who would pay more to save time?","lead":"Willingness to pay (WTP) is the most a person would pay before switching or cancelling.","rows":[["Urgent trip","Missing a connection would cost hours."],["Flexible trip","There is time to take a slower train."]],"close":"As the fare rises, who is likely to stop buying first?"},
+  "willingness-to-pay-and-a-simple-demand-curve": {"title":"How many would buy a ticket?","lead":"Three travellers would pay at most HK$500, HK$400 and HK$300. Each wants one trip.","rows":[["HK$450","Who still wants a ticket?"],["HK$350","How many people would book now?"],["HK$250","What if we have only two seats?"]],"close":"Willingness to pay (WTP) is a buyer’s maximum fare.","check":[["HK$450","One request. Only the first traveller values the trip enough."],["HK$350","Two requests. The second traveller now wants a ticket too."],["HK$250","Three requests, two sales. A full flight hides one potential buyer."]]},
   "linear-demand-classroom-form": {"title":"If we charge one dollar more, who leaves?","equation":"Q=a-bP","rows":[["*Q*","Trips requested per day at fare *P*."],["*a*","Trips requested at a zero fare in this model."],["*b*","Trips lost per extra dollar, with other conditions fixed."]],"close":"Start at 8,000 trips and lose eight per dollar. Can we trust this line at HK$1,100?","work":["Example with 8,000 trips at a zero fare and eight fewer per extra dollar. Try HK$1,100.","8{,}000-8\\times1{,}100=-800","Demand reaches zero at HK$1,000. Beyond that point forecast zero trips or revise the model."]},
   "caution-from-wtp-to-a-forecast": {"title":"Would the survey answer survive checkout?","path":[["Ask","Offer a specific airport departure at HK$500. Ask which journey the traveller would buy."],["Compare","Include the taxi and train with realistic access, waiting times and fares."],["Observe","Compare answers with paid bookings at several fares. Record requests turned away on full flights."],["Check","Would a leisure traveller on another day make the same choice?"]]},
   "worked-illustration-airport-service-prices-visual-2": {"title":"Which fare brings in the most revenue?","lab":"price","ask":"Predict revenue at this fare. Compare HK$300 with HK$700. How can two fares earn the same amount?"},
@@ -68,30 +68,31 @@ format:
 
 ::: {.lesson-actions .lae-present-here}
 [Worked example](#worked-illustration-discount-and-revenue)
+[Route case](#harbour-air)
 [Self-check](#self-check)
 :::
 
-**A lower fare brings 40 more requests, but you have only 20 spare seats.** Would you offer the discount? Start with [the passenger’s choice](#would-customers-actually-choose-it), then test your decision in the [summary](#summary) and [self-check](#self-check).
+**A lower fare attracts 40 more requests, but you have only 20 spare seats.** Would you offer the discount? Start with [one traveller](#would-customers-actually-choose-it). Then [change the fare at Harbour Air Mobility](#harbour-air) and use the [summary](#summary) and [self-check](#self-check) to test your reasoning.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
 **How this week is organised**
 
-| Part | Sections | Focus |
+| Topic | Sections | Question to answer |
 |------|----------|--------|
-| Choice & WTP | §§1–3 | Would customers choose it?; WTP and linear demand; what modelling is / is not |
-| Funnel & GC | §§4–5 | Four-step frame; managerial [funnel](glossary.qmd#demand-funnel); generalized cost door-to-door |
-| Price response | §§6–7 | Own- and cross-elasticity; heterogeneity and differentiated products |
-| Acceptance & shocks | §§8–10 | AiRMOUR lens; scenario shocks; HK–GBA demand hypotheses |
-| Closing | §§11–12 | Tool map; synthesis; study checklist |
+| Willingness to pay | §§1–3 | Who would choose this ticket over the best alternative? |
+| From trips to buyers | §§4–5 | How does the demand [funnel](glossary.qmd#demand-funnel) turn trips into possible sales? |
+| Price changes | §§6–7 | When does cutting the fare raise revenue? |
+| Limits on sales | §§8–10 | What changes when travellers hesitate or the weather worsens? |
+| Recommendation | §§11–12 | Which fare would you offer and what would you check first? |
 
 [Class exercise](#pricing-decision)
 
-**Suggested paths** (same-page anchors)
+**Where to start**
 
-- **Core:** [Choice & WTP (§1)](#would-customers-actually-choose-it) → [Funnel & GC (§4)](#a-four-step-travel-demand-frame-and-a-simple-funnel) → [Putting together (§12)](#putting-week-4-together) → [Self-check](#self-check)
-- **Response & shocks:** [Elasticity (§6)](#elasticity-of-demand) → [Acceptance (§8)](#public-acceptance-as-scenarios-airmour-lens) → [Scenarios (§9)](#scenario-analysis-and-shocks)
-- **Exam close:** [Study checklist](#study-checklist) → [Self-check](#self-check) → [Summary](#summary)
+- **Main ideas**  [The traveller’s choice](#would-customers-actually-choose-it) · [Counting buyers](#a-four-step-travel-demand-frame-and-a-simple-funnel) · [The pricing decision](#putting-week-4-together) · [Self-check](#self-check)
+- **Changes in sales**  [Price sensitivity](#elasticity-of-demand) · [Acceptance](#public-acceptance-as-scenarios-airmour-lens) · [Scenarios](#scenario-analysis-and-shocks)
+- **Exam practice**  [Study checklist](#study-checklist) · [Self-check](#self-check) · [Summary](#summary)
 
 **Refreshers:** [Week 1 · generalized cost](week-01.qmd#generalized-cost-and-mode-choice) · [Week 3](week-03.qmd) · [Glossary · business and economics](glossary.qmd#business-and-economics).
 
@@ -99,46 +100,46 @@ format:
 
 ## Learning objectives
 
-By the end of Week 4 you should be able to:
+After this week, you should be able to do five things.
 
-1. **Build** a simple demand forecast from potential trips, corridor share, mode share, and operating constraints.  
-2. **Estimate** willingness to pay using generalized cost and interpret a simple demand curve.  
-3. **Explain** how own-price elasticity and customer heterogeneity affect pricing decisions.  
-4. **Incorporate** public acceptance as a transparent scenario assumption rather than a fixed universal multiplier.  
-5. **Stress-test** demand and revenue under weather, capacity, and policy scenarios.
+1. **Estimate** how many travellers on one route would book, then check how many can actually fly.
+2. **Use** fares and time savings to estimate what a traveller will pay. Read a demand curve in both directions.
+3. **Explain** why the same fare increase might raise revenue on one route and cut it on another.
+4. **Test** what happens to sales if fewer people feel comfortable flying. State how you chose that assumption.
+5. **Compare** the effects on demand and revenue of bad weather, limited slots and changes in policy.
 
 ---
 
 ## 1. Would customers actually choose it?
 
-- **Choose a journey.** An airport traveller in Hong Kong can take a train, taxi, bus or car. How much faster would flying be after transfers and waiting?
-- **Count buyers.** At the end of Week 3, a 30-flight schedule sold 48 tickets at HK\$450. To pay HK\$23,000 in costs it needed 52 sales. A four-seat aircraft had plenty of space. Would four more people buy?
-- **Check the terms.** A traveller about to miss a connection and one leaving early for a holiday might choose differently at the same fare.
+- **Choose a journey.** A visitor to Central can take a train, taxi, bus or car. Compare each option from the same arrivals hall to the same destination.
+- **Count buyers.** In the Week 3 closing exercise, the schedule offered 120 seats and sold 48 tickets at HK\$450. Covering HK\$23,000 needed 52 sales. Where could the operator find four more buyers?
+- **Check the terms.** Two travellers may value a flexible ticket quite differently if only one risks missing a connection.
 
 ::: {.callout-note appearance="simple"}
-**Classroom numbers.** Worked examples use round figures for learning, not current Hong Kong market data. Sourced programme figures stay on [Key numbers](key-figures.qmd) · [Who decides what?](regulators.qmd#standing-caveats).
+**Using the numbers.** Each example describes a hypothetical market. Start again with the fare, sales period and capacity specified for each one. For published figures see [Key numbers](key-figures.qmd) and [Who decides what?](regulators.qmd#standing-caveats).
 :::
 
 ### Link back to Week 3 (and Week 1)
 
-[Week 1’s generalized cost](week-01.qmd#generalized-cost-and-mode-choice) helped us compare complete journeys. Week 3 gave us a sales target. This week we need evidence that people would buy that many tickets at a fare that covers the costs.
+[Week 1’s generalized cost comparison](week-01.qmd#generalized-cost-and-mode-choice) gave us a maximum fare for one traveller. Week 3 gave us the sales needed to cover costs. To decide whether the service could work, we need to know how many people would buy at that fare.
 
 ::: {.callout-note appearance="simple"}
-**Corridor language.** Planned or trial corridors are not day-to-day operating service — see [Who decides what?](regulators.qmd#standing-caveats).
+**Checking a route.** A planned corridor or a trial says little about the timetable customers can buy today. Check the scope of the announcement in [Who decides what?](regulators.qmd#standing-caveats).
 :::
 
 ---
 
-Consider one person’s [willingness to pay](glossary.qmd#wtp). Then count how many people would still buy at each possible fare.
+Imagine three people willing to pay at most HK\$500, HK\$400 and HK\$300. At HK\$450 only the first wants a ticket. At HK\$350 two do. At HK\$250 all three do. Assume each wants one trip. What happens if only two seats are available?
 
 ## 2. Willingness to pay and a simple demand curve
 
-- **Willingness to pay (WTP)** is the most someone would pay before switching to another option or dropping the trip. It can change with the purpose, budget or urgency of that trip.
-- A **demand curve** estimates how many trips people would request at each fare, holding other conditions fixed. A sold-out timetable can hide part of that demand.
+- Each person has a [**willingness to pay (WTP)**](glossary.qmd#wtp). This is the highest fare they would accept before switching to an alternative or dropping the trip.
+- A **demand curve** repeats this count at different fares, holding the rest of the service fixed. In the two-seat example, three people want to fly at HK\$250 but the operator records only two sales. Counting requests as well as sales reveals the difference.
 
 ### Linear demand (classroom form)
 
-This classroom model predicts the same fall in requested trips for each extra dollar. Name the route and time period before fitting the line.
+For a large group of buyers, a straight line can approximate how many drop out when the fare rises. Start with requests at zero fare. Deduct the number lost for each dollar of the fare. The approximation is useful only over a range that fits the evidence.
 
 $$
 Q = a - bP
@@ -146,14 +147,14 @@ $$
 
 - $Q$ is the number of trips people would request over the period.
 - $P$ is the price per trip in Hong Kong dollars.
-- $a$ is predicted demand at a zero fare.
-- $b$ is the number of trips lost per extra dollar. The slope is $-b$.
+- $a$ is the number of requests the line predicts at a zero fare. Treat it as an estimate, especially if the data come from paying customers.
+- $b$ is the number of requests lost per extra Hong Kong dollar. With quantity as the outcome, the slope is $-b$.
 - At the **choke price** $P = a/b$, predicted demand reaches zero. Use zero beyond that point or revise the model. Negative bookings have no meaning.
 
 ### Caution: from WTP to a forecast
 
 - **Check what people do.** Include a realistic departure, fare, taxi and rail alternative in the survey. Where possible, compare the answers with paid bookings at different prices and record requests turned away.
-- **One traveller and the market.** Week 1’s fare ceiling is the point at which two trips have equal generalized cost for one traveller under stated assumptions. It cannot tell us how many other passengers would buy. Those people have different budgets and alternatives.
+- **Check the alternatives.** A traveller saying “yes” to an eight-minute flight may say “no” to the same flight with a long transfer. Describe the whole trip to everyone you ask.
 
 ### Worked illustration (airport service prices)
 
@@ -168,13 +169,13 @@ $$
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w04-wtp-svg" aria-labelledby="w04-wtp-svg-title">
-<p class="wdiag-cap" id="w04-wtp-svg-title"><strong>WTP / demand — Q = 8,000 − 8P</strong> — Classroom linear model: HK$300 → Q <strong>5,600</strong> · revenue <strong>HK$1.68M</strong>; HK$500 → Q <strong>4,000</strong> · revenue <strong>HK$2.00M</strong>. Higher revenue is not higher profit — cost and capacity (Week 3/5) still bind. Not a Hong Kong forecast</p>
+<p class="wdiag-cap" id="w04-wtp-svg-title"><strong>Can a higher fare earn more with fewer passengers?</strong> In this example HK$300 attracts 5,600 buyers and earns HK$1.68 million. HK$500 attracts only 4,000 but earns HK$2 million. Check the cost of serving them and the number of seats before ranking the two prices by profit.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="t3-title t3-desc">
-  <title id="t3-title">Classroom demand Q equals 8000 minus 8P: price 300 yields revenue 1.68 million; price 500 yields 2.00 million</title>
-  <desc id="t3-desc">Linear classroom demand Q equals eight thousand minus eight times price. At Hong Kong dollar 300, quantity five thousand six hundred and revenue one point six eight million. At five hundred, quantity four thousand and revenue two point zero zero million. Higher revenue is not the same as higher profit; cost and capacity still bind. Not a Hong Kong forecast.</desc>
+  <title id="t3-title">Willingness to pay and the demand curve</title>
+  <desc id="t3-desc">At HK$300 the model predicts 5,600 orders and HK$1.68 million in receipts. At HK$500 it predicts 4,000 orders and HK$2 million. Both totals assume enough places for everyone who wants to buy.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">WTP / demand · Q = 8,000 − 8P</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Classroom linear model · not a HK forecast</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Willingness to pay and the demand curve</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · Each HK$1 increase cuts requests by eight.</text>
   <rect x="36" y="68" width="310" height="150" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="191" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Price HK$300</text>
   <text x="191" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Q = 8,000 − 8(300)</text>
@@ -188,9 +189,9 @@ $$
   <text x="529" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Revenue</text>
   <text x="529" y="192" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">HK$2.00M</text>
   <rect x="60" y="238" width="600" height="40" rx="8" fill="#003366"/>
-  <text x="360" y="264" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Revenue max ≠ profit max · cost &amp; capacity still bind</text>
+  <text x="360" y="264" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Which fare earns more after the extra costs of serving passengers?</text>
   <rect x="60" y="296" width="600" height="36" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Classroom model · not a Hong Kong forecast</text>
+  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Compare the number of buyers with seats available at each fare.</text>
 </svg>
 
 </figure>
@@ -198,7 +199,7 @@ $$
 
 ---
 
-Those results depend on the two numbers in the demand curve. How would we estimate them on a route without a ticket office yet?
+So far we have been given the demand curve. If the airport shuttle has never sold a ticket, what observations would let us draw one?
 
 ## 3. What demand modelling is (and is not)
 
@@ -208,22 +209,22 @@ Those results depend on the two numbers in the demand curve. How would we estima
 
 ---
 
-Start with a large set of journeys. Keep only the ones the proposed service could realistically compete for.
+A daily airport passenger count includes people travelling in the wrong direction, at a different time or to another destination. Narrow the count before asking what fraction might fly.
 
 ## 4. A four-step travel-demand frame and a simple funnel
 
-Transport planners often organise the questions into four steps. The framework is general. Different studies can estimate each step differently.
+Trace a visitor going to Central through four questions. A journey can drop out at any step.
 
 1. **Trip generation.** How many relevant trips occur?
 2. **Trip distribution.** Which origins and destinations do they connect?
 3. **Mode choice.** How many people would fly at this fare given the rail, road and bus options?
 4. **Network assignment.** Which routes, facilities and time slots would those travellers use?
 
-NASA-sponsored UAM market studies use detailed demand models. Primary document on this site: [Readings](#readings) (NASA *Urban Air Mobility Market Study* — NTRS 20190001472; UAM/AAM language for cross-checks, **not** an HKSAR demand forecast).
+The NASA-sponsored *Urban Air Mobility Market Study* (NTRS 20190001472) illustrates this kind of model. Its method can guide the questions. For a Hong Kong forecast, collect local journey and service data. [See the reading](#readings).
 
 ### Classroom demand funnel {#managerial-demand-funnel}
 
-The two calculations below answer different questions. First estimate the trips people would request. Then check how many usable places exist for those journeys.
+First count the journeys in the corridor. Estimate the share of **those** journeys that would switch to air at the proposed fare. Then limit paid trips to the seats available in the right place and at the right time. Keep all counts on the same daily or weekly basis.
 
 $$
 \text{Potential LAE passenger-trips}
@@ -237,7 +238,7 @@ $$
 \min\{\text{Potential demand},\ \text{Available capacity}\}
 $$
 
-- Multiplying these shares is a quick first estimate. It leaves out much of the work in network assignment.
+- Apply each share to the journeys left after the previous step. A 35% share of corridor trips is different from 35% of all airport trips.
 - Match departures to travellers. An empty seat at 9 pm cannot carry someone who needs to arrive by 9 am.
 - A passenger on a return journey makes two passenger-trips. A flight may carry several people. Keep those units separate.
 - Explain why a traveller picks air. If the forecast needs 35% to choose it, compare fares, access and journey times with the best alternative. A financial target cannot supply the 35%.
@@ -255,38 +256,38 @@ $$
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w04-funnel-svg" aria-labelledby="w04-funnel-svg-title">
-<p class="wdiag-cap" id="w04-funnel-svg-title"><strong>Wanted trips can exceed what you can serve</strong> — relevant trips → serviceable demand → potential operator demand → served activity as min(potential, reliable capacity). Classroom check: 20,000 × 60% × 35% → 4,200 potential; capacity screen → 960 served. Not a published Hong Kong corridor volume.</p>
+<p class="wdiag-cap" id="w04-funnel-svg-title"><strong>Which requests become sales?</strong> Of 20,000 potential journeys, suppose 60% fit the service and 35% of those travellers would choose it. That gives 4,200 requests. If there are only 960 seats at the right time, the firm can sell at most 960 tickets.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="c5-title c5-desc">
-  <title id="c5-title">Wanted trips can exceed what you can serve</title>
-  <desc id="c5-desc">A narrowing demand funnel. Relevant trips become serviceable demand after eligibility, then potential operator demand after mode choice, then served activity as the minimum of potential demand and reliable capacity. A classroom check shows 20,000 times 60 percent times 35 percent equals 4,200 potential trips, while a capacity screen yields 960 served. Not a published Hong Kong corridor volume.</desc>
+  <title id="c5-title">Requests, seats and actual sales</title>
+  <desc id="c5-desc">Of 20,000 trips, 60% use the route and 35% of those would choose air travel. That gives 4,200 potential trips. Only 960 fit the schedule in this example.</desc>
   <rect x="12" y="12" width="696" height="406" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="38" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Wanted trips can exceed what you can serve</text>
-  <text x="360" y="56" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Illustrative funnel · served = min(potential, reliable capacity)</text>
+  <text x="360" y="38" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Requests, seats and actual sales</text>
+  <text x="360" y="56" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Seats in the right place at the right time set a limit.</text>
 
   <!-- Funnel stages as narrowing boxes -->
   <rect x="80" y="78" width="560" height="44" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="106" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="600" fill="#003366">Relevant trips / missions</text>
 
-  <text x="360" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">↓ eligibility · corridor share</text>
+  <text x="360" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">↓ Trips on this route</text>
 
   <rect x="130" y="152" width="460" height="40" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="178" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="600" fill="#003366">Serviceable demand</text>
 
-  <text x="360" y="210" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">↓ choice share (price, GC, quality)</text>
+  <text x="360" y="210" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">↓ Share choosing air travel</text>
 
   <rect x="180" y="222" width="360" height="40" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="360" y="248" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="600" fill="#003366">Potential operator demand</text>
+  <text x="360" y="248" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="600" fill="#003366">Potential bookings</text>
 
-  <text x="360" y="280" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">↓ min with reliable capacity</text>
+  <text x="360" y="280" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">↓ Apply the capacity limit</text>
 
   <rect x="220" y="292" width="280" height="48" rx="8" fill="#003366"/>
-  <text x="360" y="314" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Served activity</text>
-  <text x="360" y="330" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">cannot exceed aircraft · sites · hours · weather · permissions</text>
+  <text x="360" y="314" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Trips served</text>
+  <text x="360" y="330" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">Check sites, aircraft, hours and weather</text>
 
   <!-- Side callout with worked numbers -->
   <rect x="40" y="358" width="640" height="48" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="378" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Classroom check: 20,000 × 60% × 35% → 4,200 potential · capacity screen → 960 served</text>
-  <text x="360" y="396" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Do not invent published Hong Kong corridor volumes.</text>
+  <text x="360" y="378" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Example · 20,000 × 60% × 35% gives 4,200 potential trips. Only 960 fit.</text>
+  <text x="360" y="396" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Which change would let the operator sell one more ticket?</text>
 
 </svg>
 </figure>
@@ -294,13 +295,13 @@ $$
 
 ---
 
-We assumed that 35% would choose air. Now compare the alternatives from the traveller’s door to the terminal.
+What evidence could support the assumed 35%? Ask travellers to compare the shuttle with the best alternative they can actually use.
 
 ## 5. Generalized cost and door-to-door comparison
 
-[**Generalized cost (GC)**](glossary.qmd#generalised-cost) expresses fares, time and other burdens in the same money units. Include access, waiting, boarding and transfers in door-to-door time.
+Take a passenger who dislikes uncertainty. The taxi fare may be low, yet the risk of missing a meeting could make it an expensive choice. [**Generalized cost (GC)**](glossary.qmd#generalised-cost) expresses the fare, time and any additional burden in a common unit, here Hong Kong dollars per journey.
 
-Keep the time units consistent. A value in dollars per minute needs a journey measured in minutes.
+Measure access, waiting, boarding and transfers from door to door. With minutes on the clock, use the value of time (VOT) in dollars per minute.
 
 $$
 GC = \text{Fare} + VOT \times \text{Door-to-door time} + \text{Other monetized burdens}
@@ -327,13 +328,13 @@ $$
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w04-gc-svg" aria-labelledby="w04-gc-svg-title">
-<p class="wdiag-cap" id="w04-gc-svg-title"><strong>Taxi GC vs air — VOT HK$15/min</strong> — Classroom: ground taxi fare <strong>HK$350</strong> · 45 min · other HK$50 → GC <strong>HK$1,075</strong>; air-mobility fare <strong>HK$800</strong> · 12 min · other HK$80 → GC <strong>HK$1,060</strong>. Air slightly preferred under these assumptions; a small wait / reliability / risk shift can reverse the ranking. GC ranks options for a traveller type; it is <strong>not mode share</strong>, elasticity, or revenue</p>
+<p class="wdiag-cap" id="w04-gc-svg-title"><strong>How big is the traveller’s advantage?</strong> At HK$15 a minute, the taxi trip costs HK$1,075 in money and time. The air trip costs HK$1,060. One extra minute of waiting would remove the HK$15 advantage. Other travellers may value those minutes differently.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="t2-title t2-desc">
-  <title id="t2-title">Taxi generalized cost Hong Kong dollar 1,075 versus air mobility 1,060 at value of time 15 per minute</title>
-  <desc id="t2-desc">Classroom generalized cost comparison at value of time fifteen Hong Kong dollars per minute. Ground taxi: fare three hundred fifty, door-to-door forty-five minutes, other burden fifty, GC one thousand seventy-five. Air-mobility service: fare eight hundred, door-to-door twelve minutes, other burden eighty, GC one thousand sixty. A small change in waiting, reliability, or perceived risk can reverse the ranking. Generalized cost ranks options for a traveller type; it does not by itself give mode share.</desc>
+  <title id="t2-title">Taxi or aircraft for the whole trip?</title>
+  <desc id="t2-desc">At HK$15 per minute, the taxi costs HK$350 plus HK$675 in time and HK$50 in other costs. Air costs HK$800 plus HK$180 in time and HK$80 in other costs. One extra minute of waiting would erase the HK$15 advantage.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Taxi GC vs air · VOT HK$15/min</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">GC = Fare + VOT × door-to-door time + other burdens</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Taxi or aircraft for the whole trip?</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · Add fares and other costs to time valued at HK$15 per minute.</text>
   <rect x="36" y="68" width="310" height="150" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="191" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Ground taxi</text>
   <text x="191" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Fare HK$350</text>
@@ -347,9 +348,9 @@ $$
   <text x="529" y="156" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Other burden HK$80</text>
   <text x="529" y="186" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">GC HK$1,060</text>
   <rect x="60" y="238" width="600" height="40" rx="8" fill="#003366"/>
-  <text x="360" y="264" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Small wait / reliability shift can reverse ranking</text>
+  <text x="360" y="264" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">How much extra waiting would reverse this choice?</text>
   <rect x="60" y="296" width="600" height="36" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">GC ranks options · it is not mode share, elasticity, or revenue</text>
+  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Counting customers requires information on many travellers.</text>
 </svg>
 
 </figure>
@@ -357,33 +358,33 @@ $$
 
 ---
 
-A change in the fare could move some of those travellers across the threshold. How large is the response?
+Suppose a HK\$10 fare rise costs one route ten passengers and another a hundred. Which route is more sensitive? You need both the original fare and the original number of requests.
 
 ## 6. Elasticity of demand
 
-[**Own-price elasticity**](glossary.qmd#elasticity-of-demand) measures the percentage response of trip requests to a percentage change in the service’s own fare. **Cross-price elasticity** uses the price of another service in the denominator.
+Losing ten requests out of fifty hurts more than losing a hundred out of a thousand. A fare rise from HK\$50 to HK\$60 is proportionately much larger than one from HK\$500 to HK\$510. [**Own-price elasticity**](glossary.qmd#elasticity-of-demand) compares the two percentage changes so routes of different sizes can be compared.
 
 $$
 E_d = \frac{\%\ \text{change in quantity demanded}}{\%\ \text{change in price}}
 $$
 
-- If our fare falls 5% and requests rise 10%, elasticity is $-2$. Its magnitude is 2. A magnitude above 1 is elastic, below 1 inelastic and exactly 1 unit elastic.
-- For small price changes with enough seats, elastic demand means a fare cut raises revenue. For a large cut, calculate the new price times the estimated sales. The response can change along the curve.
-- **Caution:** emergency or public-service demand does **not** mean unlimited ability to charge — budgets, procurement, contracts, and policy still bind.
-- **What if the train fare falls?** Suppose it falls 10% while the air fare stays unchanged and air requests fall 4%. Cross-price elasticity is $(-4\%)/(-10\%)=+0.4$. This is consistent with substitutes if other conditions are unchanged.
+- Measure both changes from the same starting point. If the fare falls 5% and requests rise 10%, the ratio is $+10\% / (-5\%) = -2$. The negative sign tells you price and requests move in opposite directions. The size of the response is 2.
+- A magnitude above one means **elastic** demand, below one **inelastic**, and exactly one **unit elastic**. With spare seats, a small fare cut raises revenue when demand is elastic. For a large change calculate the new receipts directly.
+- Urgent demand can be relatively insensitive to price. Budgets, procurement rules and contracts still limit what a buyer can pay.
+- **Cross-price elasticity** uses the percentage change in a different service’s price. Suppose the train fare falls 10%, the air fare stays fixed and air requests fall 4%. The ratio is $(-4\%)/(-10\%)=+0.4$. The positive sign is consistent with substitutes, assuming other conditions stay the same.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w04-elasticity-svg" aria-labelledby="w04-elasticity-svg-title">
-<p class="wdiag-cap" id="w04-elasticity-svg-title"><strong>Elasticity and a price cut</strong> — |E_d| &lt; 1 inelastic; |E_d| &gt; 1 elastic. A discount can <strong>raise or lower</strong> revenue depending on response (classroom 20% cut illustration on the page). Emergency / public-service demand does <strong>not</strong> mean unlimited pricing power — budgets and contracts still bind. Profit also needs capacity and incremental cost (Week 3). Classroom arithmetic only.</p>
+<p class="wdiag-cap" id="w04-elasticity-svg-title"><strong>Will the additional buyers make up for the discount?</strong> The answer depends on the percentage change in sales relative to the percentage change in price. For a small price cut, a larger proportional rise in quantity increases revenue. Check a large price change by multiplying out both totals.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="h4-title h4-desc">
-  <title id="h4-title">Elasticity and a price cut</title>
-  <desc id="h4-desc">Own-price elasticity is percent change in quantity demanded over percent change in price. Absolute value less than one is inelastic; greater than one is elastic. A price cut can raise or lower revenue depending on response. Emergency or public-service demand does not mean unlimited ability to charge. Classroom illustration only. Cross-elasticity to rail or taxi often matters in Hong Kong corridors.</desc>
+  <title id="h4-title">What happens to demand after a fare cut?</title>
+  <desc id="h4-desc">A 20% price cut can lead to a small increase or a large increase in orders. With a small response, the discount given to existing buyers may cost more than the additional sales bring in.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Elasticity and a price cut</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Own-price · classroom arithmetic · not a HK forecast</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">What happens to demand after a fare cut?</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Compare the percentage change in requests with the percentage change in price.</text>
 
   <rect x="80" y="70" width="560" height="44" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="360" y="98" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">|E_d| &lt; 1 inelastic · |E_d| &gt; 1 elastic</text>
+  <text x="360" y="98" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Smaller response on the left · Larger response on the right</text>
 
   <rect x="36" y="136" width="310" height="110" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="191" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Inelastic example</text>
@@ -398,8 +399,8 @@ $$
   <text x="529" y="236" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Revenue can rise</text>
 
   <rect x="60" y="270" width="600" height="60" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="296" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Emergency / public-service demand ≠ unlimited pricing power</text>
-  <text x="360" y="316" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Profit still needs capacity and incremental cost (Week 3)</text>
+  <text x="360" y="296" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">More requests can raise receipts only if the operator can serve them.</text>
+  <text x="360" y="316" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">To judge profit, include the cost of serving the extra buyers.</text>
 
 </svg>
 </figure>
@@ -418,29 +419,29 @@ $$
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w04-discount-rev-svg" aria-labelledby="w04-discount-rev-svg-title">
-<p class="wdiag-cap" id="w04-discount-rev-svg-title"><strong>Discount → rev · |E|=0.5 → HK$44k / |E|=2.0 → HK$56k</strong> — Classroom: start <em>p</em>=<strong>HK$500</strong>; vol <strong>100</strong>; rev <strong>HK$50,000</strong>. 20% cut to <strong>HK$400</strong>. |E|=0.5 → vol 110 → rev <strong>HK$44,000</strong>. |E|=2.0 → vol 140 → <strong>HK$56,000</strong>. A discount can raise or lower revenue; if pads already bind at 100, elastic “+40% volume” never materialises.</p>
+<p class="wdiag-cap" id="w04-discount-rev-svg-title"><strong>How many extra tickets does the discount require?</strong> At HK$500 the firm sells 100 tickets for HK$50,000. Charging HK$400 means it needs 125 sales to match those receipts. At 110 sales it receives HK$44,000. At 140 it receives HK$56,000. These are two assumed responses to the same cut.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="a10-title a10-desc">
-  <title id="a10-title">Discount and revenue: twenty percent cut can yield forty-four thousand or fifty-six thousand depending on elasticity</title>
-  <desc id="a10-desc">Classroom discount and revenue. Starting price five hundred Hong Kong dollars; volume one hundred; revenue fifty thousand. Twenty percent cut to four hundred. If absolute elasticity zero point five: volume up ten percent to one hundred ten; new revenue forty-four thousand. If absolute elasticity two point zero: volume up forty percent to one hundred forty; new revenue fifty-six thousand. A discount can raise or lower revenue; if pads already bind at one hundred trips, the elastic plus-forty-percent volume never materialises.</desc>
+  <title id="a10-title">When does a discount raise revenue?</title>
+  <desc id="a10-desc">Start with 100 tickets at HK$500. At HK$400, selling 110 brings in HK$44,000 and selling 140 brings in HK$56,000. Selling 125 restores the original HK$50,000 of receipts.</desc>
   <rect x="12" y="12" width="696" height="376" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Discount → rev · |E|=0.5 → 44k / |E|=2.0 → 56k</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">20% cut HK$500→400 · start vol 100 · rev HK$50k</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">When does a discount raise revenue?</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · 100 sales at HK$500. Cut the price by 20% to HK$400.</text>
   <rect x="36" y="68" width="310" height="190" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="191" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">|E_d| ≈ 0.5</text>
-  <text x="191" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Vol +10% → 110</text>
+  <text x="191" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">10% more · 110 sold</text>
   <text x="191" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">400 × 110</text>
   <text x="191" y="172" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">New revenue</text>
   <text x="191" y="206" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="22" font-weight="700" fill="#003366">HK$44,000</text>
   <rect x="374" y="68" width="310" height="190" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="529" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">|E_d| ≈ 2.0</text>
-  <text x="529" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Vol +40% → 140</text>
+  <text x="529" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">40% more · 140 sold</text>
   <text x="529" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">400 × 140</text>
   <text x="529" y="172" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">New revenue</text>
   <text x="529" y="206" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="22" font-weight="700" fill="#003366">HK$56,000</text>
   <rect x="60" y="278" width="600" height="40" rx="8" fill="#003366"/>
-  <text x="360" y="304" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Discount can raise or lower rev — if pads bind, +40% never lands</text>
+  <text x="360" y="304" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">To keep HK$50,000 in sales, the operator must sell 125 tickets.</text>
   <rect x="60" y="334" width="600" height="28" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Classroom arithmetic only · not a Hong Kong forecast</text>
+  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Could it do so with 120 seats?</text>
 </svg>
 
 </figure>
@@ -448,15 +449,15 @@ $$
 
 ---
 
-Average elasticities hide differences. **Heterogeneity** and product differentiation ask who values speed, reliability, or privacy enough to pay — and who will not.
+The average response may hide a useful distinction. If holidaymakers switch to rail and business travellers stay, would you still offer both groups the same discount?
 
 ## 7. Heterogeneity and differentiated products
 
-- The same passenger might pay for a flexible booking on a meeting day and accept a fixed departure on holiday. The journey matters as much as the person.
+- Economists call differences across customers or trips **heterogeneity**. Even the same traveller may want flexibility on a meeting day and accept a fixed departure on holiday.
 - Give the buyer a meaningful choice. For example, a more expensive ticket could include date changes or a refund. A lower fare might require buying in advance.
 - Explain the rules before booking. Check that the operator can honour them, that they are fair and that customers who value flexibility would actually pay for it.
 
-For each offer, multiply the fare by tickets sold. Add the results across offers.
+For each product $i$, multiply its fare $P_i$ by the tickets actually sold $Q_i$. Add across all $n$ products. This first calculation holds the choice of product fixed. Later, let travellers move to the cheaper offer.
 
 $$
 \text{Total revenue} = \sum_{i=1}^{n} P_i Q_i(P_i)
@@ -475,17 +476,17 @@ $$
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w04-hetero-svg" aria-labelledby="w04-hetero-svg-title">
-<p class="wdiag-cap" id="w04-hetero-svg-title"><strong>Uniform vs differentiated — HK$3.00M → HK$4.09M</strong> — Classroom airport corridor: uniform fare <strong>HK$500</strong> (flexible-business 4,000; advance 2,000) → revenue <strong>HK$3.00M</strong>. Differentiated: flexible <strong>HK$800</strong> → 3,800; restricted <strong>HK$300</strong> → 3,500 → revenue <strong>HK$4.09M</strong>. Still check cost, capacity, cannibalization, fairness, and lawful product attributes. Differentiation is not mode share.</p>
+<p class="wdiag-cap" id="w04-hetero-svg-title"><strong>What does flexibility buy?</strong> The single HK$500 fare earns HK$3 million from 6,000 trips. In the example, 3,800 flexible tickets at HK$800 and 3,500 restricted tickets at HK$300 earn HK$4.09 million. Check that 7,300 trips fit and that customers will pay for flexibility.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="u1-title u1-desc">
-  <title id="u1-title">Uniform fare Hong Kong dollar 500 yields 3.00 million versus differentiated flexible 800 and restricted 300 yields 4.09 million</title>
-  <desc id="u1-desc">Classroom airport-corridor illustration. Uniform fare five hundred Hong Kong dollars with flexible-business four thousand and advance two thousand yields revenue three point zero zero million. Differentiated offers: flexible eight hundred attracts three thousand eight hundred; restricted three hundred attracts three thousand five hundred; revenue four point zero nine million. Differentiation can raise revenue under assumed responses; still check cost, capacity, cannibalization, fairness, and lawful product attributes. Differentiation is not mode share.</desc>
+  <title id="u1-title">One fare or separate products?</title>
+  <desc id="u1-desc">A uniform HK$500 fare for 6,000 buyers earns HK$3 million. Selling 3,800 flexible tickets at HK$800 and 3,500 restricted tickets at HK$300 earns HK$4.09 million if those customers choose as assumed.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Uniform vs differentiated revenue</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Classroom airport corridor · not a HK forecast</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">One fare or separate products?</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · Business and advance bookings on an airport route</text>
   <rect x="36" y="68" width="310" height="150" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="191" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Uniform fare HK$500</text>
-  <text x="191" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Flexible-business 4,000</text>
-  <text x="191" y="138" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Advance 2,000</text>
+  <text x="191" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Flexible · 4,000</text>
+  <text x="191" y="138" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Advance · 2,000</text>
   <text x="191" y="162" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Revenue</text>
   <text x="191" y="190" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">HK$3.00M</text>
   <rect x="374" y="68" width="310" height="150" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
@@ -495,9 +496,9 @@ $$
   <text x="529" y="162" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">800×3,800 + 300×3,500</text>
   <text x="529" y="190" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">HK$4.09M</text>
   <rect x="60" y="238" width="600" height="40" rx="8" fill="#003366"/>
-  <text x="360" y="264" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Still check cost · capacity · cannibalization · fairness</text>
+  <text x="360" y="264" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Check whether flexible buyers could switch to the cheap ticket.</text>
   <rect x="60" y="296" width="600" height="36" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Differentiation is not mode share · classroom numbers only</text>
+  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Can both groups travel when they want to?</text>
 </svg>
 
 </figure>
@@ -509,7 +510,7 @@ Apply this distinction in the [in-class pricing exercise](#in-class-exercise-the
 
 ---
 
-Private WTP (willingness to pay) is not social licence. **Public acceptance** scenarios (AiRMOUR lens) adjust demand or operating windows when communities or rules push back — still not a measured Hong Kong citywide rate.
+Buyers can choose whether to fly. Residents under the flight path may hear every departure. A survey of prospective passengers cannot tell the operator what the neighbourhood will accept.
 
 ## 8. Public acceptance as scenarios (AiRMOUR lens)
 
@@ -523,7 +524,7 @@ For a Hong Kong route, ask two separate groups of people.
 
 ### Transparent acceptance adjustment
 
-Suppose the initial survey left out a particular concern about flying. To explore its effect, specify the share of potential customers who would still book. If the survey already captured that concern, skip this adjustment.
+Suppose the initial survey omitted a concern, such as passenger confidence about flying. Estimate what fraction of those who initially said yes would still book. If the survey already included that concern, adjusting the result again would count it twice.
 
 $$
 \text{Scenario demand} = \text{Base demand} \times \text{Acceptance adjustment}
@@ -542,30 +543,30 @@ $$
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w04-acceptance-svg" aria-labelledby="w04-acceptance-svg-title">
-<p class="wdiag-cap" id="w04-acceptance-svg-title"><strong>Acceptance as an explicit scenario</strong> — scenario demand = base demand × an <strong>analyst-defined</strong> acceptance adjustment you must defend (no hidden haircuts). “Medical” does <strong>not</strong> imply full support. <strong>AiRMOUR</strong> / EASA societal-acceptance work are <strong>comparator</strong> lenses — <strong>not</strong> Hong Kong law or a Hong Kong survey. Estimate acceptance locally; use scenarios until stronger evidence exists.</p>
+<p class="wdiag-cap" id="w04-acceptance-svg-title"><strong>What would make people change their plans?</strong> Identify the concern and the travellers it affects before adjusting demand. A survey about support for medical deliveries may tell you little about willingness to buy an air ticket. State how far your evidence reaches.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="i3-title i3-desc">
-  <title id="i3-title">Acceptance as an explicit scenario</title>
-  <desc id="i3-desc">Public acceptance may differ by mission, location, group, benefit, noise, privacy, safety, fairness, and trust. Medical use does not imply full support or free pricing. Scenario demand equals base demand times an analyst-defined acceptance adjustment that must be defended. AiRMOUR is an EU research lens for comparison — not Hong Kong law. EASA societal-acceptance evidence is comparator evidence, not a Hong Kong survey.</desc>
+  <title id="i3-title">What if fewer travellers would fly?</title>
+  <desc id="i3-desc">Apply either 90% or 60% to a group of eligible travellers who have yet to choose. Check whether an earlier estimate already allowed for their preferences.</desc>
   <rect x="12" y="12" width="696" height="326" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Acceptance as an explicit scenario</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Defend the factor · no hidden haircuts</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">What if fewer travellers would fly?</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">How many eligible travellers would choose to fly?</text>
 
   <rect x="100" y="70" width="520" height="48" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="360" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Base demand × acceptance adjustment</text>
+  <text x="360" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Eligible travellers × share willing to fly</text>
 
   <text x="360" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#6b6558">↓</text>
 
   <rect x="36" y="152" width="310" height="80" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="191" y="184" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Higher acceptance</text>
-  <text x="191" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">e.g. factor 0.9 · defend it</text>
+  <text x="191" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Suppose 90% agree</text>
 
   <rect x="374" y="152" width="310" height="80" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="529" y="184" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Lower acceptance</text>
-  <text x="529" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">e.g. factor 0.6 · defend it</text>
+  <text x="529" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Suppose 60% agree</text>
 
   <rect x="60" y="256" width="600" height="70" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="284" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">“Medical” ≠ full support · AiRMOUR / EASA = comparator, not HK law</text>
-  <text x="360" y="306" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Estimate acceptance locally · scenarios until stronger evidence</text>
+  <text x="360" y="284" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">EU studies can suggest which questions to ask locally.</text>
+  <text x="360" y="306" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">What evidence would justify either share here?</text>
 
 </svg>
 </figure>
@@ -573,18 +574,18 @@ $$
 
 ---
 
-Acceptance and preference are uncertain. **Scenario analysis** stresses demand, price, and capacity shocks so one “base case” never masquerades as the future.
+A booking forecast can miss for several reasons. Separate a change in what people want from a change in what the operator can deliver. The remedies differ.
 
 ## 9. Scenario analysis and shocks
 
-Return to a service with 100 requests and 100 available places. What changes first in each case?
+Start with 100 requests and 100 places. After a disruption the operator sells only 70 tickets. Is a discount likely to help? Find out which of these changed first.
 
-- **Demand shock** — fewer travellers or lower mode share.  
-- **Capacity shock** — weather, maintenance, staffing, or rules cut availability.  
-- **Price or cost shock** — fares, rival prices, energy, insurance, site costs.  
-- **Policy or acceptance change** — routes, hours, or confidence shift.  
+- **Demand.** Thirty travellers switch to rail. The schedule has space to win them back.
+- **Capacity.** Bad weather removes thirty places. Even a free ticket cannot restore them.
+- **Prices and costs.** A rival discounts or energy gets dearer. Recalculate what the operator keeps on each sale.
+- **Local conditions.** A shorter operating day may remove the very flights customers value most.
 
-Separating the effects helps identify which response would help. A fare cut cannot replace a cancelled departure.
+Count only trips the operator can serve. Multiply those trips by the fare. Add other committed receipts only when the agreement pays out and deduct any refunds still owed on revenue included here.
 
 $$
 Q_{\text{served}} = \min\{Q_{\text{demand}},\ Q_{\text{capacity}}\}
@@ -610,13 +611,13 @@ At HK\$500 a trip it takes 80 sales to cover HK\$40,000. Losing 30 places leaves
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w04-shock-svg" aria-labelledby="w04-shock-svg-title">
-<p class="wdiag-cap" id="w04-shock-svg-title"><strong>Q_served = min; no magic shock penalty</strong> — demand, capacity, price/cost, and policy shocks must be modelled as separate channels. Q_served = min(Q_demand, Q_capacity). Classroom weekly capacity shock: normal <strong>100 trips · HK$50,000</strong> revenue vs <strong>30% capacity loss → 70 trips · HK$35,000</strong>. Do <strong>not</strong> apply one unexplained “shock penalty” to revenue.</p>
+<p class="wdiag-cap" id="w04-shock-svg-title"><strong>Where did HK$15,000 of revenue go?</strong> Suppose all 100 trips normally sell at HK$500 each. Losing 30 slots leaves only 70 trips and HK$35,000 of revenue. The missing sales already account for the loss. Reduce the new total further only if you can name a separate cause.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 350" role="img" aria-labelledby="p1-title p1-desc">
-  <title id="p1-title">Q_served = min; no magic shock penalty</title>
-  <desc id="p1-desc">Scenario shocks: demand, capacity, price or cost, and policy or acceptance. Served quantity equals the minimum of demand and capacity. Do not apply one unexplained shock penalty to revenue. Classroom weekly capacity shock: normal 100 trips and HK dollar 50,000 revenue versus 30 percent capacity loss with 70 trips and HK dollar 35,000 revenue. Illustrative trips only.</desc>
+  <title id="p1-title">Counting demand and capacity losses once</title>
+  <desc id="p1-desc">At HK$500 per trip, a fall in capacity from 100 trips to 70 cuts receipts from HK$50,000 to HK$35,000 if all trips sell. Deducting the same loss again would understate receipts.</desc>
   <rect x="12" y="12" width="696" height="326" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Q_served = min · no magic shock penalty</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Scenario analysis · classroom capacity shock</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Counting demand and capacity losses once</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">If weather cuts capacity, start with the number of trips still possible.</text>
   <rect x="28" y="68" width="155" height="58" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="105" y="92" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Demand</text>
   <text x="105" y="110" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Fewer travellers</text>
@@ -630,15 +631,15 @@ At HK\$500 a trip it takes 80 sales to cover HK\$40,000. Losing 30 places leaves
   <text x="615" y="92" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Policy</text>
   <text x="615" y="110" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Routes · trust</text>
   <rect x="100" y="142" width="520" height="48" rx="8" fill="#003366"/>
-  <text x="360" y="172" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">Q_served = min{Q_demand , Q_capacity}</text>
+  <text x="360" y="172" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">Sales = the lower of demand and capacity</text>
   <rect x="36" y="208" width="300" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="186" y="236" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Normal week</text>
-  <text x="186" y="258" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">100 trips · HK$50,000 rev</text>
+  <text x="186" y="258" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">100 trips · HK$50,000</text>
   <rect x="384" y="208" width="300" height="70" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="534" y="236" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">30% capacity loss</text>
-  <text x="534" y="258" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">70 trips · HK$35,000 rev</text>
+  <text x="534" y="258" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">70 trips · HK$35,000</text>
   <rect x="60" y="296" width="600" height="30" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="316" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Model each channel · no invisible “shock penalty”</text>
+  <text x="360" y="316" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">If all 70 tickets sell, the lost 30 have already been counted.</text>
 </svg>
 
 </figure>
@@ -646,7 +647,7 @@ At HK\$500 a trip it takes 80 sales to cover HK\$40,000. Losing 30 places leaves
 
 ---
 
-Scenarios need place. **Hong Kong and GBA demand hypotheses** ask where GC advantage and acceptance might differ — hypotheses about competition, not corridor bookings.
+Would exactly the same demand curve apply to a trip within Hong Kong and one across the boundary? Reconsider both the alternatives passengers face and the practical time required to complete the journey.
 
 ## 10. Hong Kong and the GBA: demand hypotheses
 
@@ -663,7 +664,7 @@ Scenarios need place. **Hong Kong and GBA demand hypotheses** ask where GC advan
 
 ---
 
-Check the forecast in both directions. Start from journeys and calculate sales. Then start from the required sales and ask what the route would need to carry.
+Calculate the sales your evidence supports. Then work backwards from the number you must sell to cover costs. If the two disagree, which assumption would you investigate first?
 
 ## 11. One-page tool map (from trips to cash)
 
@@ -679,37 +680,37 @@ Check the forecast in both directions. Start from journeys and calculate sales. 
 | 8 | What if weather / policy shocks? | Served trips and revenue under $R$ |
 | 9 | Does this cover Week 3 breakeven? | Required activity vs served activity |
 
-If sales fall short, test a change in fare, cost, timetable or product. Keep the demand assumptions tied to evidence.
+If sales fall short because the peak is full, a cheaper peak fare may just reduce receipts. Check whether passengers would move to an earlier or later departure before adding capacity.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w04-toolmap-svg" aria-labelledby="w04-toolmap-svg-title">
-<p class="wdiag-cap" id="w04-toolmap-svg-title"><strong>From trips to cash (tool map)</strong> — (1) relevant trips → (2) origin–destination (OD) / corridor → (3) mode share → (4) capacity → (5) served = min(potential, capacity) → (6) price/products → (7) acceptance → (8) shocks → (9) Week 3 breakeven. If step 9 fails, fix price, cost, capacity, product, or corridor — <strong>do not</strong> silently inflate mode share. Scenarios, not certainties.</p>
+<p class="wdiag-cap" id="w04-toolmap-svg-title"><strong>Trace one sale from the journey to the cash register.</strong> Ask which travellers can use the route, what they would choose at this fare and whether a seat exists when they want to go. Charge only for the trips you can deliver. Then test what happens when one assumption changes.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="h3-title h3-desc">
-  <title id="h3-title">From trips to cash (tool map)</title>
-  <desc id="h3-desc">Nine-step Week 4 tool map from trips to cash. One: relevant trips. Two: OD or corridor. Three: mode share. Four: capacity offered. Five: served equals minimum of potential and capacity. Six: price and products. Seven: acceptance scenarios. Eight: weather or policy shocks. Nine: Week 3 breakeven check. If step nine fails, fix price, cost, capacity, product, or corridor — do not silently inflate mode share.</desc>
+  <title id="h3-title">From potential trips to receipts</title>
+  <desc id="h3-desc">Start with trips, route share and traveller choice. Apply available capacity, then test price, product, acceptance and disruption. Compare the sales that remain with the target for covering costs.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="32" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">From trips to cash (tool map)</text>
-  <text x="360" y="50" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Nine checks · scenarios, not certainties</text>
+  <text x="360" y="32" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">From potential trips to receipts</text>
+  <text x="360" y="50" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Which assumption makes the biggest difference to receipts?</text>
 
   <rect x="28" y="64" width="210" height="58" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="133" y="88" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">1 · Relevant trips</text>
   <text x="133" y="106" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Market definition</text>
 
   <rect x="254" y="64" width="210" height="58" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="359" y="88" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">2 · OD / corridor</text>
-  <text x="359" y="106" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Distribution share</text>
+  <text x="359" y="88" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">2 · Route</text>
+  <text x="359" y="106" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Share on route</text>
 
   <rect x="480" y="64" width="210" height="58" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="585" y="88" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">3 · Mode share</text>
-  <text x="585" y="106" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">GC + preferences</text>
+  <text x="585" y="106" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Cost and quality</text>
 
   <rect x="28" y="134" width="210" height="58" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="133" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">4 · Capacity</text>
-  <text x="133" y="176" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Flights × seats × feasible load</text>
+  <text x="133" y="176" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Usable seats</text>
 
   <rect x="254" y="134" width="210" height="58" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="359" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">5 · Served</text>
-  <text x="359" y="176" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">min(potential, capacity)</text>
+  <text x="359" y="176" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Lower of the two</text>
 
   <rect x="480" y="134" width="210" height="58" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="585" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">6 · Price / products</text>
@@ -725,11 +726,11 @@ If sales fall short, test a change in fare, cost, timetable or product. Keep the
 
   <rect x="480" y="204" width="210" height="58" rx="8" fill="#003366"/>
   <text x="585" y="228" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#ffffff">9 · Breakeven?</text>
-  <text x="585" y="246" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#ffffff">vs Week 3 required</text>
+  <text x="585" y="246" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#ffffff">Week 3 target</text>
 
   <rect x="40" y="282" width="640" height="56" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="306" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">If step 9 fails — fix price, cost, capacity, product, or corridor</text>
-  <text x="360" y="324" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Do not silently inflate mode share</text>
+  <text x="360" y="306" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">If sales fall short, try a change to the fare, service or route.</text>
+  <text x="360" y="324" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">What evidence would support the change?</text>
 
 </svg>
 </figure>
@@ -737,7 +738,7 @@ If sales fall short, test a change in fare, cost, timetable or product. Keep the
 
 ---
 
-Pull the thread. Start from WTP. Keep modelling limits honest. Use the funnel and generalized cost. Apply elasticity and segments. Write acceptance scenarios and shocks. Then confront every headline with Week 3 required activity.
+Return to the discount. You will give up money on every existing sale. How many new tickets would you need to recover it? Count only the extra passengers you can actually carry.
 
 ## 12. Putting Week 4 together
 
@@ -799,11 +800,11 @@ The stronger response would bring 140 requests. At HK\$400 each, 120 sales cover
 
 ## Summary {#summary}
 
-- Demand modelling gives evidence-based scenarios, not exact predictions.
-- Keep potential passenger demand, available seats and flights, and passengers served distinct.
-- Generalized cost compares complete journeys; customers and their mode choices differ.
-- Elasticity and product offers help assess pricing, but revenue and profit also depend on capacity and cost.
-- Put public acceptance and external shocks in explicit, justified assumptions.
+- Start with the traveller’s best alternative and a fare they could accept. Count how many such travellers there are.
+- Keep requests, usable seats and completed sales separate. A full timetable hides unmet demand.
+- Use generalized cost to compare journeys and elasticity to estimate how many requests might change.
+- A discount affects existing sales as well as new ones. Subtract the extra cost of serving the buyers you gain.
+- Check passenger confidence and community support separately. State how each could change demand or capacity.
 
 ---
 

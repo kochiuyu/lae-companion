@@ -161,6 +161,7 @@
         choose([...switches.children],switches.children[i]);
         const [first,last,question]=phases[i], jumps=el('nav');
         for (let n=first;n<=last;n++) jumps.append(link(week(n)+'.html',n+' · '+topics[n]));
+        jumps.append(link('#harbour-air','Meet Harbour Air Mobility'));
         objective.replaceChildren(el('span','',question),jumps);
       };
       phases.forEach(([first,last],i)=>{

@@ -1,0 +1,203 @@
+/* A single decision at the end of each week. Sharing layout between
+   the article and the projection keeps all of its controls in sync. */
+:is(.air-chapter,.air-workshop),.air-map {--hm-purple:#392058;--hm-green:#00685d;--hm-border:#dcd9e6;color:#241d38;font-family:var(--sans);line-height:1.5;margin:2rem 0;scroll-margin-top:1.45rem}
+:is(.air-chapter,.air-workshop) {border:1px solid var(--hm-border);border-radius:1.1rem;background:#fff;box-shadow:0 6px 24px #321d4d09;overflow:hidden}
+.air-top,:is(.air-chapter,.air-workshop) footer nav,:is(.air-chapter,.air-workshop) .air-resources,.air-projector header,.air-label,.air-controls,.air-preset {display:flex;align-items:center;flex-wrap:wrap;gap:.55rem}
+:is(.air-chapter,.air-workshop) .air-top {background:var(--hm-purple);color:#fff;padding:.9rem 1.25rem;gap:.2rem 1.1rem}
+#quarto-document-content .air-top a {font-size:1.08rem;color:#fff;font-weight:760;text-decoration-color:#ac9dbd}
+.air-top span {font-size:.86rem;color:#e9e0f3}
+.air-top button {margin-left:auto}
+.air-body,:is(.air-chapter,.air-workshop) footer {padding:1.3rem clamp(1rem,2.5vw,1.6rem)}
+#quarto-document-content .air-body h3 {margin:0 0 .65rem;border:0;padding:0;font-size:clamp(1.45rem,2.3vw,1.88rem);line-height:1.16;letter-spacing:-.025em;color:#321d4d}
+:is(.air-chapter,.air-workshop) footer {background:#f7f5fc;color:var(--hm-purple)}
+:is(.air-chapter,.air-workshop) footer p {font-weight:600}
+:is(.air-chapter,.air-workshop) footer nav {justify-content:space-between}
+:is(.air-chapter,.air-workshop) a {font-weight:600}
+:is(.air-chapter,.air-workshop) .air-resources {gap:.45rem 1.25rem;margin-top:1.12rem;font-size:.94em}
+:is(.air-chapter,.air-workshop) .air-ask {margin:1.25rem 0}
+.air-ask strong {display:block;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;color:var(--hm-green);margin-bottom:.2rem}
+:is(.air-chapter,.air-workshop) details {border-top:1px solid var(--hm-border);padding:0;margin:0}
+:is(.air-chapter,.air-workshop) details:last-of-type {border-bottom:1px solid var(--hm-border)}
+:is(.air-chapter,.air-workshop) details p {margin:0 0 .85rem}
+:is(.air-chapter,.air-workshop) summary {font-weight:700;color:var(--hm-purple);padding:.8rem 0;cursor:pointer}
+:is(.air-chapter,.air-workshop) summary::marker {color:var(--hm-green)}
+.air-demo {font-family:var(--sans);line-height:1.4;color:#261a3d;min-width:0}
+.air-demo:has(.air-tools > *) {display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:1.15em}
+.air-inputs,.air-output {min-width:0}
+.air-inputs .air-facts {line-height:1.47;margin:0 0 1em}
+.air-plot svg {display:block;width:100%;max-height:11em;font-family:"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.air-label {justify-content:space-between;font-size:.95em;font-weight:620;line-height:1.25}
+.air-label strong {font-size:1.06em;color:#006258}
+.air-preset {gap:.4em;font-size:.88em}
+.air-slider {width:100%;min-width:0;height:2.65em;display:block;accent-color:#006b60;cursor:pointer;margin:0}
+.air-demo button,.air-projector header button,.air-project,.air-present-link {
+  display:inline-flex;gap:.4em;align-items:center;justify-content:center;font:inherit;line-height:1.25;font-weight:670;
+  min-height:44px;padding:.52em .72em;color:#462563;background:#fff;border:1px solid #bfb1d5;border-radius:.62em;cursor:pointer
+}
+:is(.air-chapter,.air-workshop) .air-project {color:#34224d;background:white;min-height:2.4rem;font-size:.89rem}
+.air-project svg {width:1.1em;height:1.1em}
+.air-present-link {margin:0 0 1em}
+.air-demo button[aria-pressed=true],.air-demo .air-controls button:first-child {color:#fff;border-color:#00665c;background:#00665c}
+.air-demo button:hover,.air-projector header button:hover,.air-project:hover,.air-present-link:hover {background:#452863;color:#fff}
+.air-demo button:focus-visible,.air-projector button:focus-visible,:is(.air-chapter,.air-workshop) :focus-visible,.air-projector input:focus-visible {outline:3px solid #d27c00;outline-offset:3px}
+.air-controls {font-size:.9em;margin-top:1em}
+.air-controls button:last-child {border:none;text-decoration:underline;background:transparent;color:#442467}
+.air-controls button:last-child:hover {background:#eeeaf5}
+.air-load {margin-top:.6em;font-size:.94em;font-weight:620}
+.air-load .air-preset {margin-top:.4em}
+.air-load button {min-width:44px}
+.air-output:not(:empty) {background:#f6f5fb;border-radius:.86em;padding:.78em;align-self:stretch;display:grid;align-items:center}
+.air-verdict {display:flex;flex-direction:column;gap:.12em;margin-top:.55em}
+.air-verdict span {font-size:.9em;font-weight:620}
+.air-verdict strong {font-variant-numeric:tabular-nums;font-size:1.9em;line-height:1.1;letter-spacing:-.03em;color:#006558}
+.air-deficit .air-verdict strong {color:#a33e11}
+.air-work {font-weight:650;color:#48296b;font-size:.95em;padding:.4em 0}
+.air-output .air-answer p {margin:.2em 0 0;font-size:.94em}
+.air-output [hidden] {display:none!important}
+.air-cover {padding:1em;font-size:1.22em;font-weight:720;color:#382056;line-height:1.35}
+.air-output.air-masked {min-height:14rem;background:repeating-linear-gradient(135deg,#f4f0fa 0px,#f4f0fa 12px,#f8f6fb 12px,#f8f6fb 24px)}
+.air-projector {width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#fff;padding:2.2vh 3.5vw;color:#271839;font-family:var(--sans);overflow:auto;overscroll-behavior:contain;box-sizing:border-box}
+.air-projector::backdrop {background:#241638}
+.air-projector[open] {display:flex;flex-direction:column;justify-content:safe center;gap:1.4vh}
+.air-projector header {flex-wrap:nowrap;justify-content:space-between;font-size:clamp(1.25rem,min(3.4vw,5.3vh),4rem);letter-spacing:-.03em;color:#341951;line-height:1.08}
+.air-projector header button {font-size:max(.48em,16px);letter-spacing:normal}
+.air-key,.air-ribbon {font-size:clamp(15px,min(1.6vw,2.5vh),36px);font-weight:600;color:#00695b;line-height:1.2}
+.air-key {text-align:center;color:#635a72}
+.air-projector .air-demo {font-size:clamp(16px,min(2.17vw,3.28vh),64px);grid-template-columns:1fr 1fr;gap:2vw}
+.air-projector .air-plot svg {max-height:25vh}
+.air-projector .air-facts {margin-bottom:.65em;line-height:1.28}
+.air-projector .air-output {padding:.72em}
+.air-projector .air-controls,.air-projector .air-verdict {margin-top:.5em}
+.air-projector .air-ask {display:none}
+.air-projector .air-slider {height:2em}
+.air-projector .air-label,.air-projector .air-load {font-size:.92em}
+.air-map .air-city {width:100%;height:auto;display:block;border-radius:1rem}
+.air-map .air-caption {font-size:.92em;color:#50465f;margin:.6rem 0}
+.air-map .air-assumptions {display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--hm-border);gap:.85rem;padding-block:1rem}
+.air-map .air-assumptions div {font-size:.96em}
+.air-map .air-assumptions strong {display:block;color:var(--hm-green);font-size:1.25em}
+.air-map .air-mark {display:inline-block;font-size:.78rem;font-weight:740;color:#00695b;letter-spacing:.1em;text-transform:uppercase}
+.air-map h3 {margin-top:.5rem}
+#quarto-document-content .omap-stage a.air-week {padding:.25rem .65rem .65rem 5.2rem;color:#006659;text-decoration:underline;text-underline-offset:.18em;font-size:.95em;border:0;margin-top:0}
+#quarto-document-content .omap-stage li {background:#fff;border-radius:.65rem;border:1px solid #ddd6e7}
+#quarto-document-content .omap-stage li a {background:transparent;border:0;margin-bottom:0}
+#quarto-document-content .omap-stage li:hover {background:#eaf8f5}
+@media (max-width:760px){
+  .air-demo:has(.air-tools > *) {grid-template-columns:1fr}
+  :is(.air-chapter,.air-workshop) .air-top {display:grid;grid-template-columns:1fr auto;column-gap:.5rem;padding:.84rem}
+  .air-top button {grid-column:2;grid-row:1 / 3}
+  .air-top span {font-size:.79rem}
+  :is(.air-chapter,.air-workshop) .air-project svg,.air-key {display:none}
+  .air-preset button {padding-inline:.62em}
+  :is(.air-chapter,.air-workshop) .air-plot svg {max-height:9rem}
+  .air-projector .air-plot svg {max-height:16vh}
+  .air-projector[open] {justify-content:flex-start}
+  .air-map .air-assumptions {grid-template-columns:1fr}
+  .air-map .air-assumptions strong {display:inline;margin-right:.3rem}
+  #quarto-document-content .omap-stage a.air-week {padding-left:.65rem}
+}
+@media print {
+  .air-tools,.air-project,.air-present-link,.air-projector,.air-nav,.air-resources,:is(.air-chapter,.air-workshop) footer nav {display:none!important}
+  :is(.air-chapter,.air-workshop) {box-shadow:none;border:0}
+  :is(.air-chapter,.air-workshop) .air-top,:is(.air-chapter,.air-workshop) .air-top a,:is(.air-chapter,.air-workshop) .air-top span {color:#241638!important;background:white}
+  .air-output {break-inside:avoid}
+  .air-map .air-city {max-height:6cm}
+}
+body:has(.air-projector[open]) {overflow:hidden}
+.air-projector p,.air-projector button {font-family:var(--sans)}
+.air-projector .air-output p {font-size:1em}
+.air-projector .air-key {white-space:pre-wrap}
+.air-projector .air-plot text {font-family:var(--sans)}
+.air-projector .air-demo {font-size:clamp(16px,min(2.22vw,3.56vh),64px)}
+.air-projector .air-preset {font-size:.85em}
+@media(max-width:760px) {.air-projector .air-demo {font-size:1rem} }
+.air-map .air-journey {display:inline-flex;align-items:center;gap:.75em;background:#00665b;border-radius:.55em;color:#fff;padding:.6em 1em;font-size:.98em;font-weight:650;text-decoration:none}
+.air-map .air-journey:hover {background:#392058;color:white}
+.air-map .air-journey:focus-visible {outline:3px solid #86344a;outline-offset:3px}
+@media (prefers-reduced-motion:no-preference) {.air-map .aircraft{animation:airfloat 6s ease-in-out 1}@keyframes airfloat {0%{transform:translate(-90px,15px)}55%{transform:translate(10px,-3px)}100%{transform:translate(0,0)}}}
+
+.air-workshop .air-top {background:#005e57}
+.air-workshop .air-top span {color:#dcfff5}
+.air-workshop .air-top strong {font-size:1.05rem}
+.air-workshop .air-preset button {min-width:44px}
+@media (prefers-reduced-motion:no-preference){
+  .air-departure {animation:air-turn .36s ease-out both;animation-delay:calc(.06s * var(--tick));transform-box:fill-box;transform-origin:left center}
+  @keyframes air-turn{from{transform:scaleX(.05)}to{transform:scaleX(1)}}
+}
+
+.air-body .air-exam details {margin:0 0 1em;padding:.1em 1em;background:#f7f6fb;border-radius:.5rem;border:0}
+.air-body .air-exam details:last-of-type {border-bottom:1px solid transparent}
+.air-curves {margin-top:.72em;font-size:.88em}
+.air-projector .air-curves {border-top:1px solid #e1dbe7;padding-top:.55em}
+.air-projector .air-label {align-items:baseline}
+.air-projector .air-verdict {gap:0}
+.air-projector .air-demo {margin:0}
+#quarto-document-content .air-map {scroll-margin-top:1.8rem}
+.air-projector .air-plot svg {margin:auto}
+.air-projector .air-controls button {white-space:nowrap}
+@media(max-width:760px) {
+  .air-projector[open] {padding:1.8dvh 3vw;gap:1dvh;justify-content:safe center}
+  .air-projector .air-demo:has(.air-tools>*) {gap:.6rem}
+  .air-projector .air-inputs .air-facts {line-height:1.22;margin-bottom:.45em}
+  .air-projector .air-plot svg {max-height:15dvh}
+  .air-projector .air-output:not(:empty) {padding:.5em .72em}
+  .air-projector .air-verdict strong {font-size:1.7em}
+  .air-projector .air-work {padding:.12em 0}
+  .air-projector .air-answer p {line-height:1.25;margin:.18em 0 0}
+  .air-projector .air-load,.air-projector .air-controls,.air-projector .air-curves {margin-top:.38em}
+  .air-projector .air-load .air-preset {margin-top:.15em}
+  .air-projector .air-preset button {font-size:1em}
+  .air-projector .air-demo button {padding:.4em .65em}
+  .air-projector .air-verdict {margin-top:.25em}
+  .air-projector .air-ribbon {font-size:clamp(12px,3.8vw,15px)}
+  .air-projector .air-preset {gap:.32em}
+  .air-projector .air-cover {padding:.8em}
+}
+@media(max-width:760px) and (max-height:735px), (max-height:575px) {
+  .air-projector[open] {gap:.8dvh;padding:1.5dvh 2.5vw}
+  .air-projector .air-demo {font-size:16px;line-height:1.23}
+  .air-projector .air-demo button,.air-projector header button {min-height:36px;padding:.3em .55em}
+  .air-projector .air-controls {margin-top:.28em}
+  .air-projector .air-curves {padding-top:0;border-top:0}
+  .air-projector .air-label {gap:.25em}
+  .air-projector .air-output.air-masked {min-height:7em}
+  .air-projector .air-output:not(:empty) {padding:.5em}
+  .air-projector .air-preset button {min-width:34px}
+  .air-projector .air-plot svg {max-height:14dvh}
+  .air-projector .air-work {padding:.12em 0}
+  .air-projector .air-load .air-preset {margin-top:.25em}
+  .air-projector .air-inputs .air-facts {margin-bottom:.35em}
+  .air-projector .air-slider {height:1.8em}
+}
+@media(min-width:510px) and (max-height:575px) {
+  .air-projector .air-demo:has(.air-tools>*) {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2vw}
+  .air-projector .air-plot svg {max-height:25dvh}
+  .air-projector .air-key {display:none}
+  .air-projector .air-controls {margin-top:.35em}
+  .air-projector .air-inputs .air-facts {line-height:1.19;margin-bottom:.35em}
+  .air-projector .air-demo button {min-height:33px}
+  .air-projector .air-cover {padding:.5em}
+}
+@media(min-width:510px) and (max-height:414px) {
+  .air-projector header {font-size:1.2rem}
+  .air-projector .air-ribbon {font-size:13px}
+  .air-projector .air-load {display:flex;align-items:center;gap:.65em}
+  .air-projector .air-load span {max-width:10em}
+  .air-projector .air-preset {margin-top:0}
+  .air-projector .air-load .air-preset {flex-wrap:nowrap}
+  .air-projector .air-plot svg {max-height:22dvh}
+  .air-projector .air-verdict {margin-top:.22em}
+  .air-projector .air-verdict strong {font-size:1.54em}
+  .air-projector .air-answer p {line-height:1.18;margin-top:.14em}
+}
+@media(min-width:510px) and (max-height:355px) {
+  .air-projector[open] {padding:1.5dvh 2vw;gap:.5dvh}
+  .air-projector .air-ribbon {font-size:12px}
+  .air-projector header {font-size:18px}
+  .air-projector .air-demo {font-size:14px}
+  .air-projector .air-load {margin-top:.15em}
+  .air-projector .air-slider {height:1.65em}
+  .air-projector .air-demo button {min-height:30px}
+  .air-projector .air-output:not(:empty) {padding:.36em .5em}
+  .air-projector .air-plot svg {max-height:21dvh}
+}

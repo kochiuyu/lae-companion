@@ -23,8 +23,8 @@ format:
   "a-simple-daily-economic-cost-approximation": {"title":"What does one operating day cost?","lead":"An aircraft costs HK$10m. Expect no resale value after 1,825 operating days. Running costs (OPEX) are HK$8,000 per day.","equation":"\\text{Daily cost}=\\frac{\\text{Price}-\\text{resale}}{\\text{Operating days}}+\\text{OPEX}","close":"If the aircraft flies on fewer days, which part of daily cost goes up?","work":["Spread the purchase price over operating days. Add one day of running costs.","\\frac{10{,}000{,}000-0}{1{,}825}+8{,}000\\approx13{,}479","The aircraft alone costs HK$5,479 per operating day. Fewer days raise that amount even if daily OPEX stays the same."]},
   "worked-illustration-investment-level-and-unit-cost-visual-1": {"title":"What does a cheaper aircraft save?","lead":"1,825 operating days, no resale value and 50 missions a day.","table":[["","HK$10m asset","HK$6m asset"],["Daily asset cost","HK$5,479","HK$3,288"],["Daily OPEX","HK$8,000","HK$8,000"],["Cost per mission","*HK$270*","*HK$226*"]],"close":"The initial price falls by 40%. Why does the cost per mission fall by only about 16%?","check":[["Asset cost","Spread HK$4m less over 1,825 days. That saves about HK$2,192 a day."],["Per mission","`2,192 ÷ 50 ≈ HK$44`. The HK$8,000 daily running cost stays the same."]]},
   "from-cost-stack-to-unit-economics-tool-chain-visual-1": {"title":"From buying an aircraft to selling a flight","path":[["Investment","How much of the purchase price will a future buyer repay through resale?"],["Operations","Which crew and site bills arrive even on a quiet day?"],["Unit cost","For the same period, divide costs by the trips or capacity they support."],["Contribution","Each sale pays its variable cost first. Is enough left across all sales to cover fixed costs?"]]},
-  "unit-economics-cask-and-mission-kilometres": {"title":"Pick a unit that fits the question","rows":[["Passenger capacity","How much does it cost to offer a seat for one kilometre?"],["Ticket sale","How much must each paying passenger cover?"],["Delivery","Do we want cost per parcel, per kilogram or per completed mission?"]],"close":"A seat flies empty. Which count includes it?"},
-  "cask-cost-per-available-seat-kilometre": {"title":"What does one available seat-kilometre cost?","lead":"Ten flights cover 10 km each. Each aircraft has four seats. The flights cost HK$12,000 in total.","equation":"\\mathrm{CASK}=\\frac{\\text{Operating cost}}{\\text{Available seat-km}}","close":"What is the cost per available seat-kilometre (CASK)? Would another passenger change it at no extra cost?","work":["Each flight offers 40 seat-km. All ten offer 400, even if some fly empty.","\\frac{12{,}000}{400}=30","CASK stays at HK$30 per seat-km. One more ticket adds revenue without changing cost or seats offered."]},
+  "unit-economics-cask-and-mission-kilometres": {"title":"Did we offer 16 or 40 seat-km?","rows":[["Capacity","Count the seats we could have sold."],["Passengers","Count the people we actually carried."]],"close":"Which cost changes when one more passenger boards at no extra cost?","lead":"A five-seat flight covers 8 km. Two passengers pay. The flight costs HK$800.","check":[["Offered","`5 × 8 = 40` seat-km. `800 ÷ 40 = HK$20` per available seat-km."],["Sold","`2 × 8 = 16` passenger-km. `800 ÷ 16 = HK$50` per passenger-km."],["Third sale","Capacity stays at 40 seat-km. Cost per passenger-km falls to HK$33.33."]]},
+  "cask-cost-per-available-seat-kilometre": {"title":"What does one available seat-kilometre cost?","lead":"New example. Ten flights cover 10 km each. Each offers four seats. The day costs HK$12,000.","equation":"\\mathrm{CASK}=\\frac{\\text{Operating cost}}{\\text{Available seat-km}}","close":"What is the cost per available seat-kilometre (CASK)? Would another passenger change it at no extra cost?","work":["Each flight offers 40 seat-km. All ten offer 400, even if some fly empty.","\\frac{12{,}000}{400}=30","CASK stays at HK$30 per seat-km. One more ticket adds revenue without changing cost or seats offered."]},
   "worked-illustration-utilization-and-cask-visual-1": {"title":"How does utilisation change CASK?","lab":"cask","ask":"How many seat-km do the flights offer? What happens to CASK if trips double but daily cost stays fixed?"},
   "cost-per-mission-kilometre": {"title":"What if the aircraft carries parcels?","lead":"One 8 km delivery adds 8 mission-km, however many parcels it carries.","equation":"\\text{Cost per km}=\\frac{\\text{Operating cost}}{\\text{Mission-km}}","close":"Can the operator lower cost per kilometre simply by flying farther?","check":[["Longer route","If costs stay fixed, more kilometres reduce the ratio even if no extra parcels arrive."],["Fair test","Compare similar routes and payloads. Check cost per successful delivery too."]]},
   "cost-per-mission-kilometre-visual-1": {"title":"A fixed budget across more missions","lead":"HK$12,000 per day. Each mission covers 8 km.","table":[["","20 missions","100 missions"],["Mission-km","160","800"],["Cost per km","HK$75","HK$15"],["Cost per mission","HK$600","HK$120"]],"close":"If the 81st trip needs a second crew, which assumption fails?"},
@@ -77,30 +77,31 @@ format:
 
 ::: {.lesson-actions .lae-present-here}
 [Worked example](#worked-illustration-load-factor-and-breakeven-flights)
+[Route case](#harbour-air)
 [Self-check](#self-check)
 :::
 
-**Sell the last seat for HK\$300 now or wait for a possible HK\$500?** To answer, separate the costs already committed from those of one more passenger. Begin with [a day of operations](#why-cost-and-revenue-structure-come-next), then revisit the [summary](#summary) and [self-check](#self-check).
+**Sell the last seat for HK\$300 now or wait for a possible HK\$500?** Consider [which costs will change](#why-cost-and-revenue-structure-come-next), [put passengers in a cabin](#seats-in-flight) and see how [Harbour’s daily profit](#harbour-air) responds. Revisit the [summary](#summary) and [self-check](#self-check) after you decide.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
 **How this week is organised**
 
-| Part | Sections | Focus |
+| Topic | Sections | Question to answer |
 |------|----------|--------|
-| Cost stack | §§1–3 | Why cost and revenue follow Week 2; CAPEX / OPEX; daily cost and tool chain |
-| Unit measures | §4 | CASK and mission-kilometres |
-| Revenue & breakeven | §§5–7 | Revenue models, revenue management, breakeven and required activity |
-| Risk & place | §§8–9 | Weather, mixed-revenue profit, and HK–GBA hypotheses |
-| Closing | §§10–11 | Tool map, synthesis, and study checklist |
+| Types of cost | §§1–3 | Which bills change when one more passenger boards? |
+| Cost per unit | §4 | Why do empty seats still count as capacity? |
+| Revenue and breakeven | §§5–7 | How many sales would pay for the day? |
+| Weather and contracts | §§8–9 | Who bears the loss when flying stops? |
+| Recommendation | §§10–11 | Can the site accommodate enough paying trips? |
 
 [Class exercise](#week-3-closing-exercise)
 
-**Suggested paths** (same-page anchors)
+**Where to start**
 
-- **Core:** [Cost stack (§1)](#why-cost-and-revenue-structure-come-next) → [CASK / units (§4)](#unit-economics-cask-and-mission-kilometres) → [Putting together (§11)](#putting-week-3-together) → [Self-check](#self-check)
-- **Revenue & risk:** [Revenue management (§6)](#revenue-management-not-fill-every-seat) → [Breakeven (§7)](#breakeven-volume) → [Weather (§8)](#weather-downtime-and-risk-responses)
-- **Exam close:** [Study checklist](#study-checklist) → [Self-check](#self-check) → [Summary](#summary)
+- **Main ideas**  [Types of cost](#why-cost-and-revenue-structure-come-next) · [Cost per seat](#unit-economics-cask-and-mission-kilometres) · [The sales target](#putting-week-3-together) · [Self-check](#self-check)
+- **Income and risk**  [Revenue per flight](#revenue-management-not-fill-every-seat) · [Breakeven](#breakeven-volume) · [Weather delays](#weather-downtime-and-risk-responses)
+- **Exam practice**  [Study checklist](#study-checklist) · [Self-check](#self-check) · [Summary](#summary)
 
 **Refreshers:** [Glossary · CASK / CAPEX / OPEX](glossary.qmd#business-and-economics) · [How does LAE work?](business-overview.qmd) · [Week 2](week-02.qmd).
 
@@ -108,13 +109,13 @@ format:
 
 ## Learning objectives
 
-By the end of Week 3 you should be able to:
+After this week, you should be able to do five things.
 
-1. **Distinguish** CAPEX from OPEX in an LAE business model, and separate recurring fixed OPEX from activity-related variable cost.  
-2. **Calculate** simple unit-cost measures, including [CASK](glossary.qmd#business-and-economics) and cost per mission-kilometre.  
-3. **Estimate** breakeven volume and explain how price, load factor, and utilization affect viability.  
-4. **Compare** pay-per-use, subscription, availability-based, and complementary revenue models.  
-5. **Evaluate** how weather downtime and cost differences across Hong Kong and the GBA affect strategy — without treating any hedge as free or guaranteed.
+1. **Separate** the cost of acquiring the aircraft from the cost of operating it. Identify which operating costs change with flights or passengers.
+2. **Calculate** cost per available seat-kilometre ([CASK](glossary.qmd#business-and-economics)) and cost per mission-kilometre.
+3. **Find** how many flights pay the bills, then explain how price and the share of seats sold change the answer.
+4. **Compare** income from individual bookings, subscriptions, payments for remaining available and extra services.
+5. **Assess** how weather interruptions and cost differences across the Greater Bay Area affect the choice of base and the value of insurance.
 
 ---
 
@@ -124,12 +125,12 @@ By the end of Week 3 you should be able to:
 - **Test the income.** A booking fee, a monthly subscription and a contract for standby cover pay for different things. Which money still arrives on a day with no orders?
 
 ::: {.callout-note appearance="simple"}
-**Classroom numbers.** Worked examples use round figures for learning, not current Hong Kong market data. Sourced programme figures stay on [Key numbers](key-figures.qmd) · [Who decides what?](regulators.qmd#standing-caveats).
+**Using the numbers.** The five-seat example isolates the difference between capacity and sales. The four-seat examples that follow use their own prices, distances and schedules. All are illustrative. For programme evidence see [Key numbers](key-figures.qmd) and [Who decides what?](regulators.qmd#standing-caveats).
 :::
 
 ### Link back to Week 2
 
-Week 2 showed how more departures can spread a site lease. This week we extend the calculation to the aircraft, its running costs and the payments that a customer agrees to make.
+In Week 2, a busy operator could spread its rooftop lease over many flights. What if those flights left half empty? Cost per flight could fall while cost per passenger rose. Choose which question you want to answer before dividing.
 
 ::: {.callout-note appearance="simple"}
 **Trial programmes.** Keep the first Regulatory Sandbox and Sandbox X separate — see [Who decides what?](regulators.qmd#standing-caveats).
@@ -137,7 +138,7 @@ Week 2 showed how more departures can spread a site lease. This week we extend t
 
 ---
 
-Start with two questions about each bill. What does it buy? How does the amount change if we fly more often?
+Start with a day when the aircraft stays on the ground. Which bills would you still have to pay tomorrow?
 
 ## 2. CAPEX, OPEX, and a daily economic-cost sketch
 
@@ -152,9 +153,9 @@ Buying an aircraft and paying for today's electricity both cost money. Only one 
 | [**CAPEX**](glossary.qmd#capex-opex) (capital expenditure) | Investment in assets that provide benefits over several years | Aircraft, charging equipment, vertiport construction, major software platforms |
 | [**OPEX**](glossary.qmd#capex-opex) (operating expenditure) | Recurring spend to operate the service | Energy, maintenance, staff, insurance, site fees, communications, routine compliance |
 
-**Important nuance:** certification and approval expenditure is **not automatically CAPEX**. Accounting treatment depends on the nature of the spend and applicable rules. For classroom work, keep a separate line for compliance / approval cash so you do not bury it inside “aircraft” or “OPEX” without thought.
+**Where does approval work belong?** Show the cash it takes on a separate line. Whether a particular payment counts as capital expenditure depends on what it buys and the applicable accounting rules. Keep the date of payment visible in the cash forecast.
 
-Also separate, inside OPEX:
+Now ask whether each operating expense changes with the number of flights.
 
 - **Recurring fixed OPEX** — paid even at zero missions that day (many site fees, base staff, insurance).  
 - **Variable (activity-related) cost** — rises with missions or flight hours (energy, wear, some labour).
@@ -165,23 +166,23 @@ Glossary: [CAPEX / OPEX](glossary.qmd#business-and-economics).
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w03-cost-axes" aria-labelledby="w03-cost-axes-title">
-<p class="wdiag-cap" id="w03-cost-axes-title"><strong>Two questions, two axes — do not merge them</strong> — CAPEX vs OPEX answers accounting and cash timing; fixed vs variable answers what still burns cash at zero missions. Energy can be OPEX and mostly variable; major platforms can be CAPEX. Compliance spend is not automatically CAPEX.</p>
+<p class="wdiag-cap" id="w03-cost-axes-title"><strong>Ask two questions about a bill.</strong> Did it buy a long-lived asset or pay for current operations? Would the bill change if we cancelled tomorrow’s flights? Energy and rent may both be operating expenses but only one may fall when the aircraft stays on the ground.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="c3-title c3-desc">
-  <title id="c3-title">Two questions, two axes — do not merge them</title>
-  <desc id="c3-desc">A two-by-two teaching grid. Columns are CAPEX and OPEX. Rows are fixed costs that burn at zero missions and variable costs that rise with activity. Examples: aircraft and pads under CAPEX; site fees and insurance as recurring fixed OPEX; energy and wear as variable OPEX. A warning strip says do not merge the axes into CAPEX is fixed and OPEX is variable.</desc>
+  <title id="c3-title">Fixed costs and investment spending</title>
+  <desc id="c3-desc">One axis separates investment in assets from ongoing expenses. The other separates bills that stay fixed from bills that vary with activity. Running expenses can include both rent and electricity.</desc>
   <rect x="12" y="12" width="696" height="376" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="38" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Two questions, two axes — do not merge them</text>
-  <text x="360" y="56" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Accounting timing (CAPEX / OPEX) × managerial behaviour (fixed / variable)</text>
+  <text x="360" y="38" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Fixed costs and investment spending</text>
+  <text x="360" y="56" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">When do we pay, and does the bill change with the number of flights?</text>
 
   <!-- Column headers -->
   <text x="270" y="92" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">CAPEX</text>
-  <text x="270" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">up-front assets</text>
+  <text x="270" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">asset purchases</text>
   <text x="520" y="92" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">OPEX</text>
-  <text x="520" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">keep running</text>
+  <text x="520" y="108" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">running costs</text>
 
   <!-- Row labels -->
   <text x="48" y="170" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Fixed</text>
-  <text x="48" y="186" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">burns at</text>
+  <text x="48" y="186" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">paid even at</text>
   <text x="48" y="200" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">zero missions</text>
   <text x="48" y="270" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Variable</text>
   <text x="48" y="286" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">rises with</text>
@@ -199,16 +200,16 @@ Glossary: [CAPEX / OPEX](glossary.qmd#business-and-economics).
   <text x="520" y="206" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">recurring fixed OPEX</text>
 
   <rect x="160" y="240" width="220" height="70" rx="8" fill="#ffffff" stroke="#9a9488" stroke-dasharray="4 3"/>
-  <text x="270" y="270" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Less common as “variable</text>
-  <text x="270" y="288" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">CAPEX” in this course</text>
+  <text x="270" y="270" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Few assets are bought</text>
+  <text x="270" y="288" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">one flight at a time.</text>
 
   <rect x="410" y="240" width="220" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="520" y="270" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Energy, wear,</text>
   <text x="520" y="288" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">some labour</text>
 
   <rect x="40" y="330" width="640" height="44" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="350" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Wrong merge: “CAPEX is fixed, OPEX is variable”</text>
-  <text x="360" y="366" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Energy is OPEX but mostly variable · platforms can be CAPEX · compliance is not automatic CAPEX</text>
+  <text x="360" y="350" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Can a running cost be fixed?</text>
+  <text x="360" y="366" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Rent can stay the same when flights double. The electricity bill will usually rise.</text>
 
 </svg>
 </figure>
@@ -216,7 +217,7 @@ Glossary: [CAPEX / OPEX](glossary.qmd#business-and-economics).
 
 ### A simple daily economic-cost approximation
 
-Buying an aircraft and running it today create different costs. Estimate how much of its value each operating day uses up. Add the cost of running the service that day.
+Two operators spend the same amount on aircraft. One can resell its aircraft for more at the end of its useful life. It uses up less of the purchase price. To estimate the cost of one day, deduct the expected resale value, spread the difference over the days of use and add that day’s operating expenses.
 
 $$
 \text{Daily economic cost}
@@ -225,7 +226,7 @@ $$
 + \text{Daily OPEX}
 $$
 
-This daily allocation lets you compare aircraft that have different prices and useful lives. The purchase is paid for according to the payment agreement. The allocation itself is not another cash bill.
+If an aircraft costs HK\$1 million, can be sold for HK\$200,000 and flies on 1,000 days, allocate HK\$800 per flying day. This helps compare aircraft with different lives. Do not record another HK\$800 payment in the cash budget if the purchase is already there.
 
 - Financing cost, maintenance cycles, downtime, and residual value may need separate treatment in a full model.
 - Treat the formula as an **economic-cost sketch**, not complete accounting depreciation or a full cash-flow statement.
@@ -245,13 +246,13 @@ This daily allocation lets you compare aircraft that have different prices and u
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w03-invest-unit-svg" aria-labelledby="w03-invest-unit-svg-title">
-<p class="wdiag-cap" id="w03-invest-unit-svg-title"><strong>Invest → unit · A ≈HK$270 / B ≈HK$226 per mission</strong> — Classroom: 5-yr life; <strong>1,825</strong> days; OPEX <strong>HK$8,000/day</strong>; <strong>50</strong> missions/day. Case A <strong>HK$10M</strong> → daily ≈13,479 → ≈<strong>HK$270</strong>/mission. Case B <strong>HK$6M</strong> → ≈11,288 → ≈<strong>HK$226</strong>. Higher investment raises unit cost — utilization and OPEX remain equally important.</p>
+<p class="wdiag-cap" id="w03-invest-unit-svg-title"><strong>Which purchase puts more pressure on the fare?</strong> Spread the purchase over 1,825 days and add HK$8,000 a day to operate. At 50 missions a day, a HK$10 million purchase works out at about HK$270 per mission. A HK$6 million purchase works out at about HK$226. Both depend on using the aircraft as planned.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="a8-title a8-desc">
-  <title id="a8-title">Investment and unit cost: ten million yields about two hundred seventy per mission; six million about two hundred twenty-six</title>
-  <desc id="a8-desc">Classroom investment level and unit cost. Five-year life; one thousand eight hundred twenty-five useful days; daily OPEX eight thousand Hong Kong dollars; fifty missions per operating day. Case A ten million investment: daily asset allocation about five thousand four hundred seventy-nine plus OPEX eight thousand equals thirteen thousand four hundred seventy-nine; cost per mission about two hundred seventy. Case B six million: allocation about three thousand two hundred eighty-eight; total eleven thousand two hundred eighty-eight; about two hundred twenty-six per mission. Higher investment raises unit cost; utilization and OPEX remain equally important. Sandbox is not Sandbox X. Distinct from CASK utilization SVG.</desc>
+  <title id="a8-title">From purchase price to cost per mission</title>
+  <desc id="a8-desc">Over 1,825 days, a HK$10 million aircraft costs about HK$5,479 a day and a HK$6 million one about HK$3,288. Add HK$8,000 a day and divide by 50 missions to obtain roughly HK$270 and HK$226 per mission.</desc>
   <rect x="12" y="12" width="696" height="376" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Invest → unit · A ≈HK$270 / B ≈HK$226 per mission</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">5-yr · 1,825 days · OPEX HK$8k/day · 50 missions/day</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">From purchase price to cost per mission</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · 1,825 days, HK$8,000 in daily expenses and 50 missions a day</text>
   <rect x="36" y="68" width="310" height="190" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="191" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Case A · HK$10M</text>
   <text x="191" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Asset/day ≈ HK$5,479</text>
@@ -265,9 +266,9 @@ This daily allocation lets you compare aircraft that have different prices and u
   <text x="529" y="172" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Cost per mission</text>
   <text x="529" y="206" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="24" font-weight="700" fill="#003366">≈HK$226</text>
   <rect x="60" y="278" width="600" height="40" rx="8" fill="#003366"/>
-  <text x="360" y="304" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Higher CAPEX raises unit cost — utilization &amp; OPEX still matter</text>
+  <text x="360" y="304" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">The cheaper asset saves about HK$44 per mission at this level of use.</text>
   <rect x="60" y="334" width="600" height="28" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Week 2 density logic in a new unit · classroom numbers only</text>
+  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">How would the saving change if both aircraft flew half as often?</text>
 </svg>
 
 </figure>
@@ -275,7 +276,7 @@ This daily allocation lets you compare aircraft that have different prices and u
 
 ### The “Hong Kong premium” as a hypothesis
 
-Why might an LAE service cost more to operate in Hong Kong? Class lists **hypotheses to test**, not proven universal mark-ups:
+Suppose two operators use the same aircraft and fly the same schedule. Which local costs might make operating in Hong Kong more expensive? Check the following possibilities against actual quotations.
 
 - Scarce sites, structural works, charging, passenger access, and safety facilities.  
 - Dense buildings, terrain, communications, weather, and interactions with other airspace users.  
@@ -285,19 +286,19 @@ Why might an LAE service cost more to operate in Hong Kong? Class lists **hypoth
 
 ---
 
-CAPEX, OPEX, and a daily cost sketch answer “what does it take to stand ready?” Unit economics asks the next question: **cost and revenue per meaningful unit of activity**.
+A daily bill tells you how much the business spends. Can you compare two services if one carries passengers and the other delivers parcels? You need a unit that describes what each operator provides.
 
-## 3. From cost stack to unit economics (tool chain)
+## 3. From the daily bill to the cost of one trip {#from-cost-stack-to-unit-economics-tool-chain}
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w03-toolchain-svg" aria-labelledby="w03-toolchain-svg-title">
-<p class="wdiag-cap" id="w03-toolchain-svg-title"><strong>Cost → unit → contribution → cash</strong> — CAPEX and OPEX → choose a consistent unit (CASK or mission-km) → contribution = revenue − variable cost of served units → cash/breakeven screen (cover fixed cost; financing and downside later). Lock the stack before polishing a CASK. Classroom arithmetic is illustrative unless a sourced factor is cited.</p>
+<p class="wdiag-cap" id="w03-toolchain-svg-title"><strong>From a purchase to a daily decision.</strong> Choose a unit of service, such as one available seat flown one kilometre. Estimate the cost of supplying it. Then ask how much each sale leaves to cover the fixed bill. Funding and the timing of receipts still matter.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="f2-title f2-desc">
-  <title id="f2-title">Cost → unit → contribution → cash</title>
-  <desc id="f2-desc">Cost to cash tool chain: CAPEX and OPEX feed a consistent unit cost such as CASK or cost per mission-kilometre; then contribution equals revenue minus variable cost of served units; then a cash or breakeven screen covers fixed cost before financing and downside in later weeks. Classroom arithmetic is illustrative unless a sourced factor is cited.</desc>
+  <title id="f2-title">Which costs belong to one more sale?</title>
+  <desc id="f2-desc">Choose a unit such as a passenger trip or delivery. Subtract variable cost per unit from revenue per unit, then see whether the contribution from all units covers the fixed bill.</desc>
   <rect x="12" y="12" width="696" height="356" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Cost → unit → contribution → cash</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Lock the stack before polishing a CASK</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Which costs belong to one more sale?</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Which costs change when one more passenger boards?</text>
 
   <rect x="80" y="72" width="220" height="56" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="190" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">CAPEX</text>
@@ -305,12 +306,12 @@ CAPEX, OPEX, and a daily cost sketch answer “what does it take to stand ready?
 
   <rect x="420" y="72" width="220" height="56" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="530" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">OPEX</text>
-  <text x="530" y="114" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Crew · energy · MRO · fees</text>
+  <text x="530" y="114" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Crew · energy · repairs · fees</text>
 
-  <text x="360" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓ choose a consistent unit</text>
+  <text x="360" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓ Choose one unit of service</text>
 
   <rect x="160" y="160" width="400" height="44" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="360" y="188" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Unit cost (CASK or mission-km)</text>
+  <text x="360" y="188" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Cost per unit of service</text>
 
   <text x="360" y="220" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓</text>
 
@@ -320,50 +321,50 @@ CAPEX, OPEX, and a daily cost sketch answer “what does it take to stand ready?
   <text x="360" y="290" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓</text>
 
   <rect x="120" y="300" width="480" height="52" rx="8" fill="#003366"/>
-  <text x="360" y="322" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Cash / breakeven screen</text>
-  <text x="360" y="340" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">Cover fixed cost · then financing / downside</text>
+  <text x="360" y="322" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Can we break even?</text>
+  <text x="360" y="340" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">Compare contribution with fixed bills</text>
 
 </svg>
 </figure>
 ```
 
-Before naming CASK, lock the **stack**:
+**Imagine a five-seat aircraft flying eight kilometres. Only two passengers buy tickets. Has the operator offered 16 or 40 seat-kilometres?**
 
-1. List CAPEX items and an economic-life assumption.  
-2. Split OPEX into recurring fixed vs activity-related.  
-3. Choose the **unit** that matches the product (seat-km for passenger capacity offered; mission-km or mission for cargo / public service).  
-4. Only then compute a unit cost and ask whether revenue per unit covers contribution.
+1. Each of the five seats travels eight kilometres. The flight offers **40 seat-km**.
+2. Two people each travel eight kilometres. The flight carries **16 passenger-km**.
+3. Suppose the flight costs HK\$800. Spread that cost over all 40 seat-km offered and each costs **HK\$20**.
+4. Spread the same bill over the 16 paying passenger-km and each costs **HK\$50**. Both answers are correct. They describe different things.
 
-That order prevents the classic mistake of computing a polished CASK from a muddled cost base.
+Now sell a third ticket. If carrying that person adds no cost, the flight still costs HK\$800 and offers 40 seat-km. Revenue rises and each paying passenger has less of the bill to cover. [Try filling the cabin](#seats-in-flight).
 
-| Question | Tool this week | Week 2 cousin |
+| Question | How to calculate it | Link to Week 2 |
 |----------|----------------|---------------|
-| What did we buy? | CAPEX / residual / useful days | Sunk site cost |
-| What burns if we fly zero? | Fixed OPEX | Fixed cost in ATC |
+| How much of the asset do we use each day? | Deduct resale value and divide by useful days | Investment at entry |
+| What do we pay on a grounded day? | List recurring bills | Fixed cost |
 | What rises with each mission? | Variable cost | Marginal cost |
-| Cost of capacity offered? | CASK | ATC at a given utilization |
-| How many units to survive? | Breakeven / required missions | Density needed to lower ATC |
+| What does each unit of capacity cost? | Divide cost by capacity offered | Average cost at a given volume |
+| How much must we sell to cover costs? | Find the breakeven volume | Can the site handle it? |
 
 ---
 
-The tool chain maps stack → unit measures → breakeven. [**CASK**](glossary.qmd#cask-cpmk) (cost per available seat-kilometre) and mission-kilometres are two classroom unit metrics — choose the unit that matches the service, not the buzzword.
+Airlines call the first measure [**cost per available seat-kilometre (CASK)**](glossary.qmd#cask-cpmk). A manager setting fares also needs the second measure because only paying passengers bring in the revenue.
 
 ## 4. Unit economics: CASK and mission-kilometres
 
-**Unit economics** studies revenue and cost for **one** meaningful unit of activity (one flight, one seat-kilometre, one mission):
+**Unit economics** compares what one unit of service costs with what it earns. State the unit before comparing operators.
 
-- Passenger service — per flight, available seat-kilometre, or paying passenger-trip.  
-- Cargo or public-service work — per mission, mission-kilometre, or kilogram delivered.
+- For a passenger service, choose a flight, a seat-kilometre offered or a passenger trip sold.
+- For a delivery, choose a completed mission, a mission-kilometre or a kilogram delivered.
 
 ### CASK (cost per available seat-kilometre)
 
-A seat offered over one kilometre counts as one available seat-kilometre, whether sold or empty. Add that capacity over all flights during the same period as the costs. For identical aircraft the following shortcut works.
+Count every seat offered over every kilometre, including empty seats. Divide the operating cost by that total for the same period. In the five-seat example this is HK\$800 ÷ (5 × 8) = **HK\$20 per available seat-km**.
 
 $$
 CASK = \frac{\text{Operating cost for the period}}{\text{Available seats} \times \text{Kilometres flown}}
 $$
 
-- A four-seat aircraft on a 10 km flight offers 40 seat-km. A second passenger boards. Capacity is still 40 seat-km.
+- **A different aircraft.** Four seats flown 10 km also offer 40 seat-km. A second passenger boards. The flight still offers 40 seat-km.
 - Ten such trips offer 400 seat-km. If operating cost is HK\$12,000, CASK is HK\$30 whether the aircraft is full or half empty, provided the cost stays unchanged.
 - For aircraft of different sizes, calculate each flight’s seats times its distance and sum the results before dividing.
 - Check whether charging, maintenance, weather and turnaround allow the proposed flight count.
@@ -374,7 +375,7 @@ Glossary: [CASK / CPMK](glossary.qmd#business-and-economics).
 
 ### Worked illustration (utilization and CASK)
 
-**Assumptions (illustrative):** four available seats; operating cost **HK$12,000/day**; each trip **10 km**.
+**Separate four-seat example.** Each trip covers 10 km. Hold the daily operating cost at **HK\$12,000** to isolate what changes when the same aircraft flies more often.
 
 | | 10 trips/day | 50 trips/day |
 |--|--------------|--------------|
@@ -384,13 +385,13 @@ Glossary: [CASK / CPMK](glossary.qmd#business-and-economics).
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w03-cask-util" aria-labelledby="w03-cask-util-title">
-<p class="wdiag-cap" id="w03-cask-util-title"><strong>More trips spread the same daily cost</strong> — illustrative four seats, operating cost HK$12,000/day, 10 km trips. At 10 trips/day, available seat-km = 400 and CASK = HK$30; at 50 trips/day, seat-km = 2,000 and CASK = HK$6. Lower CASK still needs demand and feasible turnaround.</p>
+<p class="wdiag-cap" id="w03-cask-util-title"><strong>What if the aircraft flies more often?</strong> Four seats over ten kilometres give 40 available seat-kilometres per trip. With a fixed daily cost of HK$12,000, ten trips cost HK$30 per available seat-kilometre and 50 trips cost HK$6. Test whether the extra trips fit and whether costs really stay fixed.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="c4-title c4-desc">
-  <title id="c4-title">More trips spread the same daily cost</title>
-  <desc id="c4-desc">Two classroom panels for cost per available seat-kilometre. Four seats, daily operating cost HK$12,000, trips of 10 kilometres. At 10 trips per day, available seat-kilometres are 400 and CASK is HK$30. At 50 trips per day, available seat-kilometres are 2,000 and CASK is HK$6. Allocated cost of one seat on a 10 kilometre trip falls from about HK$300 to about HK$60. Illustrative only; utilization still needs demand and capacity.</desc>
+  <title id="c4-title">Spreading a daily bill over more flights</title>
+  <desc id="c4-desc">For four seats and ten kilometres, ten trips offer 400 seat-kilometres and 50 trips offer 2,000. At HK$12,000 a day, cost per available seat-kilometre falls from HK$30 to HK$6.</desc>
   <rect x="12" y="12" width="696" height="356" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="40" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">More trips spread the same daily cost</text>
-  <text x="360" y="58" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Illustrative · 4 seats · HK$12,000 / day · 10 km trips · CASK = cost ÷ available seat-km</text>
+  <text x="360" y="40" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Spreading a daily bill over more flights</text>
+  <text x="360" y="58" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · 4 seats · 10 km per trip · HK$12,000 per day in either case</text>
 
   <!-- Left panel 10 trips -->
   <rect x="40" y="80" width="300" height="200" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
@@ -413,8 +414,8 @@ Glossary: [CASK / CPMK](glossary.qmd#business-and-economics).
   <text x="530" y="260" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#003366">≈ HK$60 allocated</text>
 
   <rect x="40" y="304" width="640" height="52" rx="8" fill="#ffffff" stroke="#d9d4c7"/>
-  <text x="360" y="326" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Higher utilization lowers CASK here — it still does not prove demand or profit.</text>
-  <text x="360" y="344" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">If pads or charging cannot support 50 trips, the right panel is fiction.</text>
+  <text x="360" y="326" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Offering more seat-kilometres spreads the same bill more thinly.</text>
+  <text x="360" y="344" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Check whether charging allows 50 trips and whether enough passengers will buy.</text>
 
 </svg>
 </figure>
@@ -424,7 +425,7 @@ At 50 flights the table assumes the full day still costs HK\$12,000. If a second
 
 ### Cost per mission-kilometre
 
-For cargo, inspection, emergency, or public-service missions:
+A cargo aircraft can fly the same distance with one parcel or fifty. If the contract pays for completing an inspection or delivery, first ask how much flying each mission requires. Count the kilometres flown on those missions over the same period as the operating costs.
 
 $$
 \text{Cost per mission-km}
@@ -450,7 +451,7 @@ Next ask what the buyer agreed to purchase. Is the operator paid for a completed
 
 ## 5. Revenue models: more than one transaction type
 
-LAE businesses may combine several models:
+A customer who pays for a completed delivery and a hospital that pays for a crew to be on standby are buying different things. Imagine a quiet month. Which agreement still brings in cash?
 
 | Model | Revenue predictability (typical) | Who bears usage risk (typical) | Possible use |
 |-------|----------------------------------|--------------------------------|--------------|
@@ -468,13 +469,13 @@ LAE businesses may combine several models:
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w03-revenue-models-svg" aria-labelledby="w03-revenue-models-svg-title">
-<p class="wdiag-cap" id="w03-revenue-models-svg-title"><strong>Four revenue models — who bears usage risk</strong> — pay per use (operator), subscription / membership (shared), availability-based contract (customer / shared), complementary services (varies). Match the model to the risk you can manage. Availability buys readiness — it does <strong>not</strong> invent demand. A subscription is not guaranteed cash.</p>
+<p class="wdiag-cap" id="w03-revenue-models-svg-title"><strong>Who pays on a quiet day?</strong> Under payment per trip, the operator loses receipts when demand falls. A customer paying for readiness may still owe the fee. Subscriptions and other services divide that risk according to the promises in the contract.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 340" role="img" aria-labelledby="n5-title n5-desc">
-  <title id="n5-title">Four revenue models — who bears usage risk</title>
-  <desc id="n5-desc">Four LAE revenue models: pay per use with lower predictability and operator usage risk; subscription or membership with medium predictability and shared risk; availability-based contract with higher predictability and customer or shared risk; complementary services with varying predictability and risk. Match the model to the risk you can manage. Availability does not invent demand. Sandbox is not Sandbox X.</desc>
+  <title id="n5-title">Who gets paid when nobody flies?</title>
+  <desc id="n5-desc">Four arrangements provide different degrees of certainty. Charging per use exposes the operator to low traffic. Subscriptions can share the risk. Readiness fees pay for availability. Sales of related services depend on the contract.</desc>
   <rect x="12" y="12" width="696" height="316" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Four revenue models — who bears usage risk</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Predictability vs usage-risk bearer · classroom</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Who gets paid when nobody flies?</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Compare the reliability of receipts when orders fall.</text>
   <rect x="28" y="68" width="158" height="150" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="107" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Pay per use</text>
   <text x="107" y="122" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Predictability:</text>
@@ -502,10 +503,10 @@ LAE businesses may combine several models:
   <text x="617" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Varies</text>
   <text x="617" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Usage risk:</text>
   <text x="617" y="188" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Varies</text>
-  <text x="617" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Data · MRO · platform</text>
+  <text x="617" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Data · repairs · apps</text>
   <rect x="60" y="242" width="600" height="68" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="270" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Match model to risk you can manage</text>
-  <text x="360" y="292" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Availability ≠ invent demand · Sandbox ≠ Sandbox X</text>
+  <text x="360" y="270" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">An availability contract can pay for readiness.</text>
+  <text x="360" y="292" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Which party pays when the crew is ready and no customer calls?</text>
 </svg>
 
 </figure>
@@ -513,7 +514,7 @@ LAE businesses may combine several models:
 
 ---
 
-A revenue model names the transaction. [**Revenue management**](glossary.qmd#revenue-management) allocates scarce seats, slots, or payload toward contribution — not toward filling every seat at any price.
+A contract tells you when the customer pays. A booking decision tells you whether to sell the last unit now or hold it for someone else. That is the central question in [**revenue management**](glossary.qmd#revenue-management).
 
 ## 6. Revenue management (not “fill every seat”)
 
@@ -539,13 +540,13 @@ If the first three fares are protected and only the empty seat sells at HK\$300,
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w03-rm-svg" aria-labelledby="w03-rm-svg-title">
-<p class="wdiag-cap" id="w03-rm-svg-title"><strong>Revenue = seats × load factor × average fare — fill ≠ contribution</strong> — revenue management improves <strong>total expected contribution</strong>, not merely empty-seat elimination. Maximising load factor alone is the wrong goal if fares collapse. High utilization that fills seats at wrecked fares can look good on a load-factor chart and still fail contribution. Cargo: payload × price per kg / mission — same idea, different unit.</p>
+<p class="wdiag-cap" id="w03-rm-svg-title"><strong>Would you discount the last seat?</strong> Compare the extra money left by selling it with the fare you might lose from a later full-price buyer. Filling the aircraft is valuable only when it improves the amount the service earns after variable costs.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 340" role="img" aria-labelledby="p4-title p4-desc">
-  <title id="p4-title">Revenue = seats times load factor times average fare — fill is not contribution</title>
-  <desc id="p4-desc">Passenger revenue equals seats times load factor times average fare. Maximising load factor alone is the wrong goal if fares collapse. Fill every seat can wreck contribution. For cargo use payload times price per kilogram or per mission. Sandbox is not Sandbox X.</desc>
+  <title id="p4-title">Filling seats at a lower fare</title>
+  <desc id="p4-desc">Multiply seats by the share sold and the average fare to obtain revenue. Compare the change in total receipts with the added cost before deciding whether a discount is worthwhile.</desc>
   <rect x="12" y="12" width="696" height="316" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Seats × LF × fare — fill ≠ contribution</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Revenue management · not empty-seat elimination</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Filling seats at a lower fare</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Calculate receipts for this flight before deducting costs.</text>
   <rect x="40" y="72" width="160" height="80" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="120" y="104" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Seats</text>
   <text x="120" y="126" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Capacity offered</text>
@@ -559,15 +560,15 @@ If the first three fares are protected and only the empty seat sells at HK\$300,
   <text x="520" y="126" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Mix · discounts</text>
   <text x="620" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="22" font-weight="700" fill="#7a5c1e">=</text>
   <rect x="640" y="72" width="52" height="80" rx="8" fill="#003366"/>
-  <text x="666" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#ffffff">Rev</text>
+  <text x="666" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#ffffff">Sales</text>
   <rect x="60" y="174" width="600" height="48" rx="8" fill="#003366"/>
-  <text x="360" y="204" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Goal = total expected contribution — not full cabin</text>
+  <text x="360" y="204" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Does the extra ticket cover any discount given to other buyers?</text>
   <rect x="36" y="240" width="310" height="48" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="191" y="270" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">High LF + wrecked fares → fail</text>
+  <text x="191" y="270" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">A full cabin can earn less.</text>
   <rect x="374" y="240" width="310" height="48" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="529" y="270" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Cargo: payload × $/kg · mission</text>
+  <text x="529" y="270" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Cargo uses weight and price per kg.</text>
   <rect x="60" y="304" width="600" height="14" rx="0" fill="none"/>
-  <text x="360" y="316" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Right capacity · right customer · right time · right price</text>
+  <text x="360" y="316" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Compare the contribution left after paying the costs of the extra sales.</text>
 </svg>
 
 </figure>
@@ -575,11 +576,11 @@ If the first three fares are protected and only the empty seat sells at HK\$300,
 
 ---
 
-Pricing and mix improve contribution *given* volume. [**Breakeven**](glossary.qmd#breakeven-volume) asks how much volume you need before fixed cost is covered — and whether that volume is physically feasible.
+A good booking decision leaves more money to cover fixed bills. How many bookings does it take to cover them all? [**Breakeven**](glossary.qmd#breakeven-volume) is the point where total revenue just equals total cost.
 
 ## 7. Breakeven volume
 
-Choose a unit first. If the target is flights, use revenue per flight and variable cost per flight. Both must cover the same activity. The formula below requires a positive amount left after variable costs.
+Imagine each completed job leaves HK\$100 after its own expenses. Ten jobs cover a HK\$1,000 bill. The same reasoning works for flights, passengers or missions if revenue and variable cost use the same unit and each sale leaves something towards the fixed bill.
 
 $$
 \text{Breakeven units}
@@ -590,7 +591,7 @@ $$
 - The difference in the denominator is the **contribution margin per unit**. With zero contribution a positive fixed bill stays unpaid. A negative contribution makes each extra sale add to the loss.
 - For a passenger flight, multiply average fare by paying passengers per flight before subtracting flight cost. Round required flights **up**, after division.
 
-Equivalently, a daily activity target:
+If the fixed bill is for one day, the answer is the number of missions needed that day. A monthly bill would give a monthly target.
 
 $$
 \text{Required missions per day}
@@ -598,32 +599,32 @@ $$
 \frac{\text{Fixed daily cost}}{\text{Contribution margin per mission}}
 $$
 
-- Compare that target with physical capacity, operating hours, charging, maintenance, weather, and expected demand.
-- This required-activity number is **not** the usual statistical “utilization rate” (actual use ÷ available capacity or time).
-- Revenue management can improve contribution; it cannot invent unlimited capacity or demand.
+- Check how many departures fit after charging, maintenance, operating hours and weather. Then ask whether customers would buy them.
+- Required missions are a count. A utilisation rate divides actual activity by available capacity or time.
+- If the required number is too high, test a higher contribution per mission, a smaller fixed bill or a different schedule.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w03-breakeven-svg" aria-labelledby="w03-breakeven-svg-title">
-<p class="wdiag-cap" id="w03-breakeven-svg-title"><strong>Breakeven volume</strong> — breakeven units = fixed cost ÷ (revenue per unit − variable cost per unit). Denominator = <strong>contribution margin</strong> per unit. Daily form: required missions/day = fixed daily cost ÷ contribution margin per mission. Compare with capacity, hours, charging, weather, and demand — required activity is <strong>not</strong> an automatic traffic forecast. Classroom units only.</p>
+<p class="wdiag-cap" id="w03-breakeven-svg-title"><strong>How many sales pay the fixed bill?</strong> Each sale leaves a contribution after the costs of making that sale. Divide the fixed bill by this contribution if it is positive. Round up to whole sales and check whether demand and the timetable allow that many.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="j1-title j1-desc">
-  <title id="j1-title">Breakeven volume</title>
-  <desc id="j1-desc">Breakeven units equal fixed cost divided by contribution margin per unit, where contribution margin is revenue per unit minus variable cost per unit. Equivalently, required missions per day equal fixed daily cost divided by contribution margin per mission. Compare the target with physical capacity, hours, charging, weather and expected demand. Classroom units only.</desc>
+  <title id="j1-title">Sales needed to cover the fixed bill</title>
+  <desc id="j1-desc">Each unit sold contributes its price less variable cost. Divide the fixed bill by that positive contribution and round required missions up to a whole number.</desc>
   <rect x="12" y="12" width="696" height="316" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Breakeven volume</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">One consistent unit · contribution in the denominator</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Sales needed to cover the fixed bill</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">What is left from each sale to pay the fixed bill?</text>
 
   <rect x="80" y="72" width="560" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="360" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#003366">Breakeven units = FC ÷ (rev/unit − VC/unit)</text>
-  <text x="360" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Denominator = contribution margin per unit</text>
+  <text x="360" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#003366">Units needed = fixed bill ÷ contribution per unit</text>
+  <text x="360" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Contribution = price less variable cost per unit</text>
 
-  <text x="360" y="164" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓ daily activity form</text>
+  <text x="360" y="164" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓ For a daily schedule</text>
 
   <rect x="100" y="176" width="520" height="50" rx="8" fill="#003366"/>
-  <text x="360" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Required missions/day = fixed daily ÷ CM/mission</text>
+  <text x="360" y="208" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Missions = fixed cost per day ÷ margin per mission</text>
 
   <rect x="60" y="250" width="600" height="60" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="276" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Compare with capacity · hours · charging · weather · demand</text>
-  <text x="360" y="296" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Required activity ≠ automatic traffic forecast</text>
+  <text x="360" y="276" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Can we fit those flights into the available hours?</text>
+  <text x="360" y="296" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Would enough customers book them?</text>
 
 </svg>
 </figure>
@@ -642,13 +643,13 @@ Lowering the price from HK\$500 to HK\$200 leaves only a quarter of the former c
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w03-price-be-svg" aria-labelledby="w03-price-be-svg-title">
-<p class="wdiag-cap" id="w03-price-be-svg-title"><strong>Price → breakeven · p=500 → 50 / p=200 → 200</strong> — Classroom: fixed <strong>HK$20,000/day</strong>; VC <strong>HK$100</strong>/mission. At <em>p</em>=500 → CM 400 → BE <strong>50</strong> missions/day. At <em>p</em>=200 → CM 100 → BE <strong>200</strong>. Discounting sharply raises required volume — test whether that volume fits <em>K</em> and demand.</p>
+<p class="wdiag-cap" id="w03-price-be-svg-title"><strong>Can the firm afford a discount?</strong> The daily bill is HK$20,000 and each mission costs HK$100 extra. At a price of HK$500, 50 missions cover the bill. At HK$200, each contributes just HK$100. Now the firm needs 200 missions. Can it do four times as much work?</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="a3-title a3-desc">
-  <title id="a3-title">Price and breakeven: five hundred dollars needs fifty missions; two hundred dollars needs two hundred missions</title>
-  <desc id="a3-desc">Classroom price and breakeven. Fixed cost twenty thousand Hong Kong dollars per day; variable cost one hundred per mission. At revenue five hundred, contribution four hundred, breakeven fifty missions per day. At revenue two hundred, contribution one hundred, breakeven two hundred missions per day. Discounting sharply raises required volume — test whether that volume fits capacity and demand. Sandbox is not Sandbox X. Distinct from the breakeven identity diagram.</desc>
+  <title id="a3-title">How a fare cut changes the sales target</title>
+  <desc id="a3-desc">HK$20,000 of daily fixed costs divided by HK$400 per mission requires 50 missions. After a price cut leaves only HK$100 per mission the target rises to 200.</desc>
   <rect x="12" y="12" width="696" height="376" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Price → breakeven · p=500 → 50 / p=200 → 200</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">F=HK$20,000/day · VC HK$100/mission (classroom)</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">How a fare cut changes the sales target</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · Fixed cost of HK$20,000 a day plus HK$100 per mission</text>
   <rect x="36" y="68" width="310" height="190" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="191" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Revenue HK$500/mission</text>
   <text x="191" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Contribution HK$400</text>
@@ -662,9 +663,9 @@ Lowering the price from HK\$500 to HK\$200 leaves only a quarter of the former c
   <text x="529" y="172" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Breakeven missions/day</text>
   <text x="529" y="206" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="28" font-weight="700" fill="#003366">200</text>
   <rect x="60" y="278" width="600" height="40" rx="8" fill="#003366"/>
-  <text x="360" y="304" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Discounting sharply raises required volume — fit K and demand?</text>
+  <text x="360" y="304" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">At the lower price, we need four times as many missions.</text>
   <rect x="60" y="334" width="600" height="28" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Classroom numbers only · test against capacity and demand</text>
+  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Can the site handle 200, and are there enough buyers?</text>
 </svg>
 
 </figure>
@@ -683,29 +684,29 @@ Ten flights offer 40 seats. If 16 sell, the average is 1.6 passengers per flight
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w03-lf-be-svg" aria-labelledby="w03-lf-be-svg-title">
-<p class="wdiag-cap" id="w03-lf-be-svg-title"><strong>LF → breakeven · 40% ≈29 / 90% ≈12 flights</strong> — Classroom: 4 seats; fare <strong>HK$500</strong>; <em>F</em>=<strong>HK$20,000/day</strong>; VC <strong>HK$100/flight</strong>. LF 40% → 1.6 pax · rev 800 · CM 700 → BE ≈<strong>29</strong> flights/day. LF 90% → 3.6 · 1,800 · 1,700 → ≈<strong>12</strong>. Fractional passengers are averages. Higher LF cuts required flights <em>if</em> fare and costs stay unchanged.</p>
+<p class="wdiag-cap" id="w03-lf-be-svg-title"><strong>How full are the four seats?</strong> At HK$500 per ticket, 40% occupancy means 1.6 paying passengers on average. Deduct HK$100 per flight and HK$700 remains. At 90% occupancy HK$1,700 remains. To cover HK$20,000 a day, the firm needs 29 flights in the first case or 12 in the second.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="a7-title a7-desc">
-  <title id="a7-title">Load factor and breakeven: forty percent needs about twenty-nine flights; ninety percent about twelve</title>
-  <desc id="a7-desc">Classroom load factor and breakeven flights. Four seats; average fare five hundred Hong Kong dollars; fixed cost twenty thousand per day; variable cost one hundred per flight. At forty percent load factor: average one point six paying passengers; revenue eight hundred; contribution seven hundred; breakeven about twenty-nine flights per day. At ninety percent: three point six passengers; revenue one thousand eight hundred; contribution one thousand seven hundred; breakeven about twelve. Fractional passengers are averages. Higher load factor cuts required flights if fare and costs stay unchanged. Sandbox is not Sandbox X. Twin to price-breakeven SVG; distinct from identity diagram.</desc>
+  <title id="a7-title">How seat sales affect the flights needed</title>
+  <desc id="a7-desc">A four-seat aircraft at 40% occupancy sells 1.6 seats on average compared with 3.6 at 90%. At HK$500 a ticket and HK$100 per departure, covering HK$20,000 requires 29 flights or 12 respectively.</desc>
   <rect x="12" y="12" width="696" height="376" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">LF → breakeven · 40% ≈29 / 90% ≈12 flights</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">4 seats · fare HK$500 · F=HK$20k/day · VC HK$100/flight</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">How seat sales affect the flights needed</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · 4 seats at HK$500 · HK$20,000 per day plus HK$100 per flight</text>
   <rect x="36" y="68" width="310" height="190" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="191" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">LF 40%</text>
-  <text x="191" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">1.6 pax · rev HK$800</text>
-  <text x="191" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">CM HK$700</text>
+  <text x="191" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">40% sold</text>
+  <text x="191" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">1.6 tickets · HK$800</text>
+  <text x="191" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">HK$700 left</text>
   <text x="191" y="172" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Breakeven flights/day</text>
   <text x="191" y="206" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="28" font-weight="700" fill="#003366">≈29</text>
   <rect x="374" y="68" width="310" height="190" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="529" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">LF 90%</text>
-  <text x="529" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">3.6 pax · rev HK$1,800</text>
-  <text x="529" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">CM HK$1,700</text>
+  <text x="529" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">90% sold</text>
+  <text x="529" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">3.6 tickets · HK$1,800</text>
+  <text x="529" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">HK$1,700 left</text>
   <text x="529" y="172" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Breakeven flights/day</text>
   <text x="529" y="206" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="28" font-weight="700" fill="#003366">≈12</text>
   <rect x="60" y="278" width="600" height="40" rx="8" fill="#003366"/>
-  <text x="360" y="304" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Higher LF cuts required flights if fare &amp; costs hold — fractional pax are averages</text>
+  <text x="360" y="304" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">These are average sales per flight. Subtract HK$100 to find contribution.</text>
   <rect x="60" y="334" width="600" height="28" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Classroom numbers only · fractional passengers are averages</text>
+  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Round up the number of flights needed to cover the daily bill.</text>
 </svg>
 
 </figure>
@@ -738,11 +739,11 @@ Raise rent by **20%**. Next keep that higher rent and lose **three flying days**
 
 ---
 
-A higher fare is one response. A different agreement with the buyer can also change who pays during a closure.
+A higher fare covers the extra cost only if enough customers stay. Could the operator keep the fare and instead change how a grounded day is paid for?
 
 ## 8. Weather downtime and risk responses
 
-Severe weather can hit an LAE business through several channels at once:
+A storm closes the site. The aircraft uses less energy, yet the crew still expects a salary and customers may need refunds. Trace each item separately.
 
 - lost trips and revenue;  
 - continued aircraft, site, staff, insurance, and financing costs;  
@@ -753,7 +754,7 @@ Severe weather can hit an LAE business through several channels at once:
 
 ### Managing weather risk
 
-Combine operational, contractual, and financial tools:
+For each response, ask which loss it reduces, what it costs in a normal month and who still bears the remaining risk.
 
 - **Operational resilience** — forecasting, spare capacity, alternative modes/routes, recovery plans.  
 - **Contract design** — availability payments, minimum commitments, cancellation terms, service credits, force majeure.  
@@ -761,17 +762,17 @@ Combine operational, contractual, and financial tools:
 - **Liquidity** — cash or committed financing for temporary shortfalls.
 - **No free hedge.** Subscriptions and reservation fees transfer risk **only if** customers accept the terms and see real value. None of these tools is a free hedge.
 
-**Connecting idea.** Hong Kong policy language has noted industry work on LAE insurance products that draw on Regulatory Sandbox data ([Glossary](glossary.qmd) / Policy Address citations there). That is evidence that **insurance product design is an active theme** — not evidence that any named operator already has cheap parametric cover, nor that Sandbox participation equals commercial insurance readiness. Treat premiums, exclusions, and basis risk as first-class model inputs when you claim a hedge.
+**What would an insurer accept?** Hong Kong policy material describes work on insurance products using evidence from the Regulatory Sandbox. See the [glossary](glossary.qmd) for the Policy Address references. Ask for a premium, the exclusions and the event that triggers payment. A route could close without meeting the trigger. The operator must still budget for that uncovered loss, known as *basis risk*.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w03-weather-svg" aria-labelledby="w03-weather-svg-title">
-<p class="wdiag-cap" id="w03-weather-svg-title"><strong>Weather hits more than revenue</strong> — lost trips; continued fixed costs; disruption/penalties; recovery; future trust. A warning does <strong>not</strong> mechanically ground every operation. Respond with ops resilience, contracts, insurance/parametric cover, and liquidity — <strong>none are free</strong>. Subscriptions transfer risk only if customers accept</p>
+<p class="wdiag-cap" id="w03-weather-svg-title"><strong>Which costs continue in bad weather?</strong> A cancellation can save energy while rent, refunds and recovery costs remain. Check the operating conditions, the contract and the insurance trigger separately. A weather warning alone cannot settle all three questions.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="k3-title k3-desc">
-  <title id="k3-title">Weather hits more than revenue</title>
-  <desc id="k3-desc">Severe weather can hit an LAE business through lost trips and revenue; continued fixed costs; disruption and penalties; recovery costs; and lower future willingness to rely on the service. A weather warning does not mechanically ground every operation. Manage with operational resilience, contract design, insurance or parametric cover, and liquidity. None of these tools is free. Sandbox is not Sandbox X.</desc>
+  <title id="k3-title">Which costs continue in bad weather?</title>
+  <desc id="k3-desc">Weather can cancel sales while rent continues. A disruption can also lead to refunds, repairs and lost repeat business. Payment terms, insurance and available cash determine how much the operator bears.</desc>
   <rect x="12" y="12" width="696" height="246" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="32" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Weather hits more than revenue</text>
-  <text x="360" y="50" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Warning ≠ automatic grounding · tools are not free</text>
+  <text x="360" y="32" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Which costs continue in bad weather?</text>
+  <text x="360" y="50" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Which bills continue while the fleet is on the ground?</text>
 
   <rect x="28" y="66" width="125" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="90" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Lost trips</text>
@@ -779,7 +780,7 @@ Combine operational, contractual, and financial tools:
 
   <rect x="163" y="66" width="125" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="225" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Fixed costs</text>
-  <text x="225" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Still burn</text>
+  <text x="225" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Still due</text>
 
   <rect x="298" y="66" width="125" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Disruption</text>
@@ -787,14 +788,14 @@ Combine operational, contractual, and financial tools:
 
   <rect x="433" y="66" width="125" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="495" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Recovery</text>
-  <text x="495" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Inspect · MRO</text>
+  <text x="495" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Repairs</text>
 
   <rect x="568" y="66" width="125" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="630" y="96" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Trust</text>
   <text x="630" y="116" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" fill="#6b6558">Next trip?</text>
 
   <rect x="36" y="156" width="150" height="55" rx="8" fill="#003366"/>
-  <text x="111" y="190" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#ffffff">Ops resilience</text>
+  <text x="111" y="190" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#ffffff">Backup plans</text>
 
   <rect x="202" y="156" width="150" height="55" rx="8" fill="#003366"/>
   <text x="277" y="190" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#ffffff">Contracts</text>
@@ -805,7 +806,7 @@ Combine operational, contractual, and financial tools:
   <rect x="534" y="156" width="150" height="55" rx="8" fill="#003366"/>
   <text x="609" y="190" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#ffffff">Liquidity</text>
 
-  <text x="360" y="240" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Subscriptions transfer risk only if customers accept · Sandbox ≠ Sandbox X</text>
+  <text x="360" y="240" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Check when the contract requires refunds and when insurance would pay.</text>
 
 </svg>
 </figure>
@@ -841,31 +842,31 @@ $$
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w03-grounded-days-svg" aria-labelledby="w03-grounded-days-svg-title">
-<p class="wdiag-cap" id="w03-grounded-days-svg-title"><strong>5 grounded days · loss HK$100k vs profit HK$25k</strong> — Classroom: 30-day month; <strong>25</strong> operating days; 50 missions/day; usage HK$500/mission; <em>F</em>=HK$600,000/month; VC=HK$100/mission; missions = 1,250. Pay-per-mission: revenue HK$625k → <strong>loss HK$100,000</strong>. Committed monthly revenue HK$750,000 → <strong>profit HK$25,000</strong> (before credits/premiums). Draft availability, refunds, credits, and weather.</p>
+<p class="wdiag-cap" id="w03-grounded-days-svg-title"><strong>Who absorbs five days of cancellations?</strong> On 25 days with 50 missions each, HK$500 a mission brings in HK$625,000. The monthly bill is HK$600,000 plus HK$125,000 in variable costs. A guaranteed HK$750,000 instead gives a HK$25,000 surplus in place of the HK$100,000 loss, before refunds or credits.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 420" role="img" aria-labelledby="z2-title z2-desc">
-  <title id="z2-title">Five grounded days: pay-per-mission loses one hundred thousand; committed revenue profits twenty-five thousand</title>
-  <desc id="z2-desc">Classroom five grounded days. Thirty-day month with twenty-five operating days; fifty missions per day; usage five hundred per mission; fixed six hundred thousand per month; variable one hundred per mission; one thousand two hundred fifty missions. Pay per mission only: revenue six hundred twenty-five thousand, result loss one hundred thousand. Committed monthly revenue seven hundred fifty thousand: profit twenty-five thousand before credits. Contract must specify availability, refunds, credits, and weather. Sandbox is not Sandbox X.</desc>
+  <title id="z2-title">Two contracts over five grounded days</title>
+  <desc id="z2-desc">With 1,250 missions, operating costs total HK$725,000. A fee of HK$500 per mission leaves a HK$100,000 loss. A monthly HK$750,000 payment leaves HK$25,000 if there are no deductions.</desc>
   <rect x="12" y="12" width="696" height="396" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">5 grounded days · loss HK$100k vs profit HK$25k</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">30-day month · 25 open · 50 missions/day · p=500 · F=600k · VC=100</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Two contracts over five grounded days</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · In 30 days, the operator flies 50 missions on each of 25 days.</text>
   <rect x="36" y="68" width="310" height="190" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="191" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Pay per mission only</text>
-  <text x="191" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Usage 1,250×500 = HK$625k</text>
-  <text x="191" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">VC 1,250×100 = HK$125k</text>
+  <text x="191" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">1,250 × HK$500 = HK$625k</text>
+  <text x="191" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">1,250 × HK$100 = HK$125k</text>
   <text x="191" y="162" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Fixed HK$600k</text>
   <text x="191" y="192" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Result (before credits)</text>
   <text x="191" y="222" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#003366">Loss HK$100,000</text>
   <rect x="374" y="68" width="310" height="190" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="529" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Committed HK$750k/mo</text>
+  <text x="529" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Monthly agreement</text>
   <text x="529" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Contract revenue HK$750k</text>
-  <text x="529" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">VC 1,250×100 = HK$125k</text>
+  <text x="529" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">1,250 × HK$100 = HK$125k</text>
   <text x="529" y="162" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Fixed HK$600k</text>
   <text x="529" y="192" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Result (before credits)</text>
   <text x="529" y="222" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#003366">Profit HK$25,000</text>
   <rect x="60" y="278" width="600" height="44" rx="8" fill="#003366"/>
-  <text x="360" y="306" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Committed revenue stabilises cash — draft availability / refunds / weather</text>
+  <text x="360" y="306" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">A fixed monthly payment protects receipts only if the contract allows it.</text>
   <rect x="60" y="340" width="600" height="40" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="366" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Classroom numbers only · excludes tax, financing, and credits</text>
+  <text x="360" y="366" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Check whether five lost days trigger a refund.</text>
 </svg>
 
 </figure>
@@ -873,7 +874,7 @@ $$
 
 ---
 
-Cost and revenue tools are general. **Hong Kong and GBA hypotheses** ask which cost lines and revenue mixes are plausible locally — without pasting foreign TAM figures into a local case.
+Two operators with similar aircraft may face different rents, insurance premiums and booking patterns. Which observations would you need to move a forecast from another city to Hong Kong?
 
 ## 9. Hong Kong and the GBA: cost and revenue hypotheses
 
@@ -885,21 +886,21 @@ Cost and revenue tools are general. **Hong Kong and GBA hypotheses** ask which c
 | Scale opportunity | Complex urban services | Manufacturing and network scale |
 | Potential role | Finance, logistics, services | Technology, production, operations |
 
-These are **strategic hypotheses**, not universal facts. Compare specific sites, routes, customers, regulations, and partners. Keep trial programmes straight: **Regulatory Sandbox ≠ Sandbox X**; neither is a cost or revenue forecast ([Who decides what?](regulators.qmd#standing-caveats); [Key numbers](key-figures.qmd)).
+Treat each claim as a hypothesis. Request comparable site quotations, staff requirements and bookings by time of day. Use a common operating period before attributing a difference to location. The Regulatory Sandbox and Sandbox X are separate programmes. Check [Who decides what?](regulators.qmd#standing-caveats) and [Key numbers](key-figures.qmd) before using either in an argument.
 
-- **Compliance lines.** Compliance and trial rules can become real OPEX lines. For example, Mainland delivery-trial guidance listed in [Readings](#readings) turns record-keeping, insurance, and link requirements into operating-cost items for operators who face those rules (comparator context, **not** Hong Kong Cap. 448G text).
+- **What does a rule cost?** The Mainland delivery guidance in the [readings](#readings) gives examples of record keeping, insurance and communications requirements. Estimate the staff time and equipment needed for each task where those rules apply. Check Hong Kong requirements separately.
 
-- **NASA framing.** When you cite the NASA *Urban Air Mobility Market Study* ([Readings](#readings)), use it as **official UAM framing and constraint thinking**: legal rules, weather, infrastructure, and acceptance shrink what an unconstrained market would suggest. Do **not** paste its dollar or TAM figures into a Hong Kong business case as if they were local forecasts. Do not treat NASA as Hong Kong law or as an HKSAR government number.
+- **How much of the market can we serve?** The US National Aeronautics and Space Administration (NASA) study in the [readings](#readings) considers limits such as weather, infrastructure, regulation and local acceptance. Apply those questions to the proposed route. Estimates for US cities cannot tell us how much Hong Kong customers will spend.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w03-hk-gba-svg" aria-labelledby="w03-hk-gba-svg-title">
-<p class="wdiag-cap" id="w03-hk-gba-svg-title"><strong>HK vs GBA · cost &amp; revenue hypotheses</strong> — HK possibility: dense/constrained sites · premium/specialised demand · site/professional cost pressure · complex urban services · finance/logistics/services. Wider GBA possibility: varied sites · larger/diverse demand · cost varies by city · manufacturing/network scale · tech/production/ops. <strong>Strategic hypotheses, not universal facts</strong> — compare specific sites, routes, customers, regulations, partners.</p>
+<p class="wdiag-cap" id="w03-hk-gba-svg-title"><strong>Which figures would you collect locally?</strong> For a Hong Kong site and one elsewhere in the Greater Bay Area, compare rent, paid journeys, staffing and access to manufacturers. Test each claim against the actual route. A regional average can conceal large differences between sites.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="u4-title u4-desc">
-  <title id="u4-title">Hong Kong versus wider GBA cost and revenue hypotheses</title>
-  <desc id="u4-desc">Two cards comparing Hong Kong dense premium services hypotheses with wider GBA scale and production hypotheses, a navy strip to compare specific sites routes and partners, and a gold-border strip that Sandbox is not Sandbox X, U-space is not Hong Kong law, and corridor capacity must not be invented.</desc>
+  <title id="u4-title">Comparing sites in the Greater Bay Area</title>
+  <desc id="u4-desc">Compare the same route and service at two sites. Test differences in rent, staffing, demand, access to suppliers and local skills with evidence specific to the sites.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">HK vs GBA · cost &amp; revenue hypotheses</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Strategic hypotheses · not universal facts</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Comparing sites in the Greater Bay Area</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Which local assumptions would you check?</text>
   <rect x="36" y="68" width="310" height="150" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="191" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Hong Kong</text>
   <text x="191" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Dense / constrained sites</text>
@@ -913,11 +914,11 @@ These are **strategic hypotheses**, not universal facts. Compare specific sites,
   <text x="529" y="138" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Larger / diverse demand</text>
   <text x="529" y="158" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Cost varies by city</text>
   <text x="529" y="178" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Manufacturing / network scale</text>
-  <text x="529" y="198" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Tech · production · ops</text>
+  <text x="529" y="198" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Technology · production</text>
   <rect x="60" y="238" width="600" height="40" rx="8" fill="#003366"/>
-  <text x="360" y="264" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Compare specific sites · routes · customers · partners</text>
+  <text x="360" y="264" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">What would two comparable leases actually cost?</text>
   <rect x="60" y="296" width="600" height="36" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Strategic hypotheses · not forecasts · not Hong Kong law or data</text>
+  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Test these ideas with local quotes and sales records.</text>
 </svg>
 
 </figure>
@@ -944,20 +945,20 @@ If the plan needs 33 flights on a day with only 30 available, which could change
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w03-toolmap-svg" aria-labelledby="w03-toolmap-svg-title">
-<p class="wdiag-cap" id="w03-toolmap-svg-title"><strong>From investment to cash</strong> — (1) assets/life → (2) cost stack → (3) unit → (4) unit cost at realistic utilization → (5) contribution → (6) breakeven / required activity → (7) who bears volume risk → (8) weather open days + hedge costs. If step 6 required activity exceeds step 4 physical capacity, the model is <strong>inconsistent</strong> — fix price, cost, capacity, or product.</p>
+<p class="wdiag-cap" id="w03-toolmap-svg-title"><strong>Where would the plan first fail?</strong> Work from the purchase and operating bills to a required number of paid missions. If only 30 fit and the figures require 50, revisit price, costs or the service itself. A larger demand forecast alone will not help.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="l1-title l1-desc">
-  <title id="l1-title">From investment to cash</title>
-  <desc id="l1-desc">Eight-step Week 3 tool map from investment to cash: daily asset allocation; cost stack; choose unit; unit cost at realistic utilization; contribution per unit; breakeven required activity; who bears volume risk; weather open days and hedge costs. If required activity exceeds physical capacity the model is inconsistent.</desc>
+  <title id="l1-title">From purchase to cash flow</title>
+  <desc id="l1-desc">Spread the asset cost over useful days. Pick the unit of service, calculate contribution, then check the volume needed against demand and the number of days the service can operate.</desc>
   <rect x="12" y="12" width="696" height="236" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="28" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">From investment to cash</text>
-  <text x="360" y="46" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Eight checks · lock the stack before polishing CASK</text>
+  <text x="360" y="28" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">From purchase to cash flow</text>
+  <text x="360" y="46" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">What happens to the day’s bill when demand changes?</text>
 
   <rect x="28" y="60" width="155" height="52" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="105" y="82" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">1 · Assets / life</text>
   <text x="105" y="98" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Daily allocation</text>
 
   <rect x="198" y="60" width="155" height="52" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="275" y="82" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">2 · Cost stack</text>
+  <text x="275" y="82" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">2 · Daily bills</text>
   <text x="275" y="98" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Fixed vs variable</text>
 
   <rect x="368" y="60" width="155" height="52" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
@@ -966,11 +967,11 @@ If the plan needs 33 flights on a day with only 30 available, which could change
 
   <rect x="538" y="60" width="155" height="52" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="615" y="82" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">4 · Unit cost</text>
-  <text x="615" y="98" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">At real util.</text>
+  <text x="615" y="98" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">At planned use</text>
 
   <rect x="28" y="124" width="155" height="52" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="105" y="146" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">5 · Contribution</text>
-  <text x="105" y="162" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Rev − VC / unit</text>
+  <text x="105" y="162" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">After variable cost</text>
 
   <rect x="198" y="124" width="155" height="52" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="275" y="146" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="10" font-weight="700" fill="#003366">6 · Breakeven</text>
@@ -985,7 +986,7 @@ If the plan needs 33 flights on a day with only 30 available, which could change
   <text x="615" y="162" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">Open days</text>
 
   <rect x="50" y="196" width="620" height="40" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="222" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">If required activity &gt; physical capacity → model is inconsistent</text>
+  <text x="360" y="222" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">If required sales exceed capacity, which part of the plan would you change?</text>
 
 </svg>
 </figure>
@@ -1041,11 +1042,11 @@ Divide HK\$20,000 by contribution per flight and round up. **At 40% load and HK\
 
 ## Summary {#summary}
 
-- Separate CAPEX, recurring fixed OPEX, and activity-related variable cost before calculating a unit measure.
-- CASK measures passenger capacity offered; mission-based measures suit cargo and public-service work.
-- Breakeven requires a consistent unit, contribution margin, feasible capacity, and credible demand.
-- Revenue management seeks total contribution, not simply a full vehicle.
-- Subscriptions, availability contracts, insurance, and liquidity can reshape risk; none is a free or guaranteed hedge.
+- Separate the purchase of an asset, the bills that continue on a grounded day and the cost of an extra departure.
+- Empty seats count in available seat-kilometres. Only sold seats bring in fares. For cargo, check the cost per completed job.
+- Divide fixed cost by contribution per unit. Can the business both operate and sell that many units?
+- A lower fare may fill the aircraft while reducing the money left for fixed bills.
+- Trace what is still paid when flights stop. Check the conditions on contracts, insurance and cash reserves.
 
 ---
 
@@ -1066,7 +1067,7 @@ Divide HK\$20,000 by contribution per flight and round up. **At 40% load and HK\
 
 ### Looking ahead to Week 4
 
-Week 4 turns to **demand modeling in urban air mobility**. Will customers actually choose an LAE option? We move from potential trips to capacity-limited demand, willingness to pay, and generalized cost — and treat public acceptance as explicit scenarios.
+The schedule needs 48 buyers at a fare of about HK\$479.17 in the closing exercise. Will the same people still buy when the price rises? [Week 4](week-04.qmd) turns that assumption into a demand question.
 
 - **Preview question:** once you know what you must charge to survive, how do you show that customers might pay it?
 

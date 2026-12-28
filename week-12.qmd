@@ -18,12 +18,12 @@ format:
 {
   "title": {"title":"Networks and final review","sub":"Five sites offer ten possible links. Which one would you fund?"},
   "learning-objectives": {"title":"What would a sixth site add?","rows":[["Network","Which new journeys could people actually make?"],["Coordination","Would sharing information save enough to pay for a new system?"],["Services","Who owns the aircraft and who bears a missed payment?"],["Final case","Would the service survive a loss of capacity and a higher cost per flight?"]]},
-  "the-next-horizon": {"title":"One mission succeeded. What can we repeat?","lead":"Remember the completed mission in Week 1. See [1].","rows":[["Delivery","Can we do it at the time customers need, day after day?"],["Sales","At the fare that covers costs, who will buy?"],["Scope","Does the evidence cover this operation at the proposed scale?"]],"close":"Which of those questions can a single success answer?"},
+  "the-next-horizon": {"title":"Does a sixth site mean five new markets?","lead":"Draw a line from the new site to each of the first five. Revisit [1].","rows":[["Map","How many new connections can you draw?"],["Buyer","Which journey would someone pay for?"],["Trade-off","What existing trip would the aircraft have to give up?"]],"close":"Which claims need evidence beyond the map?"},
   "from-corridors-to-networks": {"title":"Five sites become six","rows":[["Existing links","Each pair of sites can connect once, counting both directions together."],["Expansion","The sixth site could connect to any of the first five."]],"close":"Which links already existed? How many would the new site add?","check":[["Existing","Five sites have ten distinct pairs."],["Additional","Only the five pairs touching the new site are new."],["Total","`10 + 5 = 15` possible connections. Nothing in the count tells us whether anyone will travel."]]},
   "from-corridors-to-networks-visual-1": {"title":"Which new connection deserves a flight?","path":[["Demand","People want to reach the airport in the morning. Would they pay the proposed fare?"],["Capacity","Do the departure pad and the airport both have room at that hour?"],["Access","What evidence confirms that this aircraft may use that route at that time?"],["Value","If the return flies empty, do the outward fares still cover both legs?"]]},
   "counting-possible-connections": {"title":"Why divide the pair count by two?","lead":"Each of *N* sites has `N − 1` possible destinations. Counting from every site includes A to B and B to A.","equation":"L=\\frac{N(N-1)}{2}","close":"For an undirected pair, both entries describe the same link. See [1]. What does that give for 20 sites?","work":["Count 19 destinations from each of 20 origins, then remove the duplicates.","20\\times19/2=190","There are 190 possible pairs. A 15% screening rate gives about 29 candidates. None has a schedule yet."]},
   "counting-possible-connections-visual-1": {"title":"Which links did the new site add?","lab":"connections","ask":"Compare five sites with six. Before you count all the lines, predict how many will touch the new site."},
-  "possibilities-not-routes": {"title":"When should we count each direction?","lead":"The morning flight to the airport is full. The return is empty.","close":"Check [1] and evaluate [2] before investing.","scene":"pairs","path":[["One pair","Five sites form ten distinct pairs. Travelling back uses the same pair."],["Two directions","Five origins with four destinations each give 20 one-way options. Forecast buyers separately for the return."]]},
+  "possibilities-not-routes": {"title":"When should we count each direction?","lead":"The morning flight to the airport is full. The return is empty.","close":"Use the [1] to plan a trial. Compare the [2] of each option.","scene":"pairs","path":[["One pair","Five sites form ten distinct pairs. Travelling back uses the same pair."],["Two directions","Five origins with four destinations each give 20 one-way options. Forecast buyers separately for the return."]]},
   "digital-coordination-and-governance": {"title":"Two operators request the same slot","path":[["Plan","Both request an 8 am departure. Which information needs to be shared?"],["Coordinate","The system flags a conflict. Who can assign the slot or change a request?"],["Monitor","One departure slips. Who tells the next operator, and who acts?"],["Recover","If the data feed fails, which arrangement maintains oversight? What does it cost?"]]},
   "digital-coordination-business-case": {"title":"Will a digital system save money in year one?","lead":"Compare the same service for one year. Include staff who still handle exceptions.","equation":"S_{\\text{net}}=C_{\\text{old}}-C_{\\text{digital}}-C_{\\text{switch}}","close":"The old process costs HK$900k. The new one costs HK$450k plus HK$120k to switch. What changes in year two?","work":["Costs in HK$ thousands. Pay the switch cost once.","900-450-120=330","Year one saves HK$330,000. At unchanged volume and cost, year two saves HK$450,000."],"account":[["HK$k","Service","Switch","Total"],["Old",900,0],["Year 1",450,120],["Year 2",450,0]]},
   "value-of-better-risk-evidence-illustrative-visual-1": {"title":"Is a lower premium enough?","lead":"Annual comparison for the same cover. Assume the insurer offers HK$9m if the operator introduces new controls and shares data.","close":"How far must the premium fall to pay for the extra controls?","work":["The premium falls by HK$3.5m. Deduct the cost of the evidence and controls. Amounts in HK$ millions.","12.5-9-3=0.5","The saving is HK$0.5m. At a new premium of HK$9.5m the two options tie. Ask what the insurer would offer."],"breakdown":[["HK$m","Premium","Controls","Total"],["Before",12.5,0],["After",9,3]]},
@@ -34,7 +34,7 @@ format:
   "monthly-lease-scenario-visual-2": {"title":"What moves when rent goes unpaid?","lab":"lease","ask":"Compare HK$300k with HK$250k paid. Where does the HK$50k go? Does the combined balance change?"},
   "from-local-evidence-to-transferable-capability": {"title":"Would the evidence travel to another city?","path":[["Test","A team completes an inspection route. Record the aircraft, conditions, interruptions and outcomes."],["Compare","The new route has taller buildings and different communications coverage. Which results still apply?"],["Adapt","Identify what the previous test missed. What must be checked again?"],["Verify","Which authority will review the evidence for the new operation?"]]},
   "rules-and-comparators": {"title":"What kind of evidence do we have?","rows":[["Trial","A result under specified conditions. Check the scope before repeating it."],["Consultation","A proposed rule invites comment. Check separately what was adopted."],["Certification","Aircraft design evidence leaves the permission for a particular service to be checked."]],"close":"Identify one of these distinctions in [1]."},
-  "final-review-five-step-exam-method": {"title":"Build an exam answer in five steps","rows":[["Decision","Who must choose, over what period and against which alternative?"],["Activity","How many requests can the operation fulfil?"],["Viability","What is left per sale and after the fixed bill?"],["Shock","Which assumption changes? Recalculate it once."],["Judgement","What should happen next? What could reverse that choice?"]]},
+  "final-review-five-step-exam-method": {"title":"Should the operator keep flying?","rows":[["Decide","Which alternatives can the operator choose?"],["Count","How many requests can the firm serve?"],["Calculate","What is left per sale and after the daily bill?"],["Change","Which payments change when a fee is added?"],["Recommend","Give an action and the threshold for changing it."]]},
   "the-viability-test-reapplied": {"title":"Start with the flights we can sell","lead":"Use flights per day. Demand *D* is 200 and capacity *K* is 160. Each sale earns *p* and costs *v* to deliver.","equation":"\\Pi=(p-v)\\min(D,K)-F","close":"Fare HK$500. Variable cost HK$100. Fixed bill *F* HK$40,000 per day. How much is left before a noise charge?","work":["Choose the smaller of requests and slots. All 160 slots sell. Deduct the full fixed bill for the day.","(500-100)\\times160-40{,}000=24{,}000","Daily operating profit is HK$24,000 before a noise charge. More requests cannot raise sales at this capacity."]},
   "adding-charges-and-shocks": {"title":"Which flights should bear the charge?","rows":[["Lost capacity","Limit sales before calculating receipts."],["Variable expense","Charge only for completed flights."],["Fixed expense","Keep the daily bill even when flights are lost."]],"close":"How much would charging all 200 requests overstate the bill?","lead":"There are 200 requests and 160 slots. Each completed flight carries a HK$50 charge.","work":["The 40 unserved requests incur no per-flight charge.","(200-160)\\times50=2{,}000","Charging for requests would understate daily profit by HK$2,000. Use HK$8,000 for 160 flights."]},
   "quantitative-toolkit-recap-visual-1": {"title":"Which tool fits the decision?","table":[["Question","What to compare"],["Will people buy?","Fare, time and the next best journey"],["Can we deliver?","Bookings and usable slots"],["Can we cover costs?","Contribution and the fixed bill"],["Should we invest?","NPV and the downside cash need"],["Who else is affected?","Gains and costs by group"]]},
@@ -62,29 +62,30 @@ format:
 
 ::: {.lesson-actions .lae-present-here}
 [Worked example](#worked-illustration-capacity-and-cost-shock)
+[Route case](#harbour-air)
 [Self-check](#self-check)
 :::
 
-**Five sites make ten possible pairs. Which one is worth serving?** Start with the [network decision](#the-next-horizon). Practise the [five-step exam method](#final-review-five-step-exam-method) on a [capacity and cost change](#worked-illustration-capacity-and-cost-shock). Finish with the [summary](#summary) and [self-check](#self-check). The figures are classroom examples.
+**A new site attracts buyers. Should the company expand?** Learn to [count possible connections](#the-next-horizon), then [weigh the flights the firm would lose](#harbour-air). Try the [five-step exam method](#final-review-five-step-exam-method) on a [change in capacity and costs](#worked-illustration-capacity-and-cost-shock). Finish with the [summary](#summary) and [self-check](#self-check). All business figures in the exercises are fictional.
 
 ::: {.callout-note collapse="true" title="Study route and section map"}
 
 **How this week is organised**
 
-| Part | Sections | Focus |
+| Topic | Sections | Question to answer |
 |------|----------|--------|
-| Horizon & networks | §§1–2 | Growth under evidence; $L = N(N-1)/2$; screening ≠ forecast |
-| Digital & HK services | §§3–4 | Coordination net saving; leasing $\mathrm{CF}_{L}$ / [NPV](glossary.qmd#npv); transferable capability |
-| Exam method & judgment | §§5–6 | Five-step method; viability reapplied; toolkit; consistent judgment |
-| Close | §7 | Synthesis; study checklist |
+| New routes | §§1–2 | Which of the possible connections deserve a trial? |
+| Services and leasing | §§3–4 | Who pays when a lease goes wrong, and how does that change [net present value](glossary.qmd#npv)? |
+| Exam technique | §§5–6 | What should you calculate to support a recommendation? |
+| Decision | §7 | Which result would justify changing course? |
 
 [Class exercise](#week-12-closing-exercise)
 
-**Suggested paths** (same-page anchors)
+**Where to start**
 
-- **Core:** [Horizon & networks (§1)](#the-next-horizon) → [Exam method (§5)](#final-review-five-step-exam-method) → [Putting together (§7)](#putting-week-12-together) → [Self-check](#self-check)
-- **Digital & roles:** [Digital coordination (§3)](#digital-coordination-and-governance) → [HK service roles (§4)](#possible-hong-kong-service-roles)
-- **Exam close:** [Study checklist](#study-checklist) → [Self-check](#self-check) → [Summary](#summary)
+- **Main ideas**  [Possible routes](#the-next-horizon) · [Exam method](#final-review-five-step-exam-method) · [The final decision](#putting-week-12-together) · [Self-check](#self-check)
+- **Other services**  [Digital coordination](#digital-coordination-and-governance) · [Hong Kong providers](#possible-hong-kong-service-roles)
+- **Exam practice**  [Study checklist](#study-checklist) · [Self-check](#self-check) · [Summary](#summary)
 
 **Refreshers:** [Course overview](overview.qmd) · [Week 11](week-11.qmd) · [Key numbers](key-figures.qmd).
 
@@ -104,33 +105,33 @@ After this week, you should be able to do five things.
 
 ## 1. The next horizon
 
-In Week 1 we started with one completed mission. By Week 11 we had to defend a timetable, a price and a budget. Imagine the panel has agreed to a small trial. A proposer now wants to add a sixth site to the five already in the plan.
+In Week 1 you followed a single mission. In Week 11 you defended a daily schedule. Now a director draws a new site on a map and says, “This will give us five more markets.” There are five existing sites. In what sense is the director right?
 
-- Would the sixth site give people a journey they cannot make today? Would operators, site owners or a supporting service earn the new revenue? Revisit [How does LAE work?](business-overview.qmd).
-- Which one of those possible journeys would you test first? Identify the evidence for your choice before looking at the total number of links.
+- Draw a line from the new site to each existing one. For one of those lines, describe a journey somebody would pay to make and the alternative they use today. Revisit [How does LAE work?](business-overview.qmd).
+- If the aircraft takes a new customer at 8 am, can it still carry the regular passenger who already pays for that hour? Whose sales would you have to give up?
 
 ---
 
-Start by counting the possibilities. Then cross out a connection that nobody would buy, one that cannot run reliably and one that costs more than it is worth.
+The director is counting connections. An investor needs the gain after paying for the site and giving up any profitable work elsewhere. Keep both questions in mind as you draw the map.
 
 ## 2. From corridors to [networks](glossary.qmd#network-effects)
 
-A **corridor** is one link. A **network** is many links among many nodes. Adding nodes raises the *possible* number of connections — it does not guarantee that each link has demand or value.
+A **corridor** connects two places. Think of your first link to the airport. A second link might let residents of another district reach the terminal or change there for an onward journey. There is little value in that transfer if the connecting flight leaves before they arrive.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w12-network-svg" aria-labelledby="w12-network-svg-title">
-<p class="wdiag-cap" id="w12-network-svg-title"><strong>Possible links ≠ viable service</strong> — N nodes create L = N(N−1)/2 possible pairs (or N(N−1) if directed). Screen each link for demand, reliable K, permission, and cost/acceptance. Candidate services only where all pass. Do not claim GBA corridors as day-to-day operating service on evidence tracked here. Screening rates in class are illustrative — not a GBA forecast.</p>
+<p class="wdiag-cap" id="w12-network-svg-title"><strong>Would you put this line on a timetable?</strong> A pair of sites becomes a potential service when someone values the journey. Check when people would travel in both directions, which slots and permissions are available, and what it would cost to serve them.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="d9-title d9-desc">
-  <title id="d9-title">Possible links ≠ viable service</title>
-  <desc id="d9-desc">A network with N nodes creates L equals N times N minus 1 over 2 possible undirected pairs. Each link is screened for demand, reliable capacity K, permission, and cost or acceptance. Candidate services exist only where all screens pass. Do not claim GBA corridors as day-to-day operating service on evidence tracked here.</desc>
+  <title id="d9-title">From possible links to viable services</title>
+  <desc id="d9-desc">Multiply the number of sites by the number of other sites and divide by two to count each pair once. Demand, operating conditions, permission and cost determine which pairs could support a service.</desc>
   <rect x="12" y="12" width="696" height="366" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="36" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Possible links ≠ viable service</text>
-  <text x="360" y="54" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Count options first · then screen each link</text>
+  <text x="360" y="36" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">From possible links to viable services</text>
+  <text x="360" y="54" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">A pair of sites is a possibility. What would turn it into a service?</text>
 
   <rect x="120" y="72" width="480" height="48" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="360" y="102" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">N nodes → L = N(N−1)/2 possible pairs</text>
+  <text x="360" y="102" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">N sites give N × (N − 1) ÷ 2 pairs</text>
 
-  <text x="360" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓ screen each link</text>
+  <text x="360" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓ Examine one pair</text>
 
   <rect x="40" y="156" width="150" height="56" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="115" y="190" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Demand</text>
@@ -145,27 +146,27 @@ A **corridor** is one link. A **network** is many links among many nodes. Adding
   <text x="360" y="236" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓</text>
 
   <rect x="140" y="248" width="440" height="56" rx="8" fill="#003366"/>
-  <text x="360" y="272" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Candidate services only where all pass</text>
-  <text x="360" y="292" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">More nodes ≠ more scheduled routes</text>
+  <text x="360" y="272" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">A candidate for a timetable</text>
+  <text x="360" y="292" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#ffffff">Which direction will passengers want in the morning?</text>
 
   <rect x="40" y="324" width="640" height="44" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="352" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Do not claim GBA corridors as day-to-day operating service on evidence tracked here.</text>
+  <text x="360" y="352" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Check the return separately before assigning the aircraft.</text>
 
 </svg>
 </figure>
 ```
 
-A **network** joins places where services can start, end or connect. A site is a *node*. A possible connection between two sites is a *link*.
+Call each site a **node** and each connection a **link**. Together they form a **network**. A useful network makes it possible to reach a destination when it matters. Trace one journey across your drawing.
 
 - The new site might put a terminal within reach of a district that previously had poor access.
 - Its value also depends on journey times, frequency, reliable connections and whether passengers can transfer when they need to.
 - For a cross-boundary proposal, check permissions and the arrangements for border processing, data, communications, liability and emergency response.
-- A full flight out may need an empty flight back. Include the cost and emissions of both legs.
+- A full flight to the terminal may be followed by an empty return. Count the cost and emissions of both legs even if only one earns revenue.
 - Treat the links in this exercise as possibilities. A line on a map is insufficient evidence of a scheduled Greater Bay Area service.
 
 ### Counting possible connections {#counting-possible-connections}
 
-Choose one site. It can connect to every site except itself. Now repeat that count from each site. The link from A to B appears again as B to A. Divide by two if they represent the same connection. See the [formula index](formulas.qmd#w12-links).
+Start with two sites. A lists B as a destination. B lists A. That is two directions but only one pair. With more sites, the same duplication occurs for every pair, so we halve the number of possible directions. See the [formula index](formulas.qmd#w12-links).
 
 - $N$ is the number of sites.
 - $L$ is the number of distinct pairs when we count both directions together.
@@ -177,7 +178,7 @@ L
 \end{aligned}
 $$
 
-**Try five sites first.** Five origins with four possible destinations give 20 one-way options, or ten distinct pairs. A sixth site adds five new pairs. The original ten are still there.
+**Check the director’s claim.** Five sites each have four potential destinations. Halving 20 gives ten pairs. A sixth site adds five pairs and leaves the original ten in place. All five new pairs might compete for the same aircraft at the same time.
 
 | | Five nodes | Twenty nodes |
 --|------------|--------------|
@@ -185,41 +186,41 @@ $$
 | Screening | Suppose 6 pass | Suppose 15% pass → ≈29 |
 | **Candidate links** | **6** | **≈29** |
 
-With 20 sites, 15% of 190 gives 28.5. That is an estimate of about 29 candidates. For scheduling, examine the actual list and count whole qualifying links. Both screening rates are assumptions.
+With 20 sites, 15% of 190 gives 28.5. Round to about 29 for planning how many studies to commission. For an actual timetable you need a list of viable links. Neither screening assumption predicts that a particular service will sell.
 
 ### Possibilities, not routes
 
 - If morning and evening demand differ, count the $N(N-1)$ possible directions and estimate sales separately for each.
 - The number of pairs tells us nothing by itself about the number of flights, orders or available slots.
-- Each new site adds one possible pair with each existing site. This is quadratic growth in the number of pairs.
+- Adding the sixth site creates five new pairs. Adding the twentieth creates 19. This is why the list of choices grows much faster than the number of sites.
 - For each candidate, check customer demand, reliable capacity at both ends, operating conditions, permission and cost.
 - The US Federal Aviation Administration documents in the [readings](#readings) illustrate ways to plan a network in stages. Check Hong Kong requirements separately.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w12-count-links-svg" aria-labelledby="w12-count-links-svg-title">
-<p class="wdiag-cap" id="w12-count-links-svg-title"><strong>Count-links · 5→6 candidates / 20→≈29</strong> — Classroom: <em>L</em>=<em>N</em>(<em>N</em>−1)/2. Five nodes → 10 pairs → suppose <strong>6</strong> pass. Twenty nodes → 190 pairs → 15% pass → <strong>≈29</strong> candidates. Quadratic <em>options</em> ≠ viable services; screening rates illustrative ≠ GBA forecast.</p>
+<p class="wdiag-cap" id="w12-count-links-svg-title"><strong>How much work does a larger map create?</strong> Five sites give ten pairs, of which we assume six pass an initial review. Twenty sites give 190 pairs. If 15% qualify, about 29 merit further study. Those screening rates are assumptions, and some candidates may never open.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="a6-title a6-desc">
-  <title id="a6-title">Count links: five nodes yield six candidates; twenty nodes about twenty-nine after screening</title>
-  <desc id="a6-desc">Classroom counting possible connections. Five nodes: ten undirected pairs; suppose six pass screening to six candidate links. Twenty nodes: one hundred ninety pairs; fifteen percent pass yields about twenty-nine candidates. Quadratic options are not viable services; screening rates are illustrative, not a GBA forecast.</desc>
+  <title id="a6-title">How many pairs merit further study?</title>
+  <desc id="a6-desc">Five sites form ten pairs and in this example six qualify. Twenty sites form 190 pairs. An assumed 15% screening rate gives 28.5, so plan to investigate about 29 pairs.</desc>
   <rect x="12" y="12" width="696" height="376" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Count-links · 5→6 candidates / 20→≈29</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">L = N(N−1)/2 · options ≠ viable services (classroom)</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">How many pairs merit further study?</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Each additional site can connect to every existing site.</text>
   <rect x="36" y="68" width="310" height="190" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="191" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Five nodes</text>
+  <text x="191" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Five sites</text>
   <text x="191" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Pairs 5×4/2 = 10</text>
-  <text x="191" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Screen: suppose 6 pass</text>
+  <text x="191" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Suppose six qualify</text>
   <text x="191" y="172" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Candidate links</text>
   <text x="191" y="206" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="28" font-weight="700" fill="#003366">6</text>
   <rect x="374" y="68" width="310" height="190" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="529" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Twenty nodes</text>
+  <text x="529" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Twenty sites</text>
   <text x="529" y="120" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Pairs 20×19/2 = 190</text>
-  <text x="529" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Screen: 15% pass</text>
+  <text x="529" y="142" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Suppose 15% qualify</text>
   <text x="529" y="172" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Candidate links</text>
   <text x="529" y="206" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="28" font-weight="700" fill="#003366">≈29</text>
   <rect x="60" y="278" width="600" height="40" rx="8" fill="#003366"/>
-  <text x="360" y="304" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Quadratic options ≠ scheduled routes — screen each link</text>
+  <text x="360" y="304" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">The pair count grows quickly. The share that qualifies can change.</text>
   <rect x="60" y="334" width="600" height="28" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Screening rates are classroom assumptions — not a GBA forecast</text>
+  <text x="360" y="354" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">The screening rates are assumptions for this example.</text>
 </svg>
 
 </figure>
@@ -227,23 +228,25 @@ With 20 sites, 15% of 190 gives 28.5. That is an estimate of about 29 candidates
 
 ---
 
-Suppose two operators ask for the same departure slot. A shared system might identify the conflict faster. Would it save enough staff time and delay to pay for itself? For a multi-year comparison, use the timing of costs and savings to calculate [NPV](glossary.qmd#npv) as in Week 8.
+Return to the two operators competing for the 8 am slot in Week 8. A shared system might flag the conflict before either firm sells a ticket. It cannot create another slot. Would the savings from catching mistakes early pay for the system? Compare payments and savings that fall in different years using [net present value](glossary.qmd#npv).
 
 ## 3. Digital coordination and governance
 
-A digital system can collect flight plans, share traffic information, identify conflicts and record decisions. Follow the 8 am request from Week 8 through the process.
+Follow a request for 8 am from the first entry to the final departure. Mark each job done by a person today. Which jobs disappear when software checks the timetable? Which new jobs appear?
 
 - Who enters the request? What happens when two requests need the same slot?
 - Who can change the plan, and who will manage late departures and exceptions?
 - If a data feed fails, who takes over? Can the team reconstruct the original decision?
-- When costing the new system, remove only the work that actually disappears.
+- A controller who still handles exceptions may be able to do more useful work. Only reduce the wage bill in the financial forecast if the payments really fall.
 
 ### Digital-coordination business case
 
-- $C_{\mathrm{legacy}}$ is the cost of the existing process.
+The most the operator can save is what it currently spends. Deduct the cost of running the replacement and the extra cost of switching. Use the same service standard and measure every amount in HK\$ for the same year.
+
+- $C_{\mathrm{legacy}}$ is what the existing process would cost for the year.
 - $C_{\mathrm{dig}}$ is the recurring cost of the new process for the same period.
 - $C_{\mathrm{trans}}$ covers the changeover, including training and parallel operation.
-- $S_{\mathrm{net}}$ is the saving after the costs of the change.
+- $S_{\mathrm{net}}$ is the saving. A negative answer means that switching costs more over this period.
 
 $$
 \begin{aligned}
@@ -252,43 +255,43 @@ S_{\mathrm{net}}
 \end{aligned}
 $$
 
-**Example.** The existing service costs HK\$900,000 a year. The digital service costs HK\$450,000 a year plus HK\$120,000 to switch. With equivalent service and no overlap, the first year saves HK\$330,000. The second year saves HK\$450,000 if costs stay the same. At an even rate of saving, the switch pays for itself in 3.2 months.
+**Example.** The old process costs HK\$900,000 a year. The replacement costs HK\$450,000 to run and HK\$120,000 to introduce. With the same service and no overlap, the first year saves HK\$330,000. Next year the switch is already paid for, so the saving rises to HK\$450,000. If the savings arrive evenly, the firm recovers the changeover cost in 3.2 months.
 
-Check software, communications, security, oversight, maintenance, provider fees and the cost of handling exceptions. If a team pays the switching cost up front in an NPV calculation, do not deduct it again from the first year’s savings. Keep reliability and accountability in the decision.
+**Test the saving.** Suppose a standby team costs an extra HK\$360,000 a year. Year one now costs HK\$30,000 more than the old process. Year two still saves HK\$90,000. Compare the years using [net present value](glossary.qmd#npv) before deciding. Count the changeover once, on the date it is paid.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w12-digital-svg" aria-labelledby="w12-digital-svg-title">
 <p class="wdiag-cap" id="w12-digital-svg-title"><strong>Net savings from digital coordination.</strong> Subtract digital operating costs and transition costs from the cost of the existing system. Include software, communications, cybersecurity, certification, <strong>human oversight</strong>, maintenance, provider fees and exceptions. The U-space example is an international comparison only.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="m4-title m4-desc">
-  <title id="m4-title">Digital coordination is socio-technical</title>
-  <desc id="m4-desc">Evaluate the complete socio-technical system, not simply the cost of an algorithm. Net saving equals legacy process cost minus digital recurring cost minus transition cost. Include software, communications, cybersecurity, certification, human oversight, maintenance, service-provider fees and exception handling. U-space is not Hong Kong law. Sandbox is not Sandbox X.</desc>
+  <title id="m4-title">How people and software coordinate flights</title>
+  <desc id="m4-desc">Subtract new running costs and this year’s changeover cost from the old annual bill. Include the staff needed when normal systems fail. Later years can have different savings because the changeover happens once.</desc>
   <rect x="12" y="12" width="696" height="306" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Digital coordination is socio-technical</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Not algorithm cost alone</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">How people and software coordinate flights</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Which part of the saving recurs next year?</text>
 
   <rect x="80" y="72" width="160" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="160" y="104" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">C_legacy</text>
-  <text x="160" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Current process</text>
+  <text x="160" y="104" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Old cost</text>
+  <text x="160" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">This year</text>
 
   <text x="260" y="110" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" fill="#6b6558">−</text>
 
   <rect x="280" y="72" width="160" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="360" y="104" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">C_dig</text>
-  <text x="360" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Recurring digital</text>
+  <text x="360" y="104" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">New cost</text>
+  <text x="360" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Staff and systems</text>
 
   <text x="460" y="110" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" fill="#6b6558">−</text>
 
   <rect x="480" y="72" width="160" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="560" y="104" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">C_trans</text>
-  <text x="560" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">Migration</text>
+  <text x="560" y="104" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Switching cost</text>
+  <text x="560" y="124" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">This year only</text>
 
   <text x="360" y="166" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" fill="#6b6558">↓</text>
 
   <rect x="160" y="178" width="400" height="48" rx="8" fill="#003366"/>
-  <text x="360" y="210" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">S_net = C_legacy − C_dig − C_trans</text>
+  <text x="360" y="210" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="14" font-weight="700" fill="#ffffff">Saving = old cost − new cost − changeover cost</text>
 
   <rect x="60" y="250" width="600" height="50" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="282" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Include oversight · cyber · exceptions · U-space ≠ HK law</text>
+  <text x="360" y="282" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Include staff time for supervision, security and unusual cases.</text>
 
 </svg>
 </figure>
@@ -296,7 +299,7 @@ Check software, communications, security, oversight, maintenance, provider fees 
 
 ### Value of better risk evidence (illustrative)
 
-**Separate example.** An operator pays HK\$12.5m a year for insurance. It could spend HK\$3m on evidence and risk controls in the first year. Suppose an insurer offers the same cover for HK\$9m as a result.
+**Could better records lower insurance costs?** Consider a separate operator paying HK\$12.5 million a year for cover. It plans to spend HK\$3 million on risk controls and evidence this year. Before seeing the insurer’s offer, work out the highest new premium that would let the investment pay for itself in one year.
 
 | | No demonstrated improvement | Improved risk case |
 |--|----------------------------|--------------------|
@@ -304,19 +307,19 @@ Check software, communications, security, oversight, maintenance, provider fees 
 | Evidence / control cost | HK\$0 | HK\$3M |
 | **Total** | **HK\$12.5M** | **HK\$12M** (first-year saving HK\$0.5M) |
 
-The premium falls by HK\$3.5m. Subtracting the HK\$3m spent on controls leaves a first-year saving of HK\$500,000. A new premium of HK\$9.5m would just cover the change. If the premium stayed at HK\$12.5m, the operator would need another reason to spend the HK\$3m.
+The most the firm can pay for cover after spending HK\$3 million is HK\$9.5 million if it wants to keep the total unchanged. A quote of HK\$9 million for equivalent cover saves a further HK\$500,000. At HK\$10 million, the first year would cost an extra HK\$500,000.
 
 Ask which records an insurer would accept, confirm equivalent cover and distinguish one-off spending from recurring costs. These figures are assumptions. An actual premium change would need evidence from the insurer.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w12-risk-evidence-svg" aria-labelledby="w12-risk-evidence-svg-title">
-<p class="wdiag-cap" id="w12-risk-evidence-svg-title"><strong>Risk evidence · put $ in the same CF path</strong> — Classroom: annual premium without project-specific evidence <strong>HK$12.5M</strong>. Improved risk case: premium <strong>HK$9M</strong> + evidence/control <strong>HK$3M</strong> → total <strong>HK$12M</strong> → first-year save <strong>HK$0.5M</strong>. Premium reductions are <strong>not</strong> automatic. Put evidence cost and any credible premium change in the same CF path (Week 8 roadmap NPV). Not an insurance quotation or a measured Sandbox X effect</p>
+<p class="wdiag-cap" id="w12-risk-evidence-svg-title"><strong>What saving belongs in the cash forecast?</strong> If equivalent cover falls from HK$12.5 million to HK$9 million, the premium saving is HK$3.5 million. Deduct the HK$3 million spent on controls and records once. Before including the remaining HK$500,000, obtain a quote for the proposed operation.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="x3-title x3-desc">
-  <title id="x3-title">Better risk evidence: premium twelve point five million versus nine million plus three million evidence cost saves zero point five million in year one</title>
-  <desc id="x3-desc">Illustrative risk evidence. No demonstrated improvement: premium twelve point five million Hong Kong dollars, evidence cost zero, total twelve point five million. Improved risk case: premium nine million plus evidence and control cost three million equals total twelve million, first-year saving zero point five million. Premium reductions are not automatic. Not an insurance quotation or measured Sandbox X effect.</desc>
+  <title id="x3-title">How better evidence changes cash flow</title>
+  <desc id="x3-desc">The premium falls from HK$12.5 million to HK$9 million in the example. Collecting evidence and improving controls cost HK$3 million. The first-year total of HK$12 million saves HK$500,000.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Risk evidence · put $ in the same CF path</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Premium cuts are not automatic (classroom)</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">How better evidence changes cash flow</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Would the insurer lower its premium after seeing the evidence?</text>
   <rect x="36" y="68" width="310" height="150" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="191" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">No demonstrated improvement</text>
   <text x="191" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Premium HK$12.5M</text>
@@ -330,9 +333,9 @@ Ask which records an insurer would accept, confirm equivalent cover and distingu
   <text x="529" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Total Y1</text>
   <text x="529" y="192" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#003366">HK$12M</text>
   <rect x="60" y="238" width="600" height="40" rx="8" fill="#003366"/>
-  <text x="360" y="264" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">First-year save HK$0.5M · evidence cost + premium in same CF</text>
+  <text x="360" y="264" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Count both the premium and the cost of obtaining the evidence. The first year saves HK$500,000.</text>
   <rect x="60" y="296" width="600" height="36" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Not an insurance quotation or a measured Sandbox X effect</text>
+  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Would the insurer renew on the same terms?</text>
 </svg>
 
 </figure>
@@ -340,7 +343,7 @@ Ask which records an insurer would accept, confirm equivalent cover and distingu
 
 ---
 
-The operator produces the records, the insurer reviews them and a third firm might verify them. Who would pay for verification, and why might a Hong Kong firm win the work?
+The operator keeps the records and the insurer decides what to accept. An independent firm could verify the records. How much of the HK\$500,000 saving could the operator afford to spend on verification? What would make a Hong Kong firm a credible choice?
 
 ## 4. Possible Hong Kong service roles
 
@@ -353,18 +356,18 @@ A 2025 projection by Our Hong Kong Foundation (OHKF) attributes part of potentia
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w12-hk-roles-svg" aria-labelledby="w12-hk-roles-svg-title">
-<p class="wdiag-cap" id="w12-hk-roles-svg-title"><strong>Hong Kong service roles — test them</strong> — OHKF (2025) assigns a large share of potential <strong>2050</strong> LAE <strong>industry value added</strong> to supporting services (finance, leasing, insurance, professional, data assurance). That is a <strong>hypothesis to evaluate</strong>, not a predetermined outcome. Test capability, cost, regulation, demand, regional access, and rivalry. Name a specific service, customer problem, capability, revenue model, and advantage. <strong>OHKF HK$350bn = value-added projection only</strong> — not SOM, revenue, GDP, or a government target</p>
+<p class="wdiag-cap" id="w12-hk-roles-svg-title"><strong>Who would buy the supporting service?</strong> Our Hong Kong Foundation’s 2025 scenario includes potential value added from supporting services in 2050. Pick one activity, such as leasing, insurance or verification. Name the buyer, the problem it solves and an alternative supplier.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="l2-title l2-desc">
-  <title id="l2-title">Hong Kong service roles — test them</title>
-  <desc id="l2-desc">Our Hong Kong Foundation 2025 projection assigns a large share of potential 2050 LAE industry value added to supporting services. Hong Kong actual advantage must be tested through capability, cost, regulation, customer demand, regional access and competition. Classroom lesson: identify a specific service, customer problem, capability, revenue model and defensible source of advantage. OHKF figure is value-added projection only — not SOM, revenue, GDP or a government target.</desc>
+  <title id="l2-title">Which services could Hong Kong supply?</title>
+  <desc id="l2-desc">For each potential service, from leasing to data assurance, ask who would pay, what skills are available, which rules apply and what other providers the buyer can use.</desc>
   <rect x="12" y="12" width="696" height="316" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Hong Kong service roles — test them</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">OHKF services-layer share = hypothesis to evaluate</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Which services could Hong Kong supply?</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Would a customer pay a Hong Kong firm to perform this task?</text>
 
   <rect x="80" y="70" width="560" height="48" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="360" y="100" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Finance · leasing · insurance · professional · data assurance</text>
 
-  <text x="360" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓ must pass</text>
+  <text x="360" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓ Test each service</text>
 
   <rect x="36" y="152" width="200" height="70" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="136" y="182" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Capability</text>
@@ -379,14 +382,16 @@ A 2025 projection by Our Hong Kong Foundation (OHKF) attributes part of potentia
   <text x="584" y="202" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">&amp; rivalry</text>
 
   <rect x="60" y="246" width="600" height="70" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="274" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Name the service · customer · capability · revenue · advantage</text>
-  <text x="360" y="296" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">OHKF HK$350bn = value-added projection only · ≠ SOM / GDP / gov target</text>
+  <text x="360" y="274" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">Name the customer, the advantage and how the firm would earn a fee.</text>
+  <text x="360" y="296" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">What evidence of a sale would be more useful than an industry forecast?</text>
 
 </svg>
 </figure>
 ```
 
 ### Leasing appraisal (risk does not disappear)
+
+**Follow the aircraft owner’s money.** A signed lease promises rent. The owner has to collect it, pay the bills and eventually find a buyer for the aircraft. The first line below estimates the cash left in each period. The second compares what those payments and the resale are worth today with the price paid. Use HK\$ throughout and match the interest rate to the length of the period.
 
 - $\mathrm{CF}_{L,t}$ is the cash flow to the aircraft owner, or lessor, in period $t$.
 - $R_t$ is contractual rent due before any shortfall.
@@ -411,34 +416,34 @@ $$
 \end{aligned}
 $$
 
-**Cash collected or rent due?** With HK\$300,000 due, HK\$150,000 in other payments and HK\$20,000 expected to go uncollected, expected cash is HK\$130,000. If you start with HK\$280,000 of expected collections, do not deduct the same HK\$20,000 again.
+**Cash collected or rent due?** Start with HK\$300,000 due. Subtract HK\$20,000 the owner expects to miss and HK\$150,000 in other payments. That leaves HK\$130,000. You can also begin with HK\$280,000 of expected collections. Subtracting the missed rent again would understate the cash by HK\$20,000.
 
-**One-year purchase example.** Buy outright for HK\$10m today. Set the financing payment to zero. Net rent of HK\$2m and resale proceeds of HK\$9m arrive in a year. Discounting the combined HK\$11m at 10% gives HK\$10m today, exactly the price paid. If resale brings only HK\$8m, NPV falls to about −HK\$0.91m.
+**What resale price makes the purchase worthwhile?** Buy outright for HK\$10 million today. With no borrowing and a 10% required return, the owner needs HK\$11 million a year from now. If the rent leaves HK\$2 million after expenses, the sale must bring in HK\$9 million to break even. Selling for HK\$8 million leaves a shortfall of HK\$1 million next year, worth about HK\$909,091 today.
 
-Count financing consistently. With an outright purchase, use the full price and cash flows before debt service. To look at the owner’s equity instead, use the cash the owner contributes, the payments left after debt service and the corresponding required return. A depreciation entry alone is not a cash payment.
+**A closer look at financing.** For an outright purchase, use the full purchase price and set the financing payment to zero. To value the owner’s equity in a financed purchase, begin with what the owner paid personally, deduct debt payments from later receipts and use the return required on equity. A depreciation entry by itself moves no cash.
 
 ### Monthly lease scenario
 
-**Monthly cash example.** An operator receives HK\$250,000 from customers and owes HK\$300,000 in rent. The aircraft owner has HK\$150,000 of payments to make. Assume first that the operator uses reserves to pay the full rent.
+**One month, two firms.** The operator collects HK\$250,000 from customers but owes HK\$300,000 in rent. The owner must pay HK\$150,000 to others. Suppose the operator draws on reserves and pays all the rent. Which firm needs cash, and what is left when you look at both together?
 
 | | Operator | Lessor |
 |--|----------|--------|
 | Situation | Revenue after disruption HK\$250k; lease HK\$300k | Contractual receipt HK\$300k; financing/asset-management HK\$150k |
 | Result | Shortfall HK\$50k before other costs; bears demand/operating risk | Cash flow HK\$150k before credit loss; **default puts receipt and asset value at risk** |
 
-**Now pay only HK\$250,000.** The operator has no cash left from customer receipts and still owes HK\$50,000. The owner has HK\$100,000 after paying the bills. In both cases, the two parties together retain HK\$100,000. The transfer between them cancels. The payment shortfall has moved, and whether it becomes a loss depends on what is later recovered.
+**Suppose the operator sends only HK\$250,000.** It keeps none of the ticket receipts and still owes HK\$50,000. The owner now has HK\$100,000 after paying the bills. Together they still retain HK\$100,000 because a rent payment by one is a receipt for the other. The immediate shortage has shifted to the owner. A later recovery could still make the owner whole.
 
 This monthly calculation leaves out other costs, tax, resale and any cost of recovery. An owner remains exposed to collection, maintenance, financing and resale risks over the full lease.
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w12-leasing-svg" aria-labelledby="w12-leasing-svg-title">
-<p class="wdiag-cap" id="w12-leasing-svg-title"><strong>Lease HK$300k · risk reallocates ≠ vanishes</strong> — Classroom monthly: operator revenue after disruption <strong>HK$250k</strong> vs lease <strong>HK$300k</strong> → shortfall <strong>HK$50k</strong> (bears demand/operating risk). Lessor receipt 300k − financing/asset-management <strong>HK$150k</strong> → CF <strong>HK$150k</strong> before credit loss; <strong>default puts receipt and asset value at risk</strong>. Leasing reallocates risks; it does not create a risk-free margin. Excludes maintenance, insurance, tax, residual, recovery in this screen</p>
+<p class="wdiag-cap" id="w12-leasing-svg-title"><strong>What if rent is due before the operator has the cash?</strong> To pay HK$300,000 from HK$250,000 in receipts, the operator must find HK$50,000 elsewhere. The owner receives the rent and spends HK$150,000. If the payment is late, ask which of the owner’s bills can wait.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 360" role="img" aria-labelledby="x4-title x4-desc">
-  <title id="x4-title">Leasing reallocates risk: operator shortfall fifty thousand; lessor cash flow one hundred fifty thousand before credit loss</title>
-  <desc id="x4-desc">Illustrative monthly lease three hundred thousand Hong Kong dollars. Operator revenue after disruption two hundred fifty thousand against lease three hundred thousand yields shortfall fifty thousand and bears demand and operating risk. Lessor contractual receipt three hundred thousand minus financing and asset-management one hundred fifty thousand yields cash flow one hundred fifty thousand before credit loss; default puts receipt and asset value at risk. Leasing reallocates risk; it does not vanish.</desc>
+  <title id="x4-title">Who loses if the rent goes unpaid?</title>
+  <desc id="x4-desc">An operator receiving HK$250,000 and owing HK$300,000 is short HK$50,000 before other costs. The owner retains HK$150,000 after charges only if all rent is paid. A missed payment changes both sides.</desc>
   <rect x="12" y="12" width="696" height="336" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Lease HK$300k · risk reallocates ≠ vanishes</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Illustrative monthly scenario (classroom)</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Who loses if the rent goes unpaid?</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · Compare a single month for the operator and the owner.</text>
   <rect x="36" y="68" width="310" height="150" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
   <text x="191" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Operator</text>
   <text x="191" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Revenue after disruption HK$250k</text>
@@ -448,13 +453,13 @@ This monthly calculation leaves out other costs, tax, resale and any cost of rec
   <rect x="374" y="68" width="310" height="150" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="529" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">Lessor</text>
   <text x="529" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Contractual receipt HK$300k</text>
-  <text x="529" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Financing / asset-mgmt HK$150k</text>
-  <text x="529" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">CF before credit loss</text>
+  <text x="529" y="140" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">Funding and fees HK$150k</text>
+  <text x="529" y="168" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#1a1a1a">Cash before lost rent</text>
   <text x="529" y="192" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#003366">HK$150k</text>
   <rect x="60" y="238" width="600" height="40" rx="8" fill="#003366"/>
-  <text x="360" y="264" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Default puts receipt AND asset value at risk</text>
+  <text x="360" y="264" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">A missed payment cuts cash to the owner.</text>
   <rect x="60" y="296" width="600" height="36" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Leasing reallocates risk — not a risk-free margin</text>
+  <text x="360" y="320" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">After a default, what rent and resale proceeds can the owner recover?</text>
 </svg>
 
 </figure>
@@ -462,7 +467,7 @@ This monthly calculation leaves out other costs, tax, resale and any cost of rec
 
 ### From local evidence to transferable capability
 
-An inspection team has recorded performance, communications coverage, weather interruptions and incidents during a trial. Another city wants to use the same method.
+An inspection team offers to sell its method to a second city. It can share records of equipment performance, communications coverage, weather interruptions and incidents. A buyer asks, “Can your method work here?” Which part of the evidence travels with the team?
 
 - Compare the aircraft, route, buildings, weather and procedures in the two settings.
 - Separate the parts of the method that can be repeated from findings that depend on local conditions.
@@ -478,69 +483,69 @@ An inspection team has recorded performance, communications coverage, weather in
 
 ---
 
-In an exam answer, the reader should be able to follow the route from the question to a number and then to a decision.
+A business proposal and an exam answer face the same test. Can a reader see why the calculation justifies your choice? Try writing a recommendation before looking at the worked answer, then identify the weakest link in your argument.
 
 ## 5. Final review: five-step exam method
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w12-exam-svg" aria-labelledby="w12-exam-svg-title">
-<p class="wdiag-cap" id="w12-exam-svg-title"><strong>Five-step exam method</strong> — (1) define the decision and alternative; (2) served activity min{D, K}; (3) viability with p, v, F and specified charges; (4) map each constraint once; (5) recommend conditionally (proceed / pause / redesign / stop). Use only tools that clarify the decision. U-space ≠ Hong Kong law; CAAC ATM Rules on Readings remain a draft consultation.</p>
+<p class="wdiag-cap" id="w12-exam-svg-title"><strong>Can the reader follow the recommendation?</strong> Name the decision and the alternative. Count the work the firm can actually sell, calculate what it earns and change the assumption in the question. End with a choice and a condition that would reverse it.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" role="img" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" aria-labelledby="d8-title d8-desc">
-  <title id="d8-title">Five-step exam method</title>
-  <desc id="d8-desc">Five exam steps: define the decision and alternative; find served activity as the minimum of demand and reliable capacity; calculate viability with price, variable cost, fixed cost and specified charges; map each constraint once; recommend conditionally with proceed, pause, redesign, or stop. CAAC ATM Rules on readings remain a draft consultation. U-space is not Hong Kong law.</desc>
+  <title id="d8-title">Five steps for an analytical exam answer</title>
+  <desc id="d8-desc">Identify the decision and alternative. Compare requests with capacity, work out the margin and fixed costs, vary one assumption, then recommend an action with a condition for changing it.</desc>
   <rect x="12" y="12" width="696" height="366" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Five-step exam method</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Use only the tools that clarify the decision</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Five steps for an analytical exam answer</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Which calculation would change your recommendation?</text>
 
   <rect x="80" y="68" width="560" height="40" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="100" y="94" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">1</text>
-  <text x="130" y="94" font-family="system-ui,Segoe UI,sans-serif" font-size="13" fill="#1a1a1a">Define the decision &amp; alternative</text>
+  <text x="130" y="94" font-family="system-ui,Segoe UI,sans-serif" font-size="13" fill="#1a1a1a">Define the decision and alternative</text>
 
   <text x="360" y="122" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓</text>
 
   <rect x="80" y="130" width="560" height="40" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="100" y="156" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">2</text>
-  <text x="130" y="156" font-family="system-ui,Segoe UI,sans-serif" font-size="13" fill="#1a1a1a">Served activity  min{D, K}</text>
+  <text x="130" y="156" font-family="system-ui,Segoe UI,sans-serif" font-size="13" fill="#1a1a1a">Compare demand with capacity</text>
 
   <text x="360" y="184" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓</text>
 
   <rect x="80" y="192" width="560" height="40" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="100" y="218" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">3</text>
-  <text x="130" y="218" font-family="system-ui,Segoe UI,sans-serif" font-size="13" fill="#1a1a1a">Viability (p, v, F, specified charges)</text>
+  <text x="130" y="218" font-family="system-ui,Segoe UI,sans-serif" font-size="13" fill="#1a1a1a">Count receipts, costs and fees</text>
 
   <text x="360" y="246" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓</text>
 
   <rect x="80" y="254" width="560" height="40" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="100" y="280" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#003366">4</text>
-  <text x="130" y="280" font-family="system-ui,Segoe UI,sans-serif" font-size="13" fill="#1a1a1a">Map each constraint once</text>
+  <text x="130" y="280" font-family="system-ui,Segoe UI,sans-serif" font-size="13" fill="#1a1a1a">Count each effect once</text>
 
   <text x="360" y="308" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">↓</text>
 
   <rect x="80" y="316" width="560" height="48" rx="8" fill="#003366"/>
   <text x="100" y="346" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">5</text>
-  <text x="130" y="346" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Recommend conditionally — proceed / pause / redesign / stop</text>
+  <text x="130" y="346" font-family="system-ui,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#ffffff">Recommend an action and say what would change it.</text>
 
 </svg>
 </figure>
 ```
 
-The aim is not to force every course tool into every answer. Use only the tools that clarify the decision. For an integrated LAE scenario:
+Imagine the exam question ends, “Should the operator keep flying after the charge is imposed?” A list of formulas would leave the examiner to make the decision. Build the answer around five questions.
 
-1. **Define the decision.** Who is choosing, over what period and against which alternative?
-2. **Count sales.** Compare requests with reliable capacity in the same unit and time period.
-3. **Calculate.** Find the contribution per sale and the total left after fixed costs.
-4. **Change the assumption.** Identify the effect on demand, capacity, price, cost or timing. Recalculate the affected amounts.
-5. **Recommend.** State an action, any unresolved issue and the evidence that could reverse the decision.
+1. **Who has to choose?** Compare keeping the service with stopping or changing it over a stated period. Identify the costs each option avoids.
+2. **How much can they sell?** Compare paid requests and reliable capacity in the same unit and period. Explain which one limits sales.
+3. **What remains?** Calculate the amount left from one sale, multiply by completed sales and deduct the fixed bill once.
+4. **What changes?** Identify the first number affected by the new condition. Recalculate and compare with the original outcome.
+5. **What should they do?** Give a decision, a reason and a threshold that would change it. Name one missing piece of evidence.
 
 ### The viability test (reapplied)
 
-Use the Week 11 notation. In the example below each booking is for one flight.
+Use the charter example from Week 11 as a method. Each booking buys an entire flight. The operator earns the difference between the fare and the additional cost only on flights actually sold and completed. The fixed bill still falls due. The new exercise below uses its own prices and timetable.
 
 - $D$ is demand in flights per day.
 - $K$ is reliable capacity in flights per day.
 - $D_{\mathrm{served}}$ is the number of flights sold and completed.
-- $p$ is the fare, $v$ the variable cost per flight and $F$ the daily fixed cost.
-- $\Pi_{\mathrm{op}}$ is operating profit per day.
+- $p$ is the charter price and $v$ is the variable cost, both in HK\$ per flight. $F$ is the daily fixed cost in HK\$.
+- $\Pi_{\mathrm{op}}$ is operating profit in HK\$ per day.
 
 $$
 \begin{aligned}
@@ -568,24 +573,24 @@ $$
 | Allocation | Queues, reservations, priority, congestion charges, auctions |
 | Impact | Life-cycle emissions, noise exposure, privacy controls, distribution, KPIs |
 
-Ask what decision the result will support. Then choose the calculation and name the units.
+Choose the calculation that could change your answer. A question about rent calls for cash by payment date. A question about a noise charge on completed flights starts with the number of departures that actually take place.
 
 ### Worked illustration (capacity and cost shock)
 
-**Classroom case.** The operator has 200 requests but only 160 slots after disruption. The fare is HK\$500. Each flight costs HK\$100 before charges. Fixed costs are HK\$40,000 a day. First ignore noise charges. At HK\$400 per flight after variable costs, 160 flights give HK\$64,000 before fixed costs, or HK\$24,000 profit.
+**Would you keep the service?** A charter firm receives 200 requests for tomorrow but disruption leaves only 160 usable slots. It charges HK\$500 per flight and spends HK\$100 to operate it. The fixed bill is HK\$40,000 a day. At HK\$400 a flight, 160 sales contribute HK\$64,000 and leave HK\$24,000 after the fixed bill.
 
-Now assume a noise charge of HK\$50 per completed flight. This is a hypothetical input to the exercise.
+Now introduce a fictional noise charge of HK\$50 per completed flight. Before calculating, decide whether the charge applies 160 or 200 times. Which bookings would actually make any noise?
 
 | Step | Result |
 |------|--------|
-| Served activity | $\min\{200,160\}=160$ |
+| Flights sold and completed | $\min\{200,160\}=160$ |
 | Contribution | $(500-100-50)\times 160$ = HK\$56,000 |
 | Operating profit | $56{,}000-40{,}000$ = **HK\$16,000/day** |
 
 ### Reading the exam shock
 
 - With the charge, $\Pi_{\mathrm{op}}=(p-v-c_{\mathrm{noise}})D_{\mathrm{served}}-F$.
-- The charge reduces profit by HK\$8,000. Applying it to 200 requests would overstate the bill by HK\$2,000.
+- The charge reduces profit by HK\$8,000, from HK\$24,000 to HK\$16,000. Applying it to all 200 requests would charge for 40 flights that never took off. You would overstate the bill by HK\$2,000.
 - **How high could the charge go?** With 160 sales, each flight needs to leave HK\$250 to cover the fixed bill. The HK\$400 contribution before the charge can absorb at most HK\$150 per flight before profit becomes negative.
 - **How few flights could we operate?** Return to HK\$50 per flight. Divide HK\$40,000 by HK\$350. The result is about 114.29, so at least 115 whole flights must sell. At 115, daily profit is HK\$250. At 114, the operator loses HK\$100.
 - Of the original 160 slots, the first 45 can disappear without a loss. The 46th lost sale changes the sign. Test how frequently such a day might occur before investing.
@@ -593,13 +598,13 @@ Now assume a noise charge of HK\$50 per completed flight. This is a hypothetical
 
 ```{=html}
 <figure class="wdiag wdiag-svg" id="w12-exam-shock-svg" aria-labelledby="w12-exam-shock-svg-title">
-<p class="wdiag-cap" id="w12-exam-shock-svg-title"><strong>Exam shock · Π = HK$16,000/day</strong> — Classroom: <em>D</em>=200 flights/day; <em>K</em>=160 after disruption; <em>p</em>=500; <em>v</em>=100; <em>F</em>=HK$40,000/day; specified noise charge <em>c</em>_noise=HK$50/flight. Served min{200,160}=160 → contribution (500−100−50)×160 = HK$56,000 → operating profit <strong>HK$16,000/day</strong>. Still profitable under stated assumptions. Do not recommend visual masking as a noise remedy. Put regulatory delay in timing/probability — not a second haircut. Illustrative — not a current Hong Kong noise charge or capacity rule.</p>
+<p class="wdiag-cap" id="w12-exam-shock-svg-title"><strong>How much does the extra charge cost?</strong> At 160 completed flights, the HK$50 charge costs HK$8,000. The service still earns HK$16,000 after the fixed bill. To defend a recommendation, say how many flights must sell and how often the business can expect that many.</p>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:44rem;height:auto;margin:.35rem 0 .15rem" viewBox="0 0 720 400" role="img" aria-labelledby="y1-title y1-desc">
-  <title id="y1-title">Exam shock: operating profit sixteen thousand per day with noise charge when capacity one hundred sixty binds</title>
-  <desc id="y1-desc">Classroom exam shock. Demand two hundred flights per day, reliable capacity one hundred sixty after disruption, price five hundred, variable cost one hundred, fixed cost forty thousand per day, specified noise charge fifty per flight. Served one hundred sixty. Contribution fifty-six thousand. Operating profit sixteen thousand Hong Kong dollars per day. Illustrative — not a current Hong Kong noise charge or capacity rule.</desc>
+  <title id="y1-title">Daily profit after a capacity cut</title>
+  <desc id="y1-desc">Of 200 flight requests, 160 fit the schedule. Deduct HK$100 of flying cost and an assumed HK$50 noise charge from HK$500 of receipts. HK$350 times 160 leaves HK$56,000. Deduct HK$40,000 of fixed cost to get HK$16,000.</desc>
   <rect x="12" y="12" width="696" height="376" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Exam shock · Π = HK$16,000/day</text>
-  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">D=200 · K=160 · p=500 · v=100 · F=40,000 · c_noise=50 (classroom)</text>
+  <text x="360" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#003366">Daily profit after a capacity cut</text>
+  <text x="360" y="52" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" fill="#6b6558">Example · HK$500 per flight less HK$100 for flying and HK$50 for noise</text>
   <rect x="36" y="68" width="210" height="120" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
   <text x="141" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">1 · Served</text>
   <text x="141" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">min{200, 160}</text>
@@ -609,18 +614,18 @@ Now assume a noise charge of HK\$50 per completed flight. This is a hypothetical
   <text x="360" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">2 · Contribution</text>
   <text x="360" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">(500−100−50)×160</text>
   <text x="360" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#003366">HK$56,000</text>
-  <text x="360" y="170" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">with c_noise</text>
+  <text x="360" y="170" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">after the fee</text>
   <rect x="474" y="68" width="210" height="120" rx="8" fill="#F7F6F3" stroke="#C5A572" stroke-width="1.5"/>
-  <text x="579" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">3 · Operating Π</text>
+  <text x="579" y="94" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#003366">3 · Profit</text>
   <text x="579" y="118" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">56,000 − 40,000</text>
   <text x="579" y="148" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#003366">HK$16,000</text>
   <text x="579" y="170" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#6b6558">per day</text>
   <rect x="60" y="208" width="600" height="44" rx="8" fill="#003366"/>
-  <text x="360" y="236" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">Π_op = (p − v − c_noise) × D_served − F · still profitable under stated assumptions</text>
+  <text x="360" y="236" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" fill="#ffffff">The operator has 200 requests but can fly only 160 times. Each earns HK$350 towards fixed costs.</text>
   <rect x="60" y="268" width="600" height="40" rx="8" fill="#F7F6F3" stroke="#d9d4c7"/>
-  <text x="360" y="294" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">No visual-masking “noise fix” · put regulatory delay in timing/probability, not a second haircut</text>
+  <text x="360" y="294" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" fill="#1a1a1a">If approval comes later, change the start date before adding any further loss.</text>
   <rect x="60" y="326" width="600" height="40" rx="8" fill="#ffffff" stroke="#C5A572" stroke-width="2"/>
-  <text x="360" y="352" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Not a current Hong Kong noise charge or capacity rule</text>
+  <text x="360" y="352" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#003366">Both the capacity and the noise charge are illustrative.</text>
 </svg>
 
 </figure>
@@ -628,11 +633,11 @@ Now assume a noise charge of HK\$50 per completed flight. This is a hypothetical
 
 ---
 
-The arithmetic tells us which days cover the bills. It does not tell us how often those days will occur, how soon the service can start or which people bear a loss.
+**Model conclusion.** “I would operate the 160 flights if the service meets its operating conditions. They leave HK\$16,000 after the daily bill. With a HK\$50 charge we need 115 flights to cover all costs. Before buying another aircraft, I would ask how often we fall below that level.” For a decision to cancel just one day, check whether the fixed bill would still be payable. A flight that helps pay an unavoidable bill may be worth running even on a loss-making day.
 
 ## 6. Consistent judgment
 
-Before you submit an answer, ask what would make the recommendation fail.
+Read your conclusion as a sceptical investor, an operator and a neighbour. Which assumption would each of them challenge?
 
 - Did the forecast switch from passenger-trips to flights without allowing for passengers per flight?
 - Was the loss of a departure deducted twice from sales?
@@ -643,13 +648,13 @@ Before you submit an answer, ask what would make the recommendation fail.
 
 ### Conclusion: from analysis to decision
 
-Return to the first completed mission. A passenger, a site operator, an aircraft owner and a neighbour may draw different conclusions about repeating it.
+Return to the first mission. A passenger, a site operator, an aircraft owner and a neighbour are looking at the same flight. Each has a good reason to judge it differently.
 
 - The passenger cares about the whole journey, including time spent getting to the pad and waiting.
 - The operator needs enough paying customers in the limited hours when it can serve them.
 - The owner needs cash to arrive when bills fall due and the aircraft to hold enough resale value.
 - The neighbour may value a quieter morning more than a faster journey.
-- **Make one recommendation that takes these differences seriously.** Name the decision, its main cost and the next piece of evidence you need.
+- **Make one recommendation.** Decide whether to [expand, redesign or withdraw the proposal](#harbour-air). Give one number in support and name the evidence that would change your mind.
 
 Exam logistics and timing stay on the teaching platform.
 
@@ -672,7 +677,7 @@ Exam logistics and timing stay on the teaching platform.
 
 ## 7. Putting Week 12 together
 
-You have four short cases below. Keep them separate. For each one, say what you would do before reading the answer.
+Test whether you can recognise the same reasoning in four different problems. Cover the answers and give a one-sentence recommendation for each.
 
 - For the network and digital system, ask what can actually operate and which costs really change.
 - For the lease and the flight schedule, identify the cash at risk and the point at which the result turns negative.
@@ -704,9 +709,9 @@ You have four short cases below. Keep them separate. For each one, say what you 
 
 **Lease.** The operator has a **HK\$50,000 shortfall** before other costs. If paid in full, the lessor retains **HK\$150,000** before credit losses. To estimate investment NPV, specify purchase price, term, payment timing, discount rate, expected default and recovery, other costs and residual value. Use a consistent treatment of financing.
 
-**Exam case.** Only 160 flights can operate. Each contributes HK\$350. Together they leave HK\$56,000 before fixed costs and **HK\$16,000 per day** after them. The route can lose 45 more flights and still cover the fixed bill. A 46th lost flight would leave 114 sales and a HK\$100 loss.
+**Exam case.** Only 160 flights can operate. Each contributes HK\$350, leaving HK\$56,000 before the fixed bill and **HK\$16,000 per day** after it. I would keep operating, check how often 115 flights can be sold and reserve any long-term commitment until I know the answer. At 114 sales the firm loses HK\$100 for the day.
 
-**Discuss.** Which risks could turn an apparently viable day into an unattractive investment? Name a condition for staging the project.
+**Discuss.** At 114 flights the firm reports a loss. If closing tomorrow still costs HK\$40,000, would you cancel the day? Compare a HK\$100 loss with the loss if you close. Then explain why you might still decline to renew the lease next year.
 
 </details>
 
