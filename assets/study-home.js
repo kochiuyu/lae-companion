@@ -173,8 +173,8 @@
   function catalogue() {
     const library=data(),list=library.catalogue;
     if (!list?.length) return;
-    const namesByKind={lab:'Live example',work:'Worked question',scene:'Walkthrough',challenge:'Challenge'};
-    const plural={lab:'Live examples',work:'Worked questions',scene:'Walkthroughs',challenge:'Weekly challenges'};
+    const namesByKind={lab:'Live example',work:'Worked question',scene:'Walkthrough',diagram:'Interactive diagram',challenge:'Challenge'};
+    const plural={lab:'Live examples',work:'Worked questions',scene:'Walkthroughs',diagram:'Interactive diagrams',challenge:'Weekly challenges'};
     const {normal,searchIndex,courseSearch}=window.laeStudy;
     // Short prompts leave out the subject. Keep these labels tied to the
     // actual example, so a search never tags a whole week indiscriminately.
@@ -271,10 +271,10 @@
     count.setAttribute('role','status');
     const intro=el('div','example-prompts');
     intro.append(el('span','','Try'));
-    for (const value of ['CASK','Air taxi','Carbon','Challenges']) {
+    for (const value of ['CASK','Air taxi','Carbon','Diagrams','Challenges']) {
       const button=el('button','',value);intro.append(button);
       button.addEventListener('click',()=>{
-        if (value==='Challenges') {filter.value='challenge';filter.focus({preventScroll:true});}
+        if (value==='Challenges'||value==='Diagrams') {entry.value='';filter.value=value==='Diagrams'?'diagram':'challenge';filter.focus({preventScroll:true});}
         else {entry.value=value;entry.focus({preventScroll:true});}
         change();
       });
@@ -313,7 +313,7 @@
         }
         const a=link(item.href,'','topic-result');
         const kind=el('span','found-kind',namesByKind[item.kind]);
-        const badge=icon(({lab:'lab',scene:'route',challenge:'challenge'})[item.kind]||'pen');
+        const badge=icon(({lab:'lab',scene:'route',diagram:'figures',challenge:'challenge'})[item.kind]||'pen');
         kind.prepend(badge);
         a.dataset.type=item.kind;
         a.append(kind,el('strong','',item.title),el('span','found-week',item.label+' · '+item.topic),icon('forward'));
@@ -350,7 +350,7 @@
     function change() {
       const url=new URL(location.href);
       url.searchParams.delete('topic');url.searchParams.delete('activity');
-      if (filter.value==='challenge') {url.searchParams.set('activity','challenge');url.hash='examples';}
+      if (['challenge','diagram'].includes(filter.value)) {url.searchParams.set('activity',filter.value);url.hash='examples';}
       if (url.href!==location.href) history.replaceState(history.state,'',url);
       search();
     }

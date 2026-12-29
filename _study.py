@@ -19,6 +19,37 @@ ORIENT = ("howto", "primer", "overview", "business-overview", "regulators", "faq
 REVIEW = ("formulas", "tables", "figures", "readings", "quizzes")
 WEEKS = tuple(f"week-{n:02}" for n in range(1, 13))
 MATH = "katex-0.19.3"
+DIAGRAMS = json.loads((ROOT / "_diagrams.json").read_text(encoding="utf-8"))
+
+
+def diagram_index(name):
+    # Each diagram has one home in the notes and reuses an existing class
+    # slide. The review page can also run the models without loading a deck.
+    lessons = DIAGRAMS if name == "figures" else (name,)
+    return [dict(item, page=lesson) for lesson in lessons for item in DIAGRAMS.get(lesson, [])]
+
+
+def check_diagrams(pages):
+    ids = set()
+    for name, cues in {"howto": projection("howto"), **pages}.items():
+        items = DIAGRAMS[name]
+        if len(items) != 2 or len({item["slide"] for item in items}) != 2:
+            raise ValueError(f"Check the two diagram slides in {name}")
+        for item in items:
+            key, target = item["id"], item["target"]
+            cue = cues[item["slide"]]
+            if key in ids or not re.fullmatch("[a-z0-9-]+", key):
+                raise ValueError(f"Check the diagram name {key}")
+            if not re.fullmatch(r"[A-Za-z0-9+/]{230}==", item["code"]):
+                raise ValueError(f"Check the QR code for {key}")
+            ids.add(key)
+            if target.startswith("explore-"):
+                if target != "explore-" + cue["scene"]:
+                    raise ValueError(f"Check the illustrated steps for {key}")
+            else:
+                lesson = OUTPUT / (name + ".html")
+                if lesson.is_file() and f'id="{target}"' not in lesson.read_text(encoding="utf-8"):
+                    raise ValueError(f"Check the figure {target} on {name}")
 
 
 def install_math():
@@ -119,6 +150,9 @@ def catalogue(pages, cases):
                     target = anchor + (key if kind == "work" else cue[kind])
                     title = cue.get("practiceTitle", cue["title"]) if kind == "work" else cue["title"]
                     activities.append([lesson, kind, target, title, topic + " " + text.strip()])
+        for item in DIAGRAMS[lesson]:
+            activities.append([lesson, "diagram", "diagram-" + item["id"], item["title"],
+                               "interactive SVG diagram " + item["label"] + " " + item["terms"]])
     return activities
 
 
@@ -145,7 +179,11 @@ def search_study(cases, pages):
     destinations = {name + ".html": case for name, case in cases.items()}
     old_challenges = {key + "#challenge" for key in destinations}
     airport = {href: (title, words) for href, title, words in _harbour.search_records()}
-    walks = {}
+    walks = {"figures.html#interactive": ("Interactive diagrams",
+              "Explore 26 interactive SVG diagrams. Change an assumption and explain the result. Each exercise has a worked answer and a classroom view.")}
+    for item in diagram_index("figures"):
+        href = item["page"] + ".html#diagram-" + item["id"]
+        walks[href] = ("Interactive diagram · " + item["title"], item["summary"])
     for name, lesson in {"howto": projection("howto"), **pages}.items():
         for cue in lesson.values():
             if cue.get("inline") and cue.get("scene"):
@@ -291,8 +329,14 @@ def prepare(name, group, pages, keys, choices, cases):
         scripts.append("study-harbour.js")
         style.append("study-challenge.css")
         scripts.extend(["study-cases.js", "study-case-art.js", "study-challenge.js"])
+    diagrams = diagram_index(name)
+    if diagrams:
+        style.append("study-visual.css")
+        scripts.extend(["visual-ink.js", "visual-journeys.js", "visual-decisions.js", "study-visual.js"])
     links = [f'<link rel="stylesheet" href="{version(css)}">' for css in style]
     code = []
+    if diagrams:
+        code.append(json_block("diagram-index", diagrams))
     # Quarto doesn't include a renderer when all equations arrive on demand.
     if name == "quizzes" and "katex.min.js" not in html:
         links.append(f'<link rel="stylesheet" href="assets/{MATH}/katex.min.css">')
@@ -317,6 +361,7 @@ def prepare(name, group, pages, keys, choices, cases):
     code.extend(f'<script defer src="{version(js)}"></script>' for js in scripts)
     html = re.sub(r'assets/experiments\.js\?v=[\w.-]+', version('experiments.js'), html)
     html = re.sub(r'assets/scenes\.js\?v=[\w.-]+', version('scenes.js'), html)
+    html = re.sub(r'assets/projector\.js\?v=[\w.-]+', version('projector.js'), html)
     html = re.sub(r'assets/presentation\.js\?v=[\w.-]+', version('presentation.js'), html)
     html = re.sub(r'(?:https://cdn\.jsdelivr\.net/npm/katex@[^/]+/dist/|assets/katex-[0-9.]+/)'
                   r'(?=katex\.min\.(?:css|js))', "assets/" + MATH + "/", html)
@@ -332,6 +377,7 @@ def prepare(name, group, pages, keys, choices, cases):
 if __name__ == "__main__":
     install_math()
     pages = {week: projection(week) for week in WEEKS}
+    check_diagrams(pages)
     keys = practice_keys(pages)
     choices = json.loads((ROOT / "_choices.json").read_text(encoding="utf-8"))
     cases = json.loads((ROOT / "_cases.json").read_text(encoding="utf-8"))

@@ -591,7 +591,8 @@
       for (const node of body.querySelectorAll('[data-turn]')) node.removeAttribute('data-turn');
       groups = [];
       more.hidden = true;
-      actions.hidden = check.hidden;
+      const noActions = check.hidden && !actions.querySelector('[data-vx]:not([hidden])');
+      actions.hidden = noActions;
       slide.classList.toggle('lae-portrait', slide.clientWidth < slide.clientHeight*.96);
       resizeTitle(space.clientWidth, slide.clientHeight);
       const {w,h,min,max,fits} = sizing();
@@ -630,7 +631,7 @@
             return;
           }
           more.hidden = true;
-          actions.hidden = check.hidden;
+          actions.hidden = noActions;
         }
       }
       page = 0;

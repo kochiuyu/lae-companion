@@ -3829,6 +3829,7 @@
   let ownsFullscreen = false;
   const urlFor = index => {
     const url = new URL(location.href);
+    url.searchParams.delete('diagram');
     if (index === null) { url.searchParams.delete('present'); url.searchParams.delete('slide'); }
     else { url.searchParams.set('present', '1'); url.searchParams.set('slide', frames[index].id); }
     if (index !== null && guided()) url.searchParams.set('teach','1');
@@ -4048,6 +4049,7 @@
     numberLinks(get('.lae-slide-body'));
     localDisclosures(get('.lae-notes-body'));
     numberLinks(get('.lae-notes-body'));
+    window.laeVisuals?.prepare(dialog,frame.id);
     projection?.draw(frame, cues[frame.id]);
     typesetMath(get('.lae-slide-body'));
     typesetMath(get('.lae-notes-body'));
@@ -4107,6 +4109,7 @@
       top: anchor.getBoundingClientRect().top, width: document.documentElement.clientWidth};
     setMode(!!projection && params.get('teach') === '1');
     open(index);
+    window.laeVisuals?.launch(params.get('diagram'));
   });
   const screen = get('[data-fullscreen]');
   const screenMessage = get('.lae-screen-message');
