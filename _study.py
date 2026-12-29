@@ -6,6 +6,7 @@ so the interactive examples have a single set of assumptions.
 """
 import _harbour
 import _terms
+from _tech import guide as technology
 import base64
 import hashlib
 import json
@@ -153,6 +154,7 @@ def catalogue(pages, cases):
         for item in DIAGRAMS[lesson]:
             activities.append([lesson, "diagram", "diagram-" + item["id"], item["title"],
                                "interactive SVG diagram " + item["label"] + " " + item["terms"]])
+    activities.extend(technology.finder())
     return activities
 
 
@@ -170,7 +172,7 @@ def search_study(cases, pages):
         "": ("", "A 12-week course on the economics of low-altitude services in Hong Kong. Who benefits from a flight, who pays for it, and when can the service cover its costs?"),
         "delivery": ("Which arrives first?", "Change the van journey. Compare the time for a medical sample to travel from clinic to lab by drone or road courier."),
         "find-your-week": ("Find your week", "Open the notes, slides, weekly challenge and self-check questions for Weeks 1 to 12."),
-        "review": ("Study by topic", "Try the 12 weekly challenges with three settings each. Find interactive examples, worked questions and illustrated walkthroughs. Review formulas, tables, figures, readings and quizzes."),
+        "review": ("Study by topic", "Try the 12 weekly challenges with three settings each. Find interactive examples, worked questions and illustrated walkthroughs. Review formulas, tables, figures, readings and quizzes. Explore the visual guide to drones, air taxis and vertiports."),
         "orient": ("Before Week 1", "Complete the eight Orient guides in order. Finish with the ten short LAE 101 videos."),
         "other-resources": ("Other resources", "Find the glossary, official status and industry updates. Try the Harbour Dispatch simulations on drone delivery, air taxis and light shows."),
     }
@@ -191,7 +193,13 @@ def search_study(cases, pages):
                 prompt = re.sub(r"[\x60*]", "", cue["path"][0][1])
                 walks[href] = ("Work it out · " + cue["title"], cue["inline"] + " · " + prompt)
     updated = []
+    tech = next((row for row in entries if row["href"] == "technology.html"), None)
     for row in entries:
+        if tech and row["href"].split("#")[0] == "technology.html":
+            if row is tech:
+                for href, label, text in technology.records():
+                    updated.append({**tech, "href": href, "objectID": href, "section": label, "text": text})
+            continue
         if row["href"] in airport or row["href"] in walks:
             continue
         if row is home:
@@ -303,7 +311,9 @@ def prepare(name, group, pages, keys, choices, cases):
                   rf'\1 data-study="{group}" data-page="{name}"', html, count=1)
     html = _harbour.insert(html, name, pages)
     html = _terms.insert(html, name)
-    if name == "index":
+    if name == "technology":
+        html = technology.insert(html)
+    if name in ("index", "technology"):
         # The hand-drawn opening already has a semantic h1. Some Quarto
         # builds also emit both a default title and an empty header.
         html = re.sub(r'<header id="title-block-header"[^>]*>\s*(?:<h1[^>]*>[^<]+</h1>)?\s*</header>', "", html)
@@ -384,6 +394,7 @@ if __name__ == "__main__":
     if set(cases) != set(WEEKS):
         raise ValueError("Each weekly lesson needs a challenge")
     search_study(cases, pages)
-    for group, names in (("home", ("index",)), ("orient", ORIENT), ("week", WEEKS), ("review", REVIEW)):
+    for group, names in (("home", ("index",)), ("orient", ORIENT), ("week", WEEKS), ("review", REVIEW),
+                         ("technology", ("technology",))):
         for name in names:
             prepare(name, group, pages, keys, choices, cases)

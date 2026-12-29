@@ -7,6 +7,7 @@
     formulas:['Formulas','formula','Search formulas or examples','Try an example here, then open its slide or read the full explanation.'],
     tables:['Tables','table','Search tables and headings','Hide a column and recall each entry before you reveal it.'],
     figures:['Figures','figure','Search diagrams and captions','Open a diagram to enlarge it. Follow a practice link to test the idea in the notes.'],
+    technology:['Technology'],
     readings:['Readings','reading','Search titles, authors or topics','Find the main and supplementary readings for each lesson.'],
     quizzes:['Self-check','question','Search question text','Check one answer at a time. Your answers stay on this page and are never submitted.']
   };
@@ -494,7 +495,7 @@
         if (wasHidden&&here&&page==='tables') targets.push(section);
       }
       lastSearch=active;
-      for (const [name,a] of tabs) a.setAttribute('href',name+'.html'+(weeks.value?'?week='+weeks.value:''));
+      for (const [name,a] of tabs) a.setAttribute('href',name+'.html'+(weeks.value&&name!=='technology'?'?week='+weeks.value:''));
       count.textContent=(active?found+' of '+numberText(total):numberText(total))+
         (weeks.value?' · Week '+weeks.value:sections?' across '+sections+(sections===1?' week':' weeks'):'');
       matches.hidden=!!found;

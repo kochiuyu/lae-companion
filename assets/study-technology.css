@@ -1,0 +1,989 @@
+/* Illustrated technology guide. */
+
+html[data-study=technology] {--tg-top:4.15rem;--tg-bar:3.85rem;scroll-padding-top:calc(var(--tg-top) + var(--tg-bar) + .28rem)}
+body.page-technology {padding-bottom:0}
+html[data-study=technology] body.page-technology #quarto-content,
+html[data-study=technology] body.page-technology #quarto-content main#quarto-document-content {
+  display:block;max-width:none;margin:0;padding:0;min-width:0;width:100%;
+}
+#flight-guide {
+  --char:#231e38;--purple:#442267;--ink-teal:#006456;--lake:#08776a;--whisper:#e0f4ec;
+  --margin:clamp(1rem,4.55vw,4rem);--max:74rem;--muted:#594f68;--edge:#d9d5e3;
+  color:var(--char);background:white;font:400 1.035rem/1.53 var(--sans);
+  overflow-wrap:break-word;letter-spacing:normal
+}
+#flight-guide *,#flight-guide *::before,#flight-guide *::after {box-sizing:border-box}
+#flight-guide :is(p,h1,h2,h3,h4,ul,li) {
+  font-family:var(--sans);line-height:inherit;color:inherit;margin:0;padding:0;border:0;max-width:none;
+}
+#flight-guide :is(h1,h2,h3,h4) {font-weight:750;line-height:1.1;letter-spacing:-.039em;color:var(--plum)}
+#flight-guide h2 {font-size:clamp(1.72rem,2.66vw,2.42rem);text-wrap:balance}
+#flight-guide h3 {font-size:1.24em;line-height:1.18;letter-spacing:-.025em}
+#flight-guide h4 {font-size:1em;letter-spacing:0}
+#flight-guide b {font-weight:670}
+#flight-guide a {color:var(--purple);text-underline-offset:.18em;text-decoration-thickness:.07em}
+#flight-guide a:hover {color:var(--ink-teal)}
+#flight-guide .anchorjs-link {display:none}
+#flight-guide .tg-wrap {width:min(calc(100% - 2 * var(--margin)),var(--max));margin-inline:auto}
+#flight-guide :is(button,input,select,summary) {cursor:pointer;touch-action:manipulation;font-family:var(--sans)}
+#flight-guide button {
+  background:white;border:1px solid #b6adc6;display:inline-flex;gap:.52em;
+  justify-content:center;align-items:center;line-height:1.23;letter-spacing:-.012em;
+  font-size:.94em;font-weight:650;color:var(--purple);border-radius:.65em;padding:.53em .78em;
+  min-height:2.72rem;min-width:2.72rem;transition:background-color .13s,border-color .13s;
+}
+#flight-guide button:hover {border-color:var(--purple);background:#f3eff8}
+#flight-guide button[aria-pressed=true] {background:var(--purple);color:white;border-color:var(--purple)}
+#flight-guide button:disabled {opacity:.47;cursor:default}
+#flight-guide :is(a,button,input,select,summary,[tabindex]):focus-visible {
+  outline:3px solid #006e65;outline-offset:3px;box-shadow:0 0 0 3px #fff;
+}
+#flight-guide .tg-defs {position:absolute;pointer-events:none;inset:0 auto auto 0;width:0;height:0}
+#flight-guide .tg-canvas {
+  width:100%;height:auto;display:block;max-width:none;font-family:var(--sans);
+  letter-spacing:0;overflow:hidden;vertical-align:middle;
+}
+#flight-guide text {font-family:var(--sans);font-variant-numeric:tabular-nums}
+#flight-guide .tg-layer:not(.is-on) {display:none}
+#flight-guide .tg-layer.is-on {animation:tg-appear .21s ease-out}
+@keyframes tg-appear {from{opacity:.55}to{opacity:1}}
+#flight-guide:not(.tg-live) .tg-action {display:none}
+
+/* The first three stops can also be reached by their signs on the harbour. */
+#flight-guide .tg-cover {background:#f3f1fb}
+#flight-guide .tg-opening {
+  display:grid;grid-template-columns:minmax(0, .82fr) minmax(0, 1.18fr);
+  gap:clamp(1.5rem,3.1vw,2.8rem);align-items:center;padding-block:clamp(1.5rem,3.1vw,2.65rem)
+}
+#quarto-content #flight-guide .site-breadcrumbs {margin:0 0 1rem;padding:0}
+#quarto-content #flight-guide .site-breadcrumbs ol {line-height:1.38}
+#quarto-content #flight-guide .site-breadcrumbs li {font:550 .82rem/1.45 var(--sans)}
+#flight-guide h1#title-block-header {
+  font-size:clamp(2.56rem,4.43vw,3.81rem);letter-spacing:-.055em;line-height:1.035;
+  margin:0;text-wrap:balance;color:var(--plum)
+}
+#flight-guide h1 span {color:var(--ink-teal)}
+#flight-guide .tg-welcome>p {font-size:clamp(1.08rem,1.38vw,1.21rem);line-height:1.53;margin:1.25em 0;max-width:38ch}
+#flight-guide .tg-start {display:flex;align-items:center;flex-wrap:wrap;gap:.5em 1.12em}
+#flight-guide .tg-primary,#flight-guide .tg-link {
+  display:inline-flex;align-items:center;justify-content:center;gap:.6em;font:660 .99em/1.35 var(--sans);
+  letter-spacing:-.015em;padding:.76em 1.13em;min-height:2.85rem;
+  color:white;text-decoration:none;background:var(--purple);border:none;border-radius:.71em
+}
+#flight-guide .tg-primary span {font-size:1.29em;line-height:1}
+#flight-guide .tg-primary:hover {background:var(--plum);color:white}
+#flight-guide .tg-link {color:var(--purple);background:transparent;padding-inline:.1em}
+#flight-guide .tg-link:hover {color:var(--purple);text-decoration:underline;text-underline-offset:.21em;background:none}
+#flight-guide p.tg-caption {font-size:.875rem;line-height:1.45;font-weight:500;color:var(--muted);margin:1.15rem 0 0;max-width:none}
+#flight-guide .tg-scene {position:relative;isolation:isolate}
+#flight-guide .tg-scene svg {border-radius:1.42rem;box-shadow:0 .5rem 1.4rem #36255210}
+#flight-guide .tg-sign {
+  position:absolute;transform:translate(-50%,-50%);display:inline-flex;justify-content:center;
+  align-items:center;gap:.43em;text-decoration:none;background:white;color:var(--plum);white-space:nowrap;
+  font-size:clamp(.82rem,1.12vw,1.05rem);font-weight:720;line-height:1;border-radius:2em;
+  padding:.46em .6em .46em .92em;min-height:2.42rem;box-shadow:0 3px 11px #142d4360,0 0 0 1px #1c294320;
+}
+#flight-guide .tg-sign:hover {background:var(--plum);color:#fff}
+#flight-guide .tg-sign span {
+  display:grid;place-items:center;font-size:1.1em;width:1.47em;height:1.47em;
+  background:#ffcb6e;color:var(--char);border-radius:50%
+}
+#flight-guide .tg-drone-sign {left:21%;top:49.4%}
+#flight-guide .tg-evtol-sign {left:75%;top:52%}
+#flight-guide .tg-vertiport-sign {left:42%;top:84.5%}
+
+/* One quiet rail stays below the course navigation as the reader moves. */
+#flight-guide .tg-route {
+  position:sticky;top:var(--tg-top);z-index:90;background:white;
+  box-shadow:0 1px 0 #35264721,0 5px 18px #35264707,inset 0 1px 0 #35264715;
+}
+#flight-guide .tg-ribbon {min-height:var(--tg-bar);display:flex;gap:.9em;align-items:center;justify-content:space-between}
+#flight-guide .tg-picker {position:relative;margin:0;min-width:0;display:flex;align-items:center;color:var(--plum)}
+#flight-guide .tg-picker svg {position:absolute;left:.1em;pointer-events:none}
+#flight-guide .tg-picker select {
+  color:inherit;font-size:.91em;font-weight:650;line-height:1.25;min-height:2.6rem;padding:.4rem .28rem .4rem 1.69rem;
+  border:0;border-radius:.35em;max-width:100%;width:14.05rem;background-color:transparent
+}
+#flight-guide .tg-stops {display:flex;align-items:center;justify-content:center;min-width:0;flex:1 0 auto;isolation:isolate}
+#flight-guide .tg-stops a {
+  padding:.3em .26em;display:grid;place-items:center;position:relative;min-height:2.7rem;
+  color:var(--muted);font-size:.92em;line-height:1.1;font-weight:670;text-decoration:none;
+}
+#flight-guide .tg-stops a:not(:last-child)::after {content:"";background:var(--edge);width:100%;height:2px;left:50%;position:absolute;z-index:-1}
+#flight-guide .tg-stops span {display:grid;place-items:center;background:#f6f5fb;width:2em;aspect-ratio:1;border-radius:100%}
+#flight-guide .tg-stops a:hover span {background:var(--whisper);color:var(--ink-teal)}
+#flight-guide .tg-stops a[aria-current=location] span {background:var(--ink-teal);color:white}
+#flight-guide .tg-room {border:none;background:var(--whisper);color:var(--ink-teal);min-height:2.4rem}
+#flight-guide .tg-room:hover {background:#cdeee6}
+
+/* Illustrated spreads. Every scene is first readable as a static example. */
+#flight-guide .tg-chapter {position:relative;border-bottom:1px solid var(--edge)}
+#flight-guide .tg-chapter:nth-of-type(even) {background:#f8f8fc}
+#flight-guide .tg-spread {
+  display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);grid-template-areas:"art head" "art work" "extra extra";
+  align-content:start;gap:0 clamp(1.6rem,3.85vw,3.72rem);padding-block:clamp(2.3rem,3.7vw,4rem);
+}
+#flight-guide .tg-heading {grid-area:head;align-self:end;min-width:0}
+#flight-guide .tg-work {grid-area:work;align-self:start;min-width:0}
+#flight-guide .tg-kicker {
+  display:flex;align-items:center;gap:.76em;color:var(--ink-teal);
+  font-weight:730;font-size:.78em;letter-spacing:.115em;text-transform:uppercase;margin:0 0 .85em
+}
+#flight-guide .tg-kicker span {
+  font-size:1.2em;line-height:1;letter-spacing:0;text-align:center;
+  display:grid;place-items:center;width:2.08em;height:2.08em;border:1.8px solid currentColor;border-radius:50%
+}
+#flight-guide .tg-lead {margin-top:.74em;letter-spacing:-.006em;font-size:1.055em;line-height:1.46}
+#flight-guide .tg-art {grid-area:art;align-self:center;position:relative;min-width:0}
+#flight-guide .tg-picture {position:relative;border-radius:1.25rem;isolation:isolate}
+#flight-guide .tg-picture .tg-canvas {border-radius:inherit}
+#flight-guide .tg-task {margin:1.36em 0 .64em;color:var(--ink-teal);font-weight:640;font-size:.94em;letter-spacing:-.01em;line-height:1.38}
+#flight-guide .tg-choice {
+  display:grid;gap:.38em;grid-template-columns:repeat(var(--options),minmax(0,1fr));margin:0;
+}
+#flight-guide .tg-choice button {padding-inline:.37em}
+#flight-guide .tg-choice.tg-four {grid-template-columns:1fr 1fr}
+#flight-guide .tg-result {margin:1.14em 0 0;display:grid;align-items:start;border-top:1px solid #d8d4e0;padding-top:1.06em}
+#flight-guide .tg-answer h3 {color:var(--ink-teal);margin-bottom:.31em}
+#flight-guide .tg-answer p {font-size:1em;letter-spacing:-.004em;line-height:1.5}
+#flight-guide .tg-answer+.tg-answer {margin-top:1.2rem}
+#flight-guide.tg-live .tg-answer {grid-area:1/1;margin:0}
+#flight-guide.tg-live .tg-answer:not(.is-on) {visibility:hidden}
+#flight-guide .tg-extra {
+  grid-area:extra;display:flex;align-items:baseline;justify-content:space-between;gap:.9rem 2rem;
+  margin-top:1.54rem;font-size:.935em;line-height:1.51;
+}
+#flight-guide .tg-extra details {
+  max-width:68ch;padding:0;margin:0;color:var(--muted);background:none;border:0;min-width:0;
+  border-radius:0;box-shadow:none;flex:1
+}
+#flight-guide .tg-extra summary {
+  color:var(--purple);font-weight:660;margin:0;width:fit-content;max-width:100%;
+  font-size:1.015em;letter-spacing:-.008em;line-height:1.42;padding:.53em 0;
+}
+#flight-guide .tg-extra summary::marker {color:var(--lake);font-size:.9em}
+#flight-guide .tg-extra summary:hover {color:var(--ink-teal)}
+#flight-guide .tg-extra details p {margin:.4em 0 0}
+#flight-guide .tg-extra h4 {margin:1em 0 .52em;color:var(--char)}
+#flight-guide .tg-extra ul {padding-left:1.1em;font-size:.94em}
+#flight-guide .tg-extra li {margin:.34em 0}
+#flight-guide .tg-lesson {font-weight:620;text-align:right}
+#flight-guide .tg-lesson span {text-decoration:none}
+#flight-guide .tg-finish {padding:clamp(2.1rem,5vw,4.2rem) 0;background:#efebfa}
+#flight-guide .tg-finish p {margin:1em 0 0;max-width:64ch}
+#flight-guide .tg-finish .tg-limit {font-size:.88em;color:var(--muted)}
+#flight-guide .tg-finish .tg-link {margin-top:.7rem}
+
+/* Direct inspection, switches and one-step adjustments. */
+#flight-guide .tg-pins {position:absolute;inset:0;pointer-events:none}
+#flight-guide .tg-pin {
+  pointer-events:auto;position:absolute;transform:translate(-50%,-50%);padding:0;background:white;
+  display:grid;place-items:center;min-width:0;min-height:0;width:clamp(2.36rem,3.53vw,3rem);aspect-ratio:1;
+  border:2px solid var(--char);color:var(--char);font-size:clamp(1rem,1.35vw,1.35rem);font-weight:750;
+  box-shadow:0 0 0 3px #ffffffed,0 4px 8px #34214d24;border-radius:50%
+}
+#flight-guide .tg-pin:hover {background:var(--whisper)}
+#flight-guide .tg-pin[aria-pressed=true] {background:var(--ink-teal);border-color:var(--ink-teal);box-shadow:0 0 0 3px white,0 0 0 6px #07817154}
+#flight-guide .tg-toggle {padding:0 .05em;background:transparent;color:var(--ink-teal);border:none;border-radius:.25em}
+#flight-guide .tg-toggle[aria-pressed=true] {background:transparent;color:var(--ink-teal);border:0}
+#flight-guide .tg-toggle i {
+  display:block;width:2.35em;height:1.39em;border-radius:1em;background:#776e84;
+  padding:.19em;transition:background .2s;
+}
+#flight-guide .tg-toggle i::after {
+  display:block;content:"";border-radius:100%;width:1.01em;height:1.01em;background:white;
+  box-shadow:0 1px 3px #28183957;transition:transform .17s;
+}
+#flight-guide .tg-toggle[aria-pressed=true] i {background:var(--lake)}
+#flight-guide .tg-toggle[aria-pressed=true] i::after {transform:translateX(.96em)}
+#flight-guide .tg-inspect {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.3em .7em}
+#flight-guide .tg-stepper {display:flex;gap:.55em;align-items:center;min-width:0}
+#flight-guide .tg-stepper>span {font-size:.86em;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+#flight-guide .tg-stepper button {padding-inline:.6em}
+#flight-guide .tg-stepper button:first-child {font-size:1.08em}
+#flight-guide .tg-shell {opacity:0;transform:translateY(-120px);transition:transform .24s,opacity .2s}
+#flight-guide .tg-closed .tg-shell {opacity:1;transform:none}
+#flight-guide .tg-closed .tg-leaders,#flight-guide .tg-closed .tg-pins {visibility:hidden}
+#flight-guide .tg-range {margin:0}
+#flight-guide .tg-rhead,#flight-guide .tg-track {display:flex;align-items:center;justify-content:space-between;gap:.75em}
+#flight-guide .tg-rhead {font-size:.93em;margin-bottom:.34em;color:var(--char)}
+#flight-guide .tg-rhead label {font-weight:620;margin:0}
+#flight-guide .tg-rhead b {font-weight:720;color:var(--ink-teal);font-variant-numeric:tabular-nums}
+#flight-guide .tg-track button {padding:0;min-height:0;min-width:0;flex:none;width:2.65rem;height:2.65rem;font-size:1.32em;border-radius:50%;font-weight:500}
+#flight-guide input[type=range] {display:block;flex:1;width:100%;min-width:0;accent-color:var(--ink-teal);height:2.6rem;margin:0;cursor:ew-resize}
+#flight-guide .tg-work .tg-range+.tg-choice,#flight-guide .tg-work .tg-choice+.tg-range {margin-top:.72em}
+
+@media (max-width:1100px) {
+  #flight-guide .tg-spread {grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"head head" "art work" "extra extra";row-gap:0}
+  #flight-guide .tg-heading {margin-bottom:1.38em}
+  #flight-guide .tg-lead {max-width:66ch}
+  #flight-guide .tg-task {margin-top:0}
+  #flight-guide .tg-extra details {flex:auto}
+  #flight-guide .tg-extra .tg-lesson {max-width:41%}
+  #flight-guide .tg-stops a {padding-inline:.14em}
+  #flight-guide .tg-stops span {width:1.9em}
+  #flight-guide .tg-room span {display:none}
+  #flight-guide .tg-room {padding:.37em .6em}
+  #flight-guide .tg-welcome>p {margin:1em 0}
+}
+@media (max-width:930px) {
+  #flight-guide .tg-opening {grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:1.44em}
+  #flight-guide h1#title-block-header {font-size:4.45vw}
+  #flight-guide .tg-start {gap:.3em .85em;font-size:.92em}
+  #flight-guide .tg-start a {padding-inline:.88em}
+  #flight-guide .tg-stops {display:none}
+  #flight-guide:not(.tg-live) .tg-stops {display:flex;flex-wrap:wrap;flex:1}
+  #flight-guide .tg-room span {display:inline}
+  #flight-guide .tg-extra {display:block}
+  #flight-guide .tg-extra .tg-lesson {display:inline-block;text-align:left;max-width:none;padding-block:.42em}
+}
+@media (max-width:790px) {
+  html[data-study=technology] {--tg-bar:3.4rem;--tg-top:3.55rem}
+  #flight-guide {font-size:1rem}
+  #flight-guide .tg-wrap {max-width:36.5rem}
+  #flight-guide .tg-opening {
+    display:flex;flex-direction:column;align-items:stretch;gap:1.25rem;padding-block:1.54rem 1.27rem;
+  }
+  #flight-guide h1#title-block-header {font-size:clamp(2.32rem,8.85vw,3.32rem);letter-spacing:-.048em;line-height:1.04}
+  #flight-guide h1#title-block-header br {display:none}
+  #flight-guide h1 span::before {content:" "}
+  #flight-guide .tg-welcome>p {margin:.96em 0;font-size:1.065em;line-height:1.45;max-width:48ch}
+  #flight-guide p.tg-caption {display:block;margin-top:.72em;font-size:.83rem}
+  #quarto-content #flight-guide .site-breadcrumbs {margin:0 0 .76rem}
+  #flight-guide .tg-start {font-size:.98em;gap:.35em 1.25em}
+  #flight-guide .tg-spread {grid-template-columns:1fr;grid-template-areas:"head" "art" "work" "extra";padding-block:2.24rem}
+  #flight-guide .tg-heading {margin-bottom:1.1rem}
+  #flight-guide .tg-kicker {margin-bottom:.66em}
+  #flight-guide .tg-lead {margin-top:.61em;font-size:1.035em}
+  #flight-guide .tg-task {margin-top:1.07em}
+  #flight-guide .tg-extra {margin-top:.75em}
+  #flight-guide .tg-picture,#flight-guide .tg-scene svg {border-radius:.93rem}
+  #flight-guide .tg-pin {width:2.48rem}
+  #flight-guide .tg-room {min-height:2.39rem;min-width:2.56rem}
+}
+@media (max-width:485px) {
+  #flight-guide .tg-sign {font-size:.8rem;min-height:2.27rem;gap:.38em;padding:.45em .58em .45em .8em}
+  #flight-guide .tg-room span {display:none}
+  #flight-guide .tg-ribbon {gap:.4em}
+  #flight-guide .tg-picker {flex:1}
+  #flight-guide .tg-picker select {width:100%}
+  #flight-guide h1#title-block-header br {display:block}
+  #flight-guide h1 span::before {content:none}
+}
+@media (max-width:385px) {
+  #flight-guide {--margin:.92rem}
+  #flight-guide h1#title-block-header {font-size:9.5vw}
+  #flight-guide .tg-start {gap:.2em .84em;font-size:.9em}
+  #flight-guide .tg-sign {font-size:.78rem;min-height:2.22rem}
+  #flight-guide .tg-sign span {width:1.32em;height:1.32em}
+  #flight-guide .tg-pin {width:2.27rem}
+}
+@media (prefers-reduced-motion:reduce) {
+  #flight-guide *,#flight-guide *::before,#flight-guide *::after {animation:none!important;transition:none!important}
+}
+
+/* Quarto adds another invisible header height on a targeted section.
+   The rail and course header already have a single offset above. */
+html[data-study=technology] #quarto-header {transform:none!important}
+#quarto-content #flight-guide :target::before {display:none!important;content:none!important}
+#quarto-content #flight-guide .tg-lead,#quarto-content #flight-guide .tg-answer p {margin-bottom:0}
+#flight-guide button[aria-disabled=true] {opacity:.53;cursor:default}
+#flight-guide .tg-flow {opacity:0}
+#flight-guide .tg-with-flow .tg-flow {opacity:1}
+#flight-guide .tg-with-flow .tg-flow path[stroke-dasharray] {animation:tg-stream 1.36s linear 3}
+@keyframes tg-stream {to{stroke-dashoffset:-80}}
+#flight-guide #evtol .tg-toggle {margin-top:.46em}
+#flight-guide .tg-outer {display:none}
+#flight-guide .tg-closed .tg-answer.is-on {visibility:hidden}
+#flight-guide.tg-live .tg-closed .tg-answer.tg-outer {visibility:visible;display:block}
+@media(min-width:1101px) and (max-height:825px) {
+  #flight-guide .tg-spread {padding-block:2.1rem 2.35rem}
+  #flight-guide .tg-extra {margin-top:1rem}
+  #flight-guide .tg-kicker {margin-bottom:.68em}
+}
+
+#flight-guide [data-added] {transition:opacity .18s}
+#flight-guide #evtol .tg-choice button {font-size:.9em}
+@media (max-width:430px) {
+  #flight-guide #evtol .tg-choice {grid-template-columns:1fr 1fr}
+}
+
+#flight-guide .tg-swipe {
+  display:block;position:absolute;inset:0;cursor:ew-resize;touch-action:pan-y pinch-zoom;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
+}
+#flight-guide .tg-tip {right:40.5%}
+#flight-guide .tg-slot {inset:69% 1.5% 3% 21%}
+#flight-guide .tg-flight {inset:81% 0 0;cursor:pointer}
+#flight-guide .tg-flight:active {cursor:ew-resize}
+#flight-guide #vertiport .tg-toggle {margin-top:.4em}
+#flight-guide #vertiport .tg-pin {box-shadow:0 0 0 2px #fff,0 3px 6px #33153a66}
+#flight-guide #vertiport .tg-pin[aria-pressed=true] {background:var(--purple);border-color:var(--purple);box-shadow:0 0 0 3px white,0 0 0 6px #3f285e77}
+#flight-guide #sensors .tg-layer.is-on {animation:none}
+
+#flight-guide .tg-choice.tg-six {grid-template-columns:repeat(3,minmax(0,1fr))}
+#flight-guide .tg-layer.is-on .tg-current {animation:tg-stream 2s linear 2}
+@media (max-width:372px) {
+  #flight-guide .tg-choice.tg-six button {font-size:.875em}
+}
+
+/* Six picture questions. With scripting off, questions and foldouts stack. */
+#flight-guide [hidden] {display:none!important}
+#flight-guide #check {background:#fff;position:relative}
+#flight-guide .tg-quiz {padding-block:clamp(1.8rem,4.4vw,3.6rem)}
+#flight-guide .tg-check-head {display:flex;justify-content:space-between;align-items:center;gap:1em;flex-wrap:wrap}
+#flight-guide .tg-small {color:var(--muted);font-size:.92em;margin-top:.48em}
+#flight-guide .tg-quiz-rail {display:flex;gap:.54em}
+#flight-guide .tg-quiz-rail button {padding:0;position:relative;border-radius:50%;min-height:0;min-width:0;width:2.64em;height:2.64em;font-size:1em}
+#flight-guide .tg-quiz-rail button[aria-current] {background:var(--purple);color:white;border-color:var(--purple)}
+#flight-guide .tg-quiz-rail b:not(:empty) {
+  position:absolute;right:0;top:-.4em;border:2px solid white;border-radius:50%;height:1.66em;width:1.66em;
+  place-items:center;display:grid;font-size:.77em;color:white;background:var(--ink-teal);line-height:1;
+}
+#flight-guide [data-mark=revisit] b:not(:empty) {background:#92391c}
+#flight-guide .tg-test {
+  display:grid;grid-template-areas:"image prompt" "image solve";align-items:start;min-width:0;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);padding-top:1.55em;margin-top:1.45em;
+  gap:0 clamp(1.2rem,3.9vw,3.72rem);border-top:1px solid var(--edge);
+}
+#flight-guide .tg-prompt {grid-area:prompt;align-self:end}
+#flight-guide .tg-prompt h3 {font-size:1.33em;line-height:1.21}
+#flight-guide .tg-eyebrow {font-size:.82em;color:var(--ink-teal);font-weight:710;letter-spacing:.055em;text-transform:uppercase;margin-bottom:.66em}
+#flight-guide .tg-sketch {grid-area:image;align-self:center;border-radius:1.26rem;overflow:hidden}
+#flight-guide .tg-solve {grid-area:solve}
+#flight-guide .tg-options {margin:1.1em 0 0;padding:0 0 0 1.8em;list-style:upper-alpha}
+#flight-guide .tg-options li {margin:.46em 0}
+#flight-guide .tg-options li:last-child {margin-bottom:0}
+#flight-guide:not(.tg-live) [data-pick],#flight-guide.tg-live :is(.tg-key,.tg-option,.tg-test:not(.tg-present)) {display:none}
+#flight-guide.tg-live .tg-options {list-style:none;padding:0}
+#flight-guide [data-pick] {justify-content:flex-start;gap:.79em;text-align:left;width:100%;padding:.49em .78em}
+#flight-guide [data-pick] span {display:grid;place-items:center;width:1.86em;height:1.86em;flex:none;font-size:.9em;background:#f6f3fa;color:var(--purple);border-radius:50%}
+#flight-guide [data-mark=solved] [data-pick][aria-pressed=true] {background:#e1f4ed;border-color:var(--ink-teal);color:var(--ink-teal)}
+#flight-guide [data-mark=revisit] [data-pick][aria-pressed=true] {background:#fff1de;border-color:#92391c;color:#92391c}
+#flight-guide [data-mark=solved] [data-pick][aria-pressed=true] span {background:var(--ink-teal);color:white}
+#flight-guide [data-mark=revisit] [data-pick][aria-pressed=true] span {background:#92391c;color:white}
+#flight-guide .tg-response {font-size:.96em;line-height:1.41;color:var(--ink-teal);margin-top:.94em;font-weight:555}
+#flight-guide [data-mark=revisit] .tg-response {color:#893716}
+#flight-guide .tg-key {padding:.6rem 0}
+#flight-guide .tg-qnav {display:flex;align-items:center;justify-content:space-between;gap:.4em .9em;flex-wrap:wrap;margin-top:1em}
+#flight-guide .tg-revisit {font-size:.91em;font-weight:595}
+#flight-guide [data-next-question] {color:white;background:var(--purple);border-color:var(--purple)}
+#flight-guide [data-next-question]:hover {background:var(--plum)}
+#flight-guide .tg-return {margin-top:1.05em;font-size:.9em}
+#flight-guide .tg-tally {display:flex;align-items:center;gap:.3em 1.3em;flex-wrap:wrap;font-size:.96em;font-weight:600;margin-top:1.5em;border-top:1px solid var(--edge);padding-top:.69em}
+#flight-guide .tg-tally [data-total] {flex:1 0 auto;color:var(--ink-teal)}
+#flight-guide .tg-tally button {font-size:.93em;padding-block:.5em;min-height:2.4rem}
+@media (min-width:791px) and (max-width:1000px) {
+  #flight-guide .tg-test {grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+  #flight-guide .tg-quiz-rail {font-size:.88em}
+}
+@media (max-width:790px) {
+  #flight-guide .tg-test {grid-template-areas:"prompt" "image" "solve";grid-template-columns:1fr;padding-top:1.1em;margin-top:1.16em}
+  #flight-guide .tg-sketch {margin-top:1.07em;border-radius:.89rem}
+  #flight-guide .tg-prompt h3 {font-size:1.26em}
+  #flight-guide .tg-quiz-rail {width:min(100%,21em);justify-content:space-between;gap:.28em}
+  #flight-guide .tg-quiz-rail button {width:2.48em;height:2.48em}
+  #flight-guide .tg-qnav {font-size:.93em}
+}
+@media (max-width:355px){
+  #flight-guide .tg-quiz-rail {font-size:.93em}
+  #flight-guide .tg-qnav {gap:.4em .52em;font-size:.86em}
+}
+
+/* Each disclosure pairs an optional second sketch with a short explanation. */
+#flight-guide .tg-extra {align-items:start}
+#flight-guide .tg-extra .tg-more {max-width:none;width:100%;flex:1 1 auto}
+#flight-guide .tg-more summary {
+  display:flex;gap:.61em;align-items:center;font-weight:665;font-size:1.04em;list-style:none;
+}
+#flight-guide .tg-more summary::-webkit-details-marker {display:none}
+#flight-guide .tg-more summary::before {
+  content:"+";display:grid;place-items:center;background:#e3f3ee;color:var(--ink-teal);
+  line-height:1;font-size:1.2em;font-weight:600;letter-spacing:0;border-radius:50%;
+  inline-size:1.54em;block-size:1.54em;flex:none;
+}
+#flight-guide .tg-more[open] summary::before {content:"−"}
+#flight-guide .tg-inset {
+  display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);gap:1.56em clamp(1.6rem,3.85vw,3.72rem);
+  margin-top:.8em;padding-block:.96em .8em;border-block:1px solid var(--edge);align-items:start;
+  color:var(--char)
+}
+#flight-guide .tg-closer {min-width:0}
+#flight-guide .tg-inset p {margin-top:0}
+#flight-guide .tg-explain p+p {margin-top:.8em}
+#flight-guide .tg-explain {min-width:0;max-width:64ch}
+#flight-guide .tg-explain h4 {font-weight:670;margin-top:1.2em;font-size:.97em}
+#flight-guide .tg-explain a {font-weight:530}
+#flight-guide .tg-reading {display:block;width:100%;height:auto;border-radius:1.05em}
+#flight-guide .tg-closer .tg-range {margin-top:1em;font-size:1.035em}
+#flight-guide .tg-clock-text {color:var(--ink-teal);margin-top:.5em;font-weight:630}
+#flight-guide .tg-more[open] .tg-stream {animation:tg-stream 1.6s linear 3}
+@media (min-width:931px) {
+  #flight-guide .tg-extra {display:grid;grid-template-columns:57% minmax(0,1fr);gap:0 1em}
+  #flight-guide .tg-more {grid-area:1 / 1 / 2 / 3}
+  #flight-guide .tg-more summary {max-width:55%;min-height:3.6em;padding-block:.55em}
+  #flight-guide .tg-extra .tg-lesson {
+    grid-area:1 / 2;z-index:1;max-width:none;justify-self:end;align-self:start;line-height:1.33;
+    min-height:3.72em;align-content:center;padding:.34em 0;
+  }
+}
+@media(max-width:1100px) {
+  #flight-guide .tg-inset {grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+}
+@media(max-width:790px) {
+  #flight-guide .tg-inset {grid-template-columns:1fr;gap:1.2em;margin:.5rem 0}
+  #flight-guide .tg-reading {border-radius:.94em}
+  #flight-guide .tg-explain ul {font-size:.965em}
+}
+
+/* Projecting the guide puts the same illustration, controls and numbers
+   on the classroom screen. The second sketch can be opened on its own. */
+html.tg-locked,html.tg-locked body {overflow:hidden!important}
+#flight-guide :is(.tg-ask,.tg-close-note,.tg-theatre:not([open]),.tg-join:not([open])) {display:none}
+#flight-guide .tg-theatre,#flight-guide .tg-join {
+  box-sizing:border-box;position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;margin:0;
+  border:0;border-radius:0;max-width:none;max-height:none;background:white;color:var(--char);
+  padding:0;overscroll-behavior:contain;font:inherit;
+}
+#flight-guide :is(.tg-theatre,.tg-join)::backdrop {background:#181528}
+#flight-guide .tg-theatre[open] {
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;
+  --tg-chrome:clamp(.88rem,min(1.38vw,2.31vh),1.87rem);
+}
+#flight-guide :is(.tg-stagebar,.tg-showbar) {
+  display:flex;align-items:center;font-size:var(--tg-chrome);gap:.87em;line-height:1.2;margin:0;
+  flex-wrap:nowrap;justify-content:space-between;padding:.52em 2vw;
+}
+#flight-guide :is(.tg-walk,.tg-utility,.tg-exhibit) {display:flex;align-items:center;min-width:0;gap:.62em}
+#flight-guide .tg-showbar {color:#fff;background:var(--plum)}
+#flight-guide .tg-showbar button,#flight-guide .tg-stagebar button {
+  font-size:1em;font-weight:615;border-radius:.58em;white-space:nowrap;min-width:2.64em;
+  min-height:2.46em;padding:.42em .75em;
+}
+#flight-guide .tg-showbar button {border:0;color:white;background:#ffffff1c}
+#flight-guide .tg-showbar button:hover {background:#ffffff36}
+#flight-guide .tg-showbar button[aria-disabled=true] {opacity:.46}
+#flight-guide .tg-showbar :focus-visible {outline-color:#ffcc7e;box-shadow:0 0 0 3px var(--plum)}
+#flight-guide .tg-exhibit button,#flight-guide [data-class=prev] {font-size:1.27em;min-height:1.94em;min-width:2.1em;padding:.25em .51em}
+#flight-guide .tg-exhibit select {
+  padding:.24em .23em;font:645 1.06em/1.25 var(--sans);letter-spacing:-.017em;
+  background:transparent;min-width:0;width:15em;max-width:39vw;color:white;border:0;min-height:2.28em;
+}
+#flight-guide .tg-exhibit option {background:white;color:var(--char)}
+#flight-guide [data-class=leave] b {font-size:1.56em;line-height:.8;font-weight:440}
+#flight-guide .tg-stagebar {justify-content:flex-start;border-top:1px solid var(--edge);background:#faf9fd}
+#flight-guide .tg-walk {margin-left:auto;font-variant-numeric:tabular-nums}
+#flight-guide [data-stage-count] {padding-inline:.28em;font-weight:650;color:var(--muted);white-space:nowrap}
+#flight-guide [data-class=next],#flight-guide [data-class=hide] {background:var(--ink-teal);color:#fff;border-color:var(--ink-teal)}
+#flight-guide [data-class=next] {min-width:10.35em}
+#flight-guide [data-class=next]:hover,#flight-guide [data-class=hide]:hover {background:#004c42}
+#flight-guide .tg-stage {
+  display:flex;align-items:flex-start;overflow:auto;overscroll-behavior:contain;
+  font-size:var(--tg-size,1rem);line-height:1.34;
+}
+#flight-guide .tg-stage .tg-chapter {
+  width:100%;flex:none;margin-block:auto;background:#fff;position:relative;border:0;
+}
+#flight-guide .tg-stage :is(.tg-extra,.tg-kicker,.tg-task,.tg-qnav,.tg-return,.tg-small,.tg-clock-text) {display:none}
+#flight-guide .tg-stage .tg-spread,#flight-guide .tg-stage .tg-quiz {
+  width:min(95.6vw,202vh);max-width:none;padding:.5em 0;
+}
+#flight-guide .tg-stage .tg-spread {
+  grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"art head" "art work";
+  gap:0 3vw;align-content:center;
+}
+#flight-guide .tg-stage .tg-heading {margin:0}
+#flight-guide .tg-stage h2 {font-size:1.77em;line-height:1.065;letter-spacing:-.047em}
+#flight-guide .tg-stage .tg-lead {font-size:1.015em;line-height:1.34;margin-top:.61em}
+#flight-guide .tg-stage .tg-art {width:min(100%,var(--tg-plane-width,100%));justify-self:center}
+#flight-guide .tg-stage .tg-work {margin-top:.92em}
+#flight-guide .tg-stage button {min-height:2.42em;min-width:0;font-size:.91em;padding:.45em .62em}
+#flight-guide .tg-stage .tg-choice button {padding-inline:.33em}
+#flight-guide .tg-stage .tg-pin {width:2.42em;font-size:.97em;min-height:0;padding:0}
+#flight-guide .tg-stage .tg-toggle {padding-inline:.06em;min-height:2.25em}
+#flight-guide .tg-stage .tg-track button {width:2em;height:2em;min-height:0;padding:0;font-size:1.27em}
+#flight-guide .tg-stage .tg-track input {height:2.54em}
+#flight-guide .tg-stage .tg-rhead {margin-bottom:.21em}
+#flight-guide .tg-stage .tg-result,#flight-guide .tg-stage .tg-ask {
+  margin-top:.84em;border-top:1.6px solid var(--edge);padding-top:.74em;
+}
+#flight-guide .tg-stage .tg-answer h3 {font-size:1.19em;line-height:1.13;margin-bottom:.32em}
+#flight-guide .tg-stage .tg-answer p,#flight-guide .tg-stage .tg-close-note p {font-size:1em;line-height:1.34}
+#flight-guide .tg-stage .tg-answer:not(.is-on):not(.tg-outer) {display:none}
+#flight-guide .tg-stage .tg-closed .tg-answer.is-on {display:none}
+#flight-guide .tg-predict .tg-stage .tg-ask {display:block;color:var(--ink-teal);font-weight:635;font-size:1.1em;line-height:1.29}
+#flight-guide .tg-predict .tg-stage .tg-result {display:none}
+#flight-guide .tg-stage .tg-stepper {gap:.43em}
+
+#flight-guide .tg-deep .tg-spread {grid-template-areas:"art work";align-items:center}
+#flight-guide .tg-deep .tg-work {margin:0;align-self:center}
+#flight-guide .tg-deep .tg-close-note {display:block}
+#flight-guide .tg-deep .tg-close-note p {margin:.7em 0}
+#flight-guide .tg-deep .tg-stage :is(.tg-result,.tg-picture,.tg-heading) {display:none}
+#flight-guide .tg-deep .tg-stage :is(#drone,#sensors,#signals,#evtol,#vertiport) .tg-work .tg-action {display:none}
+#flight-guide .tg-stage .tg-more[open] .tg-stream,#flight-guide .tg-deep .tg-stream {animation:tg-stream 1.6s linear 3}
+
+#flight-guide .tg-stage .tg-quiz-rail {font-size:.88em;width:auto}
+#flight-guide .tg-stage .tg-quiz-rail button {width:2.46em;height:2.46em;padding:0;font-size:1em}
+#flight-guide .tg-stage .tg-quiz h2 {font-size:1.48em}
+#flight-guide .tg-stage .tg-test {
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 3vw;
+  grid-template-areas:"image prompt" "image solve";margin:.66em 0 0;padding-top:.81em;
+}
+#flight-guide .tg-stage .tg-sketch {justify-self:center;width:min(100%,var(--tg-plane-width,100%));margin-top:0}
+#flight-guide .tg-stage .tg-prompt h3 {font-size:1.19em}
+#flight-guide .tg-stage .tg-eyebrow {display:none}
+#flight-guide .tg-stage .tg-options {margin-top:.6em}
+#flight-guide .tg-stage .tg-options li {margin:0 0 .32em}
+#flight-guide .tg-stage .tg-options button {min-height:2em;padding:.38em .54em}
+#flight-guide .tg-stage .tg-tally {margin-top:.68em;padding-top:.46em;font-size:.87em}
+#flight-guide .tg-stage .tg-tally button {min-height:max(1.6rem,2.05em);padding:.21em .34em}
+#flight-guide .tg-stage .tg-response {line-height:1.32;margin-top:.68em}
+
+#flight-guide .tg-join[open] {display:grid;place-items:center;background:var(--plum);color:white}
+#flight-guide .tg-join-layout {
+  width:min(92vw,185vh);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  gap:4vw;align-items:center;font-size:clamp(1rem,min(2.23vw,3.55vh),3rem);line-height:1.36;
+  padding:1em 0;
+}
+#flight-guide .tg-join-layout svg {width:min(100%,82vh);justify-self:center;background:white}
+#flight-guide .tg-join h2 {color:white;font-size:1.89em}
+#flight-guide .tg-join p {margin-top:.72em}
+#flight-guide .tg-join .tg-which {color:#a4f0d9;font-weight:665;font-size:1.18em}
+#flight-guide .tg-join a {color:#ffe4aa;overflow-wrap:anywhere;display:block;margin:1.1em 0;font-size:.88em}
+#flight-guide .tg-join :is(a,button):focus-visible {outline-color:white;outline-offset:5px;box-shadow:none}
+#flight-guide [data-class=hide] {padding:.59em 1.1em;background:white;color:var(--plum)}
+#flight-guide [data-class=hide]:hover {background:var(--whisper)}
+
+/* Smaller viewports keep a readable scale and allow vertical scrolling. */
+#flight-guide .tg-stacked .tg-stage :is(.tg-spread,.tg-quiz) {width:min(91vw,35rem);padding:1.1em 0}
+#flight-guide .tg-stacked .tg-stage .tg-spread {
+  grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "art" "work";gap:1em;
+}
+#flight-guide .tg-stacked.tg-deep .tg-stage .tg-spread {grid-template-areas:"art" "work"}
+#flight-guide .tg-stacked .tg-stage .tg-art {width:100%;max-width:35rem}
+#flight-guide .tg-stacked .tg-stage .tg-work {margin:0}
+#flight-guide .tg-stacked .tg-stage .tg-test {grid-template-columns:1fr;grid-template-areas:"prompt" "image" "solve";gap:.84em}
+#flight-guide .tg-stacked .tg-stage .tg-sketch {width:100%}
+#flight-guide .tg-stacked .tg-stage .tg-check-head {gap:.55em}
+#flight-guide .tg-stacked .tg-stage .tg-quiz-rail {justify-content:space-between;gap:.28em}
+#flight-guide .tg-stacked .tg-stage .tg-quiz-rail button {width:2.62em;height:2.62em}
+#flight-guide .tg-stacked .tg-stage .tg-quiz h2 {font-size:1.45em}
+@media (max-width:730px) {
+  #flight-guide .tg-showbar :is(button span,[data-class=leave] span) {display:none}
+  #flight-guide .tg-showbar {padding-inline:3vw}
+  #flight-guide .tg-exhibit select {max-width:45vw;width:14em;font-size:1em}
+  #flight-guide :is(.tg-exhibit,.tg-utility,.tg-stagebar,.tg-walk) {gap:.38em}
+  #flight-guide [data-class=next] {min-width:auto}
+  #flight-guide .tg-stagebar {padding-inline:3vw}
+  #flight-guide .tg-join-layout {grid-template-columns:1fr;gap:1.14em;width:min(87vw,27em);text-align:center;line-height:1.24}
+  #flight-guide .tg-join-layout svg {width:min(87vw,44vh)}
+  #flight-guide .tg-join-layout h2 {font-size:1.45em}
+  #flight-guide .tg-join p {margin-top:.52em}
+}
+@media (max-width:620px) {
+  #flight-guide .tg-stagebar [data-class=explain],#flight-guide .tg-stagebar [data-stage-count] {display:none}
+  #flight-guide .tg-stagebar button,#flight-guide .tg-showbar button {padding:.49em .57em}
+  #flight-guide .tg-exhibit button,#flight-guide [data-class=prev] {padding:.29em .51em}
+}
+@media (max-width:410px) {
+  #flight-guide .tg-theatre[open] {--tg-chrome:.8rem}
+  #flight-guide .tg-exhibit select {max-width:44vw}
+  #flight-guide .tg-utility button {min-width:2.2em;padding-inline:.45em}
+  #flight-guide .tg-stagebar [data-class=next] {padding-inline:.61em}
+}
+
+#flight-guide .tg-showbar [data-class=qr] svg {flex:none}
+#flight-guide .tg-stagebar .tg-key-hint {color:var(--muted);font-size:.88em;margin-inline-start:auto}
+#flight-guide :is(h2,h3)[tabindex="-1"]:focus-visible {outline:0;box-shadow:none}
+#flight-guide .tg-stage .tg-ask {margin:.1em 0 .7em;padding:.69em 0 0}
+@media (max-width:925px) {
+  #flight-guide .tg-stagebar .tg-key-hint {display:none}
+}
+/* Keep the evidence visible while a class makes its prediction. */
+#flight-guide .tg-before,#flight-guide .tg-predict .tg-after {display:none}
+#flight-guide .tg-predict .tg-before {display:inline}
+#flight-guide .tg-theatre .tg-quiz-rail {padding-top:.12em}
+#flight-guide [data-slot=earlier],#flight-guide [data-slot=later] {pointer-events:none}
+#flight-guide .tg-join[open] {overflow:auto}
+#flight-guide .tg-join-layout {min-width:0}
+#flight-guide .tg-remote {min-width:0}
+/* Move a picture and its controls into the inspector without cloning IDs.
+   Panning is reserved for the picture. All settings use the labelled controls. */
+html.tg-inspecting,html.tg-inspecting body {overflow:hidden!important;overflow-anchor:none}
+#flight-guide .tg-glass {
+  padding:.37em .56em;gap:.37em;min-width:2.5rem;min-height:2.35rem;
+  background:transparent;border:none;font-size:.87rem;line-height:1.12;color:var(--purple);margin-left:auto;
+}
+#flight-guide .tg-glass em {font-weight:650;font-style:normal}
+#flight-guide .tg-glass:hover {background:#ebe5f7;color:var(--plum)}
+#flight-guide .tg-glass svg {flex:none}
+#flight-guide .tg-closer>.tg-glass {display:flex;margin-top:.25em}
+#flight-guide .tg-eyebrow {display:flex;align-items:center;justify-content:space-between;gap:.56em}
+#flight-guide .tg-stage .tg-glass,#flight-guide .tg-lens:not([open]),#flight-guide .tg-lens .tg-swipe {display:none}
+#flight-guide .tg-lens[open] {
+  position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:0;margin:0;border:0;border-radius:0;
+  overscroll-behavior:contain;overflow:hidden;background:#edf0f6;color:var(--char);
+}
+#flight-guide .tg-lens::backdrop {background:var(--char)}
+#flight-guide .tg-lens-head,#flight-guide .tg-lens .tg-apron,#flight-guide .tg-magnify {
+  display:flex;align-items:center;gap:.55em;justify-content:space-between;min-width:0;
+}
+#flight-guide .tg-lens-head {
+  background:var(--plum);color:white;padding:.62rem clamp(.6rem,2vw,2.1rem);min-height:0;
+}
+#flight-guide .tg-lens-name {font-size:1.06em;letter-spacing:-.01em;font-weight:640}
+#flight-guide .tg-magnify {margin-left:auto}
+#flight-guide .tg-magnify output {min-width:3.25em;text-align:center;font-weight:590;font-variant-numeric:tabular-nums}
+#flight-guide .tg-lens-head button {font-size:.99em;min-width:2.6rem;min-height:2.6rem;line-height:1;
+  padding:.49em .77em;background:#ffffff20;border:0;color:white}
+#flight-guide .tg-lens-head button:hover {background:#ffffff42}
+#flight-guide .tg-lens-head button:focus-visible {outline-color:#ffc570;box-shadow:none}
+#flight-guide .tg-lens-head :is([data-look=less],[data-look=more]) {font-weight:490;font-size:1.32em;padding:.22em}
+#flight-guide .tg-lens [data-look=exit] {margin-left:1rem;gap:.48em}
+#flight-guide .tg-lens-head b {font-weight:460;font-size:1.41em;line-height:1}
+#flight-guide .tg-viewport {
+  display:flex;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom;
+  -webkit-user-select:none;user-select:none;overflow-anchor:none
+}
+#flight-guide .tg-viewport:focus-visible {outline:3px solid var(--lake);outline-offset:-3px;box-shadow:none}
+#flight-guide .tg-viewport.tg-can-pan {cursor:grab}
+#flight-guide .tg-viewport.tg-moving {cursor:grabbing}
+#flight-guide .tg-paper {position:relative;margin:auto;flex:none;background:white;isolation:isolate}
+#flight-guide .tg-paper :is(.tg-picture,.tg-canvas,.tg-reading,.tg-device) {width:100%;height:100%;max-width:none;border-radius:0}
+#flight-guide .tg-paper .tg-pin {width:clamp(2.6rem,4.9vw,4rem);font-size:clamp(1rem,2vw,1.65rem)}
+#flight-guide .tg-paper .tg-pin:focus-visible {outline-offset:4px}
+#flight-guide .tg-lens-foot {background:white;padding:.68em clamp(.85em,2.33vw,2.1em);border-top:1px solid var(--edge)}
+#flight-guide .tg-caption-live {font-size:1em;font-weight:680;line-height:1.29;color:var(--ink-teal)}
+#flight-guide #tg-move {margin-top:.19em;font-size:.87em;line-height:1.34;color:var(--muted)}
+#flight-guide .tg-lens [data-look=controls] {font-size:.96em;flex:none}
+#flight-guide .tg-lens [data-look=controls][aria-expanded=true] {color:white;background:var(--purple)}
+#flight-guide #tg-adjust {
+  display:flex;align-items:center;justify-content:center;max-height:min(41vh,16rem);max-width:60rem;
+  margin:.62em auto 0;padding:.66em .36em .24em;gap:.42em 1.44em;border-top:1px solid var(--edge);
+  overflow:auto;flex-wrap:wrap;overscroll-behavior:contain;
+}
+#flight-guide #tg-adjust :is(.tg-choice,.tg-range) {flex:1 1 18em;max-width:37rem;width:100%;min-width:0}
+#flight-guide #tg-adjust .tg-inspect {gap:.45em 2.1em}
+#flight-guide #tg-adjust .tg-toggle {margin-top:0}
+#flight-guide #tg-adjust .tg-clock-text {margin-top:0;font-size:.97em}
+@media (max-width:730px) {
+  #flight-guide .tg-lens-name {display:none}
+  #flight-guide .tg-magnify {margin-left:0}
+  #flight-guide .tg-lens [data-look=exit] {margin-left:0}
+  #flight-guide .tg-lens-foot {padding-block:.54em;font-size:.941em}
+  #flight-guide #tg-adjust {padding-inline:.17em}
+  #flight-guide .tg-lens-head,#flight-guide .tg-magnify {gap:.35em}
+  #flight-guide .tg-lens-head button {padding:.46em .6em}
+}
+@media (max-width:410px) {
+  #flight-guide .tg-kicker .tg-glass em {display:none}
+  #flight-guide .tg-kicker {gap:.56em;letter-spacing:.085em}
+  #flight-guide .tg-lens-head {padding:.41rem .51rem;font-size:.92em}
+  #flight-guide .tg-lens .tg-apron {font-size:.94em}
+  #flight-guide .tg-paper .tg-pin {width:2.16rem;font-size:.95rem}
+}
+@media (max-height:520px) {
+  #flight-guide .tg-lens-head {padding-block:.25rem;font-size:.88em}
+  #flight-guide .tg-lens-foot {padding-block:.33rem;font-size:.83em}
+  #flight-guide #tg-adjust {margin-top:.24em;padding-block:.4em;max-height:31vh;align-items:start}
+  #flight-guide #tg-adjust :is(button,input) {min-height:2.15rem}
+}
+
+/* Additional experiments are optional. Keep the two questions on separate lines. */
+#flight-guide .tg-lab {grid-area:2 / 1 / 3 / 3;scroll-margin-top:.32rem}
+#flight-guide .tg-lab summary::before {background:#efebfb;color:#572985}
+#flight-guide .tg-bench {min-width:0}
+#flight-guide .tg-device {width:100%;height:auto;display:block;border-radius:1.08em}
+#flight-guide .tg-lab .tg-lab-actions {margin:0 0 .7em;color:var(--char);font-size:1.02em}
+#flight-guide .tg-lab p.tg-lab-output {font-weight:630;color:var(--ink-teal);line-height:1.4;margin:.7em 0 1em;padding-bottom:1em;border-bottom:1px solid var(--edge)}
+#flight-guide .tg-lab-right {min-width:0}
+#flight-guide .tg-lab-actions p {margin:0}
+@media (max-width:790px) {
+  #flight-guide .tg-lab .tg-inset {gap:0}
+  #flight-guide .tg-lab .tg-bench,#flight-guide .tg-lab-right {display:contents}
+  #flight-guide .tg-lab .tg-lab-actions {margin-top:.84em}
+  #flight-guide .tg-lab .tg-device {grid-row:1}
+  #flight-guide .tg-lab .tg-glass {grid-row:4;margin:0 0 .55em auto}
+  #flight-guide .tg-lab .tg-explain {grid-row:5}
+  #flight-guide .tg-lab p.tg-lab-output {margin:0 0 .35em;border:0;padding:0}
+}
+#flight-guide .tg-bench .tg-glass {display:flex;margin-top:.36em}
+#flight-guide .tg-lab-controls {display:flex;flex-wrap:wrap;gap:.73em;min-width:0;align-items:end;margin:.72em 0 0}
+#flight-guide .tg-lab-controls [data-spin] {min-width:7.5em}
+#flight-guide .tg-lab-controls [data-spin=one] {color:white;background:var(--purple);border-color:var(--purple)}
+#flight-guide .tg-lab-controls [data-spin=one]:hover {background:#582781}
+#flight-guide .tg-switches {min-width:0;flex:1 1 13em}
+#flight-guide .tg-switches strong {display:block;font-size:.94em;line-height:1.21;margin:0 0 .42em;font-weight:680}
+#flight-guide .tg-switches>div {display:flex;gap:.36em}
+#flight-guide .tg-switches button {flex:1 1 0;padding-inline:.34em;min-width:0}
+#flight-guide #tg-adjust .tg-lab-controls {margin:0;justify-content:center;max-width:38rem;width:100%}
+#flight-guide .tg-lab[open] .tg-stream {animation-duration:var(--tg-duration,.87s)}
+#flight-guide .tg-paper {container-type:inline-size}
+@supports(width:1cqw) {
+  #flight-guide .tg-paper .tg-pin {width:clamp(1.66rem,11cqw,3.5rem);font-size:clamp(.92rem,5.8cqw,1.57rem)}
+}
+@media (min-width:931px) {
+  #flight-guide .tg-extra .tg-more summary {min-height:3.15em}
+  #flight-guide .tg-extra .tg-lesson {min-height:3.24em}
+}
+@media (max-width:930px) {
+  #flight-guide .tg-lab summary {padding-block:.45em}
+}
+@media (max-width:460px) {
+  #flight-guide .tg-lab .tg-inset {padding-top:.72em}
+  #flight-guide .tg-switches {flex-basis:100%}
+  #flight-guide .tg-lab-controls button {font-size:.94em;line-height:1.2}
+  #flight-guide .tg-lab-controls [data-spin] {flex:1 1 0;min-width:0}
+  #flight-guide .tg-lab-controls [data-spin=one] {flex-grow:1.2}
+}
+
+/* A compact picture dictionary is available throughout both journeys. */
+#flight-guide .tg-index {
+  display:inline-flex;align-items:center;gap:.46em;margin-left:auto;
+  color:var(--purple);min-height:2.4rem;padding:.4em .7em;border-color:#d3cbe1;
+}
+#flight-guide .tg-index b {font-weight:745;letter-spacing:-.03em;white-space:nowrap}
+#flight-guide .tg-word-home {background:white;padding-block:1.05em;border-bottom:1px solid var(--edge)}
+#flight-guide #words {
+  color:var(--char);padding:0;border:0;border-radius:0;box-shadow:none;margin:0;background:none;
+}
+#flight-guide #words>summary {
+  display:flex;align-items:center;gap:.88em;color:var(--plum);font-size:1.14em;padding:0;
+  font-weight:660;list-style:none;line-height:1.23;letter-spacing:-.019em;width:fit-content;
+}
+#flight-guide #words>summary::-webkit-details-marker {display:none}
+#flight-guide #words>summary span {padding:.54em .63em;border-radius:.5em;background:#f0ebfb;white-space:nowrap}
+#flight-guide #words>summary::after {content:"↗";font-size:.9em}
+#flight-guide #words>summary:hover {color:var(--ink-teal)}
+html.tg-dictionary,html.tg-dictionary body {overflow:hidden!important;overflow-anchor:none}
+#flight-guide .tg-wordbook:not([open]) {display:none}
+#flight-guide .tg-wordbook[open] {
+  background:white;color:var(--char);border:none;max-width:97%;width:min(60rem,94vw);border-radius:1.18em;
+  padding:0;overflow:hidden;margin:auto;max-height:97vh;max-height:97dvh;box-shadow:0 1.3em 5em #15123147;
+}
+#flight-guide .tg-wordbook::backdrop {background:#221836ab}
+#flight-guide .tg-lex {--lex-pad:clamp(1.1rem,2.5vw,2.2rem);min-width:0}
+#flight-guide .tg-wordbook .tg-lex {
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:min(89vh,49rem);height:min(89dvh,49rem)
+}
+#flight-guide .tg-lex header {
+  padding:1.07em var(--lex-pad) .88em;border-bottom:1px solid var(--edge);background:#f6f5fb
+}
+#flight-guide .tg-lex-title {display:flex;gap:.72em;justify-content:space-between;align-items:center}
+#flight-guide .tg-lex h2 {min-width:0;font-size:1.73em;font-weight:745}
+#flight-guide .tg-lex p {margin:.35em 0;color:var(--muted);line-height:1.4}
+#flight-guide .tg-lex [data-index=close] {font-size:.93em;padding:.39em .71em;min-height:2.44em;flex:none}
+#flight-guide .tg-lex [data-index=close] b {font-size:1.31em;font-weight:525}
+#flight-guide .tg-filter {display:flex;align-items:center;gap:.88em;margin-top:.9em}
+#flight-guide .tg-lex input {
+  color:var(--char);background:white;border:1px solid #aea1bc;min-height:2.63em;font-size:1em;
+  padding:.37em .7em;min-width:0;border-radius:.57em;flex:1;cursor:text;appearance:auto
+}
+#flight-guide .tg-found {color:var(--ink-teal);font-size:.94em;line-height:1.28;font-weight:660;min-width:4.5em}
+#flight-guide .tg-wordbook .tg-leaves {overflow-y:auto;overscroll-behavior:contain}
+#flight-guide #tg-entries {
+  display:grid;list-style:none;grid-template-columns:repeat(2,minmax(0,1fr));
+  padding:.45em var(--lex-pad) 1.21em;gap:0 1.48em;margin:0;
+}
+#flight-guide #tg-entries li {display:grid;position:relative;border-bottom:1px solid var(--edge)}
+#flight-guide #tg-entries [hidden] {display:none!important}
+#flight-guide #tg-entries a {
+  display:grid;grid-template-columns:minmax(4.37em,20%) minmax(0,1fr) 1.13em;
+  align-items:center;gap:.75em;padding:.94em .19em;color:var(--char);
+  font-size:.94em;line-height:1.4;text-decoration:none;border-radius:.5em;margin:.17em 0
+}
+#flight-guide #tg-entries a:hover {background:#f6f4fc}
+#flight-guide #tg-entries a:focus-visible {outline-offset:-2px}
+#flight-guide #tg-entries b {display:block;font-size:1.1em;font-weight:680;color:var(--plum);line-height:1.18;margin-bottom:.31em}
+#flight-guide #tg-entries a:hover b {color:var(--ink-teal)}
+#flight-guide #tg-entries svg {display:block;width:100%;height:auto}
+#flight-guide #tg-entries i {font-size:1.18em;line-height:1;font-style:normal;color:var(--ink-teal);font-weight:660}
+#flight-guide .tg-empty {padding:1.2em var(--lex-pad)}
+#flight-guide .tg-empty button {margin-top:.7em}
+@media(max-width:1280px) {
+  #flight-guide .tg-index span {display:none}
+  #flight-guide .tg-ribbon {gap:.57em}
+}
+@media(max-width:930px) {
+  #flight-guide .tg-index span {display:inline}
+}
+@media (max-width:790px) {
+  #flight-guide #tg-entries {grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:585px) {
+  #flight-guide .tg-index span {display:none}
+  #flight-guide .tg-room span {display:none}
+  #flight-guide .tg-index {padding:.28em .45em}
+  #flight-guide .tg-wordbook[open] {width:100%;height:100vh;height:100dvh;max-width:100%;max-height:100%;border-radius:0}
+  #flight-guide .tg-wordbook .tg-lex {height:100%}
+  #flight-guide .tg-lex {--lex-pad:1em}
+  #flight-guide .tg-lex h2 {font-size:1.36em}
+  #flight-guide .tg-lex p {font-size:.94em}
+  #flight-guide .tg-filter {gap:.69em}
+  #flight-guide #tg-entries a {grid-template-columns:4.4em minmax(0,1fr) .92em;gap:.55em}
+}
+@media (max-width:435px) {
+  #flight-guide .tg-ribbon {gap:.38em}
+  #flight-guide .tg-picker svg {display:none}
+  #flight-guide .tg-picker select {padding-left:0}
+  #flight-guide .tg-room {min-width:2.43rem;padding:.37em .52em}
+}
+@media (max-width:365px) {
+  #flight-guide .tg-picker select {font-size:.82em;padding-right:0}
+  #flight-guide .tg-index {padding-inline:.25em}
+  #flight-guide .tg-lex {--lex-pad:.78em}
+  #flight-guide .tg-lex [data-index=close] {padding:.31em .51em}
+  #flight-guide .tg-lex h2 {font-size:1.23em}
+  #flight-guide #tg-entries a {grid-template-columns:3.95em minmax(0,1fr) .85em}
+}
+@media(max-height:450px) {
+  #flight-guide .tg-wordbook .tg-lex header {padding-block:.49em}
+  #flight-guide .tg-lex header p {display:none}
+  #flight-guide .tg-lex header h2 {font-size:1.25em}
+  #flight-guide .tg-lex .tg-filter {margin-top:.3em}
+}
+
+/* Keep every foldout on the same sheet as its parent illustration. Printing
+   preserves the current settings. The two quiz sheets have a separate key. */
+#flight-guide .tg-answer-page,#flight-guide .tg-print-note {display:none}
+#flight-guide .tg-quick-nav {display:flex;align-items:center;justify-content:space-between;gap:.86em;flex-wrap:wrap}
+#flight-guide .tg-quick-nav details[open] {flex:1 0 100%}
+#flight-guide .tg-print {gap:.68em}
+#flight-guide .tg-print svg {flex:none}
+#flight-guide .tg-print span {white-space:nowrap}
+#flight-guide:not(.tg-live) .tg-pins {pointer-events:none}
+#flight-guide:not(.tg-live) .tg-pin {cursor:default;pointer-events:none;opacity:1}
+#flight-guide:not(.tg-live) #vertiport .tg-pins {display:none}
+#flight-guide:not(.tg-live) .tg-lab-actions {display:none}
+#flight-guide:not(.tg-live) .tg-pin:focus-visible {box-shadow:0 0 0 3px white;outline:none}
+@page {size:A4 portrait;margin:13mm 14mm 14mm}
+@media print {
+  html[data-study=technology] {--tg-top:0;--tg-bar:0;font-size:12pt}
+  html[data-study=technology] body.page-technology,html[data-study=technology] body.page-technology #quarto-content {
+    display:block!important;margin:0!important;padding:0!important;width:100%!important;min-height:0!important;max-width:none!important
+  }
+  html[data-study=technology] body.page-technology :is(#quarto-header,.site-breadcrumbs,.footer,#quarto-margin-sidebar,#quarto-sidebar,#quarto-back-to-top,.quarto-alternate-formats,.nav-footer,.tg-file-bar) {display:none!important}
+  #flight-guide {font-size:11pt;line-height:1.36;color:#241b36;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #flight-guide *,#flight-guide *::before,#flight-guide *::after {animation:none!important;transition:none!important}
+  #flight-guide .tg-wrap {max-width:none;width:100%;margin:0}
+  #flight-guide :is(.tg-action,.tg-route,.tg-start,.tg-scene,.tg-inspect,.tg-glass,.tg-qnav,.tg-word-home,.tg-key,.tg-return,.tg-swipe,.tg-small,.tg-ask,.tg-close-note,[data-pick],dialog) {display:none!important}
+  #flight-guide a::after,#flight-guide .tg-more summary::before {display:none!important}
+  #flight-guide .tg-cover {background:white;padding:0 0 1em;border-bottom:2pt solid var(--plum)}
+  #flight-guide .tg-opening {display:block;width:100%;margin:0;padding:0}
+  #flight-guide h1#title-block-header {display:block;font-size:23pt;margin:0;line-height:1.18}
+  #flight-guide h1#title-block-header br {display:none}
+  #flight-guide h1#title-block-header span::before {content:" "}
+  #flight-guide .tg-welcome>p,#flight-guide .tg-welcome>p.tg-caption {display:none}
+  #flight-guide .tg-welcome::after {content:"Two fictional harbour trips    /    10 illustrations    /    6 questions";font-size:10pt;color:var(--ink-teal);font-weight:650}
+  #flight-guide .tg-chapter {break-before:page;border:0!important;background:white!important;padding:0}
+  #flight-guide #aircraft {break-before:auto;padding-top:12pt}
+  #flight-guide .tg-spread {display:grid;padding:0;gap:0 17pt;grid-template-areas:"head head" "art work" "extra extra";grid-template-columns:52% 1fr}
+  #flight-guide .tg-heading {display:block;margin:0 0 .93em}
+  #flight-guide .tg-kicker {font-size:9.7pt;margin:0 0 .42em}
+  #flight-guide .tg-kicker span {border:0;border-radius:0;font-size:1em;width:auto;height:auto}
+  #flight-guide h2 {font-size:18.6pt;line-height:1.16;letter-spacing:-.025em}
+  #flight-guide .tg-lead {margin:.5em 0 0;font-size:11pt;max-width:none;line-height:inherit}
+  #flight-guide .tg-work {margin:0;font-size:10.7pt;align-self:center}
+  #flight-guide .tg-result {display:block;margin:0;padding:0;border:0}
+  #flight-guide .tg-answer h3 {line-height:1.14;font-size:13.9pt}
+  #flight-guide .tg-answer p {line-height:1.36;margin:0}
+  #flight-guide .tg-answer:not(.is-on),#flight-guide .tg-closed .tg-answer.is-on {display:none}
+  #flight-guide .tg-closed .tg-answer.tg-outer {visibility:visible;display:block}
+  #flight-guide :is(.tg-canvas,.tg-reading,.tg-device,.tg-picture) {display:block;width:100%;height:auto;border-radius:8pt;max-width:none}
+  #flight-guide .tg-pin {min-width:0;min-height:0;padding:0;width:19pt;font-size:10pt}
+  #flight-guide .tg-extra {display:flex;flex-direction:column;gap:9pt;margin-top:1.06em;font-size:10pt;line-height:1.33}
+  #flight-guide .tg-extra details.tg-more {display:block;flex:none;max-width:none;margin:0;padding:.78em 0 0;border-top:1pt solid var(--edge)}
+  #flight-guide .tg-extra .tg-more::details-content {display:block;content-visibility:visible}
+  #flight-guide .tg-extra .tg-more summary {display:block;list-style:none;padding:0;margin:0 0 .6em;min-height:0;font-size:12.9pt;max-width:none;line-height:1.15}
+  #flight-guide .tg-extra .tg-inset {display:flow-root;margin:0;padding:0;border:0}
+  #flight-guide .tg-extra :is(.tg-closer,.tg-bench) {display:block;float:left;width:41%;margin:0 4% .36em 0}
+  #flight-guide .tg-explain {max-width:none}
+  #flight-guide .tg-explain p,#flight-guide .tg-lab .tg-lab-actions p {font-size:10pt;margin:0;line-height:1.33}
+  #flight-guide .tg-explain p+p {margin-top:.52em}
+  #flight-guide .tg-explain h4 {display:none}
+  #flight-guide .tg-explain ul {list-style:none;padding:0;margin:.57em 0 0;font-size:9.1pt}
+  #flight-guide .tg-explain ul::before {content:"Read more  ";font-weight:700}
+  #flight-guide .tg-explain li {display:inline;margin:0;line-height:1.28}
+  #flight-guide .tg-explain li+li::before {content:" · "}
+  #flight-guide .tg-explain a {overflow-wrap:normal}
+  #flight-guide .tg-extra a.tg-lesson {order:3;display:inline-block;padding:0;margin:0;text-align:left;max-width:none;min-height:0}
+  #flight-guide .tg-lab .tg-lab-right {display:block}
+  #flight-guide .tg-lab :is(.tg-lab-actions,.tg-explain p:not(.tg-print-note)) {display:none}
+  #flight-guide .tg-lab .tg-explain .tg-print-note {display:block;margin:.38em 0 0}
+  #flight-guide .tg-lab p.tg-lab-output {margin:0;padding:0;border:0;font-size:10.4pt}
+  #flight-guide .tg-quiz {padding:0;display:block}
+  #flight-guide .tg-quiz .tg-test {display:grid!important;grid-template-columns:45% 1fr;break-inside:avoid;
+    grid-template-areas:"image prompt" "image solve";gap:0 14pt;margin-top:14pt;padding-top:14pt;min-height:14em}
+  #flight-guide .tg-quiz .tg-test[data-test="3"] {break-before:page;margin:0;padding:0;border:0}
+  #flight-guide .tg-prompt h3 {font-size:12.3pt;line-height:1.22}
+  #flight-guide .tg-sketch {margin:0}
+  #flight-guide .tg-quiz .tg-solve ol.tg-options {list-style:upper-alpha;padding-left:1.7em;line-height:1.25;margin-top:.74em}
+  #flight-guide .tg-options li {margin:.33em 0;font-size:10.8pt}
+  #flight-guide .tg-options li .tg-option {display:inline!important}
+  #flight-guide .tg-answer-page {display:block;break-before:page;padding-top:0}
+  #flight-guide .tg-answer-page h3 {font-size:12.4pt;margin:1.1em 0 .34em;color:var(--ink-teal)}
+  #flight-guide .tg-answer-page p {line-height:1.35}
+  #flight-guide .tg-finish {background:white;padding:1em 0 0;border-top:1pt solid var(--edge);margin-top:1.28em}
+  #flight-guide .tg-finish h2 {font-size:14pt}
+  #flight-guide .tg-finish p {margin:.55em 0 0;max-width:none}
+  #flight-guide .tg-finish .tg-link {display:none}
+}
+/* Optional experiments stay addressable from either picture menu. */
+#flight-guide .tg-lab .tg-lab-badge {
+  display:inline-block;margin:.1em .72em .1em 0;color:#512c76;
+  font-weight:720;font-size:.81em;letter-spacing:.015em;
+}
+#flight-guide .tg-lab .tg-lab-badge::after {content:"·";margin-inline-start:.68em}
+#flight-guide .tg-extra .tg-lab summary {max-width:none}
+#flight-guide .tg-exhibit optgroup {color:var(--char);background:#fff}
+#flight-guide :is(.tg-trial-title,.tg-trial-why) {display:none}
+#flight-guide .tg-lab [data-setting=used] button[disabled] {opacity:.4;text-decoration:line-through;cursor:default}
+@media screen and (max-width:690px) {
+  #flight-guide .tg-lab .tg-lab-badge {display:block;line-height:1.25;margin:0 0 .22em}
+  #flight-guide .tg-lab .tg-lab-badge::after {display:none}
+}
+@media print {
+  #flight-guide .tg-lab .tg-lab-badge {display:none}
+}
+#flight-guide .tg-showbar [data-class=experiment][aria-pressed=true] {
+  background:#ffe3ad;color:#37234b;border-color:#ffe3ad
+}
+#flight-guide .tg-experiment .tg-stage .tg-spread {display:block}
+#flight-guide .tg-experiment .tg-stage :is(.tg-art,.tg-heading,.tg-work,.tg-more:not(.tg-lab),.tg-lesson,.tg-lab summary,.tg-explain,.tg-glass) {display:none}
+#flight-guide .tg-experiment .tg-stage .tg-extra {display:block;margin:0;font-size:1em;line-height:1.31}
+#flight-guide .tg-experiment .tg-stage .tg-lab .tg-inset {
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+  align-items:center;gap:3vw;padding:0;border:0;margin:0;
+}
+#flight-guide .tg-experiment .tg-lab .tg-bench {
+  display:block;width:min(100%,var(--tg-plane-width,100%));justify-self:center
+}
+#flight-guide .tg-experiment .tg-lab .tg-lab-right {display:block}
+#flight-guide .tg-experiment .tg-lab .tg-trial-title {
+  display:block;margin:0 0 .51em;font-size:1.55em;letter-spacing:-.04em
+}
+#flight-guide .tg-experiment .tg-lab .tg-lab-actions {margin:0;font-size:.98em}
+#flight-guide .tg-experiment .tg-lab .tg-switches {flex-basis:10.6em}
+#flight-guide .tg-experiment .tg-lab .tg-switches button {padding-inline:.15em}
+#flight-guide .tg-experiment .tg-lab .tg-lab-controls {align-items:start}
+#flight-guide .tg-experiment .tg-lab :is(.tg-lab-output,.tg-trial-why) {
+  border:0;border-top:1px solid var(--edge);padding:.65em 0 0;margin:.85em 0 0;
+  color:var(--ink-teal);font-weight:625;line-height:1.32
+}
+#flight-guide .tg-experiment.tg-reason .tg-lab .tg-lab-output {display:none}
+#flight-guide .tg-experiment.tg-reason .tg-lab .tg-trial-why {display:block}
+#flight-guide .tg-experiment.tg-stacked .tg-lab .tg-inset {
+  grid-template-columns:minmax(0,1fr);gap:.95em
+}
+#flight-guide .tg-experiment.tg-stacked .tg-lab .tg-bench {width:100%}
+#flight-guide .tg-experiment.tg-stacked .tg-lab .tg-lab-right {display:contents}
+#flight-guide .tg-experiment.tg-stacked .tg-lab .tg-trial-title {grid-row:1;margin:0}
+#flight-guide .tg-experiment.tg-stacked .tg-lab :is(.tg-lab-output,.tg-trial-why) {margin-top:0}
+@media (max-width:550px) {
+  #flight-guide .tg-showbar [data-class=experiment] {display:none}
+}
+@media (max-width:940px) {
+  #flight-guide .tg-experiment .tg-stagebar .tg-key-hint {display:none}
+}

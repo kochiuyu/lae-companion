@@ -2,7 +2,7 @@
 @media screen {
   #quarto-document-content .print-reference {display:none!important}
   #quarto-content main.content .review-pages {
-    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;
     border-block:1px solid var(--line);padding-block:.42rem;gap:.18rem;margin-top:1.22rem;
   }
   #quarto-document-content .review-pages a {
@@ -149,6 +149,9 @@
   html[data-page=readings] #quarto-content main .level3 p:has(>a) {font-size:.92rem;color:var(--mute)}
 }
 
+@media screen and (max-width:1120px) {
+  #quarto-document-content .review-pages a {flex-direction:column;gap:.26rem;font-size:.816rem;min-height:3.1rem}
+}
 @media screen and (max-width:760px) {
   #quarto-document-content .review-pages a {flex-direction:column;gap:.35rem;font-size:.806rem;min-height:3.46rem}
   #quarto-document-content .review-pages a .study-icon {width:1.55em;height:1.55em}
@@ -157,6 +160,9 @@
   #quarto-content .recall select {font-size:1rem}
 }
 @media screen and (max-width:600px) {
+  #quarto-content main.content .review-pages {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #quarto-document-content .review-pages a {flex-direction:row;min-height:2.8rem}
+  #quarto-document-content .review-pages a .study-icon {width:1.18em;height:1.18em}
   #quarto-content main .review-search {display:flex;padding:.72rem;margin-top:.95rem}
   #quarto-content main .review-search label:first-child {flex-basis:100%}
   #quarto-content main .review-search select {flex:1 1 6rem}

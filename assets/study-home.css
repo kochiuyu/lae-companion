@@ -124,7 +124,7 @@
   .page-home #selected-week .week-try nav a:hover {background:#ffffff30}
   .week-try .study-icon {color:#97ece2}
   .course-block+.course-block {border-top:1px solid var(--line)}
-  .review-links {display:grid;grid-template-columns:repeat(5,1fr);gap:.94rem}
+  .review-links {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.94rem}
   .review-links a {text-decoration:none;display:grid;justify-items:start;align-content:start;gap:.2rem;padding:1.28rem 1.1rem;border-radius:.83rem;background:var(--soft)}
   .review-links a:nth-child(even) {background:#ecf7f6}
   .review-links a:nth-child(even) .study-icon {color:var(--teal)}
@@ -157,7 +157,7 @@
   .week-browser {grid-template-columns:1.04fr 1fr;gap:1rem}
   .week-list :is(a,button) {padding:.74rem;gap:.5rem;font-size:.93rem}
   .week-list button[aria-pressed=true]::after {display:none}
-  .review-links {gap:.7rem}
+  .review-links {gap:.7rem;grid-template-columns:repeat(3,1fr)}
 }
 @media screen and (max-width:900px) {
   .harbour .intro {width:49%;padding-block:2.1rem}

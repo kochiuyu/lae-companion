@@ -17,6 +17,7 @@
     return a;
   };
   const icons = {
+    technology:'M10 10 6 6m8 4 4-4M10 14l-4 4m8-4 4 4M9 12a3 3 0 106 0 3 3 0 10-6 0M2 5a3 3 0 106 0 3 3 0 10-6 0m14 0a3 3 0 106 0 3 3 0 10-6 0M2 19a3 3 0 106 0 3 3 0 10-6 0m14 0a3 3 0 106 0 3 3 0 10-6 0',
     formulas:'M11 4H3l6 8-6 8h8m3-10h7m-7 5h7',
     tables:'M4 3h16a1 1 0 011 1v16a1 1 0 01-1 1H4a1 1 0 01-1-1V4a1 1 0 011-1ZM3 8h18M3 14h18M9 8v13',
     figures:'M4 3v17h17M8 16v-4m5 4V8m5 8v-5M8 8l5-5 5 3 3-3',
@@ -202,7 +203,7 @@
   ready(()=>{
     main.querySelectorAll('a[data-icon]').forEach(a=>a.prepend(icon(a.dataset.icon)));
     const items = document.querySelectorAll('#quarto-header .navbar-nav > .nav-item > a');
-    const active = {orient:'Orient',week:'Teach',review:'Review',home:'Home'}[group];
+    const active = {orient:'Orient',week:'Teach',review:'Review',technology:'Review',home:'Home'}[group];
     for (const item of items) if (label(item)===active) item.classList.add('is-current');
     const up=main.querySelector('#quarto-back-to-top');
     if (up) {up.title='Back to top';up.setAttribute('aria-label',up.title);}
@@ -213,7 +214,7 @@
 (() => {
   'use strict';
   const {main,group,page,ready,el,link,icon,label,jump,currentId}=window.laeStudy;
-  if (group==='home') return;
+  if (group==='home'||group==='technology') return;
 
   function setupTables() {
     for (const table of main.querySelectorAll('.table-scroll>table')) {

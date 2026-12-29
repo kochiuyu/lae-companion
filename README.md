@@ -8,7 +8,7 @@ Companion website for a 12-week low-altitude economy course.
 
 - **Orient:** primers, course overview, how to use the site, common questions, key numbers
 - **Teach:** one page per week (Weeks 1–12) with a reading view, class slides, optional material and practice questions
-- **Review:** formulas, tables, figures, readings and self-check quizzes
+- **Review** includes the illustrated technology guide, formulas, tables, figures, readings and self-check quizzes
 - **Official facts:** glossary, official status, companies and sectors
 - **Updates:** government news, business news, use cases, timeline
 
@@ -17,6 +17,19 @@ The Official facts and Updates pages are a dated evidence desk, not a second tex
 ## Build
 
 Built with [Quarto](https://quarto.org/) (`quarto preview` to preview, `quarto render` to build). A push to `main` deploys to GitHub Pages through `.github/workflows/publish.yml`.
+
+## Illustrated technology guide
+
+[How the technology works](https://kochiuyu.github.io/lae-companion/technology.html) is a short, optional route under Review. Readers can join it from the newcomer guide or from [Technology on the home page](https://kochiuyu.github.io/lae-companion/index.html?activity=technology#examples). The eight Orient steps stay in order.
+
+- Follow two fictional trips across Hong Kong harbour. Ten illustrations cover the aircraft, flight, instruments, traffic, electricity and the ground stop. Open a question under a picture for a second diagram, explanation and sources.
+- Try a [brushless motor](https://kochiuyu.github.io/lae-companion/technology.html#motor), a [wing in a wind tunnel](https://kochiuyu.github.io/lae-companion/technology.html#wing) and [two chargers on one supply](https://kochiuyu.github.io/lae-companion/technology.html#chargers). The battery, stand timetable and two-charger example use the same extra hover time.
+- Explore how [roll begins](https://kochiuyu.github.io/lae-companion/technology.html#balance), [distances locate a receiver](https://kochiuyu.github.io/lae-companion/technology.html#position), [one cell limits a battery](https://kochiuyu.github.io/lae-companion/technology.html#cells) and [pad and stand numbers limit capacity](https://kochiuyu.github.io/lae-companion/technology.html#capacity). These optional experiments include a smaller printable explanation.
+- Choose **A–Z** for the [picture dictionary](https://kochiuyu.github.io/lae-companion/technology.html#words). Selecting a term opens the relevant illustration. Choose **Enlarge** to magnify a picture, then **Controls** to keep experimenting. Drag to pan or press an arrow key. Use + or − to zoom, 0 to fit the picture and Escape to return.
+- [Six picture questions](https://kochiuyu.github.io/lae-companion/technology.html#check) give feedback for every answer and offer a return trip to the relevant picture. Answers stay on the current page until the reader resets or reloads it.
+- [Classroom view](https://kochiuyu.github.io/lae-companion/technology.html?view=class#aircraft) opens the main journey for a group. Use Page Down to reveal the explanation and advance, Page Up to go back, D for the second diagram and Q for a QR code linking to the reading. The picture menus include seven **Experiments**. Press E to try the experiment for the current picture and return when finished. Page Down changes one setting at a time, and R explains the result. A, B and C select answers in the quiz. Escape closes the active view. For a direct classroom example, open the [two-pad experiment](https://kochiuyu.github.io/lae-companion/technology.html?view=class#capacity). The visitor’s phone needs internet access for the QR links.
+
+The aircraft, rooftop, vertiport layout, equipment settings and schedules are teaching examples. They do not specify an approved service, aircraft performance or operating procedures. The engineering sources sit beside the drawings. Rebuild with the ordinary Quarto command after editing `technology.qmd`, the inline SVG generators under `_tech/` or the matching `assets/study-technology` stylesheet and script. The path-specific QR data in `_tech/codes.json` is for the published GitHub Pages address.
 
 ## Study on the website
 
