@@ -147,6 +147,12 @@
       const scene=window.laeStudy.examples.scene(cue,key);
       scene.id='explore-clinic';
       afterTitle().after(scene);
+      const next=Object.values(window.laeProjector.read()).find(c=>c.inline && c.scene);
+      if (next) {
+        const a=link('#explore-'+next.scene,next.title,'study-small');
+        a.prepend(icon('route'));
+        scene.append(a);
+      }
       return;
     }
     if (page==='overview') {

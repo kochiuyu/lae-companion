@@ -6,7 +6,8 @@
       "value": "150",
       "hint": "Each minute saved is worth HK$5. Count all 30 minutes.",
       "mistakes": {
-        "6": "Dividing minutes by dollars per minute gives the wrong unit. Multiply to get dollars."
+        "6": "Dividing minutes by dollars per minute gives the wrong unit. Multiply to get dollars.",
+        "300": "That is the most you would pay for the entire trip. Subtract the HK$150 you would spend anyway to find the premium for arriving earlier."
       }
     },
     "generalized-cost-and-mode-choice": {
@@ -140,7 +141,8 @@
       "mistakes": {
         "8100": "The smaller firm also contributes its share squared.",
         "10000": "Squaring the combined share gives the monopoly score. Square each firm’s share first.",
-        "0.82": "This uses fractions. The course uses percentage points on a 0 to 10,000 scale."
+        "0.82": "This uses fractions. The course uses percentage points on a 0 to 10,000 scale.",
+        "82": "That is the percentage of matching pairs. For index points, square the percentage shares 90 and 10 separately and add them."
       }
     },
     "limit-pricing": {
@@ -266,7 +268,8 @@
       "hint": "Divide the loss by the fare and round up. The day’s costs are fixed in this example.",
       "mistakes": {
         "3": "Those sales bring in HK$1,350. A small shortfall remains.",
-        "400": "This is the surplus after the extra sales. Enter the ticket count."
+        "400": "This is the surplus after the extra sales. Enter the ticket count.",
+        "52": "That is the total number of tickets needed for the day. The quiet service has already sold 48. How many are still missing?"
       },
       "note": "Dividing HK$1,400 by HK$450 gives just over three tickets. It takes four people to cover the loss."
     },
@@ -325,7 +328,8 @@
       "value": "-800",
       "hint": "Subtract eight trips for each dollar of the HK$1,100 fare from demand at a zero fare.",
       "mistakes": {
-        "0": "Zero makes sense as a forecast. First find the line’s out-of-range value to see why a limit is needed."
+        "0": "Zero makes sense as a forecast. First find the line’s out-of-range value to see why a limit is needed.",
+        "800": "The line takes away 8,800 trips from a starting value of 8,000. Keep the sign in this calculation, then consider what a negative forecast would mean."
       }
     },
     "managerial-demand-funnel": {
@@ -344,18 +348,19 @@
       "value": "15",
       "hint": "Price the time saved and deduct the extra cash fare.",
       "mistakes": {
-        "480": "That is the extra cash needed. Allow for the time saved too.",
-        "495": "This values the time saved. The traveller must still pay the higher fare."
+        "480": "That covers the higher fare and other burdens together. Compare them with what the time saved is worth.",
+        "495": "That values all 33 minutes. Deduct the extra fare and other burdens to find the net saving.",
+        "-15": "You found the change in cost. A fall in cost means the passenger saves money. Give the amount saved when switching from road to air."
       }
     },
     "elasticity-of-demand": {
       "prompt": "Signed own-price elasticity",
       "unit": "ratio",
       "value": "-2",
-      "hint": "Divide the percentage change in demand by the percentage change in the fare. Keep the direction of each change.",
+      "hint": "Divide the percentage change in quantity demanded by the percentage change in the fare. Keep the sign of each change.",
       "mistakes": {
-        "2": "That gives the magnitude. Demand rises while the fare falls, so keep the sign.",
-        "-0.5": "The change in demand goes on top. Use the change in fare as the denominator."
+        "2": "That gives the magnitude. Requests rise while the fare falls. What sign would capture those opposite directions?",
+        "-0.5": "The response goes on top. Divide the percentage change in trips requested by the percentage change in the fare."
       }
     },
     "heterogeneity-and-differentiated-products": {
@@ -399,12 +404,14 @@
       "note": "With 70 sales before the change and 70 afterwards, the difference is zero."
     },
     "summary": {
-      "prompt": "Maximum expansion cost that leaves contribution unchanged",
+      "prompt": "Maximum expansion cost if you can still keep the HK$500 fare",
       "unit": "HK$",
       "value": "2000",
-      "hint": "Compare contribution from 140 discounted sales with today’s contribution for the same period.",
+      "hint": "Multiply 140 by the contribution from each discounted sale. How much more would that leave than keeping today’s fare?",
       "mistakes": {
-        "42000": "This is all the new contribution. Only the gain over today’s contribution can fund expansion."
+        "42000": "This is all the new contribution. Only the gain over today’s contribution can fund expansion.",
+        "6000": "That compares 140 sales with 120 at the lower fare. The original HK$500 fare is still available. Use its HK$40,000 contribution as your alternative.",
+        "3000": "That is the supplier’s asking price. Compare what you keep before paying the supplier with what you could earn at the original fare."
       }
     },
     "worked-illustration-demand-vs-capacity-visual-1": {
@@ -576,7 +583,8 @@
       "value": "15",
       "hint": "Start with the 60 movements that can fit before noon. Meet the break-even target first.",
       "mistakes": {
-        "20": "That would serve everyone. The site needs only 75 paid movements to cover cost."
+        "20": "That would serve everyone. The site needs only 75 paid movements to cover cost.",
+        "5": "That counts requests above the daily target. Only 60 can use the morning. Compare those sales with the 75 the roof needs."
       }
     }
   },
@@ -627,7 +635,8 @@
       "hint": "Invest only after good news. Pay for the study in either state and weight both results equally.",
       "mistakes": {
         "25": "That is the expected payoff before paying for information.",
-        "45": "That is the payoff after good news. Include the other equally likely outcome."
+        "45": "That is the payoff after good news. Include the other equally likely outcome.",
+        "22.5": "You have included the good outcome. If the news is bad, the operator still pays the study fee. Give that loss its 50% weight too."
       }
     },
     "worked-illustration-payment-design-and-risk-visual-2": {
@@ -690,7 +699,8 @@
       "value": "2",
       "hint": "Multiply the loss by its annual probability expressed as a fraction. Keep the size of a possible incident separate.",
       "mistakes": {
-        "100": "That is the size of one incident. Allow for the chance that it never happens this year."
+        "100": "That is the size of one incident. Allow for the chance that it never happens this year.",
+        "0.02": "That is the chance of the loss. Multiply it by the amount at stake, expressed in HK$ millions, to obtain an expected cost."
       }
     },
     "the-safety-case-and-risk-cost-visual-1": {
@@ -770,7 +780,8 @@
       "value": "500",
       "hint": "Start from revenue. Deduct the flight’s own cost and reserve the required earnings.",
       "mistakes": {
-        "800": "This leaves nothing after the fee. Reserve the HK$300 the operator needs to keep."
+        "800": "This leaves nothing after the fee. Reserve the HK$300 the operator needs to keep.",
+        "1700": "That leaves the required HK$300 only if the flight itself costs nothing. Pay the HK$1,200 operating cost before bidding for the slot."
       }
     },
     "what-a-bidder-can-afford": {
@@ -895,7 +906,8 @@
       "round": true,
       "hint": "Divide usable capacity by the original number of buyers. Express the fraction as a percentage.",
       "mistakes": {
-        "90": "That leaves 270 willing buyers. The route fills with fewer."
+        "90": "That leaves 270 willing buyers. The route fills with fewer.",
+        "14.67": "That is the share of potential buyers the operator can lose and still fill every place. Which share must stay? The two percentages add to 100%."
       }
     },
     "the-hk350-billion-projection-and-distributional-questions-visual-1": {
@@ -966,7 +978,8 @@
       "value": "40",
       "hint": "Multiply electricity measured at the grid meter by the emissions per kWh.",
       "mistakes": {
-        "52": "This question counts electricity alone. Leave the separate asset allowance out."
+        "52": "This question counts electricity alone. Leave the separate asset allowance out.",
+        "50": "The meter measures electricity in kWh. Multiply by the kg of emissions per kWh so that the kWh cancel and the answer is in kg."
       }
     },
     "life-cycle-emissions-per-functional-unit": {
@@ -1058,7 +1071,8 @@
       "hint": "Use only the flights that fit. Each contributes HK$500 before paying the fixed bill.",
       "mistakes": {
         "10000": "This assumes capacity for all 100 buyers. Check the limit of 79 flights.",
-        "39500": "That is contribution. Deduct the daily fixed bill."
+        "39500": "That is contribution. Deduct the daily fixed bill.",
+        "500": "The last slot is one flight short of covering the bill. Enter a loss with a minus sign. Extra requests cannot fill a slot that does not exist."
       }
     },
     "the-viability-test-visual-1": {
@@ -1163,7 +1177,8 @@
       "hint": "Sell no more than 160 flights. Deduct the cost of each flight and the full fixed bill.",
       "mistakes": {
         "40000": "This assumes the operator can serve all 200 requests. Use the actual capacity.",
-        "64000": "That is contribution. The fixed bill remains due."
+        "64000": "That is contribution. The fixed bill remains due.",
+        "16000": "That is what remains after the later HK$50 charge on each of 160 flights. This question asks for the result before that charge. Add it back once."
       }
     },
     "adding-charges-and-shocks": {

@@ -370,6 +370,35 @@
     #quarto-document-content .study-pair [data-column=""] {grid-column:1/-1}
   }
   #quarto-document-content .study-table tr > [data-column]:first-child {font-weight:685}
+  #quarto-document-content .table-scroll .study-compact {display:table;table-layout:fixed;min-width:0}
+  #quarto-document-content .table-scroll .study-compact thead {
+    display:table-header-group;position:static;width:auto;height:auto;margin:0;clip-path:none;overflow:visible
+  }
+  #quarto-document-content .table-scroll .study-compact tbody {display:table-row-group}
+  #quarto-document-content .table-scroll .study-compact tr {display:table-row}
+  #quarto-document-content .study-compact tr > :is([data-column],th) {
+    display:table-cell;width:29.5%;padding:.55rem .26rem;font-size:.859rem;
+    font-variant-numeric:tabular-nums;vertical-align:middle;line-height:1.32;overflow-wrap:anywhere;
+    border-bottom:1px solid #ece8f0;text-align:right!important
+  }
+  #quarto-document-content .study-compact tr > :is([data-column],th):first-child {
+    text-align:left!important;width:41%;padding-left:.53rem
+  }
+  #quarto-document-content .study-compact tr > :is([data-column],th):last-child {padding-right:.45rem}
+  #quarto-document-content .table-scroll .study-compact tr > [data-column]::before {display:none}
+  #quarto-document-content .study-compact.study-window tr > :is([data-column],th) {
+    width:21.5%;padding-inline:.16rem
+  }
+  #quarto-document-content .study-compact.study-window tr > :is([data-column],th):first-child {
+    width:35.5%;padding-left:.42rem
+  }
+  #quarto-document-content .study-compact.study-window tr > :is([data-column],th):last-child {padding-right:.36rem}
+  #quarto-document-content .table-scroll .study-compact .recall-cover {
+    min-width:0;padding:.36rem .23rem;font-size:.82rem
+  }
+  #quarto-document-content .table-scroll .study-compact.study-window .recall-cover {
+    padding-inline:.1rem;font-size:.8rem
+  }
   #quarto-document-content section.level3 > h3 {font-size:1.24rem}
   #quarto-document-content :where(section) :where(ul,ol) {padding-left:1.23em}
   #quarto-content .read-menu {height:2.6rem;font-size:.86rem}

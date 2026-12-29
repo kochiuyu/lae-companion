@@ -256,7 +256,33 @@ html[data-page=formulas] #quarto-content .level3 h3 + p {margin:.55rem 0 .35rem;
 .formula-reading {border-left:.24rem solid #00736a;padding:.45rem 1rem;margin:.85rem 0;background:#f2faf8;color:#192c37;border-radius:0 .65rem .65rem 0}
 .formula-reading strong {color:#005e53}
 .formula-reading p:last-child {margin:0}
+/* Read the evidence first. The question stays visible with the answer folded. */
+#quarto-content main .reason-about-table {
+  color:#1d3039;border-left:.23rem solid #087468;margin:.75rem 0 .65rem;
+  background:#f2faf8;border-radius:0 .55rem .55rem 0;break-inside:avoid
+}
+#quarto-content main .reason-about-table > summary {
+  display:flex;align-items:flex-start;gap:.76rem;padding:.8rem 1rem;
+  line-height:1.43;font-size:1rem;font-weight:650;color:#07584d;cursor:pointer;list-style:none
+}
+#quarto-content main .reason-about-table > summary::-webkit-details-marker {display:none}
+#quarto-content main .reason-about-table > summary::before {
+  content:"";width:.52rem;height:.52rem;flex:none;border:solid currentColor;border-width:0 .14rem .14rem 0;
+  margin:.4rem 0 0 0;transform:rotate(-45deg)
+}
+#quarto-content main .reason-about-table[open] > summary::before {transform:rotate(45deg);margin-top:.28rem}
+#quarto-content main .reason-about-table > summary:hover {background:#e0f5ef}
+#quarto-content main .reason-about-table > summary:focus-visible {outline:3px solid #614288;outline-offset:2px}
+#quarto-content main .reason-about-table > p {margin:0;padding:.02rem 1rem .92rem 2.3rem;line-height:1.55}
+@media (max-width:430px) {
+  #quarto-content main .reason-about-table > summary {padding:.72rem .75rem;gap:.56rem}
+  #quarto-content main .reason-about-table > p {padding:0 .75rem .85rem}
+}
 @media print {
+  #quarto-content main .reason-about-table > summary {color:#142f2b}
+  #quarto-content main .reason-about-table > summary::before {display:none}
+  #quarto-content main .reason-about-table::details-content {content-visibility:visible;display:block}
+  #quarto-content main .reason-about-table > p {display:block!important;padding:0 1rem .7rem}
   .formula-reading {break-inside:avoid}
   .lae-formulas section.level3 > p:has(.math.display) {break-after:avoid}
 }

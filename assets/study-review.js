@@ -29,7 +29,7 @@
     const name=label(a), row=a.parentElement, paragraph=row.closest('p');
     const open=el('button','study-action solid try-here study-ui');
     const box=el('div','formula-practice study-ui');
-    const scene=!!cue.scene;
+    const scene=!!cue.scene && !cue.inline;
     box.hidden=true;box.id='example-'+item.id;
     box.setAttribute('role','group');box.setAttribute('aria-label',name);
     open.setAttribute('aria-controls',box.id);
@@ -72,9 +72,9 @@
     if (!a) return '';
     const action=content[section.id+'/'+a.hash.slice(1)];
     if (!action) return '';
-    const [hash,title]=action, live=hash.startsWith('try-');
+    const [hash,title]=action, live=hash.startsWith('try-'), walk=hash.startsWith('explore-');
     const next=link(section.id+'.html#'+hash,'','review-related study-ui');
-    next.append(icon(live?'lab':'pen'),el('span','',live?'Live example':'Practise'),title,icon('forward'));
+    next.append(icon(walk?'route':live?'lab':'pen'),el('span','',walk?'Work it out':live?'Live example':'Practise'),title,icon('forward'));
     row.after(next);
     return title;
   }
@@ -125,7 +125,8 @@
         const cell=row.cells[i];
         if (!label(cell)) return;
         const answer=el('div','recall-content'), b=el('button','recall-cover study-ui','Reveal');
-        const name=names[i]+', row '+(index+1);
+        const rowLabel=i&&table.classList.contains('study-compact')?label(row.cells[0]):'';
+        const name=names[i]+', '+(rowLabel||'row '+(index+1));
         answer.id='entry-'+item.id+'-'+index;
         b.setAttribute('aria-controls',answer.id);
         b.setAttribute('aria-expanded','false');

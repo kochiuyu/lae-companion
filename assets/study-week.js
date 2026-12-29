@@ -180,7 +180,7 @@
 
   ready(()=>{
     const cues=Object.entries(window.laeProjector?.read()||{});
-    const subject=cues.find(([,cue])=>cue.scene);
+    const subject=cues.find(([,cue])=>cue.scene&&!cue.inline);
     if (!examples||!subject) return;
     links();
     const scene=examples.scene(subject[1],subject[0]);
@@ -190,6 +190,11 @@
     list.setAttribute('aria-label','Interactive examples in this lesson');
     const labs=[];
     for (const [key,cue] of cues) {
+      if (cue.inline && cue.scene) {
+        const go=link('#explore-'+cue.scene,cue.inline);
+        go.prepend(icon('route'));go.title=cue.title;
+        list.append(go);
+      }
       if (!cue.lab||!window.laeExperiments) continue;
       const info=experiment(cue,key);
       if (!info) continue;
@@ -203,7 +208,8 @@
       list.prepend(el('span','study-chip','Try in the notes'));
       scene.after(list);
     }
-    const worked=cues.filter(([,cue])=>cue.work);
+    const worked=cues.filter(([,cue])=>cue.work).map(([key,cue])=>
+      [key,cue.practiceTitle ? {...cue,title:cue.practiceTitle} : cue]);
     if (worked.length) {
       window.laeStudy.worked=Object.fromEntries(worked);
       for (const [key,cue] of worked) localQuestion(cue,key);

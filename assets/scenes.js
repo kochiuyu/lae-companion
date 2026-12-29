@@ -243,6 +243,229 @@
     };
   }
 
+  // Each step is a complete, independent picture. The associated path in
+  // the lesson supplies its text equivalent and the keyboard controls.
+  const chalk='#f6f5fb', ice='#ecf7f4', butter='#fff1d6';
+  const tile=(x,y,width,heading,value,bg=ice,c=sea,size=44)=>
+    box(x,y,width,196,bg,16)+word(x+width/2,y+59,heading,34,ink)+word(x+width/2,y+142,value,size,c);
+  const fmt=n=>n.toLocaleString('en-US');
+  const moneyLabel=n=>(n<0?'−':'')+'$'+fmt(Math.abs(n));
+  const walkScenes={
+    // Use two clocks rather than proportional bars. Missing the deadline
+    // by a minute produces an entire hour of waiting for the next batch.
+    cutoff:i=>{
+      function clock(x,y,h,m,c) {
+        const hand=(r,turn,th)=>line(x,y,x+r*Math.sin(turn*2*Math.PI),y-r*Math.cos(turn*2*Math.PI),c,th);
+        return dot(x,y,52,white,c,4)+series(12,j=>{
+          const a=j*Math.PI/6;
+          return dot(x+44*Math.sin(a),y-44*Math.cos(a),j%3?2.5:4,c);
+        })+hand(28,(h+m/60)/12,7)+hand(37,m/60,4)+dot(x,y,5,c);
+      }
+      const face=(x,top,h,m,c,bg)=>box(x,6,216,206,bg,13)+word(x+108,44,top,33,ink)
+        +clock(x+108,109,h,m,c)+word(x+108,202,h+':'+String(m).padStart(2,'0'),41,c);
+      const a=[36,36,36,30][i];
+      const b=[[9,0],[9,1],[9,0],[8,54]][i];
+      return face(0,'Ready',8,a,purple,chalk)+arrow(224,109,247,109,purple,4)
+        +face(254,['Cut-off','Road','Air','Air'][i],...b,i===1?orange:sea,i===1?butter:ice)
+        +(i===3?word(489,118,'vs',31,ink):arrow(478,109,501,109,i===1?orange:sea,4))
+        +(i===3?face(508,'Road',8,55,sea,ice):face(508,i===0?'Next run':'Test',i<2?10:9,0,ink,chalk));
+    },
+    viability:i=>{
+      if (!i) return box(0,5,724,207,chalk,16)+word(92,75,'Road',36)+word(92,168,'Limit',36)
+        +box(180,29,244,69,purple,9)+word(302,78,'$150',43,white)
+        +box(180,121,244,69,mint,9,sea,3)+word(302,168,'$150',43,sea)+word(449,168,'+',42)
+        +box(474,121,224,69,butter,9,orange,3)+word(586,168,'30 × $5',39,orange)
+        +word(586,77,'Time saved',33,orange);
+      if (i===1) return tile(0,10,227,'24 fares','$7,200')+word(243,143,'−',43)
+        +tile(261,10,233,'Costs','$7,000',chalk,purple)+word(512,143,'=',42)
+        +tile(533,10,191,'Left','$200');
+      if (i===2) return box(0,4,724,210,ice,14)
+        +series(3,j=>box(23+j*229,24,219,61,sea,10)+word(132+j*229,65,'100 days',34,white)
+          +word(132+j*229,130,'$20,000',37,sea))
+        +word(362,193,'$60,000 in one year',43,ink);
+      return box(0,4,724,210,chalk,16)+word(122,48,'Today',35)+word(539,48,'Year end',35)
+        +word(122,145,'$55,000',44,purple)
+        +path('M231 130 H290 V89 H423 M290 130 V181 H423',purple,5)
+        +word(543,112,'$60,000',41,sea)+word(543,193,'?',47,orange)
+        +word(365,160,'10%',34,orange);
+    },
+    matches:i=>{
+      // One row per first ticket, one column per second ticket.
+      const a=i===3?9:5;
+      const cells=series(100,n=>{
+        const x=n%10,y=Math.floor(n/10);
+        const hitA=x<a&&y<a,hitB=x>=a&&y>=a;
+        const fill=i>=1&&hitA?sea:i>=2&&hitB?purple:white;
+        return box(21+x*20,19+y*20,18,18,fill,2,'#c1cad4',1);
+      });
+      const result=['10 × 10 = 100','5 × 5 = 25','25 + 25 = 50','9 × 9 + 1 × 1'][i];
+      return box(245,4,479,211,chalk,16)+cells
+        +box(21,2,a*20-2,11,sea,4)+box(21+20*a,2,198-a*20,11,purple,4)
+        +box(3,19,11,a*20-2,sea,4)+box(3,19+20*a,11,198-a*20,purple,4)
+        +word(485,54,['Possible pairs','A twice','Same firm','Same firm?'][i],37)
+        +word(485,121,result,46,sea)
+        +box(301,161,28,28,sea,4)+word(383,189,'A × '+a,32,sea)
+        +box(505,161,28,28,purple,4)+word(585,189,'B × '+(10-a),32,purple);
+    },
+    contribution:i=>{
+      if (i===1) return box(0,5,724,211,chalk,14)+word(362,54,'One $150 delivery',40)
+        +box(29,81,220,77,orange,8)+box(253,81,442,77,sea,8)
+        +word(139,135,'$50',44,white)+word(474,135,'$100',44,white)
+        +word(139,201,'Supplies',34,orange)+word(474,201,'For rent',34,sea);
+      const n=[0,1,7,10][i];
+      return box(0,5,724,211,ice,14)+word(362,56,'$1,000 rent',44)
+        +series(10,j=>box(18+69*j,81,64,66,j<n?sea:white,8,sea,2)
+          +(j<n?path('M'+(31+j*69)+' 111 l14 14 25 -27',white,6):''))
+        +word(362,199,['Each box covers $100','', '$700 covered  ·  $300 left','$1,000 covered'][i],37,n===7?orange:sea);
+    },
+    buyers:i=>{
+      const caps=[500,400,300],price=[0,450,350,250][i];
+      const count=caps.filter(n=>n>=price).length;
+      return series(3,j=>{
+        const x=j*244,yes=j<count;
+        const c=!i?purple:!yes?ink:j<2?sea:orange;
+        const fill=!i?chalk:!yes?'#f1f2f4':j<2?ice:butter;
+        const status=!i?'Buyer '+(j+1):!yes?'No sale':j<2?'Seat '+(j+1):'Wait';
+        return box(x,4,236,210,fill,18)+at(x+53,101,1.26,person(c))
+          +word(x+151,45,'Up to',32,c)+word(x+151,102,'$'+caps[j],42,c)
+          +line(x+19,126,x+217,126,c,2)
+          +word(x+118,185,status,40,c);
+      });
+    },
+    'cash-gap':i=>{
+      const early=i===3;
+      const changes=early?[11,-10,1,-2]:[11,-10,-2,1];
+      const tags=early?['Start','Build','Fees','Bills']:['Start','Build','Bills','Fees'];
+      let balance=0;
+      return series(4,j=>{
+        balance+=changes[j];
+        const now=j<=i+1;
+        const x=184*j,c=balance<0?orange:j?sea:purple;
+        return box(x,6,172,206,now?(balance<0?butter:j?ice:chalk):'#f3f5f6',15)
+          +word(x+86,54,tags[j],34,ink)
+          +word(x+86,113,(j&&changes[j]>0?'+':'')+moneyLabel(changes[j])+'m',38,j?ink:purple)
+          +line(x+14,135,x+158,135,now?c:'#abbdbe',3)
+          +word(x+86,190,now?moneyLabel(balance)+'m':'?',42,now?c:ink);
+      });
+    },
+    option:i=>{
+      const good=i?45:50,bad=[-50,null,-5,null][i];
+      const name=['Order now','Buy study','Can stop','Must buy'][i];
+      const action=['Invest','Stop','Cancel','Loss'][i];
+      return box(0,43,253,134,chalk,15)+word(126,96,name,37)+word(126,149,i?'−$5m':'−$50m',38,purple)
+        +path('M253 110 H283 V51 H320 M283 110 V169 H320',purple,5)
+        +box(321,3,403,98,ice,11)+box(321,119,403,98,butter,11)
+        +word(410,65,'Good',35,sea)+word(410,182,'Bad',35,orange)
+        +word(593,68,'+$'+good+'m',46,sea)
+        +word(590,183,bad===null?action+'?':moneyLabel(bad)+'m',43,orange);
+    },
+
+    requests:i=>{
+      const count=i===3?40:50;
+      // Ten orders per row. Crossed squares stay in the order book.
+      const parcels=series(60,j=>{
+        const x=2+j%10*36,y=4+Math.floor(j/10)*36;
+        return j<count?box(x,y,31,31,sea,5)+path('M'+(x+6)+' '+(y+15)+'l7 8 13 -16',white,3.5)
+          :box(x,y,31,31,i===1?white:butter,5,i===1?'#afb5be':orange,2)
+            +path('M'+(x+7)+' '+(y+7)+'l17 17m0 -17l-17 17',i===1?'#afb5be':orange,3.4);
+      });
+      const a=['60 orders','Departures','All orders','All orders'][i];
+      const b=['50 arrived','50 / 50','50 / 60','40 / 60'][i];
+      const c=['10 cancelled','100%','83.3%','?'][i];
+      return parcels+box(375,4,349,212,chalk,13)
+        +word(550,55,a,38)+word(550,121,b,42,sea)+word(550,189,c,i?52:35,i===1?sea:orange);
+    },
+    'delay-cost':i=>{
+      if (!i) return tile(0,10,220,'Gain','$800')+word(242,145,'−',44)
+        +tile(267,10,223,'Delay','?',butter,orange)+word(512,145,'=',44)
+        +tile(535,10,189,'Net','?',chalk,purple);
+      return series(3,j=>{
+        const x=244*j,r=[100,60,40][j],m=i===1?1:5;
+        return box(x,5,236,210,j%2?ice:chalk,14)
+          +word(x+118,57,'$'+r+'/min',36)
+          +series(5,k=>box(x+23+39*k,82,35,38,i===3?white:k<m?(j%2?sea:purple):white,5,j%2?sea:purple,2))
+          +word(x+118,187,i===3?'? min':moneyLabel(m*r),43,i===3?orange:j%2?sea:purple);
+      });
+    },
+    'fare-transfer':i=>{
+      if (i<2) {
+        const change=i>0;
+        return box(0,6,724,208,chalk,12)+word(362,59,'Time worth $600',41)
+          +box(30,81,664,66,mint,8)
+          +(change?box(253,81,441,66,purple,8)+word(474,129,'$400',41,white)
+             +word(140,129,'$200',41,sea)+word(140,194,'Traveller',33,sea)+word(472,194,'Operator',33,purple)
+           :word(362,128,'30 minutes × $20',40,sea)+word(362,194,'Before paying',34,purple));
+      }
+      return series(3,j=>{
+        const x=j*244,amt=[200,100,-100][j],title=['Traveller','Operator','Residents'][j];
+        const color=[sea,purple,orange][j],txt=i===2||j===2?(amt>0?'+':'')+moneyLabel(amt):'?';
+        return box(x,5,236,210,[ice,chalk,butter][j],14)
+          +word(x+118,54,title,35,ink)
+          +at(x+118,133,1.06,person(color))
+          +word(x+118,191,txt,45,color);
+      })+(i===3?arrow(164,104,316,104,purple,5)+word(240,91,'$100',32,purple):'');
+    },
+    'annual-carbon':i=>{
+      const count=['50,000','50,000','100,000','?'][i];
+      const kg=i===0?40:10;
+      const part=[4,1,2,4][i];
+      return box(0,4,724,212,chalk,15)+word(362,52,count+' flights × '+kg+' kg',40)
+        +series(4,j=>box(18+j*173,78,167,59,j<part?i?sea:purple:white,8,i?sea:purple,2))
+        +word(362,193,['2,000,000 kg','500,000 kg','1,000,000 kg','2,000,000 kg'][i]+' per year',42,i?sea:purple);
+    },
+    timetable:i=>{
+      // A block represents ten charters. A line after four blocks shows
+      // the capacity in that window. Hollow blocks are available slots.
+      if (!i) return tile(0,10,221,'Requests','100',ice,sea,57)+tile(248,10,221,'Slots','80',chalk,purple,57)
+        +tile(496,10,228,'Sales','?',butter,orange,57);
+      const row=(j,n)=>{
+        const y=j===0?7:115;
+        const known=i>1||j===0;
+        return box(0,y,724,99,j?chalk:ice,13)+word(57,y+63,j?'PM':'AM',37)
+          +series(7,k=>{
+            const x=118+k*64;
+            if(k>=4&&k>=n) return '';
+            if(!known)return k>=4?'':box(x,y+20,57,59,white,8,purple,3);
+            if(k>=4)return box(x,y+20,57,59,butter,8,orange,3)+path('M'+(x+13)+' '+(y+34)+'l31 31 m0 -31l-31 31',orange,5);
+            const full=k<n;
+            return box(x,y+20,57,59,full?sea:white,8,sea,3)+(full?word(x+28,y+62,'10',34,white):'');
+          })
+          +line(369,y+8,369,y+91,ink,5)
+          +word(641,y+64,!known?'?':Math.min(4,n)*10+' sold',34,sea);
+      };
+      return row(0,7)+row(1,3)+(i===3?path('M400 91Q440 148 360 158',orange,5,'none','9 7')+path('M368 143L355 159 373 169',orange,5):'');
+    },
+    'day-to-value':i=>{
+      if (!i) return tile(0,10,218,'Flights','160',chalk,purple)+word(243,146,'×',41)
+        +tile(268,10,187,'Each','$350')+word(481,146,'=',41)+tile(507,10,217,'For bills','$56,000',ice,sea,42);
+      if (i===1) return tile(0,10,228,'Daily cash','$16,000',ice,sea,43)+word(249,145,'×',41)
+        +tile(272,10,181,'Days','300',chalk,purple)+word(477,145,'=',41)+tile(502,10,222,'Year','$4.8m');
+      const a=i===2;
+      return box(0,3,724,214,chalk,15)
+        +word(150,53,'Today',37)+word(573,53,'Year end',37)
+        +dot(151,92,12,purple)+dot(572,92,12,sea)
+        +arrow(a?555:168,92,a?168:555,92,a?purple:sea,5)
+        +box(271,62,181,59,white,10)+word(362,105,a?'÷ 1.10':'× 1.10',36)
+        +word(151,175,a?'$4.36m':'$4.5m',46,purple)+word(572,175,a?'$4.8m':'$4.95m',46,sea);
+    }
+
+
+  };
+
+  function compare(node,paint) {
+    node.classList.add('lae-walk-art');
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    for(const [k,v] of Object.entries({viewBox:'0 0 724 220',fill:'none','stroke-linecap':'round','stroke-linejoin':'round'})) svg.setAttribute(k,v);
+    node.append(svg);
+    return i=>{
+      if (i<0||i>3||!Number.isInteger(i)) return;
+      // All SVG data comes from the original geometry and numbers above.
+      // Replacing one frame avoids superimposing two amounts as they change.
+      svg.innerHTML='<g>'+paint(i)+'</g>';
+      node.dataset.frame=String(i);
+    };
+  }
+
   window.laeScene=(name,stages,el)=>{
     const node=el('div','lae-scene');
     node.setAttribute('aria-hidden','true');
@@ -255,6 +478,7 @@
       if (!stages.every(s=>Array.isArray(s[2]) && s[2][1]>0)) return;
       update=funnelNumbers(node,stages,el);
     } else if (name==='pairs') update=drawing(node,pairs());
+    else if (Object.hasOwn(walkScenes,name)) update=compare(node,walkScenes[name]);
     else if (Object.hasOwn(routes,name)) update=drawing(node,routes[name]());
     else return;
     return {node,update};

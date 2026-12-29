@@ -16,6 +16,7 @@
       .replace(' Check the [1] for planning examples.','')
       .replace('using [1]','using generalized cost')
       .replace('[1] adds','Generalized cost adds').replace('[1] compares','Price elasticity compares')
+      .replace('[1] measures','Own-price elasticity measures')
       .replace('the [1] forecast','the sales forecast').replace('the [1] for exclusions','the policy for exclusions');
     for (const bit of plain.split(/(\*[^*]+\*|\x60[^\x60]+\x60)/g)) {
       if (/^\*.+\*$/.test(bit)) target.append(el('strong','',bit.slice(1,-1)));
@@ -31,7 +32,7 @@
     const steps=cue.scene==='pitch'?cue.segments.map((name,i)=>[name,cue.table[i+1][1],cue.table[i+1][0]]):cue.path;
     const deck=el('div','scene-content');
     const heading=el('div','example-top');
-    heading.append(el('div','eyebrow','Step through the example'),slide(key,'Open slide',name));
+    heading.append(el('div','eyebrow',cue.inline?'Work it out':'Step through the example'),slide(key,'Open slide',name));
     const caption=prose(el('div','example-heading'),cue.title);
     box.append(heading,caption);
     if (cue.lead) box.append(line(cue.lead,'example-lead'));
@@ -43,6 +44,18 @@
     text.setAttribute('aria-live','polite');text.setAttribute('aria-atomic','true');
     const stepText=el('div','scene-copy');
     stepText.append(text,next);
+    // A short transfer question follows the last step. Use the slide's
+    // own debrief so that a reader and a class see the same argument.
+    let review;
+    if (cue.inline && (cue.check||cue.work)) {
+      review=el('details','scene-reason');
+      review.append(el('summary','','Check your answer'));
+      if (cue.work) {
+        const [given,calculation,result]=cue.work;
+        review.append(line(given),formula(calculation),line(result));
+        review.addEventListener('toggle',()=>{if(review.open) window.laeFitEquations?.(review);});
+      } else review.append(rows(cue.check));
+    }
     let pos=0;
     const buttons=steps.map(([title],i)=>{
       const b=el('button','',title);
@@ -56,6 +69,10 @@
       text.replaceChildren();
       prose(text,steps[i][1]);
       const again=i===steps.length-1;
+      if (review) {
+        if (!again) review.open=false;
+        review.hidden=!again;
+      }
       next.replaceChildren(again?'Restart':'Next',icon(again?'reset':'forward'));
       next.setAttribute('aria-label',again?'Restart this example':'Next step, '+steps[i+1][0]);
     }
@@ -69,6 +86,7 @@
       buttons[pos].focus();
     });
     deck.append(choices,stepText);box.append(deck);
+    if (review) deck.append(review);
     show(0);
     return box;
   }
@@ -221,12 +239,12 @@
 
   function question(cue,key) {
     const root=el('div','practice-case study-ui');
-    root.append(line(cue.title,'example-heading'));
+    root.append(line(cue.practiceTitle||cue.title,'example-heading'));
     if (cue.lead) root.append(line(cue.lead,'example-lead'));
     if (cue.equation) root.append(formula(cue.equation));
     if (cue.bars) root.append(chart(cue.bars));
     if (cue.table) root.append(table(cue.table));
-    if (cue.rows||cue.path) root.append(rows(cue.rows||cue.path));
+    if (cue.rows||cue.path&&!cue.inline) root.append(rows(cue.rows||cue.path));
     if (cue.breakdown) {
       const [head,...parts]=cue.breakdown;
       root.append(table([head,...parts.map(([title,x,y])=>[title,x,y,Number((x+y).toFixed(4))])]));
@@ -255,4 +273,20 @@
     return root;
   }
   window.laeStudy.examples={slide,scene,lab,question,prose};
+  // Place each comparison at the point in the reading where the class
+  // needs it. The original paragraphs remain available for print and notes.
+  if (page==='howto' || window.laeStudy.group==='week') window.laeStudy.ready(()=>{
+    const cues=window.laeProjector?.read()||{};
+    for (const [key,cue] of Object.entries(cues)) {
+      if (!cue.inline || !cue.scene) continue;
+      const section=document.getElementById(key.replace(/-visual-\d+$/,''));
+      if (!section) continue;
+      const box=scene(cue,key);
+      box.id='explore-'+cue.scene;
+      box.classList.add('inline-scene');
+      const first=section.querySelector(':scope > p, :scope > h3 + ul, :scope > h2 + ul');
+      const anchor=first||section.querySelector(':scope > h2, :scope > h3');
+      anchor?.after(box);
+    }
+  });
 })();

@@ -48,6 +48,10 @@ Choose **Challenges** under **Study by topic** and select the **QR codes** butto
 
 ### Practise and discuss
 
+**Work it out.** Orient and each of the twelve weeks have an illustrated question inside the reading. Try [the market share grid](https://kochiuyu.github.io/lae-companion/week-02.html#explore-matches) or [the charter timetable](https://kochiuyu.github.io/lae-companion/week-11.html#explore-timetable). Pause before the fourth step, ask for a prediction and open **Check your answer**. **Open slide** starts the same question in class. In Teach mode, press Page Down for each step and once more to show the answer. Page Up returns to the question.
+
+**Read a table.** The [table collection](https://kochiuyu.github.io/lae-companion/tables.html) has 106 questions. Hide a column and recover the missing entries. Then open the question under the table to compare the reasoning. The lesson link takes you to the assumptions behind the numbers.
+
 **Try a calculation.** The 117 worked questions accept a number or a fraction. Use the unit beside the field. For example, in a field labelled HK$ million, enter `2.5`, `HK$2.5m` or `HK$2,500,000` for the same amount. Enter a percentage as `25` or `25%`. Use **Hint** before revealing the working. **Practice** marks which questions to revisit.
 
 **Check your reasoning.** Each self-check choice has its own explanation. Open the short follow-up to test the idea, or expand **Course explanation** for the original answer. **Retry missed** lets you revisit mistakes without clearing the other questions. Work and marks stay on the open page. No scores are submitted or saved.
@@ -86,6 +90,10 @@ The [Formulas page](https://kochiuyu.github.io/lae-companion/formulas.html) pair
 The earlier Beamer PDFs are archive copies. The website remains readable without JavaScript.
 
 ### Updating a class
+
+Each four-step comparison has a `scene` drawing and an `inline` link label on an existing projection in the lesson. Keep its four `path` entries, illustration stages and final `check` or `work` in sync. For a calculation that also serves as a walkthrough, `practiceTitle` distinguishes the numerical question in the topic list. The rendered lesson, search and slides use the same projection data. Keep the illustration key and slide address stable.
+
+The expandable questions in `tables.qmd` use `details.reason-about-table`. Check the corresponding weekly table before changing a number. A good question asks which assumption changes a decision or which two quantities should be compared.
 
 Edit the lesson in `week-NN.qmd`. The prompt, debrief and any follow-up belong together in `.lesson-exercise`. Keep its `data-slide-id` stable so a saved presentation link still works. Link an input table with a reading anchor and `data-slide-ref` for its slide. The deck adds the current number and provides a way back to the task.
 

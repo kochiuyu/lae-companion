@@ -74,7 +74,9 @@ def related_examples(name, pages):
             if cue.get("lab"):
                 actions[section] = ["try-" + cue["lab"], cue["title"]]
             elif cue.get("work"):
-                actions.setdefault(section, ["practise-" + key, cue["title"]])
+                actions.setdefault(section, ["practise-" + key, cue.get("practiceTitle", cue["title"])])
+            elif name == "tables" and cue.get("inline") and cue.get("scene"):
+                actions.setdefault(section, ["explore-" + cue["scene"], cue["title"]])
         if name == "tables":
             linked.update({week + "/" + section: action for section, action in actions.items()})
             continue
@@ -115,11 +117,12 @@ def catalogue(pages, cases):
             for kind, anchor in (("lab", "try-"), ("work", "practise-"), ("scene", "explore-")):
                 if cue.get(kind):
                     target = anchor + (key if kind == "work" else cue[kind])
-                    activities.append([lesson, kind, target, cue["title"], topic + " " + text.strip()])
+                    title = cue.get("practiceTitle", cue["title"]) if kind == "work" else cue["title"]
+                    activities.append([lesson, kind, target, title, topic + " " + text.strip()])
     return activities
 
 
-def search_study(cases):
+def search_study(cases, pages):
     # Quarto indexes the raw homepage markup as a single paragraph. Group its
     # navigation and chart labels into readable, directly linkable destinations.
     file = OUTPUT / "search.json"
@@ -142,9 +145,16 @@ def search_study(cases):
     destinations = {name + ".html": case for name, case in cases.items()}
     old_challenges = {key + "#challenge" for key in destinations}
     airport = {href: (title, words) for href, title, words in _harbour.search_records()}
+    walks = {}
+    for name, lesson in {"howto": projection("howto"), **pages}.items():
+        for cue in lesson.values():
+            if cue.get("inline") and cue.get("scene"):
+                href = name + ".html#explore-" + cue["scene"]
+                prompt = re.sub(r"[\x60*]", "", cue["path"][0][1])
+                walks[href] = ("Work it out · " + cue["title"], cue["inline"] + " · " + prompt)
     updated = []
     for row in entries:
-        if row["href"] in airport:
+        if row["href"] in airport or row["href"] in walks:
             continue
         if row is home:
             for key, (section, text) in targets.items():
@@ -158,7 +168,7 @@ def search_study(cases):
                 section = "Weekly challenge · " + case["title"]
                 updated.append({**row, "href": href, "objectID": href, "section": section,
                                 "text": section + "\n" + case["description"]})
-    for href, (section, words) in airport.items():
+    for href, (section, words) in {**airport, **walks}.items():
         lesson = next((row for row in entries if row["href"] == href.split("#")[0]), None)
         if lesson:
             updated.append({**lesson, "href": href, "objectID": href, "section": section, "text": words})
@@ -327,7 +337,7 @@ if __name__ == "__main__":
     cases = json.loads((ROOT / "_cases.json").read_text(encoding="utf-8"))
     if set(cases) != set(WEEKS):
         raise ValueError("Each weekly lesson needs a challenge")
-    search_study(cases)
+    search_study(cases, pages)
     for group, names in (("home", ("index",)), ("orient", ORIENT), ("week", WEEKS), ("review", REVIEW)):
         for name in names:
             prepare(name, group, pages, keys, choices, cases)

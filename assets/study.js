@@ -238,13 +238,22 @@
           rows.length && rows.every(r=>r.cells.length===titles.length)) {
         table.classList.add('study-table');
         if (!titles[0]&&titles.length===3) table.classList.add('study-pair');
+        // A short comparison needs both numbers in sight at once. Leave
+        // long definitions, derivations and multi-line formulae stacked.
+        if (titles.length===3 && titles[0] && titles.every(t=>t.length<=26)
+            && !table.querySelector('.math') && rows.every(r=>
+              [...r.cells].slice(1).every(c=>label(c).length<=12))) {
+          table.classList.add('study-compact');
+        }
+        if (titles.join('|')==='Charters|AM|PM|Day')
+          table.classList.add('study-compact','study-window');
         table.setAttribute('role','table');
         table.querySelectorAll('tbody,thead').forEach(n=>n.setAttribute('role','rowgroup'));
         for (const h of headers) {h.scope='col';h.setAttribute('role','columnheader');}
         for (const row of table.rows) row.setAttribute('role','row');
         for (const row of rows) {
           [...row.cells].forEach((cell,i)=>{
-            cell.setAttribute('role',cell.tagName==='TH'||(!i&&!titles[0])?'rowheader':'cell');
+            cell.setAttribute('role',cell.tagName==='TH'||(!i&&(!titles[0]||table.classList.contains('study-compact')))?'rowheader':'cell');
             cell.setAttribute('data-column',titles[i]);
           });
         }
