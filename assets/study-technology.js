@@ -412,7 +412,7 @@
         else links[j].removeAttribute('aria-current');
         text(one(cards[j],'[data-next-question]'),j===cards.length-1?'First question ↺':'Next question →');
       }
-      if (returning) {returning.remove();returning=null;}
+      finishReview();
       if (focus) {
         const title=one(cards[i],'h3');
         title.focus({preventScroll:true});
@@ -422,21 +422,79 @@
         }
       }
     }
+    // A side trip from the quiz borrows the reader's diagram. Set the
+    // question's assumptions together, then restore the reader's settings.
+    const examples={
+      drone:[{step:1,open:true},
+        'Follow the correction from sensor to motor. Which part compares the measured tilt with the intended tilt?'],
+      lift:[{angle:30,support:0},
+        'Keep total thrust fixed. Compare 0° and 30°. Watch the upward and forward parts of the push.'],
+      sensors:[{step:1,reveal:40},
+        'Slide the divider across the vents. Switch between thermal and lidar. Which view gives a height?'],
+      traffic:[{slot:8,clock:8},
+        'This puzzle needs a full minute after A. Start B at minute 8 and move it later until there is a one-minute gap.'],
+      evtol:[{step:2,flow:true},
+        'Compare take-off with cruise. Follow the air past the wing. Which part still pushes air down when the lift rotors stop?'],
+      turnaround:[{power:2,wait:2},
+        'Start with 32 kWh to replace at 240 kW. Count both ground tasks. Then try one minute less hovering. Does the next flight wait?']
+    };
+    function finishReview() {
+      if (!returning) return;
+      const {bar,task,oldTask,model,prior}=returning;
+      returning=null;
+      bar.remove();
+      text(task,oldTask);
+      Object.assign(model.s,prior);
+      model.draw();
+    }
     function review(link) {
-      if (returning) returning.remove();
       const scene=target(link.hash.slice(1));
-      if (!scene || inRoom) return;
-      returning=document.createElement('a');
-      returning.href='#check';
-      returning.className='tg-return tg-primary tg-action';
-      text(returning,'Return to question '+(current+1)+' ↓');
-      one(scene,'.tg-work').append(returning);
-      returning.addEventListener('click',e=>{
+      if (!scene || inRoom || !examples[scene.id]) return;
+      finishReview();
+      const model=controls.get(scene.id),task=one(scene,'.tg-task');
+      const [settings,tip]=examples[scene.id];
+      const bar=document.createElement('div');
+      bar.className='tg-action';
+      const nav=document.createElement('div');
+      nav.className='tg-qnav';
+      const back=document.createElement('a');
+      back.href='#check';
+      back.className='tg-return tg-primary tg-action';
+      back.style.marginTop='0';
+      text(back,'Return to question '+(current+1)+' ↓');
+      const restart=document.createElement('button');
+      restart.type='button';
+      restart.className='tg-link';
+      restart.dataset.replay=scene.id;
+      text(restart,'Reset example');
+      const hint=document.createElement('p');
+      hint.className='tg-small';
+      text(hint,'Returning to the question restores your earlier settings.');
+      nav.append(back,restart);
+      bar.append(nav,hint);
+      one(scene,'.tg-work').append(bar);
+      returning={bar,task,oldTask:task.textContent,model,prior:{...model.s}};
+      text(task,'Question '+(current+1)+' · '+tip);
+      function replay() {
+        Object.assign(model.s,settings);
+        model.draw();
+        requestAnimationFrame(()=>{
+          if (returning?.bar===bar&&!inRoom&&!inspecting) locate(scene.id,true);
+        });
+      }
+      replay();
+      restart.addEventListener('click',replay);
+      back.addEventListener('click',e=>{
+        if (e.metaKey||e.ctrlKey||e.altKey||e.shiftKey) return;
         e.preventDefault();
         if (location.hash!=='#check') location.hash='check';
         show(current,true);
       });
     }
+    // The chapter menu and the browser's Back key can also return to the quiz.
+    addEventListener('hashchange',()=>{
+      if (returning&&!inRoom&&location.hash==='#check') finishReview();
+    });
     function reset() {
       for (let i=0;i<cards.length;i++) choose(i,null);
       show(0,true);
@@ -445,14 +503,17 @@
       const b=e.target.closest('button,a');
       if (!b) return;
       if ('question' in b.dataset) show(Number(b.dataset.question),true);
-      if ('pick' in b.dataset) choose(current,Number(b.dataset.pick));
+      if ('pick' in b.dataset) {
+        finishReview();
+        choose(current,Number(b.dataset.pick));
+      }
       if ('nextQuestion' in b.dataset) show((current+1)%cards.length,true);
       if (b===retry) {
         const first=cards.findIndex((c,j)=>status(j)==='revisit');
         if (first>=0) show(first,true);
       }
       if (b===clear) reset();
-      if (b.classList.contains('tg-revisit')) review(b);
+      if (b.classList.contains('tg-revisit')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey) review(b);
     });
     show(0); summary();
     return {
