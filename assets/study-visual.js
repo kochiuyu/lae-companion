@@ -521,12 +521,21 @@
     }
     qr.addEventListener('click',()=>share(join.hidden));
     document.body.append(screen);
+    function dismiss() {
+      if (!join.hidden) share(false);else closeScreen();
+    }
     screen.addEventListener('cancel',event=>{
       event.preventDefault();
-      if (!join.hidden) share(false);else closeScreen();
+      if (event.cancelable) dismiss();else closeScreen();
     });
     screen.addEventListener('keydown',event=>{
       if (event.defaultPrevented||event.ctrlKey||event.altKey||event.metaKey) return;
+      // A direct link opens two stacked dialogs in one action. A native
+      // Escape can dismiss both at once, especially after hiding the QR.
+      // Handle the key before the browser acts on the stack.
+      if (event.key==='Escape') {
+        event.preventDefault();if (!event.repeat) dismiss();return;
+      }
       const key=event.key,slider=event.target.matches('input[type=range]');
       if (key.toLowerCase()==='q' || !join.hidden && ['PageDown','PageUp','ArrowRight','ArrowLeft'].includes(key)) {
         event.preventDefault();if (!event.repeat) share(join.hidden);return;
@@ -593,6 +602,7 @@
       dialog.querySelector('[data-check]').after(trigger);
       trigger.addEventListener('click',()=>launch(current?.id));
       dialog.addEventListener('keydown',event=>{
+        if (event.key==='Escape'&&event.repeat) {event.preventDefault();return;}
         if (!current||event.key.toLowerCase()!=='v'||event.metaKey||event.altKey||event.ctrlKey||
           event.target.closest('input,textarea,select,[contenteditable=true]')) return;
         event.preventDefault();if (!event.repeat) launch(current.id);
