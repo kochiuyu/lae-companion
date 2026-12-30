@@ -6,16 +6,182 @@
     const art=main.querySelector('#hk-sunset');
     if (!art || !art.animate) return;
     const preference=matchMedia('(prefers-reduced-motion:reduce)');
+    const directory='https://kochiuyu.github.io/harbour-dispatch/dist/simulations/';
+    const scenes=[
+      {id:'medical',label:'Delivery',title:'Medical delivery',sky:'sunset',seconds:32,draw:medical,
+        path:'time-critical-delivery',map:true,
+        question:'If the van takes too long, is the flight worth paying for?',
+        desc:'A drone carries a medical sample across Victoria Harbour to a rooftop pad. A van waits to take it to the lab.',
+        icon:'M4 8 12 4l8 4v11l-8 4-8-4ZM4 8l8 4 8-4M12 12v11M8 6l8 4M15 16l3-1m-1.5-1v3'},
+      {id:'fire',label:'Fire drill',title:'High-rise fire drill',sky:'day',seconds:16,draw:fire,
+        path:'harbour-fire-rescue',
+        question:'How much should a city spend to keep a rescue drone on standby?',
+        desc:'In a simulated training exercise a drone sprays water at a burning window. The flames die down as the window cools.',
+        icon:'M12 22C4 22 2 14 7 8q0 3 2 4C8 7 14 6 12 2c6 3 10 11 7 16-1 2-4 4-7 4ZM10 21q-3-4 3-8 4 6 0 9'},
+      {id:'show',label:'Light show',title:'Victoria Harbour light show',sky:'night',seconds:20,draw:show,
+        path:'harbour-light-show',
+        question:'Is a clearer view worth the cost of delaying the show by 15 minutes?',
+        desc:'At night, 186 points of light form a bauhinia, then a traditional sailing junk above the harbour.',
+        icon:'M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9ZM18 2q0 4 4 4-4 0-4 4 0-4-4-4 4 0 4-4ZM19 16v5m-2.5-2.5h5'},
+      {id:'rescue',label:'Rescue',title:'Lion Rock rescue',sky:'day',seconds:18,draw:rescue,
+        path:'mountain-rescue',
+        question:'Would you pay for another search drone or a second ground team?',
+        desc:'A scout drone locates a hiker on Lion Rock. A ground team follows the trail to reach them.',
+        icon:'M2 20 10 5l8 15H2Zm12-8 3-5 6 13h-5M6 13l4-1 3 2 1-1'},
+      {id:'taxi',label:'Air taxi',title:'Airport air taxi',sky:'day',seconds:18,draw:taxi,
+        path:'harbour-air-taxi',
+        question:'Would a lower fare fill enough seats to earn more profit?',
+        desc:'A passenger air taxi lands on a rooftop pad, pauses, then rises vertically before flying away.',
+        icon:'M10 11 3 8v3l6 4 1 2h4l1-2 6-4V8l-7 3c0-8-4-8-4 0ZM4 9V5m16 4V5M1 5h6m10 0h6M9 21l3-1 3 1m-3-1v-3'},
+      {id:'space',label:'Airspace',title:'Shared airspace',sky:'sunset',seconds:18,draw:space,
+        path:'shared-corridors',map:true,
+        question:'Two flights need the same crossing. Who should wait, and who bears the cost?',
+        desc:'An inspection drone waits at a crossing while a medical delivery passes. It moves on when the route clears.',
+        icon:'M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 3-2m6-8q1-2 3-2h3m-3-3 3 3-3 3'}
+    ];
+    const byID=id=>art.querySelector('#hk-'+id);
     const toggle=el('button','harbour-toggle');
     toggle.setAttribute('aria-controls',art.id);
     art.closest('.harbour').append(toggle);
-    let paused=preference.matches, inView=true;
+    const dock=el('section','mission-dock study-ui');
+    dock.setAttribute('aria-label','Harbour Dispatch missions');
+    const picker=el('div','mission-picker');
+    picker.setAttribute('role','group');
+    picker.setAttribute('aria-label','Choose a skyline mission');
+    const bar=el('span','mission-progress');
+    const auto=el('button','mission-auto','Auto tour');
+    auto.title='Show each mission in turn. Picking a mission keeps it on screen.';
+    const details=el('div','mission-details');
+    const name=el('strong','mission-name');
+    const question=el('span','mission-question');
+    const action=link('#','','mission-link');
+    action.target='_blank';
+    action.rel='noopener';
+    details.append(name,question,action);
+    dock.append(picker,auto,details);
+    main.querySelector('.home-body').prepend(dock);
+    const requested=new URL(location.href).searchParams.get('mission');
+    const first=scenes.findIndex(item=>item.id===requested);
+    let current=-1, paused=preference.matches, inView=true;
+    let touring=!paused && first===-1, timer=null;
     const animations=[];
-    function loop(target, seconds, frames, options={}) {
-      const node=typeof target==='string'?art.querySelector('#hk-'+target):target;
+    const buttons=scenes.map((item,i)=>{
+      const b=el('button','mission-choice',item.label);
+      b.dataset.mission=item.id;
+      b.setAttribute('aria-controls',art.id);
+      b.title=item.title;
+      const image=icon('play');
+      image.firstElementChild.setAttribute('d',item.icon);
+      b.prepend(image);
+      b.addEventListener('click',()=>chooseScene(i));
+      b.addEventListener('keydown',e=>{
+        const next={ArrowLeft:(i+scenes.length-1)%scenes.length,ArrowRight:(i+1)%scenes.length,Home:0,End:scenes.length-1}[e.key];
+        if (next===undefined || e.altKey || e.ctrlKey || e.metaKey) return;
+        e.preventDefault();
+        chooseScene(next);
+        buttons[next].focus({preventScroll:true});
+      });
+      picker.append(b);
+      return b;
+    });
+
+    // All motion, including the tour indicator, shares the same pause policy.
+    function loop(target,seconds,frames,options={}) {
+      const node=typeof target==='string'?byID(target):target;
       const effect=node.animate(frames,{duration:seconds*1000,iterations:Infinity,...options});
       animations.push(effect);
+      if (paused || document.hidden || !inView) {effect.pause();effect.currentTime=0;}
+      return effect;
     }
+    function sync() {
+      const run=!paused && inView && !document.hidden;
+      for (const motion of animations) {
+        if (run && motion.playState==='paused') motion.play();
+        if (!run && motion.playState==='running') motion.pause();
+      }
+      // Never switch destinations while someone is about to follow the link.
+      if (timer) {
+        const hold=action.matches(':focus,:hover,:active');
+        if (run && !hold && timer.playState==='paused') timer.play();
+        if ((!run || hold) && timer.playState==='running') timer.pause();
+      }
+      toggle.toggleAttribute('data-paused',paused);
+      toggle.title=paused?'Play animation':'Pause animation';
+      toggle.setAttribute('aria-label',toggle.title);
+      auto.setAttribute('aria-pressed',String(touring));
+    }
+    function cancelTour() {
+      if (timer) {timer.onfinish=null;timer.cancel();timer=null;}
+      bar.remove();
+    }
+    function chooseScene(i) {
+      touring=false;
+      render(i);
+    }
+    function render(i) {
+      cancelTour();
+      for (const motion of animations.splice(0)) motion.cancel();
+      current=i;
+      const item=scenes[i], group=byID(item.id);
+      art.dataset.scene=item.id;
+      art.dataset.sky=item.sky;
+      toggle.classList.toggle('mission-low',item.id!=='medical' && item.id!=='taxi');
+      const visible=(id,yes)=>byID(id).setAttribute('display',yes?'inline':'none');
+      scenes.forEach((s,j)=>{
+        visible(s.id,i===j);
+        buttons[j].setAttribute('aria-pressed',String(i===j));
+      });
+      for (const sky of ['day','night']) {
+        visible(sky,item.sky===sky);
+        visible(sky+'-wash',item.sky===sky);
+      }
+      visible('roof',i===0||item.id==='taxi');
+      visible('van',i===0);
+      visible('central',item.id!=='rescue');
+      visible('central-light',item.id!=='rescue');
+      visible('haze',item.sky==='sunset');
+      visible('swifts',item.sky!=='night');
+      byID('title').textContent=item.title;
+      byID('desc').textContent=item.desc;
+      name.textContent=item.title;
+      question.textContent=item.question;
+      action.href=directory+item.path+'/index.html';
+      const label=item.map?'Explore map':'Play simulation';
+      action.replaceChildren(document.createTextNode(label+' '),el('span','','↗'));
+      action.setAttribute('aria-label',label+' for '+item.title+' (opens in a new tab)');
+      background(item);
+      item.draw({art,group,loop});
+      if (touring) {
+        buttons[i].append(bar);
+        timer=bar.animate({transform:['scaleX(0)','scaleX(1)']},{duration:item.seconds*1000,fill:'forwards'});
+        timer.onfinish=()=>{if(touring && current===i)render((i+1)%scenes.length);};
+      }
+      sync();
+    }
+    toggle.addEventListener('click',()=>{paused=!paused;sync();});
+    auto.addEventListener('click',()=>{
+      touring=!touring;
+      if (touring) {paused=false;render(current);}
+      else {cancelTour();sync();}
+    });
+    for (const event of ['focus','blur','pointerenter','pointerleave']) action.addEventListener(event,sync);
+    preference.addEventListener('change',()=>{
+      if (preference.matches) {paused=true;touring=false;cancelTour();sync();}
+    });
+    document.addEventListener('visibilitychange',sync);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;sync();}).observe(art);
+    }
+    const opacity=points=>points.map(([offset,value])=>({offset,opacity:value}));
+    render(Math.max(first,0));
+
+    function spinScout(loop) {
+      for (const [i,blade] of [...art.querySelectorAll('.scout-blade')].entries()) {
+        loop(blade,.23,[{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],
+          {direction:i===0||i===3?'normal':'reverse',delay:-i*.06});
+      }
+    }
+
     // Sample a smooth path through the timed waypoints. Level off at a
     // change of direction, so the skids cannot go through the roof.
     function flightPath(points) {
@@ -39,7 +205,15 @@
       }
       return [...frames,{...frames[0],offset:1}];
     }
-    function animateHarbour() {
+
+    function spinCourier(loop) {
+      for (const [i,blade] of [...art.querySelectorAll('.hk-blade')].entries()) {
+        loop(blade,.23,[{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],
+          {direction:i===0||i===3?'normal':'reverse',delay:-i*.06});
+      }
+    }
+
+    function medical({loop}) {
       // The pad is at (835,526). At touchdown the skids and the sample are
       // both 72 units below the aircraft centre. Carry the box only inbound.
       const trip=32;
@@ -54,7 +228,6 @@
         [.985,293,141,1,4],[1,374,123,1.06,3]
       ];
       loop('flight',trip,flightPath(course));
-      const opacity=points=>points.map(([offset,value])=>({offset,opacity:value}));
       loop('cargo',trip,opacity([[0,1],[.52,1],[.521,0],[.9,0],[.901,1],[1,1]]));
       loop('received',trip,opacity([[0,0],[.519,0],[.52,1],[.625,1],[.648,0],[1,0]]));
       // The sample disappears into the receiving hatch as the drone climbs.
@@ -63,10 +236,10 @@
         {offset:.65,transform:'translateY(72px) scaleY(0)'},{offset:1,transform:'translateY(72px) scaleY(0)'}
       ]);
       loop('shadow',trip,opacity([[0,0],[.345,0],[.46,.35],[.5,.6],[.54,.6],[.635,0],[1,0]]));
-      for (const [i,blade] of [...art.querySelectorAll('.hk-blade')].entries()) {
-        loop(blade,.23,[{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],
-          {direction:i===0||i===3?'normal':'reverse',delay:-i*.06});
-      }
+      spinCourier(loop);
+    }
+
+    function background(item) {
       // Start mid-crossing. The next ferry appears from behind the roof.
       loop('ferry',53,[
         {offset:0,transform:'translate(462px,526px)'},
@@ -78,33 +251,232 @@
       const sway={direction:'alternate',easing:'ease-in-out'};
       loop('bob',2.1,{transform:['translateY(-2px) rotate(-.65deg)','translateY(1px) rotate(.65deg)']},sway);
       loop('junk',35,{transform:['translate(614px,448px)','translate(234px,449px)']},sway);
-      loop('cirrus',38,{transform:['translateX(-24px)','translateX(57px)']},sway);
-      loop('swifts',18,{transform:['translate(-15px,4px)','translate(66px,-14px)']},sway);
+      if (item.sky!=='night') loop(item.sky==='day'?'clouds':'cirrus',38,{transform:['translateX(-24px)','translateX(57px)']},sway);
+      if (item.sky!=='night') loop('swifts',18,{transform:['translate(-15px,4px)','translate(66px,-14px)']},sway);
       loop('wheel',110,{transform:['rotate(0deg)','rotate(360deg)']});
       loop('quay',3.6,{opacity:[.52,1]},sway);
       loop('beacons',2.1,{opacity:[.2,1]},sway);
-      loop('pad',1.6,{opacity:[.52,1]},sway);
+      if (item.id==='medical'||item.id==='taxi') loop('pad',1.6,{opacity:[.52,1]},sway);
       loop('glints',2.7,{opacity:[1,.46],transform:['translate(-6px,0)','translate(7px,2px)']},sway);
       loop('ripples',1.9,{opacity:[.47,1],transform:['translate(10px,1px)','translate(-9px,-1px)']},sway);
     }
-    function sync() {
-      const run=!paused && inView && !document.hidden;
-      if (run && !animations.length) animateHarbour();
-      for (const motion of animations) {
-        if (run && motion.playState!=='running') motion.play();
-        if (!run && motion.playState==='running') motion.pause();
+
+    function fire({art,group,loop}) {
+      const drill=16;
+      const sway={direction:'alternate',easing:'ease-in-out'};
+      for (const [i,rotor] of [...group.querySelectorAll('.hk-fire-rotor')].entries()) {
+        loop(rotor,.25,{transform:['rotate(0deg)','rotate(360deg)']},
+          {direction:i===0||i===3?'normal':'reverse',delay:-i*.04});
       }
-      toggle.toggleAttribute('data-paused',paused);
-      toggle.title=paused?'Play animation':'Pause animation';
-      toggle.setAttribute('aria-label',toggle.title);
+      loop('fire-hover',4,{transform:['translate(-6px,-5px)','translate(8px,7px)']},sway);
+      loop('fire-aim',2,{transform:['rotate(-1.4deg)','rotate(1.4deg)']},sway);
+      loop('fire-streaks',.5,{strokeDashoffset:['0','-82']});
+      loop('fire-splash',.5,{transform:['scale(.68)','scale(1.23)'],opacity:[1,.1]});
+      loop('fire-flare',1,{transform:['scale(1,.92) skewX(-3deg)','scale(.96,1.03) skewX(2deg)']},sway);
+      loop('fire-plume',4,{transform:['skewX(0deg)','skewX(9deg)']},sway);
+      // Lower the flames first. The smoke and spray clear before the next drill.
+      loop('fire-burn',drill,[
+        {offset:0,opacity:1,transform:'scale(1)'},
+        {offset:.2,opacity:1,transform:'scale(1)'},
+        {offset:.44,opacity:.85,transform:'scale(.8,.56)'},
+        {offset:.62,opacity:0,transform:'scale(.37,.09)'},
+        {offset:.84,opacity:0,transform:'scale(.37,.09)'},
+        {offset:1,opacity:1,transform:'scale(1)'}
+      ]);
+      const fade=stops=>stops.map(([offset,opacity])=>({offset,opacity}));
+      loop('fire-haze',drill,fade([[0,1],[.28,.9],[.69,0],[.86,0],[1,1]]));
+      loop('fire-cooled',drill,fade([[0,0],[.42,0],[.66,.74],[.8,.74],[.91,0],[1,0]]));
+      loop('fire-jet',drill,fade([[0,1],[.62,1],[.68,0],[.935,0],[.965,1],[1,1]]));
     }
-    toggle.addEventListener('click',()=>{paused=!paused;sync();});
-    preference.addEventListener('change',()=>{if (preference.matches) {paused=true;sync();}});
-    document.addEventListener('visibilitychange',sync);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;sync();}).observe(art);
+
+    function show({art,group,loop}) {
+      // One curved petal, its filament and the five lights at its heart.
+      // Rotate the group five times around a single central drone.
+      const petal=[
+        [-12,-16],[-21,-24],[-28,-33],[-34,-44],[-38,-55],[-41,-67],[-41,-79],[-40,-91],
+        [-36,-102],[-30,-112],[-22,-121],[-13,-129],[-2,-134],[9,-138],[21,-140],[33,-141],
+        [45,-141],[37,-131],[33,-118],[33,-105],[35,-91],[37,-78],[35,-65],[27,-54],
+        [16,-47],[9,-39],[3,-30],[-3,-21],[-14,-33],[-20,-48],[-21,-63],[-15,-78],
+        [0,-83],[10,-91],[6,-103],[-6,-103],[-10,-91]
+      ];
+      // One destination [x,y,colour] per drone. The matching was calculated
+      // once by minimising total squared travel. Sharing the same easing
+      // preserves spacing between neighbours throughout the change of scene.
+      const junk=[
+        [495,148,1],[460,156,0],[462,143,0],[466,129,0],[470,116,0],[420,105,0],[422,91,0],
+        [411,83,0],[425,79,0],[489,80,0],[497,69,0],[507,59,0],[518,50,0],[529,43,0],
+        [541,36,0],[554,31,0],[564,30,0],[561,44,0],[557,57,0],[555,71,0],[553,84,0],
+        [552,98,0],[553,112,0],[554,126,0],[533,107,1],[543,144,1],[527,145,1],[511,147,1],
+        [479,149,1],[490,112,1],[475,103,0],[504,110,1],[519,109,1],[538,75,1],[525,78,1],
+        [512,80,1],[481,91,0],[565,165,0],[560,153,0],[556,139,0],[606,139,0],[612,127,0],
+        [620,116,0],[630,106,0],[641,99,0],[653,93,0],[666,89,0],[664,102,0],[663,116,0],
+        [663,129,0],[674,168,0],[683,178,0],[712,189,2],[703,201,2],[695,194,2],[691,214,2],
+        [672,181,0],[679,199,2],[662,202,2],[645,185,0],[632,188,0],[620,166,1],[602,179,0],
+        [569,191,0],[571,178,0],[601,165,0],[602,152,0],[628,138,1],[635,165,1],[650,164,1],
+        [658,183,0],[668,156,0],[665,143,0],[643,136,1],[555,190,0],[578,190,0],[605,192,0],
+        [618,190,0],[628,208,2],[645,206,2],[680,226,2],[669,239,2],[713,278,3],[729,281,3],
+        [744,288,3],[698,282,3],[685,292,3],[671,300,3],[655,301,3],[640,296,3],[550,297,3],
+        [625,288,3],[594,278,3],[578,281,3],[564,288,3],[535,302,3],[557,258,2],[540,258,2],
+        [574,258,2],[560,215,2],[543,216,2],[542,189,0],[577,214,2],[594,213,2],[611,211,2],
+        [626,258,2],[609,258,2],[592,258,2],[610,281,3],[643,258,2],[657,252,2],[528,189,0],
+        [526,216,2],[509,217,2],[523,258,2],[506,258,2],[519,300,3],[504,293,3],[489,286,3],
+        [474,279,3],[430,295,3],[415,301,3],[399,301,3],[384,296,3],[369,289,3],[354,282,3],
+        [323,281,3],[309,290,3],[338,278,3],[387,255,2],[374,244,2],[361,233,2],[348,222,2],
+        [390,210,2],[424,213,2],[441,214,2],[458,215,2],[475,216,2],[500,187,0],[492,217,2],
+        [489,258,2],[472,258,2],[455,258,2],[438,258,2],[421,258,2],[403,258,2],[444,286,3],
+        [458,279,3],[487,186,0],[459,184,0],[440,187,0],[412,187,0],[407,212,2],[373,208,2],
+        [356,205,2],[335,211,2],[339,203,2],[322,200,2],[341,184,0],[343,170,0],[347,156,0],
+        [352,143,0],[359,130,0],[367,118,0],[387,98,0],[376,108,0],[398,90,0],[392,126,1],
+        [405,124,1],[420,120,0],[421,134,0],[423,148,0],[411,157,1],[427,162,0],[459,170,0],
+        [473,185,0],[433,175,0],[427,187,0],[398,186,0],[384,186,0],[397,157,1],[382,157,1],
+        [368,157,1],[355,185,0],[370,185,0],[514,188,0]
+      ];
+      const colours=['#ff476d','#ff9954','#ffda71','#42edff'];
+      const fleet=group.querySelector('#hk-show-fleet');
+      const seconds=20;
+      const pose=(x,y,fill)=>({transform:'translate('+x+'px,'+y+'px)',fill});
+      for (const [i,[x,y,colour]] of junk.entries()) {
+        const p=i%petal.length;
+        const angle=Math.floor(i/petal.length)*2*Math.PI/5;
+        const [u,v]=i===junk.length-1?[0,0]:petal[p];
+        const a=Math.round(521+u*Math.cos(angle)-v*Math.sin(angle));
+        const b=Math.round(166+u*Math.sin(angle)+v*Math.cos(angle));
+        const bloom=pose(a,b,!(u||v)||p>=32?'#ffda71':p>=28?'#fff4de':'#ff529f');
+        const sail=pose(x,y,colours[colour]);
+        let lamp=fleet.children[i];
+        if (!lamp) {
+          lamp=document.createElementNS(art.namespaceURI,'use');
+          lamp.setAttribute('href','#hk-show-bulb');
+          lamp.setAttribute('transform','translate('+a+' '+b+')');
+          lamp.setAttribute('fill',bloom.fill);
+          fleet.append(lamp);
+        }
+        // Each shape holds for six seconds. A soft crest of light moves
+        // across the petals and down the sails during the two holds.
+        const brush=.065+(a-390)/2700;
+        const sheen=.535+(b-25)/2750;
+        loop(lamp,seconds,[
+          {offset:0,...bloom},
+          {offset:brush-.04,...bloom},
+          {offset:brush,...bloom,fill:'#fff2e6'},
+          {offset:brush+.04,...bloom},
+          {offset:.23,...bloom,easing:'ease-in-out'},
+          {offset:.43,...sail},
+          {offset:sheen-.04,...sail},
+          {offset:sheen,...sail,fill:'#fff3d1'},
+          {offset:sheen+.04,...sail},
+          {offset:.73,...sail,easing:'ease-in-out'},
+          {offset:.93,...bloom},
+          {offset:1,...bloom}
+        ]);
+      }
+      const sway={direction:'alternate',easing:'ease-in-out'};
+      loop(fleet,5,{transform:['translate(0,2px)','translate(5px,-3px)']},sway);
+      loop('show-glow',5,{opacity:[.64,1]},sway);
+      loop('show-water',seconds,[
+        {offset:0,stroke:'#ff80c6'},{offset:.23,stroke:'#ff80c6'},
+        {offset:.43,stroke:'#ffba71'},{offset:.73,stroke:'#ffba71'},
+        {offset:.93,stroke:'#ff80c6'},{offset:1,stroke:'#ff80c6'}
+      ]);
+      loop('show-water',2.5,{transform:['translate(-6px,0)','translate(7px,2px)'],opacity:[.44,.77]},sway);
+      loop('show-wake',2,{transform:['translate(8px,2px)','translate(-8px,0)'],opacity:[.24,.58]},sway);
     }
-    sync();
+
+    function rescue({loop}) {
+      spinScout(loop);
+      const sway={direction:'alternate',easing:'ease-in-out'};
+      loop('rescue-flight',9,{transform:['translate(474px,124px)','translate(446px,100px)']},sway);
+      loop('rescue-beam',18,[
+        {offset:0,transform:'rotate(-63deg)'},{offset:.12,transform:'rotate(-63deg)',easing:'ease-in-out'},
+        {offset:.34,transform:'rotate(12deg)',easing:'ease-in-out'},
+        {offset:.61,transform:'rotate(-61deg)'},{offset:1,transform:'rotate(-63deg)'}
+      ]);
+      for(const id of ['rescue-lock','rescue-ping']) {
+        loop(id,18,[{offset:0,opacity:1},{offset:.11,opacity:1},{offset:.15,opacity:0},
+          {offset:.59,opacity:0},{offset:.62,opacity:1},{offset:1,opacity:1}]);
+      }
+      loop('rescue-wave',.6,{transform:['rotate(-42deg)','rotate(8deg)']},sway);
+      loop('rescue-team',18,[
+        {offset:0,transform:'translate(575px,449px)'},{offset:.3,transform:'translate(640px,434px)'},
+        {offset:.52,transform:'translate(722px,411px)'},{offset:.67,transform:'translate(771px,390px)'},
+        {offset:.72,transform:'translate(762px,376px)'},{offset:.81,transform:'translate(709px,368px)'},
+        {offset:.88,transform:'translate(693px,367px)'},{offset:.96,transform:'translate(575px,449px)'},
+        {offset:1,transform:'translate(575px,449px)'}
+      ]);
+      loop('rescue-team',18,[{offset:0,opacity:1},{offset:.81,opacity:1},{offset:.88,opacity:0},
+        {offset:.96,opacity:0},{offset:1,opacity:1}]);
+      loop('rescue-step',.3,{transform:['translateY(-2px)','translateY(1px)']},sway);
+    }
+
+    function taxi({art,group,loop}) {
+      // Approach, settle, lift vertically, then accelerate out over the bay.
+      // The wheels are 64 units below the origin. At 75% scale they touch y=526.
+      const trip=18, route=[];
+      function point(offset,x,y,size,pitch) {
+        route.push({offset,transform:'translate('+x+'px,'+y+'px) scale('+size+') rotate('+pitch+'deg)'});
+      }
+      let start=[0,484,145,1.11,1.5];
+      point(...start);
+      function curve(end,cx,cy,dx,dy) {
+        for (let step=1;step<=16;step++) {
+          const t=step/16, u=1-t, ease=t*t*(3-2*t);
+          const arc=(index,a,b)=>u*u*u*start[index]+3*u*t*(u*a+t*b)+t*t*t*end[index];
+          point(step===16?end[0]:start[0]*u+end[0]*t,arc(1,cx,dx),arc(2,cy,dy),
+            start[3]+ease*(end[3]-start[3]),start[4]+ease*(end[4]-start[4]));
+        }
+        start=end;
+      }
+      curve([.17,710,180,.97,3],571,145,648,152);
+      curve([.26,800,292,.81,-2],743,195,786,243);
+      curve([.36,823,445,.75,0],816,346,823,412);
+      curve([.41,823,478,.75,0],823,461,823,478);
+      start=[.5,823,478,.75,0];
+      point(...start);
+      curve([.61,823,289,.77,-2],823,478,823,389);
+      curve([.74,1000,121,.7,-5],823,171,879,121);
+      curve([.81,1300,100,.55,-2],1065,121,1189,108);
+      // Reset beyond the edges, including on ultra-wide displays.
+      start=[.811,-234,107,.73,0];
+      point(...start);
+      curve([1,484,145,1.11,1.5],204,112,386,145);
+      loop('taxi-route',trip,route);
+      loop('taxi-route',trip,[{offset:0,opacity:1},{offset:.76,opacity:1},
+        {offset:.81,opacity:0},{offset:.811,opacity:0},{offset:.82,opacity:1},{offset:1,opacity:1}]);
+      loop('taxi-shadow',trip,[{offset:0,opacity:0},{offset:.26,opacity:0},
+        {offset:.41,opacity:1},{offset:.5,opacity:1},{offset:.61,opacity:0},{offset:1,opacity:0}]);
+      for (const [i,blade] of [...group.querySelectorAll('.hk-taxi-blade')].entries()) {
+        loop(blade,.225,{transform:['rotate(0deg)','rotate(360deg)']},
+          {direction:i===0||i===3?'normal':'reverse',delay:-i*.051});
+      }
+    }
+
+    function space({loop}) {
+      spinScout(loop);
+      spinCourier(loop);
+      // Two operators need one crossing. The inspection flight waits until the
+      // other vehicle has passed the marked area before it enters the corridor.
+      const fly=(id,points,right)=>loop(id,18,points.map(([offset,x,opacity=1])=>{
+        const y=206+(x-616)*(right?1:-1)*118/324;
+        return {offset,opacity,transform:'translate('+x+'px,'+y+'px) scale('+(right ? .72 : .8)+')'};
+      }));
+      fly('space-first',[[0,352],[.08,352],[.20,460],[.42,862],[.47,940],
+        [.52,940],[.56,940,0],[.86,352,0],[.93,352],[1,352]],true);
+      fly('space-second',[[0,881],[.08,881],[.18,820],[.47,820],[.52,805],
+        [.76,380],[.84,292],[.86,292],[.9,292,0],[.94,881,0],[1,881]],false);
+      loop('space-zone',18,[
+        {offset:0,stroke:'#ffd072',fill:'#f28a45'},
+        {offset:.425,stroke:'#ffd072',fill:'#f28a45'},
+        {offset:.46,stroke:'#7fffe2',fill:'#26d8ca'},
+        {offset:.86,stroke:'#7fffe2',fill:'#26d8ca'},
+        {offset:.93,stroke:'#ffd072',fill:'#f28a45'},
+        {offset:1,stroke:'#ffd072',fill:'#f28a45'}
+      ]);
+      loop('space-hand',4,{transform:['rotate(0deg)','rotate(360deg)']});
+      loop('space-hold',18,[{offset:0,opacity:1},{offset:.42,opacity:1},
+        {offset:.44,opacity:0},{offset:.95,opacity:0},{offset:1,opacity:1}]);
+      loop('space-go',18,[{offset:0,opacity:0},{offset:.44,opacity:0},{offset:.46,opacity:1},
+        {offset:.56,opacity:1},{offset:.61,opacity:0},{offset:1,opacity:0}]);
+    }
   }
   function delivery() {
     const board=main.querySelector('.race-board'), input=board.querySelector('input');
