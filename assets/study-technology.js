@@ -35,11 +35,15 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 (() => {
   'use strict';
   const root = document.getElementById('flight-guide');
-  if (!root) return;
+  const clamp = (x,a,b) => Math.max(a,Math.min(x,b));
+  if (!root) {
+    if(document.getElementById('flight-index') && window.THREE)initTechnologyModels(true);
+    return;
+  }
 
   const one = (host,sel) => host.querySelector(sel);
   const all = (host,sel) => Array.from(host.querySelectorAll(sel));
-  const clamp = (x,a,b) => Math.max(a,Math.min(x,b));
+
   const ribbon = one(root,'.tg-route');
   const picker = one(ribbon,'select');
   const sections = all(root,'.tg-chapter');
@@ -1178,7 +1182,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 
 
   // Marine geometry and teaching models use the same locally bundled Three.js.
-  function initTechnologyModels(){
+  function initTechnologyModels(slides=false){
 // The sky surrounds the harbour. A second, low-resolution camera supplies the sea with
 // a live reflection of the same lights, traffic, landmarks and aircraft.
 function makeEnvironment(T,scene,night,twilight=''){
@@ -2720,6 +2724,12 @@ models.drone=function(K){
     board.box(.239*a,.065,0,.053,.081,.259,C.ice);
   }
   board.finish();
+  const orders=group(payload);
+  for(const sign of [-1,1]){
+    box(orders,.139*sign,-.019,.365,.236,.26,.024,C.ice,.018);
+    box(orders,.139*sign,.043,.384,.15,.045,.019,C.teal);
+    box(orders,.139*sign,-.04,.384,.13,.021,.02,C.ink);
+  }
   box(payload,0,0,0,1.019,.569,.705,C.gold,.052);
   box(payload,0,.218,0,1.053,.083,.729,C.orange,.027);
   box(payload,0,.288,0,.73,.066,.426,C.ink,.023);
@@ -2775,12 +2785,14 @@ models.drone=function(K){
     pack.position.set(-.35-.086*open,.274+.399*open,0);
     brain.position.set(.366+.111*open,.201+.383*open,0);
     for(const {rotor,sign} of fans)rotor.spin(t,dt,s.open?.166:.45,sign,.119*sign);
+    orders.visible=s.load===1||s.load===2;
     const index=s.open?s.step:-1;
     for(let i=0;i<markers.length;i++){
       const halo=markers[i];
       halo.visible=index===i;
       if(halo.visible)halo.scale.setScalar(still?1:1+.04*Math.sin(4*t));
     }
+    if(s.load!=null&&s.open&&s.step===5)return orders.visible?'Two orders in one carrier':s.load===3?'One order per flight · two flights':'One order in the carrier';
     return s.open?['1  ·  Battery pack','2  ·  Flight computer','3  ·  Electric motor','4  ·  Propeller','5  ·  Radio antenna','6  ·  Sample payload'][s.step]:'Closed shell  ·  Four motors';
   }};
 };
@@ -4623,6 +4635,176 @@ function fitControls(v){
   }catch(e){console.warn('Illustrated guide active',e);stop()}
 }
 
+    if(slides){
+// Additional models for the two slide experiments on shared infrastructure.
+// All four controls are zero-based, just like the original comparison routes.
+(()=>{
+  const tau=2*Math.PI;
+  function platform(K,w,d){
+    const {T,C,root,group,box}=K,g=group(root,0,.36,0);
+    box(g,0,-.193,0,w,.34,d,0x38536d,.11);
+    box(g,0,-.062,0,w-.07,.124,d-.07,0x213c56,.05);
+    const trim=laeMarineKit(T,g);
+    for(let i=-8;i<=8;i++){
+      trim.box(i*w/18,-.202,d/2,.105,.278,.053,C.steel);
+      trim.box(i*w/18,-.086,d/2,.18,.055,.067,i%3?C.ice:C.gold,0,1);
+    }
+    for(const sign of [-1,1]){
+      trim.box(sign*(w/2-.12),.006,0,.037,.012,d-.22,C.ice);
+      for(let i=-4;i<=4;i++)trim.box(sign*(w/2-.12),.029,i*d/10,.088,.059,.076,C.gold,0,1)
+    }
+    trim.finish();return g
+  }
+  // All parked craft have their motors switched off.
+  function parked(K,g,x,z,k){
+    const plane=K.taxi(g,x,.037,z,k);
+    plane.root.rotation.y=-.14;
+    plane.update(0,0);
+    return plane.root
+  }
+  models.capacity=function(K){
+    const {T,C,box,disc,group,ring,label}=K;
+    const site=platform(K,8.44,5.2),paint=laeMarineKit(T,site);
+    const padLights=new T.MeshBasicMaterial(),standLights=new T.MeshBasicMaterial();
+    // Back row for movement, front row for parking. Each group moves as a
+    // unit, so even a single available bay stays centred on the pier.
+    const pads=[],stands=[];
+    for(let i=0;i<2;i++){
+      const p=group(site,0,0,-1.23),m=laeMarineKit(T,p);
+      pads.push(p);
+      disc(p,0,.016,0,1.18,0x116477);
+      ring(p,0,.029,0,1.115,.025,C.ice);
+      ring(p,0,.048,0,.952,.033,padLights);
+      for(const side of [-1,1]){
+        m.rod([side*.407,.047,-.426],[0,.047,.447],.08,C.white);
+        m.box(side*1.16,.04,0,.247,.039,.084,C.white)
+      }
+      for(let j=0;j<20;j++){
+        const a=tau*j/20;
+        m.box(1.175*Math.cos(a),.045,1.175*Math.sin(a),.064,.052,.064,j%5?C.teal:C.gold,0,1)
+      }
+      m.finish();
+    }
+    for(let j=-11;j<=11;j++)paint.box(j*.338,.014,.224,.187,.017,.035,C.ice);
+    for(const x of [-3.66,3.66]){
+      for(const side of [-1,1])paint.rod([x+side*.135,.025,-.19],[x,.025,.041],.035,C.gold);
+      paint.box(x,.023,-.29,.056,.02,.413,C.gold)
+    }
+    paint.finish();
+    const first=parked(K,site,0,1.348,.209);
+    for(let i=0;i<4;i++){
+      const s=group(site,0,0,1.348);
+      stands.push(s);
+      box(s,0,.017,0,1.81,.032,1.79,0x35546e);
+      for(const side of [-1,1]){
+        box(s,side*.896,.053,0,.046,.037,1.797,standLights);
+        box(s,0,.053,side*.887,1.817,.037,.049,standLights);
+        box(s,side*.698,.091,.761,.233,.102,.093,C.gold,.018)
+      }
+      const plane=i?first.clone():first;
+      s.add(plane);plane.position.set(0,.05,0)
+    }
+    label(site,'Pads · 10 min',0,.466,-2.49,.317,C.teal);
+    label(site,'Stands · 20 min',0,.128,2.69,.315,C.gold);
+    const lamps=(m,full,t)=>{
+      m.color.setHex(full?C.gold:C.teal);
+      if(full)m.color.multiplyScalar(.8+.2*Math.cos(t*3))
+    };
+    function arrange(row,n,spacing){
+      row.forEach((item,i)=>{
+        item.visible=i<n;
+        item.position.x=(i-(n-1)/2)*spacing
+      })
+    }
+    return {center:[0,.11,0],span:11.36,pitch:.694,yaw:.093,
+      update(s,t){
+        const n=s.pad+1,m=s.stand+1;
+        arrange(pads,n,3.96);arrange(stands,m,1.969);
+        // A visit requires 10 total pad minutes and 20 stand minutes.
+        lamps(padLights,6*n<=3*m,t);lamps(standLights,3*m<=6*n,t);
+        return n+(n===1?' pad':' pads')+' · '+m+(m===1?' stand':' stands')+' · Gold marks the limit'
+      }}
+  };
+  models.chargers=function(K){
+    const {T,C,group,box,ball,path,label}=K;
+    const g=platform(K,8.50,5.18),a=laeMarineKit(T,g);
+    // Substation with two input banks. Only the second bank changes when
+    // the site is upgraded. A single socket always keeps its own limit.
+    const x=-3.16;
+    box(g,x,.114,0,1.484,.228,1.807,C.ink,.054);
+    box(g,x,.863,0,1.33,1.304,1.61,C.ice,.09);
+    box(g,x,1.524,0,1.446,.139,1.719,C.gold,.045);
+    box(g,x,.895,.809,1.066,1.038,.074,C.ink,.049);
+    const bolt=[[.154,1.274],[-.211,.865],[.174,.865],[-.156,.452]];
+    for(let i=1;i<4;i++)a.rod([x+bolt[i-1][0],bolt[i-1][1],.868],[x+bolt[i][0],bolt[i][1],.868],.065,C.gold,1);
+    const bank=[];
+    for(const side of [-1,1]){
+      a.box(x+side*.306,1.595,0,.496,.034,1.389,C.ink);
+      for(let j=-3;j<=3;j++){
+        const light=box(g,x+side*.306,1.627,j*.174,.391,.053,.103,C.teal,.021);
+        if(side>0)bank.push(light)
+      }
+    }
+    const single=label(g,'240 kW',x,1.984,0,.338,C.cyan);
+    const double=label(g,'480 kW',x,1.984,0,.338,C.cyan);
+    const sockets=[];
+    const lit=new T.MeshBasicMaterial({color:0x77ffe7});
+    const dark=new T.MeshBasicMaterial({color:0x476680});
+    const lead=(p,pts)=>{
+      path(p,pts,.083,C.ink);
+      const curve=new T.CatmullRomCurve3(pts.map(q=>new T.Vector3(...q)));
+      const beads=Array.from({length:5},()=>ball(p,0,0,0,.092,.092,.092,lit));
+      return (t,rate)=>{
+        for(let i=0;i<beads.length;i++){
+          beads[i].visible=rate>0;
+          if(rate)curve.getPointAt((t*rate+i/beads.length)%1,beads[i].position)
+        }
+      }
+    };
+    const main=lead(g,[[-2.529,.597,0],[-2.22,.299,0],[-1.908,.273,0],[-1.493,.273,0]]);
+    box(g,-1.477,.286,0,.383,.364,.467,C.gold,.072);
+    for(const sign of [-1,1]){
+      const z=sign*1.221;
+      a.box(1.851,.015,z,3.487,.023,2.171,0x31506d);
+      for(const side of [-1,1]){
+        a.box(1.851+side*1.726,.046,z,.056,.043,2.17,C.gold);
+        a.box(1.851,.046,z+side*1.076,3.49,.043,.05,C.gold)
+      }
+      const p=group(g,-.43,0,z);
+      box(p,0,.065,0,.8,.13,.753,C.ink,.045);
+      box(p,0,.648,0,.606,1.14,.594,C.white,.076);
+      box(p,0,.81,.301,.47,.531,.052,C.ink,.034);
+      // Two bars show the fraction of the socket rating, including when
+      // movement is paused. A disconnected stand has both bars dark.
+      const bars=[.777,.952].map(y=>box(p,0,y,.332,.348,.108,.042,lit,.016));
+      box(p,0,1.18,0,.645,.079,.632,C.gold,.028);
+      const taxi=parked(K,g,1.88,z,.288);
+      const plug=group(g);
+      const line=lead(g,[[-1.467,.268,0],[-1.382,.19,z*.71],[-1.138,.193,z],[-.713,.651,z]]);
+      const cable=lead(plug,[[-.43,.719,z+.325],[-.03,.213,z+.577],[.623,.111,z+.69],[1.5,.16,z+.624],[1.74,.345,z+.194]]);
+      label(g,sign<0?'A':'B',-.444,1.51,z,.267,C.teal);
+      sockets.push({taxi,bars,plug,line,cable})
+    }
+    a.finish();
+    return {center:[0,.359,0],span:11.196,pitch:.667,yaw:.086,
+      update(s,t){
+        const n=s.planes+1,limit=240*(1+s.grid),share=Math.min(240,limit/n);
+        single.visible=!s.grid;double.visible=!!s.grid;
+        bank.forEach(b=>b.material=s.grid?lit:dark);
+        main(t,n*share/480);
+        sockets.forEach(({taxi,bars,plug,line,cable},i)=>{
+          taxi.visible=plug.visible=i<n;
+          bars.forEach((lamp,j)=>lamp.material=i<n&&share>j*120?lit:dark);
+          line(t,i<n?share/240:0);cable(t,share/240)
+        });
+        return n+' aircraft · 24 kWh each · '+limit+' kW site limit'
+      }}
+  };
+})();
+
+      window.laeStageFactory=id=>modelStage(window.THREE,id);
+      return;
+    }
     installModels();
   }
 
