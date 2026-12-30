@@ -15,6 +15,10 @@
   const header = document.getElementById('quarto-header');
   const controls = new Map();
   const handlers = {};
+  const services = window.laeGuideServices;
+  const gallery = one(root, '#pictures');
+  const items = all(root, '.tg-test');
+  const questionFor = id => items.findIndex(item => item.id === id);
   const text = (el,value) => {if (el && el.textContent!==String(value)) el.textContent=value;};
   const attr = (el,name,value) => {if (el && el.getAttribute(name)!==String(value)) el.setAttribute(name,value);};
   const tell = (scene,title,explanation) => {
@@ -47,6 +51,7 @@
     const count = one(scene,'[data-count]');
     const steps = one(scene,'[data-set=step]')?.querySelectorAll('[data-value]').length || 0;
     function draw(name) {
+      if (name) services?.topics[scene.id]?.normalise?.(s,name);
       for (const set of sets) {
         for (const b of all(set,'[data-value]')) {
           attr(b,'aria-pressed',s[set.dataset.set]===Number(b.dataset.value));
@@ -175,6 +180,7 @@
     chartDescription(scene,'In a minute the vertical phase uses four kilowatt-hours. Cruising uses one. '+
        'The two phases use '+vertical+' and 12 kilowatt-hours respectively.');
     shareHover('turnaround','wait',hover);
+    shareHover('meter','extra',hover);
   };
 
 
@@ -254,6 +260,18 @@
       set('slot',clamp(Math.round((at-179)/36),0,12));
     });
     bind('evtol','flight',(set,x)=>set('step',x<187?0:x<379?1:x<596?2:3));
+    for (const [id,topic] of Object.entries(services?.topics||{})) {
+      if (topic.tap) bind(id,'touchpic',(set,x,start,done)=>{
+        if (!done || Math.abs(x-start.x)>14) return;
+        for (const [key,value] of Object.entries(topic.tap(start.state,x))) set(key,value);
+      });
+    }
+    if (services?.topics.mapping) bind('mapping','map',(set,x,start,done)=>{
+      const dx=x-start.x, previous=start.state.overlap;
+      let value=previous-5*Math.round(dx/40);
+      if (done && Math.abs(dx)<6) value=previous+(x>540-8*previous?-5:5);
+      set('overlap',clamp(value,0,30));
+    });
   }
 
 
@@ -364,7 +382,7 @@
   };
 
 
-  // All six questions can be reviewed. Only the current page holds the choices.
+  // Every picture has a question. Only the current page holds the choices.
   function practice() {
     const quiz=one(root,'#check');
     const cards=all(quiz,'[data-test]'), links=all(quiz,'[data-question]');
@@ -387,7 +405,7 @@
         attr(b,'aria-label',names[i]+', '+flag);
         text(one(b,'b'),flag==='solved'?'✓':flag==='revisit'?'?':'');
       });
-      text(progress,good===cards.length?'All six solved':good+' of '+cards.length+' solved');
+      text(progress,good===cards.length?'All '+cards.length+' solved':good+' of '+cards.length+' solved');
       retry.hidden=missed===0;
       clear.hidden=marks.every(x=>x===null);
       text(retry,missed>1?'Revisit '+missed+' questions':'Revisit one question');
@@ -414,6 +432,11 @@
       }
       finishReview();
       if (focus) {
+        if (!inRoom) {
+          const url=new URL(location.href);
+          url.hash=cards[i].id;
+          try {history.replaceState(history.state,'',url);} catch {}
+        }
         const title=one(cards[i],'h3');
         title.focus({preventScroll:true});
         if (!inRoom) {
@@ -425,6 +448,7 @@
     // A side trip from the quiz borrows the reader's diagram. Set the
     // question's assumptions together, then restore the reader's settings.
     const examples={
+      ...services?.examples,
       drone:[{step:1,open:true},
         'Follow the correction from sensor to motor. Which part compares the measured tilt with the intended tilt?'],
       lift:[{angle:30,support:0},
@@ -458,7 +482,7 @@
       const nav=document.createElement('div');
       nav.className='tg-qnav';
       const back=document.createElement('a');
-      back.href='#check';
+      back.href='#'+cards[current].id;
       back.className='tg-return tg-primary tg-action';
       back.style.marginTop='0';
       text(back,'Return to question '+(current+1)+' ↓');
@@ -487,14 +511,18 @@
       back.addEventListener('click',e=>{
         if (e.metaKey||e.ctrlKey||e.altKey||e.shiftKey) return;
         e.preventDefault();
-        if (location.hash!=='#check') location.hash='check';
+        if (location.hash!==back.hash) location.hash=back.hash;
         show(current,true);
       });
     }
     // The chapter menu and the browser's Back key can also return to the quiz.
     addEventListener('hashchange',()=>{
-      if (returning&&!inRoom&&location.hash==='#check') finishReview();
+      if (inRoom) return;
+      if (returning&&location.hash==='#check') finishReview();
+      const selected=questionFor(location.hash.slice(1));
+      if (selected>=0) show(selected,true);
     });
+    // A URL can point directly to an unanswered question. Answers stay local.
     function reset() {
       for (let i=0;i<cards.length;i++) choose(i,null);
       show(0,true);
@@ -515,7 +543,7 @@
       if (b===clear) reset();
       if (b.classList.contains('tg-revisit')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey) review(b);
     });
-    show(0); summary();
+    show(Math.max(0,questionFor(location.hash.slice(1)))); summary();
     return {
       get index(){return current;},
       get answered(){return marks[current]!==null;},
@@ -1008,7 +1036,7 @@
       if (!keepAddress&&location.hash==='#words'&&location.protocol!=='file:') {
         const here=new URL(location.href);
         here.hash='';
-        history.replaceState(history.state,'',here.href);
+        try {history.replaceState(history.state,'',here.href);} catch {}
       }
       if (!goto) {
         source?.focus({preventScroll:true});
@@ -1029,12 +1057,16 @@
       if (scene) {
         const model=controls.get(scene.id);
         const selected=link.dataset.preset.split(' ');
+        const exact=services?.topics[scene.id];
         for (const instruction of selected) {
           if (!instruction) continue;
           if (instruction==='more') {item=one(scene,'.tg-more');continue;}
           const [name,value]=instruction.split('=');
-          model.set(name,typeof model.s[name]==='boolean'?value==='1':Number(value));
+          const setting=typeof model.s[name]==='boolean'?value==='1':Number(value);
+          if (exact) model.s[name]=setting;
+          else model.set(name,setting);
         }
+        if (exact) model.draw();
       }
       if (item) item.open=true;
       if (location.hash!=='#'+id) location.hash=id;
@@ -1116,7 +1148,7 @@
   const railLinks=all(ribbon,'.tg-stops a');
   const selectCurrent=(id,chapter=id)=>{
     if (picker.value!==id) picker.value=id;
-    active=id==='top'?'aircraft':id;
+    active=id==='top'||id==='pictures'?'aircraft':id;
     for (const a of railLinks) {
       if (a.hash==='#'+chapter) attr(a,'aria-current','location');
       else a.removeAttribute('aria-current');
@@ -1141,12 +1173,12 @@
     const lab=current&&one(current,'.tg-lab[open]');
     const box=lab?.getBoundingClientRect();
     if (box&&box.top<=line&&box.bottom>line) selectCurrent(lab.id,current.id);
-    else selectCurrent(current?.id||'top');
+    else selectCurrent(current?.id||(gallery?.getBoundingClientRect().top<=line?'pictures':'top'));
   }
   function schedule(){if (!queued) {queued=true;requestAnimationFrame(follow);}}
   function target(id) {return sections.find(el=>el.id===id);}
   function locate(id,focus=false) {
-    const lab=trials.get(id), scene=lab||target(id);
+    const lab=trials.get(id), scene=lab||(id==='pictures'?gallery:target(id));
     if (!scene && id!=='top') return;
     if (lab) lab.open=true;
     if (scene&&focus) {
@@ -1178,6 +1210,7 @@
   addEventListener('scroll',schedule,{passive:true});
   addEventListener('resize',schedule,{passive:true});
   header?.addEventListener('transitionend',schedule);
+  services?.install({handlers,one,all,text,attr,describe,tell,shareHover});
   for (const el of sections) if (el.id!=='check') engage(el);
   operatePictures();
   const questions=practice();
@@ -1203,6 +1236,7 @@
     const marker=document.createComment('Reading position');
     const caption=document.createComment('Close-up position');
     const prompts={
+      ...Object.fromEntries(Object.entries(services?.topics||{}).map(([id,m])=>[id,m.route])),
       aircraft:[0,1,2,3].map(step=>({step})),
       drone:[0,1,2,3,4,5].map(step=>({step,open:true})),
       lift:[{angle:0,support:0},{angle:30,support:0},{angle:30,support:1}],
@@ -1243,6 +1277,13 @@
       const row=sequence()[i];
       if (!row) return;
       if (trial) {trialControls.get(trial.id).apply(row);return;}
+      // Change both settings together so choosing a preset cannot send a
+      // multi-stage example back to the assumption it just resolved.
+      if (services?.topics[current.id]) {
+        Object.assign(model().s,row);
+        model().draw();
+        return;
+      }
       for (const [key,v] of Object.entries(row)) model().set(key,v);
     }
     function addressBar(open) {
@@ -1250,7 +1291,7 @@
       const url=new URL(location.href);
       if (open) url.searchParams.set('view','class');
       else url.searchParams.delete('view');
-      url.hash=here();
+      url.hash=quiz()?items[questions.index].id:here();
       // Some local-file viewers do not allow history changes.
       try {history.replaceState(history.state,'',url);} catch {}
     }
@@ -1309,6 +1350,11 @@
       const {s}=model();
       let words=figureWords.get(current);
       if (show) {
+        if (services?.topics[current.id]) {
+          const selected=all(current,'.tg-choice [aria-pressed=true],.tg-range [data-read]')
+            .map(node=>node.textContent.trim()).join('. ');
+          words=one(current,'.tg-lead').textContent+' '+selected+'.';
+        }
         if (current.id==='aircraft') words=[
           'A small electric quadcopter. A pilot on the ground controls it.',
           'An electric survey plane with fixed wings and a remote pilot.',
@@ -1343,6 +1389,8 @@
       ctl('experiment').hidden=!one(current,'.tg-lab');
       attr(ctl('experiment'),'aria-pressed',!!trial);
       ctl('closer').hidden=question;
+      ctl('qr').hidden='preview' in root.dataset && (question || !!services?.topics[current.id]);
+      if (question && location.hash!=='#'+items[questions.index].id) addressBar(true);
       ctl('explain').hidden=question||(!trial&&(deeper||predicting));
       text(ctl('explain'),trial?(reason?'Try again':'Why?'):'Ask again');
       text(one(screen,'.tg-key-hint'),question?'A, B or C to answer · R to reveal':
@@ -1503,15 +1551,17 @@
     }
 
     function share() {
+      if (ctl('qr').hidden) return;
       const option=chooser.selectedOptions[0];
-      const code=atob(option.dataset.code);
+      const code=atob(quiz()?option.dataset.quiz.split('.')[questions.index]:option.dataset.code);
       let d='';
       for (let i=0;i<37*37;i++) {
         if (code.charCodeAt(i>>3) & (128>>(i&7))) d+='M'+(4+i%37)+' '+(4+Math.floor(i/37))+'h1v1h-1Z';
       }
       attr(one(join,'path'),'d',d);
-      const publicLink='https://kochiuyu.github.io/lae-companion/technology.html#'+here();
-      text(one(join,'.tg-which'),option.textContent);
+      const dest=quiz()?items[questions.index].id:here();
+      const publicLink='https://kochiuyu.github.io/lae-companion/technology.html#'+dest;
+      text(one(join,'.tg-which'),quiz()?'Picture question '+(questions.index+1):option.textContent);
       text(address,publicLink);
       address.href=publicLink;
       join.showModal();
@@ -1582,10 +1632,13 @@
     function sync() {
       const url=new URL(location.href);
       const id=url.hash.substring(1);
-      const selected=slides.includes(id)||trials.has(id)?id:'aircraft';
+      const q=questionFor(id);
+      const selected=q>=0?'check':slides.includes(id)||trials.has(id)?id:'aircraft';
       if (url.searchParams.get('view')==='class') {
+        if (q>=0) questions.show(q);
         if (!inRoom) start(selected);
         else if (selected!==here()) loadScene(selected);
+        else if (q>=0) {refresh(); focusStage();}
       } else if (inRoom) close(false);
     }
     addEventListener('hashchange',sync);
@@ -1600,8 +1653,10 @@
   classroom();
   printing();
   addEventListener('load',()=>{
-    if (!inRoom && target(location.hash.slice(1))) {
-      requestAnimationFrame(()=>locate(location.hash.slice(1)));
-    }
+    if (inRoom) return;
+    const id=location.hash.slice(1);
+    const q=questionFor(id);
+    if (q>=0) requestAnimationFrame(()=>{if(!inRoom) questions.show(q,true);});
+    else if (target(id)||id==='pictures') requestAnimationFrame(()=>locate(id));
   },{once:true});
 })();

@@ -1,5 +1,6 @@
-"""Six short visual questions. The answers are also available without JavaScript."""
+"""Short visual questions. The answers are also available without JavaScript."""
 from html import escape
+from . import service_check
 from typing import NamedTuple
 from .ink import (INK, EDGE, PLUM, TEAL, MINT, GOLD, RUST, PAPER, TIDE, FOG,
                   at, use, g, join, dot, box, ellipse, arrow, label, line,
@@ -160,6 +161,9 @@ QUESTIONS = [
 ]
 
 
+QUESTIONS.extend(service_check.additional(Task))
+
+
 def item(i, task):
     card = svg(task.draw(), task.alt, h=420)
     buttons = join(
@@ -172,7 +176,7 @@ def item(i, task):
     answer = escape(task.options[task.correct])
     why = escape(task.feedback[task.correct])
     return f"""
-    <article class="tg-test" data-test="{i}" data-right="{task.correct}" aria-labelledby="tg-task-{i}">
+    <article class="tg-test" id="question-{i+1}" data-test="{i}" data-right="{task.correct}" aria-labelledby="tg-task-{i}">
       <div class="tg-prompt">
         <div class="tg-eyebrow">Question {i+1} of {len(QUESTIONS)}</div>
         <h3 id="tg-task-{i}" tabindex="-1">{escape(task.question)}</h3>
@@ -197,18 +201,18 @@ def section():
                  f'<span>{i+1}</span><b aria-hidden="true"></b></button>'
                  for i, q in enumerate(QUESTIONS))
     return f"""
-    <section class="tg-chapter" id="check" data-unit="11" aria-labelledby="tg-title-check">
+    <section class="tg-chapter" id="check" data-unit="{len(QUESTIONS)+1}" aria-labelledby="tg-title-check">
       <div class="tg-wrap tg-quiz">
         <header class="tg-check-head">
           <div>
-            <h2 id="tg-title-check">Six picture questions</h2>
+            <h2 id="tg-title-check">{len(QUESTIONS)} picture questions</h2>
             <p class="tg-action tg-small">Try as often as you like. Answers stay on this page.</p>
           </div>
           <div class="tg-action tg-quiz-rail" role="group" aria-label="Pick a question">{links}</div>
         </header>
         {prompts}
         <div class="tg-action tg-tally">
-          <span data-total aria-live="polite" aria-atomic="true">0 of 6 solved</span>
+          <span data-total aria-live="polite" aria-atomic="true">0 of {len(QUESTIONS)} solved</span>
           <button type="button" class="tg-link" data-retry hidden>Try missed questions</button>
           <button type="button" class="tg-link" data-clear>Start again</button>
         </div>
@@ -222,6 +226,6 @@ def paper_answers():
         response=escape(task.options[task.correct])
         explanation=escape(task.feedback[task.correct])
         letter='ABC'[task.correct]
-        answers.append(f'<h3>{i+1} · {letter} · {response}</h3><p>{explanation}</p>')
-    return ('<div class="tg-answer-page"><h2>Answers to the six picture questions</h2>'+
+        answers.append(f'<div class="tg-key-row"><h3>{i+1} · {letter} · {response}</h3><p>{explanation}</p></div>')
+    return ('<div class="tg-answer-page"><h2>Answers to the picture questions</h2>'+
             join(answers)+'</div>')

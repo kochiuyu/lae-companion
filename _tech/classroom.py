@@ -4,11 +4,42 @@ from html import escape
 from pathlib import Path
 from .ink import join
 from .notes import TOUR
+from .check import QUESTIONS as QUIZ
 from .experiments import MENU
 
 # A question for discussion before the explanation, and a short account of
 # the second drawing. The fuller explanations stay in the reading view.
 CLOSER = {
+    'parcel': (
+        'The dock can take the box once the aircraft lands. The winch holds it until the ground takes its weight. '
+        'Both designs still need a handover to the customer.'),
+    'payload': (
+        'The two slim parcels share one HK$80 trip. Extra padding makes the pair too heavy. '
+        'A wide box fills the tray on its own. Either change means two HK$80 trips for the same two customers.'),
+    'wind': (
+        'At 20 km/h of wind, the slow leg lasts nine minutes and the fast leg four and a half. '
+        'Divide the whole distance by the whole time. The drone spends more of its trip at the lower speed.'),
+    'utm': (
+        'The services compare the teams’ plans and relay a warning. The operator decides what to do next. '
+        'A gap in the booking diary alone cannot establish that a flight may go ahead.'),
+    'message': (
+        'Midnight on the reference clock and eight in the morning in Hong Kong describe the same instant here. '
+        'Agree on the event, date and place too. A booking request still needs a decision.'),
+    'mapping': (
+        'Find the vent on the roof. Two photos taken from different positions give two lines of sight. '
+        'Where they meet helps locate the vent. Can you see why repeated identical vents might cause a problem?'),
+    'privacy': (
+        'The two reports could be identical. Cropping the report leaves the original alone. '
+        'The tighter camera view kept the windows out of the file in the first place.'),
+    'meter': (
+        'Each block here represents 6 kWh at the meter. Four reach the battery and one is lost. '
+        'At an invented 0.8 kg of CO₂ equivalent per kWh drawn, the total is 24 kg.'),
+    'taper': (
+        'The two areas represent energy. At 120 kW the pack gains two units per minute for 12 minutes. '
+        'Then it gains one per minute for eight minutes. The last eight units take 40% of the time.'),
+    'swap': (
+        'With two spares and 25 minutes per refill, follow the top bar to minute 25. '
+        'That is five minutes after C arrives. A faster refill or another equipped bay could close that gap.'),
     'aircraft': (
         'Compare the two in the top row. Both have a pilot on the ground. Only the quadcopter '
         'can rise straight up on electric power. Read down the first column to find the eVTOLs.'),
@@ -46,6 +77,33 @@ CLOSER = {
 # A teacher can start at any state in the diagrams. Pick a question
 # that matches what is on screen before revealing that state’s explanation.
 QUESTIONS = {
+    'parcel': (
+        'What carries the weight of the parcel right now?',
+        'Who will support the box when the aircraft lets go?',
+        'What must have happened before the box could come free?',
+        'Which part of the delivery might still take time?'),
+    'payload': (
+        'Two 900 g boxes fit side by side. How much of the trip cost does each order bear?',
+        'Will the packed pair fit within the weight allowance? How many trips will the shop pay for?',
+        'The pair weighs less than the limit. Is that enough to put both on board?'),
+    'wind': ('Which leg takes longer? Will the return make up all the time lost on the outward trip?',),
+    'utm': (
+        'What information would the survey team need to compare its plan with the clinic’s?',
+        'Which minutes do the two operators both want?',
+        'Moving B to minute 9 leaves a gap. What else could prevent the flight?',
+        'If a restriction starts at minute 10, which team will need to review its plan?',
+        'What could a manager learn from the log about the cost of coordination?'),
+    'message': (
+        'Does 08:00 alone tell the two systems when to expect the aircraft?',
+        'The clocks now agree. What else could the two systems still misunderstand?',
+        'The message says departure. Which details would identify a particular booking?',
+        'What does the receiver still need to decide?'),
+    'mapping': ('How much of the pier is covered once you count the shared part just once?',),
+    'privacy': ('Which details will remain in the saved original?',
+                'Does this report tell you everything the inspector originally recorded?'),
+    'meter': ('How much electricity must the operator buy to replenish this battery?',),
+    'taper': ('Which part of the charge could a more powerful supply shorten?',),
+    'swap': ('When C arrives at minute 20, which pack could it take? How long will C wait?',),
     'aircraft': (
         'Can this quadcopter be both a drone and an eVTOL?',
         'The survey plane runs on a battery. Why does it need a run-up?',
@@ -99,11 +157,16 @@ def annotations(ch):
 def classroom():
     codes = json.loads(Path(__file__).with_name('codes.json').read_text(encoding='utf-8'))
     entries = [(ch.key, f'{i:02} · {ch.short}') for i, ch in enumerate(TOUR,1)]
-    entries.append(('check', 'Six questions'))
-    assert set(codes) == {key for key,short in entries} | set(MENU)
-    options = join(f'<option value="{key}" data-code="{codes[key]}">{short}</option>'
-                   for key,short in entries)
-    options = '<optgroup label="Harbour trips">'+options+'</optgroup><optgroup label="Experiments">'
+    questions = ['question-'+str(i+1) for i in range(len(QUIZ))]
+    assert set(codes) == {key for key,short in entries} | set(MENU) | set(questions) | {'check'}
+    options = ''
+    for i, label in enumerate(('Harbour trips', 'Behind the scenes')):
+        options += f'<optgroup label="{label}">'
+        options += join(f'<option value="{key}" data-code="{codes[key]}">{short}</option>'
+                        for key,short in entries[i*10:i*10+10]) + '</optgroup>'
+    quiz_codes = '.'.join(codes[key] for key in questions)
+    options += (f'<option value="check" data-code="{codes["check"]}" data-quiz="{quiz_codes}">'
+                f'{len(QUIZ)} picture questions</option><optgroup label="Experiments">')
     options += join(f'<option value="{key}" data-code="{codes[key]}">{short}</option>'
                     for key,short in MENU.items()) + '</optgroup>'
     return f"""

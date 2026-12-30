@@ -1,4 +1,4 @@
-"""SVG drawing tools shared by the ten illustrations. No client-side drawing library."""
+"""SVG drawing tools shared by the illustrations. No client-side drawing library."""
 from html import escape
 from math import cos, sin, radians
 

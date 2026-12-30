@@ -79,13 +79,54 @@ WORDS = [
      'fix','position','','GPS receiver ground beacon distance ruler navigation'),
     ('Turnaround', 'The work between arrival and the next departure. Our example times the tasks on the stand.',
      'tractor','turnaround','','ground service recharging delay time'),
-    ('UTM', 'Traffic management for uncrewed aircraft. Sharing flight plans helps operators spot conflicting requests.',
-     'crossing','traffic','slot=6','UAS unmanned drone traffic management shared airspace timing booking clash conflict'),
+    ('UTM', 'Traffic management for uncrewed aircraft. Services help operators compare plans and receive updates.',
+     'notices','utm','limit=0 step=1','UAS unmanned drone traffic management shared airspace timing booking clash conflict'),
     ('Vertiport', 'A place built for aircraft that take off and land vertically. Explore the pad, stand, charger and terminal.',
      'strip','vertiport','step=0','landing facility infrastructure terminal hub'),
     ('Wing', 'A surface shaped to produce lift as air flows past. Airspeed and the angle to the flow both matter.',
      'aerofoil','wing','','air speed lift wind tunnel'),
+    ('Airspeed', 'Speed through the air. The wind can change progress over the ground while this speed stays the same.',
+     'through-air','wind','wind=2','wind ground speed headwind tailwind'),
+    ('Battery swap', 'A drone leaves a depleted battery at a station and takes a charged one. Recharging still takes time.',
+     'swap-pack','swap','bays=1 refill=1','pack exchange spares stock replacement recharge queue inventory'),
+    ('Carrier', 'The holder that secures a parcel during flight. One example uses a tray under the aircraft.',
+     'tray','parcel','method=0 step=0','tray cargo cradle holder storage parcel package'),
+    ('Charging curve', 'A picture of how charging power changes during a refill. It can fall as the battery gets full.',
+     'curve','taper','target=2 rate=1 more','taper slow limit rate charging power'),
+    ('Charging loss', 'Energy drawn from the supply that does not reach the battery as stored energy.',
+     'lost','meter','efficiency=0 extra=0','heat energy bill electricity wasted'),
+    ('Crop', 'Cut away the edges of a picture. A stored original can still include those edges.',
+     'crop','privacy','view=1 step=1','edit privacy window data minimisation report cropping'),
+    ('Dock', 'A station where an aircraft can land and pass a package to equipment on the ground.',
+     'dock','parcel','method=0 step=2','landing station transfer box handover'),
+    ('Efficiency', 'The useful share of what went in. Here it is energy stored in the battery divided by energy from the grid.',
+     'share','meter','efficiency=0 extra=0 more','power losses meter wall energy grid kWh'),
+    ('Field of view', 'The part of a scene a camera takes in. A tighter view can exclude nearby windows.',
+     'frame','privacy','view=2 step=0','camera frame image capture privacy cropping'),
+    ('Ground speed', 'Speed relative to the ground. The distance along the route and this speed determine travel time.',
+     'over-land','wind','wind=2','groundspeed velocity tail wind kilometre distance'),
+    ('Headwind', 'Wind blowing against the direction of travel. At a fixed airspeed it slows the outward trip in our example.',
+     'against','wind','wind=3','wind slower outbound ground speed'),
+    ('HKT', 'Hong Kong time, eight hours ahead of Coordinated Universal Time. The same clock reading can mean a different instant elsewhere.',
+     'local','message','step=1 event=0','local clock time zone Hong Kong standard date UTC'),
+    ('Overlap', 'The part of the ground that appears in both photographs. Matching features can help join the views.',
+     'pair','mapping','overlap=20','survey map photos coverage common strip'),
+    ('Payload limit', 'The greatest load allowed in this example. A parcel can meet the weight limit and still take up too much space.',
+     'weight','payload','step=1 fee=0','mass dimensions size package weight limit scales load'),
+    ('Photogrammetry', 'Measuring from photographs. Matching the same feature in different views helps locate it in three dimensions.',
+     'sight','mapping','overlap=20 more','3D camera drone survey tie points mapping measurement stitching'),
+    ('State of charge', 'The share of a battery’s capacity currently filled, often given as a percentage.',
+     'charge','taper','target=0 rate=1','SOC SoC battery current level'),
+    ('Tailwind', 'Wind blowing in the direction of travel. At a fixed airspeed it speeds up the return leg here.',
+     'with','wind','wind=3','wind faster inbound ground speed'),
+    ('Tether', 'A line connecting an aircraft to something else. This one connects the drone to a parcel hook.',
+     'tether','parcel','method=1 step=1','rope cable line string package delivery winch'),
+    ('UTC', 'Coordinated Universal Time. A shared time reference helps teams compare bookings across time zones.',
+     'universal','message','step=0 event=1 more','clock HKT zone time standard local GMT'),
+    ('Winch', 'A powered reel that lets out a line and winds it back in. A drone can use one to lower a parcel.',
+     'winch','parcel','method=1 step=1','reel delivery cable tether hook release lower package'),
 ]
+WORDS.sort(key=lambda entry:entry[0].casefold())
 
 
 # Centre of the original symbol and scale for this small book. Keeping them as
@@ -188,10 +229,60 @@ def miniature(name):
         return join(dot(15+i*7.5,23+j*8+1.2*i-(15 if 5<=i<=8 and 1<=j<=4 else 0),2.9,
                         RUST if 5<=i<=8 and 1<=j<=4 else TEAL)
                     for j in range(7)for i in range(13))
+    if name=='notices':
+        return (box(8,13,46,32,TEAL,6)+box(70,13,46,32,PLUM,6)+
+                line('M18 24H44M18 34H34M80 24H106M80 34H96',PAPER,4)+
+                line('M31 45V66H93V45',INK,4)+
+                dot(62,66,18,GOLD,INK,3)+line('M62 55V67',INK,4)+dot(62,75,2.6,INK))
     if name=='crossing':
         return (path('M24 20L88 12L112 67L34 84Z',FOG)+
                 line('M13 18L111 80',TEAL,5,stroke_dasharray='7 7')+
                 line('M18 80L105 16',PLUM,5)+dot(61,48,13,GOLD,INK,3))
+    if name in ('through-air','over-land','against','with'):
+        reverse=name=='against'
+        base=use('side-quad',61,44,.233)+arrow(23,13,103,13,PLUM,4,12)
+        if name=='over-land':
+            return base+line('M11 82H113',EDGE,3)+join(box(x,66-h,14,h+14,TEAL,2) for x,h in ((20,4),(39,10),(58,1),(77,13),(96,6)))
+        if name=='through-air':
+            return base+join(line(f'M{x} 64q10 8 22 0t22 0',TEAL,4) for x in (14,66))
+        return base+arrow(105 if reverse else 20,74,20 if reverse else 105,74,RUST if reverse else TEAL,5,13)
+    if name in ('charge','swap-pack','share','lost'):
+        def powerpack(x,y,hue,fill):
+            return g(box(-34,-18,66,36,PAPER,4,hue,3)+box(32,-7,5,14,hue,1)+
+                     join(box(-28+i*14,-12,11,24,hue if i<fill else FOG,2) for i in range(4)),at(x,y))
+        if name=='charge':
+            return g(powerpack(0,0,TEAL,3),at(62,48,1.47))
+        if name=='swap-pack':
+            return powerpack(49,25,TEAL,4)+powerpack(75,70,PLUM,1)+arrow(104,12,104,44,TEAL,4,11)+arrow(20,84,20,52,PLUM,4,11)
+        if name=='lost':
+            return powerpack(62,26,TEAL,3)+join(line(f'M{x} 81q-9 -6 0 -14t0 -14',RUST,4) for x in (42,62,82))
+        return join(box(10+21*i,26,18,44,TEAL if i<4 else GOLD,3) for i in range(5))+line('M10 77v5h79v-5',PLUM,3)
+    if name=='curve':
+        return (box(18,16,50,60,TEAL)+box(68,50,37,26,GOLD)+line('M18 9V76H113M18 16H68V50H105',PLUM,4))
+    if name in ('weight','tray','tether','dock','winch'):
+        parcel=box(37,38,50,31,paint('case'),3,INK,2)+box(56,38,11,14,PAPER,1)
+        if name=='weight':
+            return parcel+box(22,70,80,16,TEAL,4)+dot(62,21,14,PAPER,PLUM,3)+line('M62 25l8 -9',INK,3)
+        if name=='tray':
+            return use('side-quad',62,25,.23)+parcel+line('M29 31V74H95V31',PLUM,6)
+        if name=='dock':
+            return use('side-quad',62,25,.22)+parcel+box(10,69,104,16,TEAL,3)+join(dot(x,77,4,PAPER) for x in range(20,108,14))
+        if name=='winch':
+            return join(dot(55,39,r,c,INK,2.5) for r,c in ((31,PLUM),(24,PAPER),(15,GOLD),(6,INK)))+line('M86 39V78q1 9 9 8l4 -9',TEAL,5)
+        return use('side-quad',62,19,.21)+line('M62 27V56',PLUM,4)+g(parcel,at(0,18))
+    if name in ('frame','crop'):
+        return (box(10,16,104,64,FOG,6,PLUM,3)+line('M52 21l8 16 -4 6 13 7 -6 12 3 10',INK,3.5)+
+                join(box(x,29,15,36,c,3) for x,c in [(16,TEAL),(93,TEAL)])+
+                (line('M40 10V85H89M85 88V9H35',RUST,5) if name=='crop' else
+                 line('M38 37V21H49M85 59V75H75',RUST,5)))
+    if name in ('local','universal'):
+        return (dot(62,48,38,PAPER,PLUM,4)+join(g(line('M0 -32v3',TEAL,3),at(62,48,1,i*30)) for i in range(12))+
+                line('M62 48V23',PLUM,4)+line('M62 48L45 59' if name=='local' else 'M62 48V30',TEAL,7)+dot(62,48,5,GOLD,INK,2))
+    if name=='pair':
+        return box(9,12,68,67,'none',5,TEAL,4)+box(48,19,68,67,'none',5,PLUM,4)+box(50,21,25,56,GOLD)+dot(62,50,7,TEAL,PAPER,2)
+    if name=='sight':
+        return (join(use('side-quad',x,20,.112) for x in (28,96))+line('M28 33L62 66L96 33',TEAL,4)+
+                box(34,65,56,18,PLUM,2)+dot(62,65,8,GOLD,INK,2))
     raise KeyError(name)
 
 

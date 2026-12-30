@@ -6,6 +6,18 @@ readings and timings in these exercises are hypothetical.
 from typing import NamedTuple
 
 BOOKS = {
+    'parcelbox': ('Wing · What can fit in a delivery parcel?',
+                  'https://wing.com/news/what-do-you-want-to-know-about-wing'),
+    'triangulate': ('US Geological Survey · Matching points in overlapping photographs',
+                    'https://pubs.usgs.gov/publication/tm11C11/full'),
+    'tie': ('US Geological Survey · Checking drone images and measuring accuracy',
+            'https://pubs.usgs.gov/of/2023/1033/ofr20231033.pdf#page=24'),
+    'wall': ('US Department of Energy · Electricity from the wall to a vehicle battery',
+             'https://www.energy.gov/cmei/vehicles/articles/fotw-1045-september-3-2018-77-82-energy-put-electric-car-used-move-car-down'),
+    'curve': ('US Department of Energy · How charging power changes as a vehicle battery fills (PDF, p. 19)',
+              'https://afdc.energy.gov/files/u/publication/fast-charging-for-nps-road-trips.pdf#page=19'),
+    'packs': ('NASA internship report · Exchanging batteries and the cost of spares (PDF, p. 13)',
+              'https://ntrs.nasa.gov/api/citations/20220015157/downloads/5157_VIP-Interns_Future-Electronic-Aviation_Report.pdf#page=13'),
     'circles': ('GPS.gov · Finding a position from distances',
                 'https://www.gps.gov/trilateration'),
     'four': ('European Space Agency · How satellite navigation works',
@@ -235,4 +247,106 @@ TOUR = [
         'A free pad can still have a busy stand. Test a charger and see how parking, ground service, '
         'the grid, queues and turnaround time constrain the next arrival. Try two chargers sharing power.',
         ('week-08.html#diagram-bottleneck', 'Which investment would increase capacity?')),
+    # The second half uses independent, fictional comparisons. The slide
+    # demonstrations are a separate route, linked from the relevant pictures.
+    Chapter(
+        'parcel', 'Parcel handover', 'How does a drone let go of a parcel?',
+        'A shop sends a box across the harbour. One drone lands at a station. Another lowers the box while it hovers. When does the box stop hanging from the aircraft?',
+        'Choose a design. Tap the aircraft to follow the box, or use the four stages.',
+        'Who is holding the box now?',
+        'In the first design a <b>carrier</b> holds the box until the drone lands. The dock takes the box out. In the second a powered reel, or <b>winch</b>, lets out a line. Once the ground supports the box, the hook can come free and the line winds back up.|'
+        'The first design needs a receiving station. The second uses energy while hovering. In both cases someone still has to collect the parcel. Measure the time to receipt as well as the time in flight. These are two examples for ordinary parcels.',
+        'land package',
+        'Drone parcel delivery. Compare a tray, docking station, tether, hook and winch. When does the customer receive the package?',
+        ('howto.html?tech=parcel', 'How long can handover take?')),
+    Chapter(
+        'payload', 'Packing a load', 'Will two parcels fit on one flight?',
+        'Two customers have orders for the same depot. Each item weighs 800 g before packing. Our carrier has two spaces and can take 2,000 g of packed goods.',
+        'Change the packaging. Check both the scales and the spaces in the tray.',
+        'What makes the cost per parcel jump?',
+        'A slim box adds 100 g. Two loaded boxes weigh 1,800 g and fit side by side. With more padding each adds 300 g, so two would weigh 2,200 g. A wide box adds just 100 g but takes both spaces. In either case the second box must wait for another flight.|'
+        'At HK$80 per trip, sending both together costs HK$40 each. If a heavier combined trip cost HK$96, that would be HK$48 each. The numbers are invented. Actual designs have their own limits and packaging needs.',
+        'parcelbox package',
+        'Payload limit in grams, total mass, parcel size, space, packaging, delivery trips and average cost per order.',
+        ('week-03.html?tech=payload', 'What if the combined flight costs more?')),
+    Chapter(
+        'wind', 'Wind and time', 'Does the tailwind make up for the headwind?',
+        'A drone flies 6 km each way at 60 km/h through the air. The wind blows towards home. Each drawing catches the drone three minutes into that leg.',
+        'Try 20 km/h. Compare the minutes lost going out with the minutes saved coming back.',
+        'Why is the average below 60 km/h?',
+        'Airspeed measures motion through the air. Ground speed measures progress past the buildings below. A direct headwind of 20 km/h cuts ground speed to 40 km/h. On the way back it rises to 80 km/h.|'
+        'The drone spends nine minutes flying slowly and only four and a half flying quickly. For the round trip, divide 12 km by 13.5 minutes in hours. The result is about 53.3 km/h. A schedule based on 60 km/h will fit too many trips. We leave out turns, climbs and stops.',
+        'airspeed',
+        'Headwind and tailwind, airspeed, ground speed, travel time, out and back, average speed, trip frequency and wind.',
+        ('week-03.html?tech=wind', 'How many minutes should the operator allow?')),
+    Chapter(
+        'utm', 'UTM services', 'How do two operators share the sky?',
+        'The clinic and a survey team use different booking services. Both want the same space at the same height. How does either team find out about the other?',
+        'Follow the messages from Share to Review. Add a restriction and look for the warning.',
+        'Who actually decides what to do?',
+        '<b>UTM</b> is short for unmanned aircraft system traffic management. Think of two diaries that can compare entries. Operators share where and when they intend to fly. Services can flag a conflict and pass along new information. A pilot or operator still has to act on it.|'
+        'In our example B moves three minutes later. Then a restriction affects the revised plan. Comparing the log with the staff time spent on exceptions helps a buyer judge the value of the service. This is a simplified example of cooperation. It grants no permission to fly.',
+        'utm exchange utm4',
+        'How UTM works. Digital flight plans, traffic services, authorisation, coordination, conflict alerts, operational intent and restrictions.',
+        ('week-07.html?tech=utm', 'What is a slot worth after a warning?')),
+    Chapter(
+        'message', 'Two clocks', 'Can two teams read 08:00 differently?',
+        'A dispatcher in Hong Kong sends “08:00”. Another system reads it as world time. Even if the clocks agree, is that an arrival or a departure?',
+        'Add the time zone, then the event. Try changing what the receiver assumed.',
+        'What else does a booking need?',
+        'Coordinated Universal Time (<b>UTC</b>) is a common reference clock. Hong Kong time (<b>HKT</b>) is eight hours ahead. To convert 08:00 HKT to UTC, subtract eight hours. That gives 00:00 UTC on the same day.|'
+        'The time alone leaves room for an expensive mistake. The two teams should also agree on the day, the place and what happens there. A booking number helps them identify which request a later correction replaces. Our example is a message between two imaginary systems.',
+        'timehk exchange',
+        'How systems exchange information. Time zone, HKT, UTC, departure versus arrival, date, pad, booking and interoperability.',
+        ('week-08.html?tech=message', 'What can go wrong with a shared timetable?')),
+    Chapter(
+        'mapping', 'Photos to maps', 'How can a drone turn photos into a map?',
+        'A surveyor takes two photos along a pier. Each covers 40 metres. If you can spot the same feature in both, the computer has a clue about how the views fit together.',
+        'Slide the second frame over the first. Watch the shared strip and the total length covered.',
+        'How can two views give a height?',
+        '<b>Photogrammetry</b> means taking measurements from photographs. A computer looks for distinctive points that appear in several views. With the camera positions and directions known or estimated, the lines of sight to one point can help locate it in three dimensions.|'
+        'Repeating patterns can make matches ambiguous. Surveyors need many well-placed matches and checks against known positions for reliable measurements. With more overlap, each new photo adds less ground. A larger survey can therefore need more images and more processing. The two footprints here only illustrate that trade-off.',
+        'tie triangulate hkmap',
+        'Drone survey, photogrammetry, photo stitching, ground coverage, overlap, map, 3D model, matching features, image processing and tie points.',
+        ('week-06.html#bridge-inspection-contract', 'What should an inspection contract pay for?')),
+    Chapter(
+        'privacy', 'Camera framing', 'What does a cropped report leave behind?',
+        'A client needs a picture of a crack between two windows. The report shows only the crack. Could the inspector still have a picture of the people inside?',
+        'Select Crop later. Switch between the report and the original. Then try a tighter frame.',
+        'At what point can the team leave the windows out?',
+        'In this example the camera saves the original before anyone crops a copy for the report. Two reports can look identical even when the stored originals differ. A tighter view at capture keeps both windows outside the saved picture.|'
+        'Ask what detail the client needs, who can see each file and when the team deletes it. A smaller frame may mean fewer unrelated details to protect, but it could leave out evidence of nearby damage. The picture illustrates one privacy choice, without deciding whether a real inspection is lawful.',
+        'privacy',
+        'Privacy, camera field of view, framing, cropping, original file, captured image, inspection report, personal data and data minimisation.',
+        ('week-10.html#two-privacy-designs', 'Compare the costs of two privacy designs')),
+    Chapter(
+        'meter', 'Charging losses', 'Why does the meter count more than the battery?',
+        'The air taxi in picture 8 used 24 kWh before any extra hovering. When the crew puts that energy back, some electricity warms the equipment along the way.',
+        'Change the share reaching the battery. Add a minute of hovering. Which reading belongs on the bill?',
+        'Which number belongs in an emissions estimate?',
+        '<b>Charging efficiency</b> is the share of the input energy that reaches the battery. If four out of every five units reach it, storing 24 kWh takes 30 kWh at the meter. The difference is 6 kWh. Adding 20% to 24 would give too little because the 20% applies to the input.|'
+        'For grid emissions, use electricity drawn at the meter. With an invented factor of 0.8 kg of carbon dioxide equivalent per kWh, 30 kWh gives 24 kg. If you already have the meter reading, counting the losses again would overstate the result. The 100% setting is an ideal comparison.',
+        'wall volt nr',
+        'Charging losses, electricity meter, efficiency, kWh delivered, energy bill, grid emissions, CO2e and battery energy.',
+        ('week-10.html?tech=energy', 'Which reading does the other flight use?')),
+    Chapter(
+        'taper', 'Charging speed', 'Why can the last few units take so long?',
+        'A test battery holds 40 kWh. It starts 20% full. In this example it accepts up to 240 kW until it reaches 80%, then only 60 kW.',
+        'Choose a target and compare two chargers. Watch the last part of the time bar.',
+        'Why can a bigger charger save so little time?',
+        'The share already stored is the <b>state of charge</b>. A battery may accept less power as it fills. This fall in charging rate is called <b>tapering</b>. The lower of the charger’s available power and the battery’s limit sets the rate here.|'
+        'From 20% to 80%, the pack gains 24 kWh. At 120 kW that takes 12 minutes. From 80% to 100% it gains just 8 kWh. At 60 kW that still takes eight minutes. This teaching model uses a sharp step for clarity. Real curves vary. Times exclude other ground work.',
+        'curve nr psu',
+        'Charging curve, state of charge, slower near full, taper, charger rating, kilowatts and charging minutes. Compare a power limit with time at a stand.',
+        ('#chargers', 'What if two chargers share the same supply?')),
+    Chapter(
+        'swap', 'Battery swaps', 'Can a drone swap batteries and leave straight away?',
+        'Three drones arrive at minutes 0, 10 and 20. Each needs one charged pack and leaves an empty one. Can the station have a pack ready for every arrival?',
+        'Change the supply of spares and the time to recharge. Compare arrival with departure.',
+        'Where does the waiting go?',
+        'Each spare comes with its own charging bay. Every exchange starts a new recharge there. The next drone takes the first pack available. A pack that finishes at the arrival minute can go straight back out. Our example ignores handling time.|'
+        'With two spares and a 25-minute recharge, the third drone waits until minute 25. A third spare removes this particular wait. So does reducing the recharge to 15 minutes. To choose between them, price the equipment and the delay over a full day. Three arrivals alone cannot establish daily capacity.',
+        'land packs',
+        'Battery exchange, swapping, spare packs, recharging bay, queue, service time, inventory, turnaround, capacity and delay.',
+        ('week-05.html#turnaround-queue', 'When is a shorter queue worth paying for?')),
 ]

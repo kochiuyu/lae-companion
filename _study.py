@@ -319,6 +319,8 @@ def prepare(name, group, pages, keys, choices, cases):
         html = re.sub(r'<header id="title-block-header"[^>]*>\s*(?:<h1[^>]*>[^<]+</h1>)?\s*</header>', "", html)
     style = ["study.css", "study-" + group + ".css"]
     scripts = ["study.js", "study-" + group + ".js"]
+    if name == "technology":
+        scripts[1:1] = ["flight-models.js", "study-technology-service.js"]
     if group == "home":
         # Only the course finder projects links for classroom groups.
         style.append("study-groups.css")
