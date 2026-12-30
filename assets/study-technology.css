@@ -1069,3 +1069,83 @@ html.tg-dictionary,html.tg-dictionary body {overflow:hidden!important;overflow-a
   #flight-guide .tg-key-row:nth-of-type(7n+8) {break-before:page}
   #flight-guide .tg-work {container-type:normal}
 }
+
+/* Interactive exploration panels use the original illustration's footprint. */
+#flight-guide :is(.mt-window,.mt-tools,.mt-chart,.mt-top){display:none}
+@media screen {
+ #flight-guide.mt-harbour .tg-cover{background:radial-gradient(85% 130% at 74% 55%,#30425f,#121f38 69%,#101d33);color:#eff7fb}
+ #flight-guide.mt-harbour .tg-cover #title-block-header{color:#fffdf9}
+ #flight-guide.mt-harbour .tg-cover h1 span{color:#84ead9}
+ #flight-guide.mt-harbour .tg-cover :is(.tg-caption,.site-breadcrumbs){color:#d2deef}
+ #flight-guide.mt-harbour .tg-cover .site-breadcrumbs :is(ol,li),#flight-guide.mt-harbour .tg-cover .site-breadcrumbs li.breadcrumb-item::before{color:#d2deef!important}
+ #flight-guide .tg-scene .mt-top button[hidden]{display:none}
+ #flight-guide.mt-harbour .tg-welcome a:not(.tg-primary),#flight-guide.mt-harbour .tg-welcome .tg-class{color:#baf4ea}
+ #flight-guide.mt-harbour .tg-welcome .tg-primary{background:#ffcc75;color:#172038}
+ #flight-guide.mt-harbour .tg-welcome .tg-primary:hover{background:#ffdf98}
+ #flight-guide .tg-scene{border-radius:1.35rem}
+ #flight-guide .tg-scene .mt-top{display:flex;position:absolute;top:.75rem;right:.75rem;gap:.4rem;z-index:3}
+ #flight-guide .tg-scene .mt-top button{color:#fff;background:#0a1e36de;border:1px solid #ffffff57;box-shadow:0 1px 5px #07202e22;border-radius:2em;min-height:2.45rem;min-width:2.45rem;font-size:.86rem;padding:.4em .87em}
+ #flight-guide .tg-scene .mt-top button+button{padding:.3em}
+ #flight-guide .tg-scene .mt-top button:hover{background:#172853}
+ #flight-guide .tg-scene .mt-top svg{box-shadow:none}
+ #flight-guide .mt-show .tg-sign{z-index:2;background:#fcfcf7f7;color:#142b40;font-size:clamp(.82rem,1.04vw,1rem)}
+ #flight-guide .mt-show .tg-sign:hover{background:#ffdf91}
+ #flight-guide .mt-show .tg-drone-sign{top:53%;left:22%}
+ #flight-guide .mt-show .tg-evtol-sign{top:56%;left:75%}
+ #flight-guide .mt-show .tg-vertiport-sign{top:85%;left:57%}
+ #flight-guide .mt-show.mt-loaded>.tg-canvas{opacity:0;pointer-events:none}
+ #flight-guide .mt-show:is(.tg-picture,.tg-scene)>.mt-window{display:block;position:absolute;inset:0;overflow:hidden;border-radius:inherit;isolation:isolate;background:radial-gradient(90% 104% at 54% 37%,#25506b 0,#142e47 51%,#0a1a30 100%)}
+ #flight-guide .mt-show:not(.mt-loaded)>.mt-window{opacity:0}
+ #flight-guide .tg-scene>.mt-window{z-index:-1}
+ #flight-guide .mt-show:is(.tg-picture,.tg-scene)>.mt-window::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px #16264824;border-radius:inherit}
+ #flight-guide .mt-show.mt-loaded>:is(.tg-pins,.tg-swipe){display:none!important}
+ #flight-guide .mt-window canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:inherit}
+ #flight-guide .tg-picture .mt-canvas{cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+ #flight-guide .tg-picture .mt-canvas.mt-grabbed{cursor:grabbing}
+ #flight-guide .tg-picture .mt-canvas:focus-visible{outline:3px solid #ffcd74;outline-offset:-4px}
+ #flight-guide .mt-note{pointer-events:none;position:absolute;inset:auto 0 0;display:flex;align-items:end;justify-content:space-between;gap:.65em;background:linear-gradient(transparent,#081b30e6);font-size:clamp(.83rem,1.04vw,1rem);color:#fff;padding:1.7em 1.15em .85em;font-weight:620;line-height:1.3;letter-spacing:-.012em}
+ #flight-guide .mt-readout::before{content:"";display:inline-block;width:.58em;height:.58em;background:#52e9c5;border-radius:100%;margin-right:.52em;vertical-align:.055em}
+ #flight-guide .mt-drag{font-weight:470;font-size:.88em;white-space:nowrap;color:#c5dee9}
+ #flight-guide .mt-tools{display:flex;align-items:center;justify-content:space-between;gap:.3rem;margin-bottom:.6rem;container-type:inline-size}
+ #flight-guide .mt-tools>div{display:flex;align-items:center;gap:3px}
+ #flight-guide .mt-tools .mt-modes{padding:3px;background:#e9edf4;border-radius:.77em}
+ #flight-guide .mt-tools button{border:0;min-height:2.26rem;min-width:2.26rem;padding:.43em .78em;font-size:.87rem;line-height:1;gap:.36em;border-radius:.61em;font-weight:660;color:#3a4960;white-space:nowrap;background:transparent}
+ #flight-guide .mt-tools .mt-camera button{padding:.35em;background:#edf1f6}
+ #flight-guide .mt-tools button:hover{background:#dbe6f1;color:#0c344b}
+ #flight-guide .mt-tools .mt-modes button[aria-pressed=true]{background:#102b43;color:#fff;box-shadow:0 1px 4px #102b432e}
+ #flight-guide .mt-tools .mt-modes button[aria-pressed=true] svg{color:#73efdc}
+ #flight-guide .mt-parts{position:absolute;top:3%;left:50%;display:flex;gap:.32rem;transform:translateX(-50%)}
+ #flight-guide .mt-parts button{background:#091d34d9;border:1px solid #c8e2fc99;color:#f5fcff;padding:0;border-radius:50%;font-size:.92rem;min-width:2.06rem;min-height:2.06rem}
+ #flight-guide .mt-parts button:is(:hover,[aria-pressed=true]){background:#ffcb61;color:#132839;border-color:#ffcb61}
+ #flight-guide .mt-mode .mt-chart:not(:empty){display:grid;gap:.45em;margin:.84em .5em 0;color:#273850;font-size:clamp(.81rem,1vw,.96rem);line-height:1.25;font-variant-numeric:tabular-nums}
+ #flight-guide .mt-chart>div{display:grid;grid-template-columns:8em 1fr 6.1em;gap:.5em;align-items:center}
+ #flight-guide .mt-chart b{text-align:right}
+ #flight-guide .mt-chart i{border-radius:1em;height:.58em;background:#e2e8ee;position:relative}
+ #flight-guide .mt-chart i>i{position:absolute;top:0;background:#00867b;min-width:.38em}
+ #flight-guide .mt-chart i>i.gold{background:#e49a2c}
+ #flight-guide .mt-chart>div>span{font-weight:550}
+ #flight-guide :is(.tg-deep,.tg-experiment) .tg-stage .mt-tools,#flight-guide :is(.tg-predict,.tg-deep,.tg-theatre) .tg-stage .mt-chart,#flight-guide .tg-predict .mt-readout,#flight-guide .tg-chapter:not(.mt-mode) .mt-camera{display:none!important}
+ #flight-guide .tg-theatre .mt-tools{margin-bottom:.23em}
+ #flight-guide .tg-lens .mt-canvas{touch-action:pan-y pinch-zoom}
+ #flight-guide .tg-lens .mt-note{font-size:1rem}
+ #flight-guide .tg-art{container-type:inline-size}
+ @container (max-width:405px) {
+   #flight-guide .mt-tools button{font-size:.8rem;min-width:2rem;min-height:2rem;padding:.32em .55em}
+   #flight-guide .mt-tools .mt-modes svg{display:none}
+   #flight-guide .mt-tools .mt-camera button{padding:.18em}
+   #flight-guide .mt-tools>div{gap:2px}
+ }
+ @container (max-width:490px){
+   #flight-guide .mt-note{font-size:.82rem;padding:1.4em .74rem .68rem}
+   #flight-guide .mt-drag{display:none}
+   #flight-guide .mt-parts button{min-width:1.72rem;min-height:1.72rem;font-size:.8rem}
+ }
+ @media(max-width:550px){
+   #flight-guide .tg-scene .mt-top{top:.5rem;right:.5rem;gap:.28rem}
+   #flight-guide .tg-scene .mt-top button{min-width:2.02rem;min-height:2.02rem;font-size:.76rem}
+   #flight-guide .mt-show .tg-sign{font-size:.77rem;min-height:1.96rem;padding:.32em .4em .32em .64em}
+ }
+}
+@media print {
+ #flight-guide :is(.mt-window,.mt-tools,.mt-top,.mt-chart){display:none!important}
+}
