@@ -1,0 +1,301 @@
+[
+  {
+    "id": "parcel",
+    "guide": "drone",
+    "page": "howto",
+    "slide": "orient-briefing",
+    "cue": "Would the clinic pay for a faster flight?",
+    "label": "Parcel delivery",
+    "question": "How does a drone hand over a parcel?",
+    "ask": "A road courier takes 25 minutes. How long may the final handover take?",
+    "teach": "Start with a box on the aircraft. Compare a landing with a delivery by cable. Ask who takes custody at the far end.",
+    "answer": "At twelve minutes the two services tie. To win, the drone service needs a faster handover. Stop the clock when the lab receives the parcel.",
+    "limit": "This ordinary parcel illustrates the handover. Medical samples have their own handling requirements. A flight time covers only part of a door-to-door journey.",
+    "sources": [
+      "package",
+      "land"
+    ],
+    "probe": "Collection takes five minutes and the drone flies for eight. The courier’s 25 minutes cover the whole trip to the lab.",
+    "result": "25 − 5 − 8 = 12 min"
+  },
+  {
+    "id": "evtol",
+    "guide": "evtol",
+    "page": "week-01",
+    "slide": "how-lae-differs-from-traditional-aviation",
+    "cue": "What changes on a four-seat shuttle?",
+    "label": "Vertical flight",
+    "question": "What holds an air taxi up?",
+    "ask": "Why buy lift rotors if the wing can support the aircraft?",
+    "teach": "Turn on the airflow arrows. Follow one design from a stationary hover through forward flight and back to the pad.",
+    "answer": "The wing needs air moving past it. At low speed the rotors take the load, so both ends of the route need space for vertical flight.",
+    "limit": "An eVTOL is an electric vertical take-off and landing aircraft. This design uses separate lift rotors and a rear propeller. The example on the slide assumes four seats.",
+    "sources": [
+      "aircraft",
+      "lpc",
+      "wing"
+    ],
+    "probe": "Compare the arrows in cruise and just before landing. The air taxi has slowed almost to a stop."
+  },
+  {
+    "id": "aircraft",
+    "guide": "aircraft",
+    "page": "week-01",
+    "slide": "how-to-read-each-family-economically-visual-1",
+    "cue": "Who benefits from the flight?",
+    "label": "Aircraft types",
+    "question": "Can a drone also be an eVTOL?",
+    "ask": "Can you tell what a customer buys from the aircraft’s name?",
+    "teach": "Ask two questions. Is there a pilot on board? Can the aircraft take off and land vertically on electric power? Test all four pictures.",
+    "answer": "The survey plane needs a run-up. The quadcopter can rise vertically. Both fly without an on-board pilot, yet one client buys a completed survey and the other pays per delivery.",
+    "limit": "These are descriptive labels for four examples. Legal categories, operating rights and the presence of a remote pilot are separate questions.",
+    "sources": [
+      "dist",
+      "local"
+    ],
+    "probe": "Compare the quadcopter with the survey plane. Both are drones. Which one needs a run-up and what could its customer pay for?"
+  },
+  {
+    "id": "payload",
+    "guide": "drone",
+    "page": "week-03",
+    "slide": "cost-per-mission-kilometre",
+    "cue": "What if the aircraft carries parcels?",
+    "label": "Inside a drone",
+    "question": "Can two parcels travel for the price of one?",
+    "ask": "Does a second parcel double the kilometres flown?",
+    "teach": "Select the payload and the battery in the cutaway. Compare one parcel with two on the same flight, then try a higher cost or a second flight.",
+    "answer": "The aircraft still travels 8 km at HK$10 per km. If both parcels reach the depot, the cost per parcel falls from HK$80 to HK$40.",
+    "limit": "Both parcels go to one depot. The price of the heavier flight is a made-up assumption. These figures count the outward legs only. Returns, extra stops and failed deliveries could alter the comparison.",
+    "sources": [
+      "quad",
+      "pxctrl",
+      "package"
+    ],
+    "probe": "Compare the cost of flying one parcel, then two that fit in the same carrier. Assume a single HK$80 trip over 8 km.",
+    "result": "HK$80 ÷ 2 = HK$40 per parcel"
+  },
+  {
+    "id": "wind",
+    "guide": "lift",
+    "page": "week-03",
+    "slide": "weather-downtime-and-risk-responses",
+    "cue": "What changes when weather stops flights?",
+    "label": "Wind and time",
+    "question": "Does a tailwind repay the time lost flying out?",
+    "ask": "Why does the wind cost time over the whole trip?",
+    "teach": "Keep airspeed and distance fixed. Increase the wind along the route, then compare the extra time against the wind with the time saved coming back.",
+    "answer": "Going out takes nine minutes and coming back takes four and a half. The three-minute loss exceeds the saving of one and a half. Fewer trips may fit into a shift.",
+    "limit": "A simplified timing example for a flight that goes ahead. It does not set weather limits or estimate the cost of cancelling a flight.",
+    "sources": [
+      "airspeed"
+    ],
+    "probe": "Take a wind of 20 km/h. Each 6 km leg used to take six minutes. How much time do you lose and then recover?",
+    "result": "9 + 4.5 = 13.5 min"
+  },
+  {
+    "id": "vertiport",
+    "guide": "vertiport",
+    "page": "week-05",
+    "slide": "the-infrastructure-bottleneck-visual-1",
+    "cue": "The aircraft is ready. Why are we waiting?",
+    "label": "The vertiport",
+    "question": "Why can an empty landing pad still mean a queue?",
+    "ask": "The pad is empty. Where can the next aircraft park?",
+    "teach": "Follow the aircraft from approach to charging. Stop at the stand and ask the class to point to a free parking space.",
+    "answer": "This pier has one stand. An aircraft can leave the pad yet still occupy the only place to unload and charge. Another pad cannot free it.",
+    "limit": "This fictional vertiport uses a tug and a separate stand. Other sites may use different layouts, transfers and procedures.",
+    "sources": [
+      "easavert",
+      "eb",
+      "capacity"
+    ],
+    "probe": "Look for space to unload, recharge and board passengers. Would adding a landing pad free any of that space?"
+  },
+  {
+    "id": "capacity",
+    "guide": "capacity",
+    "page": "week-05",
+    "slide": "three-classroom-vertiport-archetypes-visual-1",
+    "cue": "Which site would shorten the journey?",
+    "label": "Site capacity",
+    "question": "Which would you build first, a pad or a stand?",
+    "ask": "Would doubling the number of pads double the visits?",
+    "teach": "Try two pads with just one stand. Then add stands until the limit changes. A visit here includes a landing and a departure.",
+    "answer": "With one stand, both layouts handle at most three visits an hour. A second stand raises that to six even if there is only one pad.",
+    "limit": "Assume each completed visit needs ten minutes of pad time in total and twenty minutes of parking. The lower capacity is a steady hourly ceiling. Actual schedules can deliver less.",
+    "sources": [
+      "capacity"
+    ],
+    "probe": "Keep one stand. A pad handles six visits an hour and a stand handles three. Identify the resource the next visit would need."
+  },
+  {
+    "id": "turnaround",
+    "guide": "turnaround",
+    "page": "week-05",
+    "slide": "throughput-reliability-and-breakeven-capacity-use",
+    "cue": "Which capacity number can you sell?",
+    "label": "Charging time",
+    "question": "Can the next aircraft park in 15 minutes?",
+    "ask": "What can a minute in the air cost on the ground?",
+    "teach": "Try 240 kW with zero, one and two extra minutes of hovering. The aircraft needs four minutes on either side of charging.",
+    "answer": "Each extra minute hovering adds one minute of charging here. One minute uses up all the spare time. With two, the stand stays busy until minute 16 and the next arrival waits.",
+    "limit": "This example assumes constant power delivered to the battery, no losses and sequential tasks. Real charging rates vary. The next request is for the stand, not the pad.",
+    "sources": [
+      "nr",
+      "volt",
+      "psu"
+    ],
+    "probe": "At 240 kW, 24 kWh takes six minutes to replace. The crew needs eight more minutes. A new aircraft is due at minute 15. What if each extra minute hovering uses 4 kWh?",
+    "result": "4 + 8 + 4 = 16 min"
+  },
+  {
+    "id": "chargers",
+    "guide": "chargers",
+    "page": "week-06",
+    "slide": "co-opetition-and-shared-facilities",
+    "cue": "Can competitors share a charger?",
+    "label": "Shared power",
+    "question": "Can two plugs deliver twice the power?",
+    "ask": "What should operators negotiate besides price?",
+    "teach": "Keep the supply at 240 kW. Add a second aircraft. Then raise the supply limit to 480 kW. Compare equal sharing with a single user.",
+    "answer": "A contract can specify power per user as well as access. If the aircraft split the supply, each gets 120 kW and needs twelve minutes. A larger supply could restore six-minute charging.",
+    "limit": "Here two sockets share a supply equally. Each is limited to 240 kW. Both aircraft need 24 kWh. These charging times are separate from the slide’s booking example.",
+    "sources": [
+      "pier",
+      "shared"
+    ],
+    "probe": "Two aircraft need 24 kWh each. They have two sockets and 240 kW between them. Could both recharge in six minutes?"
+  },
+  {
+    "id": "signals",
+    "guide": "signals",
+    "page": "week-07",
+    "slide": "bvlos-and-advanced-operations",
+    "cue": "What changes beyond the pilot’s view?",
+    "label": "Beyond sight",
+    "question": "Can a drone know its position and still lose contact?",
+    "ask": "Which signal tells the pilot that the battery is low?",
+    "teach": "Trace the three paths separately. Ask what a working satellite receiver proves about the connection to the remote pilot.",
+    "answer": "The return radio link carries status. A position estimate alone cannot carry a command, report battery level to the pilot or identify an obstacle.",
+    "limit": "The picture separates functions. A real system may combine several sensors and links. It does not establish that a particular operation is permitted or safe.",
+    "sources": [
+      "gps",
+      "gerr",
+      "daa"
+    ],
+    "probe": "The aircraft knows its location and can see the crane. What information still needs to travel back to the pilot?"
+  },
+  {
+    "id": "utm",
+    "guide": "traffic",
+    "page": "week-07",
+    "slide": "u-space-utm-and-coordination-cost",
+    "cue": "Who coordinates the flights?",
+    "label": "Drone traffic",
+    "question": "How does UTM coordinate drone flights?",
+    "ask": "Does finding a gap give Team B permission to fly?",
+    "teach": "Follow a clinic delivery and a survey across one patch of sky. See what the two service providers exchange, then test a temporary restriction.",
+    "answer": "The new limit affects B even after the clash with A disappears. A service can flag a problem. The operator must act on it and obtain any required permission from the responsible authority.",
+    "limit": "UTM means unmanned aircraft system traffic management. These services exchange information. No controller is steering a drone here. Hong Kong reported trials of applications, monitoring and logs on 28 October 2026.",
+    "sources": [
+      "exchange",
+      "pilot",
+      "utm4"
+    ],
+    "probe": "Team B has moved its survey to minutes 9 to 12. A new restriction covers minutes 10 to 11. What must B check now?"
+  },
+  {
+    "id": "traffic",
+    "guide": "traffic",
+    "page": "week-08",
+    "slide": "the-airspace-bottleneck-visual-2",
+    "cue": "Follow the flight through four checks",
+    "label": "Flight windows",
+    "question": "Must crossing routes lead to a conflict?",
+    "ask": "When do both teams need the same space at the same height?",
+    "teach": "Drag the survey booking. Compare starting at minute 6, 8 and 9. Read the stripes as time claimed by both, not the positions of two aircraft.",
+    "answer": "Both teams want minutes 6 to 8. A start at 8 removes the overlap but leaves no gap. A start at 9 leaves one minute. The operator must still check permission and spacing.",
+    "limit": "Each booking ends exactly as the last minute runs out. This invented timetable sets no minimum spacing or priority rule. Arrival capacity must also be checked.",
+    "sources": [
+      "utm4",
+      "exchange"
+    ],
+    "probe": "Team A requests minutes 5 to 8. Team B wants 6 to 9. What happens if B starts at minute 8, then minute 9?"
+  },
+  {
+    "id": "message",
+    "guide": "traffic",
+    "page": "week-08",
+    "slide": "digital-coordination-and-interoperability",
+    "cue": "Can the two systems read the same booking?",
+    "label": "Booking data",
+    "question": "Can two systems disagree about 08:00?",
+    "ask": "If the message arrives intact, what can still go wrong?",
+    "teach": "Compare a local departure time with a receiver that assumes UTC. Add a time zone, the event and then a date and place. Try two event types.",
+    "answer": "08:00 UTC is 16:00 in Hong Kong. Even with the time zone corrected, arrival and departure are different events. Agree on the date, place and event too.",
+    "limit": "UTC means Coordinated Universal Time. Hong Kong time is eight hours ahead. These invented examples illustrate missing fields. A real exchange needs identifiers, agreed responsibilities and a way to correct old information.",
+    "sources": [
+      "exchange",
+      "pilot",
+      "timehk"
+    ],
+    "probe": "A sender means a departure at 08:00 in Hong Kong. The other system treats 08:00 as UTC and assumes it is an arrival. Which fields need fixing?"
+  },
+  {
+    "id": "sensors",
+    "guide": "sensors",
+    "page": "week-10",
+    "slide": "privacy-governance-for-onboard-cameras",
+    "cue": "An inspection camera faces a row of flats",
+    "label": "Thermal and lidar",
+    "question": "Which roof detail can a camera miss?",
+    "ask": "Does a warmer panel prove that it is faulty?",
+    "teach": "Move the divider over the same roof. Compare the warm panel with the raised vents in a laser scan. Ask which image the client needs.",
+    "answer": "Thermal contrast gives a reason to inspect a panel. A laser scan describes the surface shape. The right evidence depends on the job.",
+    "limit": "The colours are illustrative, with no calibrated temperature or height readings. This roof is a separate example from the façade inspection.",
+    "sources": [
+      "ir",
+      "therm",
+      "lasers"
+    ],
+    "probe": "The client wants to know whether a panel needs repair. Is a warm patch enough evidence to replace it?"
+  },
+  {
+    "id": "privacy",
+    "guide": "sensors",
+    "page": "week-10",
+    "slide": "two-privacy-designs-visual-1",
+    "cue": "What does an extra HK$600,000 buy?",
+    "label": "Privacy by design",
+    "question": "When does a window enter the inspection record?",
+    "ask": "Does cropping the report protect the original image?",
+    "teach": "Compare a wide photograph, a cropped report and a narrower view at capture. Switch between the original image and the report.",
+    "answer": "Cropping later can leave the original windows on file. Framing the crack more tightly avoids collecting them in this example. Test the actual records before valuing the upgrade.",
+    "limit": "The annual cost comparison on this slide is separate. The diagram does not assign either design a cost or establish compliance. Check access, retention and other copies too.",
+    "sources": [
+      "privacy"
+    ],
+    "probe": "The client only wants the crack. Compare the report with the file the inspector keeps. What has the camera actually recorded?"
+  },
+  {
+    "id": "energy",
+    "guide": "energy",
+    "page": "week-10",
+    "slide": "electricity-related-operational-emissions",
+    "cue": "How much CO₂e comes from charging?",
+    "label": "Battery use",
+    "question": "Can three minutes use as much energy as twelve?",
+    "ask": "Which reading belongs in the grid emissions calculation?",
+    "teach": "Compare columns of energy blocks. Add a minute of hovering, then switch from the aircraft battery to the electricity meter.",
+    "answer": "No. The meter already counts the electricity lost in charging. Multiply the 50 kWh by the slide’s grid factor of 0.8 kg of CO₂ equivalent per kWh.",
+    "limit": "This battery example and the slide’s 50 kWh meter reading describe different flights. An illustrative efficiency links the battery and the grid only when it is specified.",
+    "sources": [
+      "psu",
+      "volt",
+      "nr"
+    ],
+    "probe": "Suppose a meter already records 50 kWh for the flight. Should we add charging losses a second time?",
+    "result": "50 × 0.8 = 40 kg CO₂e"
+  }
+]

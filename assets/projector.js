@@ -591,7 +591,7 @@
       for (const node of body.querySelectorAll('[data-turn]')) node.removeAttribute('data-turn');
       groups = [];
       more.hidden = true;
-      const noActions = check.hidden && !actions.querySelector('[data-vx]:not([hidden])');
+      const noActions = check.hidden && !actions.querySelector(':is([data-vx],[data-flight]):not([hidden])');
       actions.hidden = noActions;
       slide.classList.toggle('lae-portrait', slide.clientWidth < slide.clientHeight*.96);
       resizeTitle(space.clientWidth, slide.clientHeight);

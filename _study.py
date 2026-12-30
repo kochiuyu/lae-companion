@@ -6,7 +6,7 @@ so the interactive examples have a single set of assumptions.
 """
 import _harbour
 import _terms
-from _tech import guide as technology
+from _tech import guide as technology, flight
 import base64
 import hashlib
 import json
@@ -197,7 +197,7 @@ def search_study(cases, pages):
     for row in entries:
         if tech and row["href"].split("#")[0] == "technology.html":
             if row is tech:
-                for href, label, text in technology.records():
+                for href, label, text in (*technology.records(), *flight.search()):
                     updated.append({**tech, "href": href, "objectID": href, "section": label, "text": text})
             continue
         if row["href"] in airport or row["href"] in walks:
@@ -312,7 +312,7 @@ def prepare(name, group, pages, keys, choices, cases):
     html = _harbour.insert(html, name, pages)
     html = _terms.insert(html, name)
     if name == "technology":
-        html = technology.insert(html)
+        html = flight.extend(technology.insert(html))
     if name in ("index", "technology"):
         # The hand-drawn opening already has a semantic h1. Some Quarto
         # builds also emit both a default title and an empty header.
@@ -343,8 +343,15 @@ def prepare(name, group, pages, keys, choices, cases):
     if diagrams:
         style.append("study-visual.css")
         scripts.extend(["visual-ink.js", "visual-journeys.js", "visual-decisions.js", "study-visual.js"])
+    technology_lesson = flight.data(name)
+    if technology_lesson or name == "technology":
+        style.append("flight.css")
+    if technology_lesson:
+        scripts.extend(["flight-models.js", "flight.js"])
     links = [f'<link rel="stylesheet" href="{version(css)}">' for css in style]
     code = []
+    if technology_lesson:
+        code.append(json_block("flight-index", technology_lesson))
     if diagrams:
         code.append(json_block("diagram-index", diagrams))
     # Quarto doesn't include a renderer when all equations arrive on demand.
@@ -388,6 +395,7 @@ if __name__ == "__main__":
     install_math()
     pages = {week: projection(week) for week in WEEKS}
     check_diagrams(pages)
+    flight.verify({"howto": projection("howto"), **pages})
     keys = practice_keys(pages)
     choices = json.loads((ROOT / "_choices.json").read_text(encoding="utf-8"))
     cases = json.loads((ROOT / "_cases.json").read_text(encoding="utf-8"))

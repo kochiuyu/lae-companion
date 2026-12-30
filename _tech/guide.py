@@ -52,9 +52,13 @@ def records():
         yield 'technology.html#'+key, title, lead
 
 
+def symbols():
+    return ink.library(quad.library(), taxi.library(), profiles.library(),
+                       harbour.library(), port.library(), roof.library(), network.library())
+
+
 def hero():
-    art = ink.library(quad.library(), taxi.library(), profiles.library(),
-                      harbour.library(), port.library(), roof.library(), network.library())
+    art = symbols()
     scene = (harbour.panorama() +
              g(port.ground()+use('tractor', 346, 213, 1.16), at(515, 392, .83)) +
              use('courier', 223, 208, .57) + use('taxi-hover', 704, 229, .72))
