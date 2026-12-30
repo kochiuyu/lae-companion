@@ -30,6 +30,15 @@ Built with [Quarto](https://quarto.org/) (`quarto preview` to preview, `quarto r
 - [20 picture questions](https://kochiuyu.github.io/lae-companion/technology.html#check) give feedback for every answer and offer a return trip to the relevant picture. Answers stay on the current page until the reader resets or reloads it.
 - [Classroom view](https://kochiuyu.github.io/lae-companion/technology.html?view=class#aircraft) opens the main journey for a group. Use Page Down to reveal the explanation and advance, Page Up to go back, D for the second diagram and Q for a QR code linking to the reading. The picture menus include seven **Experiments**. Press E to try the experiment for the current picture and return when finished. Page Down changes one setting at a time, and R explains the result. A, B and C select answers in the quiz. Escape closes the active view. For a direct classroom example, open the [two-pad experiment](https://kochiuyu.github.io/lae-companion/technology.html?view=class#capacity). The visitor’s phone needs internet access for the QR links.
 
+### Technology in the slides
+
+[Choose a demonstration](https://kochiuyu.github.io/lae-companion/technology.html#class-tech) or look for **(H)** in the slide menu. The 21 demonstrations open over existing slides. The teaching order, addresses and print sequence stay the same.
+
+- **H** opens the demonstration. Use the drawing and its controls, or press **Page Down** to follow a comparison, pose a question and reveal the answer. **Page Up** steps back.
+- For pictures 11–20, **D** opens a worked close-up. **P** opens a separate practice question. Choose **A**, **B** or **C** for feedback. Both views are optional. **Esc** returns to the same settings, then to the same slide.
+- **Q** displays a QR code. Students get a fresh copy of the activity, guide picture or practice question on the public site. They need internet access for that link. Their choices stay on their own device.
+- Edit the slide pairings and teaching prompts in `_tech/lessons.json`. The diagrams and questions come from the guide, with calculations shared through `assets/flight-models.js`. Leave the existing `?tech=payload` link for the drone cutaway. The separate packing example uses `?tech=packing`.
+
 The aircraft, rooftop, vertiport layout, equipment settings and schedules are teaching examples. They do not specify an approved service, aircraft performance or operating procedures. The engineering sources sit beside the drawings. Rebuild with the ordinary Quarto command after editing `technology.qmd`, the inline SVG generators under `_tech/` or the matching `assets/study-technology` stylesheet and script. The path-specific QR data in `_tech/codes.json` is for the published GitHub Pages address.
 
 ## Study on the website

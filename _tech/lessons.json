@@ -1,7 +1,7 @@
 [
   {
     "id": "parcel",
-    "guide": "drone",
+    "guide": "parcel",
     "page": "howto",
     "slide": "orient-briefing",
     "cue": "Would the clinic pay for a faster flight?",
@@ -56,6 +56,25 @@
     "probe": "Compare the quadcopter with the survey plane. Both are drones. Which one needs a run-up and what could its customer pay for?"
   },
   {
+    "id": "packing",
+    "guide": "payload",
+    "page": "week-03",
+    "slide": "why-cost-and-revenue-structure-come-next",
+    "cue": "Can 30 flights support 50 sales?",
+    "label": "Packing a load",
+    "question": "Will two orders fit on one flight?",
+    "ask": "Can 30 departures carry 50 orders?",
+    "teach": "Start with two slim boxes. Ask students to predict the effect of padding, then try a wide box of the original weight. Switch to HK$96 to separate cost from capacity.",
+    "answer": "Slim boxes can travel in pairs, so 25 flights suffice. With padding the pair is too heavy. A wide box fills the tray. Either change leaves 20 orders behind after 30 flights.",
+    "limit": "Each item weighs 800 g. The tray holds two slim or padded boxes, or one wide box. Its limit is 2,000 g. Every order goes to one depot. Count outward trips only.",
+    "sources": [
+      "parcelbox",
+      "package"
+    ],
+    "probe": "One sale now means one parcel. All 50 orders are ready together for the same depot. Compare slim boxes with padded or wide ones.",
+    "result": "50 ÷ 2 = 25 flights with slim boxes"
+  },
+  {
     "id": "payload",
     "guide": "drone",
     "page": "week-03",
@@ -77,7 +96,7 @@
   },
   {
     "id": "wind",
-    "guide": "lift",
+    "guide": "wind",
     "page": "week-03",
     "slide": "weather-downtime-and-risk-responses",
     "cue": "What changes when weather stops flights?",
@@ -130,6 +149,26 @@
     "probe": "Keep one stand. A pad handles six visits an hour and a stand handles three. Identify the resource the next visit would need."
   },
   {
+    "id": "taper",
+    "guide": "taper",
+    "page": "week-05",
+    "slide": "site-selection-as-a-multi-criteria-decision",
+    "cue": "What would rule out a site?",
+    "label": "Charging speed",
+    "question": "Which site can charge the battery in 15 minutes?",
+    "ask": "Can a 240 kW site meet the deadline?",
+    "teach": "Compare two sites, one offering 120 kW and the other 240 kW. Keep the target at 100%. Then lower it to 80% and ask whether the 120 kW supply could be enough.",
+    "answer": "At 240 kW the first 24 kWh take six minutes. The battery accepts the final 8 kWh at only 60 kW, adding eight minutes. The 120 kW site takes 20 minutes. Only the faster site fits.",
+    "limit": "This 40 kWh test battery starts at 20%. Its charging rate falls to 60 kW at 80%. The 15 minutes are for charging alone. Real charging curves and ground tasks vary.",
+    "sources": [
+      "curve",
+      "nr",
+      "psu"
+    ],
+    "probe": "Each site has 15 minutes to fill a 40 kWh battery from 20% to 100%. Compare the 120 and 240 kW supplies. Which part gets faster?",
+    "result": "6 + 8 = 14 min, with 1 min spare"
+  },
+  {
     "id": "turnaround",
     "guide": "turnaround",
     "page": "week-05",
@@ -148,6 +187,26 @@
     ],
     "probe": "At 240 kW, 24 kWh takes six minutes to replace. The crew needs eight more minutes. A new aircraft is due at minute 15. What if each extra minute hovering uses 4 kWh?",
     "result": "4 + 8 + 4 = 16 min"
+  },
+  {
+    "id": "mapping",
+    "guide": "mapping",
+    "page": "week-06",
+    "slide": "three-business-model-archetypes-visual-1",
+    "cue": "Follow the inspection request",
+    "label": "Inspection photos",
+    "question": "How much of the pier did we inspect?",
+    "ask": "Which pair of photos would the buyer accept?",
+    "teach": "Drag the purple frame. Compare overlaps of 10, 20 and 30 m. Have the buyer count shared vents, then have the supplier measure how much of the pier appears at least once.",
+    "answer": "Choose 20 m. The two photos share two marked vents and cover 60 m. At 10 m only one vent appears twice. At 30 m the photos leave the buyer 10 m short.",
+    "limit": "The buyer’s test is fictional. Each photo spans 40 m along a straight pier. The marked vents illustrate matching points. A real survey needs more evidence to establish accuracy.",
+    "sources": [
+      "triangulate",
+      "tie",
+      "hkmap"
+    ],
+    "probe": "A buyer wants at least 60 m of pier and two or more marked vents visible in both photos. Choose an overlap of 10, 20 or 30 m.",
+    "result": "40 + 40 − 20 = 60 m"
   },
   {
     "id": "chargers",
@@ -188,7 +247,7 @@
   },
   {
     "id": "utm",
-    "guide": "traffic",
+    "guide": "utm",
     "page": "week-07",
     "slide": "u-space-utm-and-coordination-cost",
     "cue": "Who coordinates the flights?",
@@ -224,8 +283,27 @@
     "probe": "Team A requests minutes 5 to 8. Team B wants 6 to 9. What happens if B starts at minute 8, then minute 9?"
   },
   {
+    "id": "swap",
+    "guide": "swap",
+    "page": "week-08",
+    "slide": "diagnose-before-you-allocate",
+    "cue": "Why is the aircraft waiting?",
+    "label": "Battery swaps",
+    "question": "Where does the queue go after a battery swap?",
+    "ask": "Is a third charged pack and bay worth HK$75?",
+    "teach": "With two spares, find the pack that drone C must wait for. Try a third spare. Return to two spares and shorten the refill to 15 minutes.",
+    "answer": "A returns a pack at minute 0. C arrives at 20 and waits until 25. A third spare saves five minutes worth HK$60. For these three arrivals alone, the rental costs HK$15 more than it saves.",
+    "limit": "Drones arrive at minutes 0, 10 and 20. Each spare has its own bay. Swaps take no time, and a refilled pack is immediately available. The HK$75 rental covers only this group.",
+    "sources": [
+      "packs",
+      "land"
+    ],
+    "probe": "Start with two charged spares. Each takes 25 minutes to refill. Waiting costs HK$12 per drone per minute. Value the delay saved across these three arrivals.",
+    "result": "5 × HK$12 = HK$60 saved"
+  },
+  {
     "id": "message",
-    "guide": "traffic",
+    "guide": "message",
     "page": "week-08",
     "slide": "digital-coordination-and-interoperability",
     "cue": "Can the two systems read the same booking?",
@@ -263,7 +341,7 @@
   },
   {
     "id": "privacy",
-    "guide": "sensors",
+    "guide": "privacy",
     "page": "week-10",
     "slide": "two-privacy-designs-visual-1",
     "cue": "What does an extra HK$600,000 buy?",
@@ -297,5 +375,25 @@
     ],
     "probe": "Suppose a meter already records 50 kWh for the flight. Should we add charging losses a second time?",
     "result": "50 × 0.8 = 40 kg CO₂e"
+  },
+  {
+    "id": "meter",
+    "guide": "meter",
+    "page": "week-10",
+    "slide": "two-grid-factors-visual-1",
+    "cue": "Same aircraft, different electricity",
+    "label": "Charging losses",
+    "question": "Which electricity reading goes on the bill?",
+    "ask": "How much does cleaner electricity save on this charge?",
+    "teach": "Use a separate flight from the one on the slide. Start with 24 kWh stored and 80% efficiency. Compare the two grids at the meter. Then add a minute of hover.",
+    "answer": "The meter records 30 kWh because 6 kWh are lost during charging. The two grids give 24 kg and 6 kg of CO₂ equivalent. Cleaner electricity saves 18 kg for this charge.",
+    "limit": "This example starts with 24 kWh to replace. Each extra minute of hovering adds 4 kWh. Grid factors of 0.8 and 0.2 kg of CO₂ equivalent per kWh are illustrative. Count charging losses once.",
+    "sources": [
+      "wall",
+      "volt",
+      "nr"
+    ],
+    "probe": "A different flight needs 24 kWh back in the battery. Only 80% of the electricity reaches it. Compare 0.8 with 0.2 kg of CO₂ equivalent per kWh drawn.",
+    "result": "30 × (0.8 − 0.2) = 18 kg saved"
   }
 ]

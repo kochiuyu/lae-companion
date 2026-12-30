@@ -142,7 +142,7 @@ def route():
 
 
 def references(ch):
-    from .flight import SOURCES
+    from .flight import SOURCES, BY_PICTURE, urls, week
     links = []
     for key in ch.sources.split():
         title, href = SOURCES[key]
@@ -152,6 +152,11 @@ def references(ch):
         page, title = ch.lesson
         lesson = (f'<a class="tg-lesson" href="{page}">{title} '
                   '<span aria-hidden="true">↗</span></a>')
+    teach = ''
+    if ch.key in BY_PICTURE:
+        item = BY_PICTURE[ch.key]
+        teach = (f'<p class="tg-action fl-teach"><a href="{escape(urls(item)[1])}">'
+                 f'Teach this picture in {week(item)} <span aria-hidden="true">↗</span></a></p>')
     body = ''.join(f'<p>{part}</p>' for part in ch.detail.split('|'))
     return f"""
         <div class="tg-extra">
@@ -161,6 +166,7 @@ def references(ch):
               {PLATES[ch.key]()}
               <div class="tg-explain">
                 {body}
+                {teach}
                 <h4>Sources and further reading</h4>
                 <ul>{join(links)}</ul>
               </div>

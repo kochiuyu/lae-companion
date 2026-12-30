@@ -10,11 +10,14 @@ from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 from . import experiments, flight_art, guide
-from .notes import BOOKS
+from .notes import BOOKS, TOUR
 
 HERE = Path(__file__).resolve().parent
 LESSONS = json.loads((HERE / "lessons.json").read_text(encoding="utf-8"))
 CODES = json.loads((HERE / "flight-codes.json").read_text(encoding="utf-8"))
+GUIDE_CODES = json.loads((HERE / "codes.json").read_text(encoding="utf-8"))
+SERVICE = {ch.key: (n, ch) for n, ch in enumerate(TOUR, 1) if ch.key in guide.service.PICTURES}
+BY_PICTURE = {row["guide"]: row for row in LESSONS if row["guide"] in SERVICE}
 SOURCES = {**BOOKS,
     "package": ("Wing · A tether and hook delivery",
                  "https://wing.com/news/how-do-you-get-package-from-drone-to"),
@@ -47,6 +50,9 @@ def verify(cues):
             raise ValueError("Missing public classroom code for " + name)
         names.add(name)
         slides.add(slide)
+    paired = [row["guide"] for row in LESSONS if row["guide"] in SERVICE]
+    if sorted(paired) != sorted(SERVICE):
+        raise ValueError("Each service picture needs one slide and one practice question")
     if names != set(CODES):
         raise ValueError("Check that there is exactly one code per discussion")
 
@@ -56,7 +62,9 @@ def drawing(key):
         return getattr(experiments, key)()[0]
     if key in ("wind", "parcel", "utm", "message", "privacy"):
         return getattr(flight_art, key)()
-    key = "drone" if key == "payload" else key
+    # Keep the old deep link for the drone cutaway. The packing experiment
+    # uses the guide's payload drawing, not the cutaway.
+    key = {"payload": "drone", "packing": "payload"}.get(key, key)
     # Reuse just the guide drawing. The classroom has its own short narrative,
     # operating controls and keyboard focus, independent of the reading page.
     result = re.search(r"<svg\b.*?</svg>", guide.PICTURES[key]()[0], re.S)[0]
@@ -82,16 +90,43 @@ def symbols_for(pictures):
     return "<defs>" + "".join(available[k] for k in sorted(required)) + "</defs>"
 
 
+def picture_tools(key):
+    """Use the same close-up, prompts, feedback and fixed links as Review."""
+    n, chapter = SERVICE[key]
+    number = guide.QUESTION_NUMBER[key]
+    task = guide.check.QUESTIONS[number - 1]
+    target = "question-" + str(number)
+    if task.topic != key or number != n or not 0 <= task.correct < len(task.options) == len(task.feedback):
+        raise ValueError("Unexpected question for " + key)
+    for code in (GUIDE_CODES[key], GUIDE_CODES[target]):
+        if not re.fullmatch(r"[A-Za-z0-9+/]{230}==", code):
+            raise ValueError("Missing guide code for " + key)
+    art = re.search(r"<svg\b.*?</svg>", guide.PLATES[key](), re.S)[0]
+    quiz = dict(target=target, code=GUIDE_CODES[target], question=task.question,
+                svg=guide.svg(task.draw(), task.alt, h=420), options=task.options,
+                correct=task.correct, feedback=task.feedback)
+    return dict(number=n, title=chapter.more, label=chapter.short, code=GUIDE_CODES[key],
+                body=guide.classroom.CLOSER[key], svg=art, quiz=quiz)
+
+
 def data(page):
     items = []
     for lesson in LESSONS:
         if lesson["page"] != page:
             continue
         key = lesson["id"]
-        items.append(dict(lesson, svg=drawing(key), code=CODES[key],
-                          sources=[SOURCES[name] for name in lesson["sources"]]))
+        item = dict(lesson, svg=drawing(key), code=CODES[key],
+                    sources=[SOURCES[name] for name in lesson["sources"]])
+        if lesson["guide"] in SERVICE:
+            item["picture"] = picture_tools(lesson["guide"])
+        items.append(item)
     if items:
-        return {"items": items, "symbols": symbols_for(item["svg"] for item in items)}
+        drawings = [item["svg"] for item in items]
+        for item in items:
+            if "picture" in item:
+                picture = item["picture"]
+                drawings.extend((picture["svg"], picture["quiz"]["svg"]))
+        return {"items": items, "symbols": symbols_for(drawings)}
 
 
 def week(record):
@@ -113,10 +148,10 @@ def search():
 
 def directory():
     groups = {
-        "Aircraft and deliveries": ("parcel", "evtol", "aircraft", "payload", "wind"),
-        "Landing and charging": ("vertiport", "capacity", "turnaround", "chargers"),
+        "Aircraft and deliveries": ("parcel", "evtol", "aircraft", "packing", "payload", "wind"),
+        "Landing and charging": ("vertiport", "capacity", "taper", "turnaround", "chargers", "swap"),
         "Signals and traffic": ("signals", "utm", "traffic", "message"),
-        "Images and electricity": ("sensors", "privacy", "energy")
+        "Images and electricity": ("mapping", "sensors", "privacy", "energy", "meter")
     }
     if sorted(name for names in groups.values() for name in names) != sorted(item["id"] for item in LESSONS):
         raise ValueError("Check the lesson list on the technology guide")
@@ -128,14 +163,18 @@ def directory():
             item = lookup[name]
             student, teacher = urls(item)
             label = escape(item["question"])
+            tag = week(item)
+            if item["guide"] in SERVICE:
+                tag += " · Picture " + str(SERVICE[item["guide"]][0])
             cards.append(
-                f'<li id="flight-{name}"><a href="{escape(student)}"><b>{week(item)}</b> {label}</a>'
+                f'<li id="flight-{name}"><a href="{escape(student)}"><b>{tag}</b> {label}</a>'
                 f'<a href="{escape(teacher)}" aria-label="Teach {label}">Teach <span aria-hidden="true">↗</span></a></li>')
         parts.append(f'<div><h3>{title}</h3><ul>{"".join(cards)}</ul></div>')
     return ('<section class="fl-directory" id="class-tech" aria-labelledby="fl-index-title">'
             '<div class="tg-wrap"><h2 id="fl-index-title">Technology in the lessons</h2>'
             '<p>Choose a question to try it yourself. Choose <b>Teach</b> to open the same experiment over its slide. '
-            'Press <b>H</b> on a slide marked (H) to explore how it works.</p>'
+            'Press <b>H</b> on a slide marked (H). For pictures 11–20, press <b>D</b> for a close-up '
+            'or <b>P</b> for a practice question. Press <b>Esc</b> to go back.</p>'
             '<div class="fl-groups">' + "".join(parts) + '</div></div></section>')
 
 

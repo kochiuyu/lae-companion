@@ -205,6 +205,74 @@
     .fl-screen button {border:1px solid ButtonText}
     .fl-screen [aria-pressed=true] {outline:3px solid Highlight}
   }
+  /* Optional close-up and practice use the diagram's own dialog. */
+  .fl-bar .fl-mini {display:none}
+  .fl-screen .fl-tools {border-color:#b6a6cc}
+  .fl-screen .fl-sheet {grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:3.6vw;padding:1em 3vw}
+  .fl-sheet .fl-art {min-height:0;height:100%;position:relative}
+  .fl-sheet .fl-art svg {
+    width:100%;height:100%;position:absolute;inset:0;display:block;max-width:none;
+    font-family:"Segoe UI",Arial,sans-serif;letter-spacing:0
+  }
+  .fl-screen .fl-sheet .fl-copy {line-height:1.36}
+  .fl-screen .fl-try {
+    font-size:.87em;margin-top:1.2em;color:#fff;background:var(--fl-aubergine);padding:.55em .79em
+  }
+  .fl-practice-name {display:flex;align-items:center;justify-content:space-between;gap:.65em;margin-bottom:.49em}
+  .fl-screen .fl-clear {font-size:.73em;padding:.44em .65em;background:transparent;color:#44305a;border-color:#aa9fb7}
+  .fl-answers {display:grid;gap:.4em}
+  .fl-screen .fl-pick {
+    width:100%;justify-content:flex-start;gap:.76em;padding:.49em .64em;border:2px solid #bcb8c9;
+    font-size:.96em;text-align:left;line-height:1.21
+  }
+  .fl-pick .fl-letter {
+    flex:0 0 1.73em;font-size:.92em;border-radius:50%;background:#ece8f4;color:var(--fl-aubergine);
+    display:grid;place-items:center;height:1.73em
+  }
+  .fl-screen .fl-pick.is-wrong,.fl-screen .fl-feedback[data-result=wrong] {color:#793412;background:#fff0db;border-color:#af5414}
+  .fl-screen .fl-pick.is-right,.fl-screen .fl-feedback[data-result=right] {color:#07524c;background:#dff4ee;border-color:#057166}
+  .fl-pick.is-right .fl-letter {color:white;background:#06665f}
+  .fl-pick.is-wrong .fl-letter {color:white;background:#873909}
+  .fl-feedback {
+    margin-top:.72em;padding:.56em .77em;font-weight:570;font-size:.92em;
+    line-height:1.31;border-left:.22em solid #827791;color:var(--fl-aubergine);background:#eeebf4
+  }
+  @media (max-aspect-ratio:5/4) {
+    .fl-screen .fl-sheet {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.4vw}
+    .fl-extended .fl-week {line-height:1.11}
+  }
+  @media (max-aspect-ratio:9/10) {
+    .fl-screen .fl-sheet {
+      grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;
+      gap:.88em;padding:.31em 4vw .94em
+    }
+    .fl-screen .fl-sheet .fl-copy {line-height:1.27}
+    .fl-screen .fl-detail .fl-sub {display:none}
+    .fl-screen .fl-detail .fl-brow {margin-bottom:.5em}
+    .fl-screen .fl-try {margin-top:.74em}
+    .fl-screen .fl-practice-name {margin-bottom:.39em}
+    .fl-screen .fl-pick {padding:.38em .58em}
+    .fl-screen .fl-clear {font-size:.82em}
+    .fl-screen .fl-feedback {margin-top:.51em}
+    .fl-screen.fl-extended .fl-bar {justify-content:space-between;gap:.29em;padding:.48em 2.9vw;font-size:.89em}
+    .fl-extended .fl-bar :is(.fl-week,.fl-wide) {display:none}
+    .fl-extended .fl-bar .fl-mini {display:inline}
+    .fl-screen.fl-extended .fl-bar button {flex:1;padding:.52em .35em;min-height:2.53em}
+    .fl-screen.fl-extended .fl-bar .fl-back {flex:1.4}
+  }
+  @media (max-height:530px) and (orientation:landscape) {
+    .fl-screen .fl-sheet {padding:.42em 3vw}
+    .fl-screen .fl-sheet .fl-copy {line-height:1.25}
+    .fl-screen .fl-practice-name {margin-bottom:.3em}
+    .fl-screen .fl-pick {padding:.3em .55em}
+    .fl-screen .fl-feedback {margin-top:.4em}
+    .fl-screen .fl-try {margin-top:.63em}
+    .fl-extended .fl-bar .fl-week {font-size:.91em}
+  }
+  @media (forced-colors:active) {
+    .fl-art svg {forced-color-adjust:none}
+  }
+  #flight-guide .fl-teach a {display:inline-block;padding:.26em 0;color:#005b55;font-weight:700;text-underline-offset:.17em}
   #flight-guide .fl-directory {padding:clamp(2rem,5vw,5rem) 0;background:#f5f3f9;color:#241d3a;scroll-margin-top:8rem}
   #flight-guide .fl-directory h2 {border:0;font-weight:720;font-size:clamp(1.7rem,3.1vw,2.7rem);letter-spacing:-.028em;margin:0 0 .58em}
   #flight-guide .fl-directory p {max-width:70ch;line-height:1.54}
@@ -229,5 +297,5 @@
   }
 }
 @media print {
-  .fl-screen,.fl-launch,.fl-directory,.fl-notes,#flight-guide .tg-caption a[href="#class-tech"] {display:none!important}
+  .fl-screen,.fl-launch,.fl-directory,.fl-notes,.fl-teach,#flight-guide .tg-caption a[href="#class-tech"] {display:none!important}
 }
