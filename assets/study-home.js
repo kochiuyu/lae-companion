@@ -2263,7 +2263,8 @@ function makeViewer(art,toggle,choose){
     try{
       if(dirty)resize();
       if(width<2||height<2)return;
-      const time=Number(clock.currentTime||0)/1000;
+      const limit=clock.effect.getComputedTiming().endTime;
+      const time=Math.min(limit,Number(clock.currentTime||0))/1000;
       current.draw(renderer,time%period,ratio,expanded||matchMedia('(max-width:760px)').matches,time===0&&!run,time);
     }catch(e){fail(e)}
   }
@@ -2279,8 +2280,8 @@ function makeViewer(art,toggle,choose){
     run=isRunning;
     cancelAnimationFrame(anim);anim=0;
     if(active){
-      if(run){last=0;anim=requestAnimationFrame(frame)}
-      else paint();
+      if(dirty||!run)paint();
+      if(active&&run){last=0;anim=requestAnimationFrame(frame)}
     }
   }
   switcher.addEventListener('click',()=>{prefer3D=!prefer3D;choose()});
@@ -2316,7 +2317,7 @@ function makeViewer(art,toggle,choose){
       header.classList.add('has-3d');
       header.classList.toggle('hk-evening',selected==='show'||selected==='space');
       clock=loop(art,item.seconds,[{},{}]);
-      dirty=true;paint();
+      dirty=true;
       return active;
     }catch(e){fail(e,false);return false;}
   }};
@@ -2327,33 +2328,35 @@ function makeViewer(art,toggle,choose){
     if (!art || !art.animate) return;
     const preference=matchMedia('(prefers-reduced-motion:reduce)');
     const directory='https://kochiuyu.github.io/harbour-dispatch/dist/simulations/';
+    // A selected mission loops. Auto tour leaves at the end of the action,
+    // before the film or the illustration resets for its next loop.
     const scenes=[
-      {id:'medical',label:'Delivery',title:'Medical delivery',sky:'sunset',seconds:32,draw:medical,
+      {id:'medical',label:'Delivery',title:'Medical delivery',sky:'sunset',seconds:32,filmEnd:25.4,artEnd:28,draw:medical,
         path:'time-critical-delivery',map:true,
         question:'If the van takes too long, is the flight worth paying for?',
         desc:'A drone carries a medical sample across Victoria Harbour to a rooftop pad. A van waits to take it to the lab.',
         icon:'M4 8 12 4l8 4v11l-8 4-8-4ZM4 8l8 4 8-4M12 12v11M8 6l8 4M15 16l3-1m-1.5-1v3'},
-      {id:'fire',label:'Fire drill',title:'High-rise fire drill',sky:'day',seconds:16,draw:fire,
+      {id:'fire',label:'Fire drill',title:'High-rise fire drill',sky:'day',seconds:16,filmEnd:12.8,artEnd:12.6,draw:fire,
         path:'harbour-fire-rescue',
         question:'How much should a city spend to keep a rescue drone on standby?',
         desc:'In a simulated training exercise a drone sprays water at a burning window. The flames die down as the window cools.',
         icon:'M12 22C4 22 2 14 7 8q0 3 2 4C8 7 14 6 12 2c6 3 10 11 7 16-1 2-4 4-7 4ZM10 21q-3-4 3-8 4 6 0 9'},
-      {id:'show',label:'Light show',title:'Victoria Harbour light show',sky:'night',seconds:20,draw:show,
+      {id:'show',label:'Light show',title:'Victoria Harbour light show',sky:'night',seconds:20,filmEnd:16.6,artEnd:14.3,draw:show,
         path:'harbour-light-show',
         question:'Is a clearer view worth the cost of delaying the show by 15 minutes?',
         desc:'At night, 186 points of light form a bauhinia, then a traditional sailing junk above the harbour.',
         icon:'M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9ZM18 2q0 4 4 4-4 0-4 4 0-4-4-4 4 0 4-4ZM19 16v5m-2.5-2.5h5'},
-      {id:'rescue',label:'Rescue',title:'Lion Rock rescue',sky:'day',seconds:18,draw:rescue,
+      {id:'rescue',label:'Rescue',title:'Lion Rock rescue',sky:'day',seconds:18,filmEnd:12.3,artEnd:14.4,draw:rescue,
         path:'mountain-rescue',
         question:'Would you pay for another search drone or a second ground team?',
         desc:'A scout drone locates a hiker on Lion Rock. A ground team follows the trail to reach them.',
         icon:'M2 20 10 5l8 15H2Zm12-8 3-5 6 13h-5M6 13l4-1 3 2 1-1'},
-      {id:'taxi',label:'Air taxi',title:'Airport air taxi',sky:'day',seconds:18,draw:taxi,
+      {id:'taxi',label:'Air taxi',title:'Airport air taxi',sky:'day',seconds:18,filmEnd:17.5,artEnd:14.4,draw:taxi,
         path:'harbour-air-taxi',
         question:'Would a lower fare fill enough seats to earn more profit?',
         desc:'A passenger air taxi lands on a rooftop pad, pauses, then rises vertically before flying away.',
         icon:'M10 11 3 8v3l6 4 1 2h4l1-2 6-4V8l-7 3c0-8-4-8-4 0ZM4 9V5m16 4V5M1 5h6m10 0h6M9 21l3-1 3 1m-3-1v-3'},
-      {id:'space',label:'Airspace',title:'Shared airspace',sky:'sunset',seconds:18,draw:space,
+      {id:'space',label:'Airspace',title:'Shared airspace',sky:'sunset',seconds:18,filmEnd:14.4,artEnd:15.2,draw:space,
         path:'shared-corridors',map:true,
         question:'Two flights need the same crossing. Who should wait, and who bears the cost?',
         desc:'An inspection drone waits at a crossing while a medical delivery passes. It moves on when the route clears.',
@@ -2383,9 +2386,13 @@ function makeViewer(art,toggle,choose){
     const requested=new URL(location.href).searchParams.get('mission');
     const first=scenes.findIndex(item=>item.id===requested);
     let current=-1, paused=preference.matches, inView=true;
-    let touring=!paused && first===-1, timer=null;
+    let touring=!paused && first===-1, timer=null, tourEnd=0;
     const animations=[];
-    const viewer=makeViewer(art,toggle,()=>render(current));
+    const viewer=makeViewer(art,toggle,()=>{
+      // Preserve progress if the visitor switches view or WebGL drops out.
+      const fraction=timer ? Math.min(1,timer.currentTime/tourEnd) : 0;
+      render(current,fraction);
+    });
     const buttons=scenes.map((item,i)=>{
       const b=el('button','mission-choice',item.label);
       b.dataset.mission=item.id;
@@ -2415,32 +2422,58 @@ function makeViewer(art,toggle,choose){
       return effect;
     }
     function sync() {
-      const run=!paused && inView && !document.hidden;
+      // Keep the destination stable under the pointer or keyboard focus.
+      // Hold the scene too, so it cannot run ahead of the progress bar.
+      const hold=timer && (document.activeElement===action || action.matches(':hover,:active'));
+      const run=!paused && inView && !document.hidden && !hold;
+      if (run && timer && (timer.playState==='finished' || timer.currentTime>=tourEnd)) {
+        render((current+1)%scenes.length);
+        return;
+      }
       viewer?.sync(run);
       for (const motion of animations) {
         if (run && motion.playState==='paused') motion.play();
         if (!run && motion.playState==='running') motion.pause();
-      }
-      // Never switch destinations while someone is about to follow the link.
-      if (timer) {
-        const hold=action.matches(':focus,:hover,:active');
-        if (run && !hold && timer.playState==='paused') timer.play();
-        if ((!run || hold) && timer.playState==='running') timer.pause();
       }
       toggle.toggleAttribute('data-paused',paused);
       toggle.title=paused?'Play animation':'Pause animation';
       toggle.setAttribute('aria-label',toggle.title);
       auto.setAttribute('aria-pressed',String(touring));
     }
-    function cancelTour() {
-      if (timer) {timer.onfinish=null;timer.cancel();timer=null;}
+    function startTour(elapsed) {
+      if (elapsed>=tourEnd) {
+        render((current+1)%scenes.length);
+        return;
+      }
+      // End every effect on the same frame. Even a delayed finish event
+      // cannot let the 3D clock wrap or an SVG vehicle start another trip.
+      for (const motion of animations) {
+        const {duration,delay}=motion.effect.getTiming();
+        motion.effect.updateTiming({iterations:(tourEnd-delay)/duration,fill:'forwards'});
+        motion.currentTime=elapsed;
+      }
+      buttons[current].append(bar);
+      timer=bar.animate({transform:['scaleX(0)','scaleX(1)']},{duration:tourEnd,fill:'forwards'});
+      timer.currentTime=elapsed;
+      timer.onfinish=sync;
+      animations.push(timer);
+    }
+    function cancelTour(keepPlaying=false) {
+      if (!timer) return;
+      timer.onfinish=null;
+      timer.cancel();
+      animations.pop(); // progress bar is the last effect added
+      timer=null;
       bar.remove();
+      if (keepPlaying) {
+        for (const motion of animations) motion.effect.updateTiming({iterations:Infinity,fill:'auto'});
+      }
     }
     function chooseScene(i) {
       touring=false;
       render(i);
     }
-    function render(i) {
+    function render(i,fraction=0) {
       cancelTour();
       for (const motion of animations.splice(0)) motion.cancel();
       current=i;
@@ -2471,7 +2504,9 @@ function makeViewer(art,toggle,choose){
       const label=item.map?'Explore map':'Play simulation';
       action.replaceChildren(document.createTextNode(label+' '),el('span','','↗'));
       action.setAttribute('aria-label',label+' for '+item.title+' (opens in a new tab)');
-      if(!viewer?.start(item,loop)){
+      const film=viewer?.start(item,loop);
+      tourEnd=(film?item.filmEnd:item.artEnd)*1000;
+      if(!film){
         background(item);
         item.draw({art,group,loop});
       }else{
@@ -2484,22 +2519,24 @@ function makeViewer(art,toggle,choose){
           space:'A blue inspection drone waits at a crossing over the harbour, giving a medical flight priority. It proceeds once the crossing is clear.'
         })[item.id];
       }
-      if (touring) {
-        buttons[i].append(bar);
-        timer=bar.animate({transform:['scaleX(0)','scaleX(1)']},{duration:item.seconds*1000,fill:'forwards'});
-        timer.onfinish=()=>{if(touring && current===i)render((i+1)%scenes.length);};
-      }
+      if (touring) startTour(fraction*tourEnd);
       sync();
     }
     toggle.addEventListener('click',()=>{paused=!paused;sync();});
     auto.addEventListener('click',()=>{
       touring=!touring;
-      if (touring) {paused=false;render(current);}
-      else {cancelTour();sync();}
+      if (touring) {
+        paused=false;
+        // Rejoin at the current frame. Skip straight to the next mission
+        // if the selected loop is already resetting.
+        const elapsed=animations[0].currentTime % (scenes[current].seconds*1000);
+        startTour(elapsed);
+      } else cancelTour(true);
+      sync();
     });
     for (const event of ['focus','blur','pointerenter','pointerleave']) action.addEventListener(event,sync);
     preference.addEventListener('change',()=>{
-      if (preference.matches) {paused=true;touring=false;cancelTour();sync();}
+      if (preference.matches) {paused=true;touring=false;cancelTour(true);sync();}
     });
     document.addEventListener('visibilitychange',sync);
     if ('IntersectionObserver' in window) {
