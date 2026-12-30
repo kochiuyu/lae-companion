@@ -322,6 +322,13 @@ def prepare(name, group, pages, keys, choices, cases):
     if name == "technology":
         scripts[1:1] = ["flight-models.js", "study-technology-service.js"]
     if group == "home":
+        # Embed the same artwork used by the offline cover, so the page can
+        # pause every moving part together without fetching an SVG via JS.
+        scene = (ROOT / "assets" / "harbour.svg").read_text(encoding="utf-8").strip()
+        html, count = re.subn(r'<img src="assets/harbour\.svg"[^>]*>|<svg id="hk-sunset".*?</svg>',
+                              lambda _: scene, html, flags=re.S)
+        if count != 1:
+            raise ValueError("Expected one harbour illustration on the homepage")
         # Only the course finder projects links for classroom groups.
         style.append("study-groups.css")
         scripts[1:1] = ["study-qr.js", "study-cases.js", "study-case-art.js",

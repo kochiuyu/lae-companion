@@ -2,6 +2,110 @@
 (() => {
   'use strict';
   const {main,el,link,data,week,ready,icon,route,titles,topics,choose,checklist,saveKey} = window.laeStudy;
+  function harbour() {
+    const art=main.querySelector('#hk-sunset');
+    if (!art || !art.animate) return;
+    const preference=matchMedia('(prefers-reduced-motion:reduce)');
+    const toggle=el('button','harbour-toggle');
+    toggle.setAttribute('aria-controls',art.id);
+    art.closest('.harbour').append(toggle);
+    let paused=preference.matches, inView=true;
+    const animations=[];
+    function loop(target, seconds, frames, options={}) {
+      const node=typeof target==='string'?art.querySelector('#hk-'+target):target;
+      const effect=node.animate(frames,{duration:seconds*1000,iterations:Infinity,...options});
+      animations.push(effect);
+    }
+    // Sample a smooth path through the timed waypoints. Level off at a
+    // change of direction, so the skids cannot go through the roof.
+    function flightPath(points) {
+      const last=points.length-1, frames=[];
+      const slopes=points.map((p,i)=>{
+        const a=points[i===0?last-1:i-1], b=points[i===last?1:i+1];
+        return p.map((v,k)=>{
+          const left=(v-a[k])/(p[0]-a[0]+(i===0?1:0));
+          const right=(b[k]-v)/(b[0]-p[0]+(i===last?1:0));
+          return left*right>0 ? 2*left*right/(left+right) : 0;
+        });
+      });
+      for (let i=0;i<last;i++) {
+        const a=points[i], b=points[i+1], span=b[0]-a[0];
+        for (let j=0;j<8;j++) {
+          const t=j/8, u=1-t;
+          const [,x,y,k,r]=a.map((v,n)=>v*u*u*(1+2*t)+b[n]*t*t*(1+2*u)+
+            span*u*t*(u*slopes[i][n]-t*slopes[i+1][n]));
+          frames.push({offset:a[0]+span*t,transform:'translate('+x+'px,'+y+'px) scale('+k+') rotate('+r+'deg)'});
+        }
+      }
+      return [...frames,{...frames[0],offset:1}];
+    }
+    function animateHarbour() {
+      // The pad is at (835,526). At touchdown the skids and the sample are
+      // both 72 units below the aircraft centre. Carry the box only inbound.
+      const trip=32;
+      const course=[
+        [0,374,123,1.06,3], [.08,481,100,1.05,4], [.16,600,88,1,3],
+        [.23,705,106,.98,4], [.29,783,154,.95,3], [.34,820,218,.93,1],
+        [.39,835,309,.96,0], [.45,835,417,.99,0], [.475,835,444,1,0],
+        [.5,835,454,1,0], [.54,835,454,1,0], [.555,835,442,1,0],
+        [.59,833,366,.96,0], [.64,809,230,.89,-3], [.69,751,129,.81,-5],
+        [.74,640,78,.69,-6], [.8,406,77,.55,-7], [.86,79,125,.4,-6],
+        [.899,-112,171,.35,-1], [.93,-23,192,.49,2], [.96,161,171,.84,4],
+        [.985,293,141,1,4],[1,374,123,1.06,3]
+      ];
+      loop('flight',trip,flightPath(course));
+      const opacity=points=>points.map(([offset,value])=>({offset,opacity:value}));
+      loop('cargo',trip,opacity([[0,1],[.52,1],[.521,0],[.9,0],[.901,1],[1,1]]));
+      loop('received',trip,opacity([[0,0],[.519,0],[.52,1],[.625,1],[.648,0],[1,0]]));
+      // The sample disappears into the receiving hatch as the drone climbs.
+      loop('received',trip,[
+        {offset:0,transform:'none'},{offset:.617,transform:'none'},
+        {offset:.65,transform:'translateY(72px) scaleY(0)'},{offset:1,transform:'translateY(72px) scaleY(0)'}
+      ]);
+      loop('shadow',trip,opacity([[0,0],[.345,0],[.46,.35],[.5,.6],[.54,.6],[.635,0],[1,0]]));
+      for (const [i,blade] of [...art.querySelectorAll('.hk-blade')].entries()) {
+        loop(blade,.23,[{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],
+          {direction:i===0||i===3?'normal':'reverse',delay:-i*.06});
+      }
+      // Start mid-crossing. The next ferry appears from behind the roof.
+      loop('ferry',53,[
+        {offset:0,transform:'translate(462px,526px)'},
+        {offset:.48,transform:'translate(-282px,526px)'},
+        {offset:.481,transform:'translate(1266.45px,526px)'},
+        {offset:1,transform:'translate(462px,526px)'}
+      ]);
+      loop('ferry',53,opacity([[0,1],[.47,1],[.48,0],[.61,0],[.73,1],[1,1]]));
+      const sway={direction:'alternate',easing:'ease-in-out'};
+      loop('bob',2.1,{transform:['translateY(-2px) rotate(-.65deg)','translateY(1px) rotate(.65deg)']},sway);
+      loop('junk',35,{transform:['translate(614px,448px)','translate(234px,449px)']},sway);
+      loop('cirrus',38,{transform:['translateX(-24px)','translateX(57px)']},sway);
+      loop('swifts',18,{transform:['translate(-15px,4px)','translate(66px,-14px)']},sway);
+      loop('wheel',110,{transform:['rotate(0deg)','rotate(360deg)']});
+      loop('quay',3.6,{opacity:[.52,1]},sway);
+      loop('beacons',2.1,{opacity:[.2,1]},sway);
+      loop('pad',1.6,{opacity:[.52,1]},sway);
+      loop('glints',2.7,{opacity:[1,.46],transform:['translate(-6px,0)','translate(7px,2px)']},sway);
+      loop('ripples',1.9,{opacity:[.47,1],transform:['translate(10px,1px)','translate(-9px,-1px)']},sway);
+    }
+    function sync() {
+      const run=!paused && inView && !document.hidden;
+      if (run && !animations.length) animateHarbour();
+      for (const motion of animations) {
+        if (run && motion.playState!=='running') motion.play();
+        if (!run && motion.playState==='running') motion.pause();
+      }
+      toggle.toggleAttribute('data-paused',paused);
+      toggle.title=paused?'Play animation':'Pause animation';
+      toggle.setAttribute('aria-label',toggle.title);
+    }
+    toggle.addEventListener('click',()=>{paused=!paused;sync();});
+    preference.addEventListener('change',()=>{if (preference.matches) {paused=true;sync();}});
+    document.addEventListener('visibilitychange',sync);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;sync();}).observe(art);
+    }
+    sync();
+  }
   function delivery() {
     const board=main.querySelector('.race-board'), input=board.querySelector('input');
     const air=board.querySelector('.air span:last-child'), output=board.querySelector('output');
@@ -389,7 +493,7 @@
     start.firstChild.textContent=i<0?'Revisit Orient ':saved.size?'Resume Orient ':'Start Orient ';
     start.href=(route[i]||route[0])+'.html';
   }
-  ready(()=>{delivery();finder();catalogue();progress();});
+  ready(()=>{delivery();finder();catalogue();progress();harbour();});
   window.addEventListener('pageshow',progress);
   window.addEventListener('storage',e=>{if(!e.key||e.key===saveKey)progress();});
 })();

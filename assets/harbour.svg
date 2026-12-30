@@ -1,206 +1,370 @@
-<svg viewBox="0 0 960 540" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-labelledby="title desc">
-<title id="title">A medical delivery crossing the harbour</title>
-<desc id="desc">A drone carries a sample towards a landing pad above a ferry and the Hong Kong skyline. A van waits to finish the journey.</desc>
+<svg id="hk-sunset" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 600" preserveAspectRatio="xMinYMid meet" fill="none" role="img" aria-labelledby="hk-title hk-desc">
+<title id="hk-title">A medical delivery over Victoria Harbour at sunset</title>
+<desc id="hk-desc">A drone carries a medical sample to a rooftop landing pad. A van waits to take it to the lab. Across the water a green and white ferry passes the towers of Central.</desc>
 <defs>
-  <linearGradient id="sky" x2="0" y2="1">
-    <stop stop-color="#e5e1fc"/><stop offset=".64" stop-color="#fff3d8"/><stop offset="1" stop-color="#e8f7f3"/>
+  <!-- Extend sky, water and shore past the frame for wider and taller screens. -->
+  <linearGradient id="hk-sky" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-105" y2="402">
+    <stop stop-color="#6366af"/><stop offset=".25" stop-color="#a08bc8"/><stop offset=".46" stop-color="#f3a7ac"/>
+    <stop offset=".68" stop-color="#ffbb86"/><stop offset="1" stop-color="#ffe696"/>
   </linearGradient>
-  <linearGradient id="bay" x2=".33" y2="1"><stop stop-color="#b3e5e0"/><stop offset="1" stop-color="#66bec1"/></linearGradient>
-  <linearGradient id="spire" x1="0" x2="1" y2="1"><stop stop-color="#9175b8"/><stop offset="1" stop-color="#403b77"/></linearGradient>
-  <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#8565ab"/><stop offset="1" stop-color="#555897"/></linearGradient>
-  <linearGradient id="light" x2="1" y2="1"><stop stop-color="#fff8d9"/><stop offset="1" stop-color="#ffd597"/></linearGradient>
-  <linearGradient id="shell" x2=".2" y2="1"><stop stop-color="white"/><stop offset=".68" stop-color="#f8f9ff"/><stop offset="1" stop-color="#b3a9dc"/></linearGradient>
-  <linearGradient id="vanish"><stop stop-color="#f7f6ff"/><stop offset=".26" stop-color="#f7f6ff" stop-opacity="0"/></linearGradient>
-  <radialGradient id="glow"><stop offset=".35" stop-color="#ffebb0"/><stop offset="1" stop-color="#ffe6a1" stop-opacity="0"/></radialGradient>
-  <pattern id="lit" width="15" height="16" patternUnits="userSpaceOnUse">
-    <path d="M3 4h6v7H3z" fill="#ffedcc"/><path d="M3 4h6v2H3z" fill="#ffe5af"/>
+  <radialGradient id="hk-aura">
+    <stop stop-color="#fffed3"/><stop offset=".28" stop-color="#ffde81"/><stop offset=".6" stop-color="#ffb479" stop-opacity=".63"/>
+    <stop offset="1" stop-color="#ffa28d" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="hk-sun" x2="0" y2="1">
+    <stop stop-color="#fffde0"/><stop offset="1" stop-color="#ffdf79"/>
+  </linearGradient>
+  <linearGradient id="hk-feather"><stop stop-color="#ffe8c0" stop-opacity="0"/><stop offset=".43" stop-color="#ffdfaf"/><stop offset="1" stop-color="#ffd9b5" stop-opacity="0"/></linearGradient>
+  <linearGradient id="hk-high" x2=".08" y2="1">
+    <stop stop-color="#7061a1"/><stop offset="1" stop-color="#d78291"/>
+  </linearGradient>
+  <linearGradient id="hk-peaks" x2="0" y2="1">
+    <stop stop-color="#805985"/><stop offset=".6" stop-color="#b56885"/><stop offset="1" stop-color="#f1a478"/>
+  </linearGradient>
+  <linearGradient id="hk-dusk" x2=".05" y2="1">
+    <stop stop-color="#66538b"/><stop offset=".68" stop-color="#3b3e74"/><stop offset="1" stop-color="#242a56"/>
+  </linearGradient>
+  <linearGradient id="hk-facade" x2=".14" y2="1">
+    <stop stop-color="#9e75a0"/><stop offset=".46" stop-color="#615687"/><stop offset="1" stop-color="#253761"/>
+  </linearGradient>
+  <linearGradient id="hk-gilt" x2="0" y2="1">
+    <stop stop-color="#fff1a7"/><stop offset=".44" stop-color="#ffac73"/><stop offset="1" stop-color="#ae5e82"/>
+  </linearGradient>
+  <linearGradient id="hk-steel">
+    <stop stop-color="#fff6af"/><stop offset=".07" stop-color="#ffb982"/><stop offset=".2" stop-color="#d98086"/>
+    <stop offset=".28" stop-color="#8d6c95"/><stop offset=".47" stop-color="#71639b"/><stop offset=".49" stop-color="#414776"/>
+    <stop offset=".75" stop-color="#26335e"/><stop offset=".85" stop-color="#364a77"/><stop offset="1" stop-color="#1e2f52"/>
+  </linearGradient>
+  <linearGradient id="hk-mist">
+    <stop stop-color="#fc966d" stop-opacity="0"/><stop offset=".38" stop-color="#ffb65d" stop-opacity=".34"/><stop offset=".69" stop-color="#e37d87" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="hk-halo">
+    <stop stop-color="#fffee9"/><stop offset=".18" stop-color="#ffbd77"/><stop offset="1" stop-color="#ff6f45" stop-opacity="0"/>
+  </radialGradient>
+  <g id="hk-lamp"><circle r="10" fill="url(#hk-halo)"/><circle r="2" fill="#fffcd4"/></g>
+  <pattern id="hk-ribs" width="5.5" height="11" patternUnits="userSpaceOnUse">
+    <path d="M1 0v11" stroke="#d4e5fe" opacity=".54"/><path d="M2.8 0v11" stroke="#25204e" opacity=".44"/>
   </pattern>
-  <pattern id="stripe" width="10" height="8" patternUnits="userSpaceOnUse">
-    <path d="M1 2h7v4H1z" fill="#ecf1ff" opacity=".56"/>
+  <pattern id="hk-floors" width="31" height="31" patternUnits="userSpaceOnUse">
+    <path d="M0 2h31M0 8h31M0 14h31M0 20h31M0 26h31" stroke="#b7bddd" stroke-width="2" opacity=".24"/>
+    <path d="M2 2h6m9 0h4M6 8h8m3 0h8M0 14h3m18 0h11M7 20h4m4 0h3M1 26h8m3 0h4" stroke="#ffe2a5" stroke-width="2"/>
+    <path d="M0 20h4m9-18h2m3 24h10" stroke="#96e5f9" stroke-width="2"/>
   </pattern>
-  <pattern id="tint" width="8" height="12" patternUnits="userSpaceOnUse">
-    <path d="M2 3h3v7H2z" fill="#413967" opacity=".45"/>
+  <pattern id="hk-rooms" width="36" height="50" patternUnits="userSpaceOnUse">
+    <path d="M0 3h36M0 11h36M0 19h36M0 27h36M0 35h36M0 43h36" stroke="#171738" stroke-width="4" opacity=".35"/>
+    <path d="M4 3h6m3 0h6m4 8h5M4 19h5m14 0h10M13 27h16M4 35h5m12 0h5m-11 8h7" stroke="#ffc581" stroke-width="3"/>
+    <path d="M22 3h4M14 11h5M4 27h5m19 16h5" stroke="#fff0be" stroke-width="3"/>
   </pattern>
-  <pattern id="steel" width="6" height="13" patternUnits="userSpaceOnUse">
-    <path d="M1 1h1v12H1z" fill="#f5edf9" opacity=".75"/>
+  <pattern id="hk-dot" width="10" height="6" patternUnits="userSpaceOnUse">
+    <path d="M1 1h6" stroke="#ffdf9e" stroke-width="2"/>
   </pattern>
-  <path id="cloud" d="M0 18h146c-5-5-11-8-20-8h-14C109 2 102 0 94 0c-10 0-14 3-18 7A29 29 0 0 0 49-6C38-6 28-1 24 11 7 10 4 13 0 18Z"/>
-  <g id="flat">
-    <path d="M0 0h39v119H0z" fill="#9894c3"/><path d="M0 0h12v119H0z" fill="#b5b5da"/>
-    <path d="M3 5h33v109H3z" fill="url(#stripe)"/><path d="M18-10h15V0H18z" fill="#938ebf"/>
+  <g id="hk-flat">
+    <path d="M5 0v-5h13v5M23 0v-8h2v8" fill="#704e78"/>
+    <path d="M0 0h33v128H0z" fill="url(#hk-facade)"/><path d="M2 4h28v116H2z" fill="url(#hk-floors)" opacity=".6"/>
+    <path d="M0 0h7v121H0z" fill="#ffc395" opacity=".46"/><path d="M13 0v123m16 0V0" stroke="#42366e" stroke-width="2"/>
+    <path d="M0 0h33" stroke="#ffce8f" stroke-width="2"/>
   </g>
-  <g id="tree"><path d="M0 0v-24" stroke="#3a3767" stroke-width="4"/><circle cx="0" cy="-27" r="14" fill="#176a73"/><path d="M-11-19Q-4-23-1-41A14 14 0 0 0-11-19" fill="#53a79d"/></g>
-  <g id="rotor">
-    <ellipse rx="63" ry="7.5" fill="#5d4b88" opacity=".14"/>
-    <path d="M-69 2C-58 4 27 10 62 1M-58-4C-28-9 25-8 49-5" stroke="#503b81" opacity=".5" stroke-width="1.4" stroke-linecap="round"/>
-    <g class="blades">
-      <path d="M-60-4Q-44-7-1-2L60 1Q45 5-1 2Z" fill="#38365f"/>
-      <path d="m-57-4 6-.5 3 3.2-7-.9m102 2 12 1-10 1.6" fill="#ffbf5f"/>
-    </g>
-    <path d="M0 1v10" stroke="#30254d" stroke-width="5"/>
-    <path d="M-12 9Q-11 5 0 5t12 4l-2 17q-10 6-20 0Z" fill="#433363"/>
-    <ellipse cy="9" rx="12" ry="4.5" fill="#8d83bc"/>
-    <ellipse rx="4.5" ry="3.5" fill="#362758"/>
-    <path d="M-11 17q11 5 22 0" stroke="#4ee2d0" stroke-width="3.3"/>
+  <g id="hk-slabs">
+    <path fill="#3b3569" d="M0 9h7V2h12v-6h9v9h8v121H0z"/><path d="M0 9h7V2h8v121H0z" fill="#bb7291"/>
+    <path d="M3 10h29v96H3z" fill="url(#hk-rooms)"/><path d="M18 3v107" stroke="#514879" stroke-width="3"/>
   </g>
-  <g id="wheel">
-    <circle r="8" fill="#262142"/><circle r="3.5" fill="#cccce1"/>
+  <g id="hk-roofs">
+    <path d="M0 140V26h9V9h22v33h9V16h6V5h14v29h6V17h9V8h5v9h6v11h11V0h16v42h7V29h22v23h12V10h31v22h15V7h18v53h21v80Z" fill="currentColor"/>
+    <path d="M9 14h20v72H9zM43 27h9v61h-9zM99 8h11v85H99zM154 20h27v67h-27zM202 10h10v71h-10z" fill="url(#hk-dot)" opacity=".55"/>
+  </g>
+  <linearGradient id="hk-tide" gradientUnits="userSpaceOnUse" x1="0" x2="40" y1="411" y2="627">
+    <stop stop-color="#f99983"/><stop offset=".15" stop-color="#ae739b"/><stop offset=".46" stop-color="#57639b"/><stop offset=".8" stop-color="#285583"/><stop offset="1" stop-color="#153c69"/>
+  </linearGradient>
+  <radialGradient id="hk-sunpath" cx=".5" cy="0" r=".62" gradientTransform="scale(1 1.6)">
+    <stop stop-color="#fff8a2"/><stop offset=".36" stop-color="#ffb876" stop-opacity=".83"/>
+    <stop offset=".68" stop-color="#ff9474" stop-opacity=".43"/><stop offset="1" stop-color="#ff9d72" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="hk-sea-shadow" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#332b64"/><stop offset="1" stop-color="#312454" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="hk-deck" x2=".8" y2=".5">
+    <stop stop-color="#ffb489"/><stop offset=".28" stop-color="#886c95"/><stop offset=".66" stop-color="#5a5686"/><stop offset="1" stop-color="#30325c"/>
+  </linearGradient>
+  <linearGradient id="hk-pearl" x2=".12" y2="1">
+    <stop stop-color="#fff"/><stop offset=".6" stop-color="#fff9ef"/><stop offset="1" stop-color="#9795c2"/>
+  </linearGradient>
+  <linearGradient id="hk-hull" x2=".1" y2="1">
+    <stop stop-color="#554c83"/><stop offset=".52" stop-color="#2b2853"/><stop offset="1" stop-color="#171933"/>
+  </linearGradient>
+  <linearGradient id="hk-box" x2=".1" y2="1">
+    <stop stop-color="#ffdc64"/><stop offset="1" stop-color="#fa7727"/>
+  </linearGradient>
+</defs>
+<!-- Gold along the underside of high cloud, then a much warmer layer by the sun. -->
+<path d="M0-500h1850v919H0z" fill="url(#hk-sky)"/>
+<circle cx="404" cy="265" r="362" fill="url(#hk-aura)"/>
+<circle cx="404" cy="265" r="81" fill="url(#hk-sun)"/>
+<g id="hk-cirrus">
+  <path d="M-60 110 87 92l32-1 68-12 39 4 93 1 68 4-124 9-98 1-31 5zm613-81L781-5l52-15 242-9-22 21-105 10-51-6-60 13-51 1-118 13Z" fill="#e8c1d8" opacity=".43"/>
+  <path d="M483 144q118-21 175-20l90-20 59-1q74-29 132-28l44-20 206-10-57 13-44 16-98 20-33-1-159 27-32-2-121 16Z" fill="#ffcdac" opacity=".65"/>
+  <path d="m640 114 100-12 25-8 32 1 116-39 60-11 34 1-42 9-54 17-33 16-44 1-33 11-44 1-38 7Z" fill="#c887ac" opacity=".79"/>
+  <path d="m40 179 91-25 39-3 13-7 42 3 40 4 28 7 38 2-68 5-71-1-56 6zm770-21 49-10 23-10 67-6 11-5 69 3 48-13 196-20-79 37-87 12-177 3Z" fill="#f19494"/>
+  <path fill="url(#hk-feather)" d="M10 192q154-27 309-27l144 7-129 1-17 4-70-1zm585-49 394-53-88 21-100 10zm-208 78 277-20 134-15-54 13-131 11zm-134 27 116-12 81 1-51 5-68-1zm197 18 205-22 189-2-254 17zM702 174l282-24 163 4-200 4z"/>
+  <path d="m110 120 186-12-63 7zm658-84 129-14-49 10zm43 156 204-18-90 12zM130 221l184-12 55 2-121 5zm350-36 94-6-34 5z" fill="#fff2ca" opacity=".73"/>
+</g>
+<path d="M0 236 41 215 66 218 103 199 121 207 150 198 191 226 217 225 261 249 266 251 302 266 314 262 359 287 405 313 449 287 483 271 508 251 535 254 592 216 617 220 656 231 675 228 701 244 765 199 801 193 833 169 858 172 879 159 913 171 925 170 947 186 991 195 1035 187 1060 201 1134 174 1189 196 1244 161 1286 185 1431 140 1512 226 1645 235 1850 266V415H0Z" fill="url(#hk-high)"/>
+<path d="m537 254 55-38 25 4-12 2-31 23zm209-41 56-20 31-24 25 3 21-13-29 29-17-2-27 24-33-1zm267-18 22-8 24 14-22-7z" fill="#ee9094" opacity=".6"/>
+<path d="M0 284 87 248 109 250 134 232 143 234 155 229 202 242 254 278 317 287 362 309 412 322 463 304 507 308 570 260 585 257 611 237 647 240 708 272 780 238 824 227 848 207 875 204 895 180 931 187 954 211 1001 231 1016 223 1032 224 1085 194 1150 184 1191 224 1256 209 1321 233 1410 203 1508 231 1850 259V415H0Z" fill="url(#hk-peaks)"/>
+<path d="m825 227 26-25 19 3 25-25 37 7-25-1-17 6-6 14-19 5-12-4zm-252 32 37-22 37 3-41 1-9 14Z" fill="#f2a28a" opacity=".6"/>
+<path d="M0 315 121 241 158 260 173 252 234 296 326 311 398 342 475 321 529 324 620 280 671 274 739 279 788 256 818 254 860 241 927 216 981 243 1052 270 1101 238 1181 273 1253 249 1321 288 1450 242 1850 302V415H0Z" fill="#755380"/>
+<path d="M870 184v-24m5 22v-35m5 36v-18m-4-10 6 30h-14zM137 237v-20m5 20v-30" stroke="#735482" stroke-width="1.7"/>
+<g id="hk-swifts" stroke="#694063" stroke-linecap="round">
+  <path d="M478 190q7-2 12 4 2-7 10-9m-45 20q4-1 7 3 1-4 6-6m39 2q5-1 9 3 1-5 7-6" stroke-width="2.6"/>
+  <path d="M935 110q8-2 13 4 3-7 12-8m-46 23q5-1 9 3 1-5 7-6" stroke-width="2"/>
+</g>
+<!-- Long view from Kowloon. The farther blocks lose contrast in the sea haze. -->
+<g color="#9f6787">
+  <use href="#hk-roofs" x="0" y="273"/><use href="#hk-roofs" x="215" y="310"/>
+  <use href="#hk-roofs" x="438" y="295"/><use href="#hk-roofs" x="651" y="270"/>
+  <use href="#hk-roofs" x="870" y="237"/><use href="#hk-roofs" x="1094" y="235"/>
+  <use href="#hk-roofs" x="1326" y="257"/><use href="#hk-roofs" x="1565" y="273"/>
+</g>
+<g color="#644e81">
+  <use href="#hk-roofs" x="5" y="315"/><use href="#hk-roofs" x="235" y="335"/>
+  <use href="#hk-roofs" x="432" y="321"/><use href="#hk-roofs" x="643" y="304"/>
+  <use href="#hk-roofs" x="855" y="286"/><use href="#hk-roofs" x="1084" y="274"/>
+  <use href="#hk-roofs" x="1300" y="304"/><use href="#hk-roofs" x="1513" y="294"/>
+</g>
+<g>
+  <use href="#hk-flat" x="20" y="263"/><use href="#hk-flat" x="65" y="295"/><use href="#hk-flat" x="92" y="244"/>
+  <use href="#hk-flat" x="173" y="277"/><use href="#hk-flat" x="194" y="300"/>
+  <use href="#hk-flat" x="263" y="282"/><use href="#hk-flat" x="312" y="318"/>
+  <use href="#hk-flat" x="350" y="346"/><use href="#hk-flat" x="404" y="339"/>
+  <use href="#hk-flat" x="458" y="291"/><use href="#hk-flat" x="508" y="302"/>
+  <use href="#hk-flat" x="583" y="260"/><use href="#hk-flat" x="597" y="272"/>
+  <use href="#hk-flat" x="640" y="234"/><use href="#hk-flat" x="732" y="281"/>
+  <use href="#hk-flat" x="807" y="262"/><use href="#hk-flat" x="855" y="284"/>
+  <use href="#hk-flat" x="940" y="229"/><use href="#hk-flat" x="971" y="244"/>
+  <use href="#hk-flat" x="1024" y="252"/><use href="#hk-flat" x="1089" y="227"/>
+  <use href="#hk-flat" x="1142" y="240"/><use href="#hk-flat" x="1233" y="284"/>
+</g>
+<!-- Central Plaza and the swept roof of the convention centre. -->
+<path d="M217 385V238l22-32 22 32v147" fill="url(#hk-steel)"/>
+<path d="M217 238h44l-22-32z" fill="#fff1bc"/><path d="m239 206 22 32h-16z" fill="#d17b77"/>
+<path d="M239 214v-51m-5 54 5-30 5 30" stroke="#62466d" stroke-width="2.3"/>
+<path d="M221 242h36v112h-36z" fill="url(#hk-floors)"/>
+<path d="M218 240v119m23-120v121m19-123v121" stroke="#ffe998" stroke-width="2"/>
+<path d="M278 381V257l17-15 18 9v130Z" fill="url(#hk-dusk)"/>
+<path d="m295 242 18 9v114h-18Z" fill="url(#hk-gilt)"/><path d="M282 262h26v102h-26z" fill="url(#hk-ribs)"/>
+<path d="M106 387v-96l47-17v113Z" fill="#303466"/><path d="m110 294 38-14v88h-38Z" fill="url(#hk-rooms)"/>
+<use href="#hk-slabs" x="33" y="311"/><use href="#hk-slabs" x="75" y="331"/>
+<use href="#hk-slabs" x="158" y="313"/><use href="#hk-slabs" x="195" y="347"/>
+<use href="#hk-slabs" x="251" y="325"/><use href="#hk-slabs" x="303" y="344"/>
+<path d="M154 410v-38l70-2q51 1 103-26l31 66Z" fill="#333966"/>
+<path d="m181 405 7-23q72-3 125-25l24 48Z" fill="url(#hk-ribs)"/>
+<path d="M140 371q92 6 192-36l-12 18q-69 31-147 33Z" fill="#ffb77e"/>
+<path d="M140 371q130-10 192-36-41 29-146 41Z" fill="#fff3c2"/>
+<path d="M133 394q119-4 185-29" stroke="#ffe098" stroke-width="3"/>
+<!-- Bank of China Tower. A stepped prism with bright steel diagonals. -->
+<path d="M479 387V263l16-11v-21l13-8v-20l37 12v173Z" fill="url(#hk-dusk)"/>
+<path d="M488 274v93m12-123v109m12-143v136" stroke="#ffc591" stroke-width="2"/>
+<path d="M483 275h44v92h-44z" fill="url(#hk-floors)" opacity=".62"/>
+<g stroke-linejoin="round">
+  <path d="M526 395V252l18-19v-39l27-23 24 29v70l17 22v103Z" fill="url(#hk-dusk)"/>
+  <path d="M544 194v-43m27 20v-41" stroke="#513b6d" stroke-width="2.6"/>
+  <path d="m544 194 27-23v76l-27-14Zm0 81 27 38-27 37Zm27 38 41-21v59Z" fill="url(#hk-gilt)"/>
+  <path d="m571 171 24 29-24 47zm0 76 24 23-24 43zm-45 5 18 23-18 35zm18 98 27-37 23 57z" fill="#9784b2"/>
+  <path d="M544 194v176m27-199v209m24-180v177m-69-125 69 118m-51-176 51 76-51 80 68-58m-86 18 69-110m-51 33 68 118m-86-99 18-19v-39l27-23 24 29v70l17 22v83" stroke="#ffefc9" stroke-width="2.3"/>
+  <path d="m548 197 21-19v58zm26 54 17 19-17 32zm2 63 32-17v46z" fill="url(#hk-ribs)"/>
+</g>
+<!-- Two International Finance Centre. -->
+<path id="hk-ifc" d="M667 387V256l4-62 5-47 5-5 5-16 5-4 3-12h23l3 12 5 4 5 16 5 5 5 47 4 62v131Z" fill="url(#hk-steel)"/>
+<path d="m694 110-5 33h33l-5-33Z" fill="#353c71"/>
+<path d="m694 110 23 0m-26 12h29m-38 20h47m-52 6h56" stroke="#ffd998" stroke-width="2.5"/>
+<path d="M671 384V252l4-57 4-44h53l4 44 4 57v132Z" fill="url(#hk-ribs)"/>
+<path d="M670 234h73m-74 49h74m-72-91h69" stroke="#242445" stroke-width="6"/>
+<path d="M670 234h73m-74 49h74m-72-91h69m-72 145h77" stroke="#f9d4bc" stroke-width="1.8"/>
+<path d="M683 366V242l2-54 4-46m21-32 5 72 4 72v112" stroke="#ffeba2" opacity=".85" stroke-width="2"/>
+<path d="M680 157h48v31h-48zM676 198h60v29h-60zM674 245h65v30h-65zM674 289h65v41h-65z" fill="url(#hk-floors)" opacity=".6"/>
+<path d="m753 377 1-159 45-16 6 5v170z" fill="url(#hk-dusk)"/>
+<path d="m755 218 17-6v149h-17z" fill="url(#hk-gilt)"/>
+<path d="m760 222 40-13v156h-40z" fill="url(#hk-ribs)"/>
+<path d="m754 218 45-16m-40 71 40-12m-40 17 40-11" stroke="#ffde9d" stroke-width="3.2"/>
+<path d="M882 373V229l7-4v-12l17-6 16 6v12l8 5v143Z" fill="url(#hk-dusk)"/>
+<path d="m882 229 24-8 24 9m-41-17 17-6 16 6" stroke="#ffca89" stroke-width="2.5"/>
+<path d="M885 238h42v127h-42z" fill="url(#hk-floors)"/>
+<path d="M905 228v131m-20-129v124" stroke="#ffbb83" stroke-width="2"/>
+<g id="hk-beacons">
+  <use href="#hk-lamp" x="239" y="163"/><use href="#hk-lamp" x="544" y="151"/><use href="#hk-lamp" x="571" y="130"/>
+  <use href="#hk-lamp" x="706" y="110"/><use href="#hk-lamp" x="875" y="147"/>
+</g>
+<use href="#hk-slabs" x="378" y="351"/><use href="#hk-slabs" x="429" y="320"/>
+<use href="#hk-slabs" x="471" y="352"/><use href="#hk-slabs" x="515" y="344"/>
+<use href="#hk-slabs" x="607" y="306"/><use href="#hk-slabs" x="645" y="325"/>
+<use href="#hk-slabs" x="713" y="299"/><use href="#hk-slabs" x="748" y="326"/>
+<use href="#hk-slabs" x="792" y="301"/><use href="#hk-slabs" x="837" y="337"/>
+<use href="#hk-slabs" x="910" y="300"/><use href="#hk-slabs" x="975" y="289"/><use href="#hk-slabs" x="1045" y="278"/>
+<use href="#hk-slabs" x="1111" y="307"/><use href="#hk-slabs" x="1162" y="311"/><use href="#hk-slabs" x="1204" y="301"/>
+<path d="M0 397v-42h95v21h54v14h156v-7h55v-19h61v17h68v-8h54v-26h52v30h82v-33h57v14h38v-13h62v28h34v-46h47v29h34v-26h83v39h49v-26h109v-13h86v30h194v-28h109v13h59v32h62v40H0Z" fill="#23274f"/>
+<path d="M26 368h62v26H26zM361 369h53v22h-53zM492 379h39v17h-39zM549 352h37v44h-37zM679 351h48v37h-48zM775 351h54v40h-54zM874 333h40v57h-40zM958 337h76v46h-76zM1090 347h94v49h-94z" fill="url(#hk-rooms)"/>
+<path d="M0 263h1100v149H0z" fill="url(#hk-mist)"/>
+<!-- Wheel and ferry piers. -->
+<g transform="translate(638 367)">
+  <path d="m-17 42 17-42 17 42" stroke="#f8c097" stroke-width="5"/>
+  <g id="hk-wheel" stroke="#ffcb94">
+    <circle r="35" stroke-width="3"/><circle r="32"/>
+    <circle r="35" stroke="#fff7d3" stroke-width="5" stroke-dasharray="1 10" stroke-linecap="round"/>
+    <path d="M0-34v68M-34 0h68M-24-24l48 48m0-48-48 48M-13-32l26 64m-45-19 64-26m-45 45 26-64m19 45-64-26" opacity=".78"/>
+  </g>
+  <circle r="4" fill="#fff8c6"/>
+</g>
+<path d="M0 396h1850v18H0z" fill="#202345"/>
+<path d="M247 402h185l18-14 25 10 16-9 17 10h130l24-16 14 9 19-11 21 12 17-10 23 13 56 3h103l19-8 22 6 27-12 30 16h137v9H247z" fill="#282954"/>
+<path d="m429 401 20-13 16 6 18-11 24 14m130 2 25-16 14 9 19-11 21 12 17-10 23 13" stroke="#ffe19b" stroke-width="2.8"/>
+<path d="M0 400h1850v10H0Z" fill="url(#hk-dot)"/>
+<path d="M0 411h1850" stroke="#ffc69a" stroke-width="2"/>
+<g id="hk-quay">
+  <use href="#hk-lamp" x="176" y="402"/><use href="#hk-lamp" x="291" y="402"/><use href="#hk-lamp" x="388" y="402"/>
+  <use href="#hk-lamp" x="460" y="401"/><use href="#hk-lamp" x="552" y="402"/><use href="#hk-lamp" x="646" y="402"/>
+  <use href="#hk-lamp" x="721" y="401"/><use href="#hk-lamp" x="832" y="401"/><use href="#hk-lamp" x="974" y="402"/>
+</g>
+<!-- The long reflection narrows near the shore. -->
+<path d="M0 412h1850v720H0z" fill="url(#hk-tide)"/>
+<path d="M0 412h170v60l-52 34-17 72H0zm205 0h95l22 183H199zm312 0h89l-11 42 26 144H487zm132 0h163l45 166H677zm199 0h368v201H862z" fill="url(#hk-sea-shadow)" opacity=".87"/>
+<path d="M254 412h289v314H254z" fill="url(#hk-sunpath)" opacity=".81"/>
+<path d="M0 418h1850v10H0z" fill="url(#hk-dot)" opacity=".42"/>
+<g stroke-linecap="round">
+  <path d="M45 461h112m74-31h90m-47 68h52m209-72h77m-114 39h85m-534 65h133m583-68h90m-239 95h122m-528 35h121M58 616h114m146-41h144m132-92h61m-178 52h77m-351-80h56m-99 129h44m66-39h77m219 42h44" stroke="#282e67" stroke-width="5" opacity=".52"/>
+  <path d="M76 473h158m-24 72h42m354-106h60m-85 82h102m-93 48h44m-232 28h64m104-98h69m-473-68h109m309-3h59m166-7h79m-115 22h42M42 554h66m89 14h101M30 495h85" stroke="#f49594" stroke-width="3" opacity=".66"/>
+  <path d="M45 453h63m388 6h74m-366 17h45m212 57h131m-42 49h96m-40-128h27M76 503h99m-85 76h89m300 31h55m-236-76h64m349-103h65m-47 30h16m-51 5h14" stroke="#98aedc" opacity=".65" stroke-width="2.6"/>
+  <g id="hk-glints" stroke="#ffde94">
+    <path d="M316 417h170m-151 8h76m6 0h44m-103 6h73m-65 6h55m-94 8h78m-44 7h90m-100 9h39m11 0h25m-58 10h70m-82 12h54m10 0h20m-95 9h41m-19 8h81m-132 15h40m12 0h32m-11 12h41m-97 24h37m23 18h45m-125 22h30" stroke-width="4.5"/>
+    <path d="M252 419h40m-65 5h59m404 2h50m-59 8h25m-16 7h44m-53 6h34m-186-31h37m-51 5h31m-23 9h48m-28 8h13m-23 6h35m-362 2h34m-15-12h13m314 18h17m-28 15h26m88-8h19m-8 17h33" stroke-width="2.5"/>
+  </g>
+  <g id="hk-ripples" stroke="#fff4be" stroke-width="2.8">
+    <path d="M389 419h76m-113 9h40m-21 6h33m-77 4h35m33 7h51m-123 8h63m-32 12h66m-35 6h20m13 4h37m-104 6h30m-67 22h46m47 7h45m-98 10h46m12 24h27m-109 37h55"/>
+    <path d="M126 458h37m114-19h31m-43 34h35m-50 48h59m181-75h29m-12 39h27m56-27h19m16 21h54m99-43h31m-256 69h84m-85 53h45m-82 28h40M34 533h35m82 4h54m-18 22h22m450-128h14" opacity=".65"/>
+  </g>
+</g>
+<!-- Red sails stand out against the distant shore. -->
+<g id="hk-junk" transform="translate(614 448)">
+  <path d="M-40 1h98m-88 6h44m-37 6h15" stroke="#ffc28b" stroke-width="2" opacity=".8"/>
+  <path d="M-21-3v-40m21 41v-57m20 56v-34" stroke="#392141" stroke-width="2.2"/>
+  <path d="M-43-13q9-24 22-29-5 17 0 32zM-19-13q-2-32 20-46-5 27 4 49zM5-12q0-16 16-25-2 11 4 27Z" fill="#df4140"/>
+  <path d="m-37-25 14 2m-18 4 18 2m6-2 19 2m-18-9 17 2m-16-9 14 2m-10-10 9 2m-6-9h6m7 28 14 2m-11-8 10 2" stroke="#812644" stroke-width="1.8"/>
+  <path d="M-44-10q39 9 83-2L28 0h-62Z" fill="#281e42"/>
+  <path d="M-24-5h45" stroke="#ffb356" stroke-width="2" stroke-dasharray="4 2"/>
+</g>
+<!-- Green and ivory double-decker, bow left, with a moving wake. -->
+<g id="hk-ferry" transform="translate(462 526)">
+  <path d="M-101-1q35-9 74-2l116-1 91-9-55 13 145 4-144 3 77 10-181-8-85-3Z" fill="#c7eced" opacity=".45"/>
+  <path d="M80-3l83-9M-105 1h88m97 3h129m-101 6 65 4" stroke="#fff4cf" stroke-width="3"/>
+  <path d="M-89 6H83L43 38h-87Z" fill="url(#hk-sea-shadow)"/>
+  <path d="M-77 11h138m-44 8h31m-88 2h24m-34 7h31" stroke="#8dd0cb" stroke-width="3" opacity=".5"/>
+  <g id="hk-bob">
+    <path d="M-78-15v-18h16v-17h115v15h21v20Z" fill="#fff6d5"/>
+    <path d="M-18-48v-14h18v14" fill="#263251"/><path d="M-19-60H1" stroke="#d3884a" stroke-width="4"/>
+    <path d="M-47-48v-25m83 24v-16M-59-59l12-10 40 12m10 4 32-10 17 13" stroke="#353254" stroke-width="1.8"/>
+    <path d="m-46-73 19 4-19 4z" fill="#df4135"/>
+    <path d="M-67-49H58m-140 16H79" stroke="#186364" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-58-41H51m-123 17H70" stroke="#243853" stroke-width="8" stroke-dasharray="6 3"/>
+    <path d="M-45-41h32m48 0h15M-66-24h22m45 0h33" stroke="#ffbd72" stroke-width="6.5" stroke-dasharray="5 4"/>
+    <path d="M-99-21q94 9 193 0L76-2h-151z" fill="#086160"/>
+    <path d="M-101-22q94 8 197 0" stroke="#fff3d2" stroke-width="3"/>
+    <path d="M-89-14q75 7 175 0l-6 10H-78Z" fill="#064351"/>
+    <path d="M-81-4H79L75 0H-74Z" fill="#232042"/>
+    <path d="M-60-12H54" stroke="#d5eee0" stroke-dasharray="4 9" stroke-width="3"/>
+    <circle cx="49" cy="-24" r="6" stroke="#e86437" stroke-width="3"/>
+    <use href="#hk-lamp" x="-78" y="-32"/><use href="#hk-lamp" x="72" y="-32"/>
+  </g>
+  <path d="M-117 3q8-8 22-6l-6-7q16 1 32 10l32 3ZM42 0l33-7 18 4 31 5Z" fill="#e0f6ee"/>
+</g>
+<!-- Receiving roof and the road stage of the trip. -->
+<path d="M649 543 844 450h1006v684H726V579Z" fill="#171b3e"/>
+<path d="M649 543 844 450h1006v128H726Z" fill="url(#hk-deck)"/>
+<path d="m649 543 77 35h1124" stroke="#ffce98" stroke-width="5"/>
+<path d="m651 549 74 36h1125" stroke="#615285" stroke-width="5"/>
+<path d="M745 593h415v100H745z" fill="url(#hk-floors)" opacity=".62"/>
+<path d="M752 585v126m56-126v126m56-126v126m56-126v126m56-126v126m56-126v126m56-126v126" stroke="#1c2247" stroke-width="17"/>
+<path d="M721 509 850 454h530M948 544h361m-333-9h331" stroke="#ffcd95" stroke-width="2.4"/>
+<path d="M923 467h349m-292 51h284" stroke="#ffe7ab" stroke-width="2.4" stroke-dasharray="21 8"/>
+<path d="M862 451v-21m38 21v-21m38 21v-21m38 21v-21m38 21v-21m38 21v-21m38 21v-21m38 21v-21m38 21v-21m38 21v-21M859 433h362m-360 8h352" stroke="#363254" stroke-width="3"/>
+<g transform="translate(835 526)">
+  <ellipse rx="134" ry="38" fill="#232249"/><ellipse rx="131" ry="35" fill="#135870" stroke="#88fbef" stroke-width="3"/>
+  <ellipse rx="107" ry="28" stroke="#fff2c5" stroke-width="2.6"/>
+  <path d="m-56 15 35-30H1l-14 12h40l14-12h22L28 15H6l14-12h-40l-14 12Z" fill="#fffae3"/>
+  <ellipse id="hk-shadow" rx="93" ry="19" fill="#181841" opacity="0"/>
+  <g id="hk-pad" fill="#c7fff0">
+    <ellipse cx="-126" rx="6" ry="3"/><ellipse cx="126" rx="6" ry="3"/>
+    <ellipse cx="-76" cy="26" rx="6" ry="3"/><ellipse cx="76" cy="26" rx="6" ry="3"/>
+    <ellipse cx="-76" cy="-26" rx="6" ry="3"/><ellipse cx="76" cy="-26" rx="6" ry="3"/>
+  </g>
+</g>
+<g transform="translate(933 490)">
+  <ellipse cx="60" cy="3" rx="74" ry="8" fill="#272145" opacity=".63"/>
+  <path d="M0 0v-43q0-6 7-6h68q6 0 6 7v4h17l18 19q6 1 6 7V0Z" fill="url(#hk-pearl)" stroke="#36284e" stroke-width="2"/>
+  <path d="M85-33h11l13 15H85z" fill="#292644"/>
+  <path d="M1-10h119" stroke="#037d80" stroke-width="6"/>
+  <path d="M75-46v43M6-44v30" stroke="#b8afc9" stroke-width="2"/>
+  <path d="M41-40v21m-11-10h22" stroke="#006c76" stroke-width="7"/>
+  <path d="M115-11h7" stroke="#ffd37b" stroke-width="5"/>
+  <circle cx="23" r="10" fill="#201c3c"/><circle cx="95" r="10" fill="#201c3c"/>
+  <circle cx="23" r="4" fill="#cac3d8"/><circle cx="95" r="4" fill="#cac3d8"/>
+</g>
+<!-- The props turn in four foreshortened planes. Keep each hub fixed. -->
+<defs>
+  <g id="hk-motor">
+    <path d="M-3 1h6v11h-6z" fill="#211c41"/>
+    <path d="M-11 11h22l-1 18q-10 7-20 0Z" fill="url(#hk-hull)"/>
+    <ellipse cy="11" rx="11" ry="4.2" fill="#9784b0"/>
+    <path d="M-10 22q10 5 20 0" stroke="#64fbe6" stroke-width="3"/>
+    <ellipse rx="53" ry="6" fill="#3c284e" opacity=".22"/>
+    <path d="M-55 0C-55-7-9-8 26-6M-17 6C14 8 52 5 55 1" stroke="#493259" stroke-width="1.6"/>
+    <path d="M-50-3q12-4 37-4m31 13q20 0 33-4" stroke="#fff7d5" stroke-width="1.7"/>
+    <ellipse rx="5" ry="4" fill="#2b2141"/>
+  </g>
+  <g id="hk-prop">
+    <path d="M-51-4Q-38-15 0-4L51 4Q33 15 0 4Z" fill="#271d42" opacity=".73"/>
+    <path d="m-43-7 1 9M43 7l-1-9" stroke="#ffc358" stroke-width="6"/>
+  </g>
+  <g id="hk-kit">
+    <path d="m-37 34 12-7h60v38l-12 7h-60z" fill="#a34235" stroke="#392046" stroke-linejoin="round" stroke-width="3"/>
+    <path d="M-37 34h60v38h-60Z" fill="url(#hk-box)"/>
+    <path d="m-37 34 12-7h60l-12 7z" fill="#fff2ab"/>
+    <path d="M-37 43h60l12-6" stroke="#a54237" stroke-width="2.2"/>
+    <path d="M-30 34v38m46-38v38" stroke="#372344" stroke-width="4.3"/>
+    <path d="M-7 47v20m-10-10H3" stroke="#fffced" stroke-width="6"/>
   </g>
 </defs>
-<style>
-@media(prefers-reduced-motion:no-preference){
-  .airborne{animation:lift 3.6s ease-out both}
-  .blades{animation:turn .16s ease-in-out 22}
-  .swirl{animation:trace 3s ease-out both}
-  .ship{animation:move 4s ease-out both}
-}
-@keyframes lift{0%{transform:translate(-37px,16px)}64%{transform:translate(2px,-6px)}100%{transform:translate(0)}}
-@keyframes move{from{transform:translateX(-23px)}to{transform:translateX(0)}}
-@keyframes turn{50%{transform:scaleX(.16)}}
-@keyframes trace{0%{stroke-dashoffset:80;opacity:.1}100%{stroke-dashoffset:0;opacity:1}}
-</style>
-<path fill="url(#sky)" d="M0 0h960v540H0z"/>
-<circle cx="694" cy="171" r="172" fill="url(#glow)"/>
-<circle cx="694" cy="171" r="92" fill="url(#light)"/>
-<g fill="#fff" opacity=".79">
-  <use href="#cloud" transform="translate(63 155) scale(1.1 .8)"/>
-  <use href="#cloud" transform="translate(763 104) scale(1.6 .92)"/>
-  <use href="#cloud" transform="translate(82 62) scale(.74 .5)"/>
-  <use href="#cloud" transform="translate(480 183) scale(1.08 .58)"/>
-  <use href="#cloud" transform="translate(667 142) scale(.92 .39)"/>
-  <path d="M681 179h162l-33-5h-27l-16-1-45 3zm-633 3h102l-22-4-34 1z"/>
+<g transform="translate(835 454)">
+  <g id="hk-received" opacity="0"><use href="#hk-kit"/></g>
 </g>
-<g stroke="#756ba1" stroke-linecap="round" stroke-width="2">
-  <path d="M467 75q8 0 11 7 3-8 12-9M497 60q5 0 8 5 3-5 9-5M520 87q6 0 8 5 3-5 8-6"/>
-</g>
-<!-- Distant ridgelines -->
-<path d="M0 267Q50 253 92 256L173 232l19 8 28-9 41 12 58 27 66-30 48 4 47-20 34-4 53-33 39 24 47 19 35-13 25 4 47-10 86-59 33 15 21-2 22 9 37-27 14 13V395H0Z" fill="#c7bde0"/>
-<path d="M0 337L130 278l68 6 71-40 35 6 61 23 31-4 49 19 53-16 50-36 39 5 35 25 43-9 28-19 41 2 45-11 54-30 32-10 43-38 58 25V395H0Z" fill="#ada2d0"/>
-<path d="M0 338l102-20 72-36 35 6 15-9 22-7 102 47 66-18 110 23 94-38 83 18 86-31 49-47 80-28 55 29v180H0Z" fill="#8a87b6"/>
-<path d="M178 282v-49m-6 43h12l-5-30zM881 199v-48m-6 45h12l-5-33z" stroke="#a09ac9" stroke-width="2"/>
-<!-- Sunlit side of the harbour -->
-<path d="M0 362h94v-24h32v-13h23v23h40v-57h20v-21h20v38h30v-20h16v-29h22v80h17v-41h17v18h10v-42h38v17h30v26h50v-41h28v-26h18v19h16v7h30v-29h24v45h45v-28h21v-33h34v19h20v70h54v-68h27v23h14v-52h32v16h42v-29h21v134h73v79H0Z" fill="#cbcce7"/>
-<g>
-  <use href="#flat" x="175" y="314"/><use href="#flat" x="214" y="294"/>
-  <use href="#flat" x="250" y="282"/><use href="#flat" x="283" y="307"/>
-  <use href="#flat" x="346" y="287"/><use href="#flat" x="365" y="302"/>
-  <use href="#flat" x="413" y="268"/><use href="#flat" x="533" y="271"/>
-  <use href="#flat" x="615" y="286"/><use href="#flat" x="660" y="255"/>
-  <use href="#flat" x="777" y="225"/><use href="#flat" x="819" y="256"/>
-</g>
-<path d="M276 383V258l23-8 5 5v128Z" fill="#73659a"/>
-<path d="M276 262l18-7v121h-18Z" fill="url(#steel)"/>
-<path d="M286 375h40V323l-40-13zM520 391v-97l45-23v120z" fill="#514675"/>
-<path d="M290 324h32v54h-32zM524 306h34v73h-34z" fill="url(#stripe)"/>
-<!-- Tower with a lattice facade -->
-<path d="M429 381V261l19-18v-35l23-19 22 26v58l16 17v91Z" fill="url(#spire)"/>
-<path d="M448 208v-35m24 17v-34" stroke="#655483" stroke-width="2"/>
-<path d="m448 208 23-19v66l-23-18zm45 7-22 40 22 18zm-45 64 23 31-23 23zm23 31 38-20v44z" fill="#aba6d1"/>
-<path d="m448 208 45 65-45 60 48 43m-67-115 80 73m-61-91v135m23-189v191m-42-119 42-72 22 26-22 40 38 35-61 43-19-18 64-42m-64-12v115m80-86v88" stroke="#edebfd" stroke-width="2"/>
-<!-- Tapered tower -->
-<path d="M564 381v-94l6-70 6-51 7-9 4-10h23l5 11 6 8 6 50 5 71v94Z" fill="url(#glass)"/>
-<path d="M564 381v-94l6-70 6-51 7-9 4-10h7l-6 74-2 160Z" fill="#d5c9e9"/>
-<path d="m610 147 5 11 6 8 6 50 5 71v94h-19l-2-160-7-74Z" fill="#55467b"/>
-<path d="m582 165 34 1 8 100 3 115h-57l4-117z" fill="url(#steel)"/>
-<path d="m586 151 25 1m-31 13h38m-48 62h56m-59 64h63m-64 7h64" stroke="#eceafa" stroke-width="2"/>
-<path d="M395 337v-30l31-38v77m249 28V244l45 8v122" fill="#636290"/>
-<path d="M679 258h31v118h-31z" fill="url(#tint)"/>
-<path d="m722 351 4-147 41-10v162" fill="#9184b9"/>
-<path d="m723 211 20-5v152h-20z" fill="#6f60a3"/>
-<path d="M729 219h31v123h-31z" fill="url(#stripe)"/>
-<path d="m724 203 42-10" stroke="#fff1d4" stroke-width="4"/>
-<path d="M239 385v-40h34v-10h17v11h33v-28h60v25h54v-12h37v8h33v-24h28v34h41v-22h67v8h24v-12h21v9h42v-42h56v38h48v70H239Z" fill="#4f4b7f"/>
-<path d="M330 322h38v51h-38zM391 350h37v20h-37zM580 335h60v36h-60zM732 295h43v68h-43z" fill="url(#lit)" opacity=".84"/>
-<path d="M499 347h61v28h-61zM653 346h58v35h-58z" fill="url(#stripe)"/>
-<path d="M58 383q145-28 207-27l76 15 38-3 53 8 24-9 34 7 162-11 92-5 223 29v26H40z" fill="#325f78"/>
-<path d="M0 382h960v158H0z" fill="url(#bay)"/>
-<path d="M0 382h960" stroke="#faf6e0" stroke-width="4"/>
-<g stroke-linecap="round">
-  <path d="M187 393h64m20 30h42m58-24h61m44 7h25m37-10h127m-75 19h42m47-20h18m-143 55h83m-37 17h32m-271-31h49m141 55h88M172 456h41m-112 38h89m227 22h141" stroke="#62b1bd" stroke-width="5"/>
-  <path d="M561 391h75m-63 13h41m-4-5h34m-62 17h30m-141 11h87m-262-36h50m52 93h39m63 17h47m-210-58h30M163 504h77m-6-23h25m344-46h19" stroke="#e0f7ee" stroke-width="4"/>
-  <path d="M464 402h28m-52-11h61m-276 18h52m37-11h42m-125 42h36m326 21h51" stroke="#fff4cc" stroke-width="3"/>
-</g>
-<!-- Ferry -->
-<g class="ship">
-<g transform="translate(339 423)">
-  <path d="M-131 36h101m-61 9H90m-66-10h113" stroke="#e5fffa" stroke-width="4" stroke-linecap="round"/>
-  <path d="M-70 13h172L85 35H-47Z" fill="#35254e"/>
-  <path d="m-65 17 12 11H91l8-11" fill="#136f72"/>
-  <path d="M-53-4H83l5 19H-59zm15-18H68l9 18H-45Z" fill="#fffaf0"/>
-  <path d="M-40-18H69v10H-40zM-54 0H82v10H-54z" fill="url(#tint)"/>
-  <path d="M-51-5H82M-40-22H72M-61 11H89" stroke="#0c7275" stroke-width="4" stroke-linecap="round"/>
-  <path d="M10-23v-13h18v13Z" fill="#533f70"/>
-  <path d="M24-36v-12l18 5-18 4" fill="#e28654"/>
-  <circle cx="64" cy="4" r="5" stroke="#ea8952" stroke-width="3"/>
-</g>
-</g>
-<!-- Sea wall, terminal and landing site -->
-<path d="M601 421h359v119H575v-17l46-22 76-17-85-18Z" fill="#34848d" opacity=".46"/>
-<path d="M692 362h268v163H633l-95-54v-19l44-22h55v-36Z" fill="#443b6c"/>
-<path d="M538 452l47-24h58l-6-34 62-41h261v141H618Z" fill="#c8c4e2"/>
-<path d="m537 451 81 44h342" stroke="#fff5dd" stroke-width="6"/>
-<path d="M744 335v-61h137v111H743Z" fill="#564f8b"/>
-<path d="M783 274h129v111H783Z" fill="#f4ebd6"/>
-<path d="M739 269h175v12H739Z" fill="#443662"/>
-<path d="M753 286h18v84h-18z" fill="url(#stripe)"/>
-<path d="M792 319h106v44H792Z" fill="url(#tint)"/>
-<path d="M756 268v-25m6 25v-18" stroke="#403565" stroke-width="3"/>
-<path d="M822 276v-21h57v62h-57" fill="#fffbef"/>
-<path d="M851 264v39m-19-19h38" stroke="#0a8883" stroke-width="11"/>
-<path d="M680 364h280v28H680z" fill="#352c50"/>
-<path d="M687 363h273v10H687Z" fill="#756199"/>
-<path d="M759 358h48v-34h-48z" fill="#364c70"/>
-<path d="M753 326h60" stroke="#cccbeb" stroke-width="5"/>
-<g><use href="#tree" x="739" y="370"/><use href="#tree" x="710" y="370"/><use href="#tree" x="866" y="390"/><use href="#tree" x="893" y="384"/><use href="#tree" x="925" y="380"/></g>
-<ellipse cx="680" cy="451" rx="99" ry="29" fill="#147977"/>
-<ellipse cx="680" cy="451" rx="80" ry="21" stroke="#fffff4" stroke-width="3.5"/>
-<path d="M637 459l28-17 23 1-28 16zM688 459l27-17 20 1-26 16zM666 448h51l-5 5h-50z" fill="#fcfaed"/>
-<g transform="translate(763 399)">
-  <ellipse cx="49" cy="36" rx="75" ry="6" fill="#65508a" opacity=".5"/>
-  <path d="M5 32V-3Q5-8 11-8h63l1 7h17l16 16v17Z" fill="#fff8e4"/>
-  <path d="M8-5h61v35H8z" fill="#eee9ff"/>
-  <path d="M79 4h12l12 12H79z" fill="#505174"/>
-  <path d="M1 26h109" stroke="#137377" stroke-width="5"/>
-  <path d="M38 0v18m-9-9h18" stroke="#008d80" stroke-width="5"/>
-  <use href="#wheel" x="24" y="32"/><use href="#wheel" x="87" y="32"/>
-  <path d="M111 25h-7" stroke="#ffb55a" stroke-width="4"/>
-</g>
-<!-- Flight path and destination -->
-<g stroke-linecap="round">
-  <path d="M64 360C160 167 342 85 496 109S793 187 724 329" stroke="white" stroke-width="7" opacity=".5"/>
-  <path class="swirl" d="M64 360C160 167 342 85 496 109S793 187 724 329" stroke="#663c8a" stroke-width="3.5" stroke-dasharray="7 10"/>
-  <path d="M680 450v-51" stroke="white" stroke-width="3" stroke-dasharray="3 6"/>
-  <g transform="translate(680 372)">
-    <path d="M0 26C-5 20-20 5-20-7a20 20 0 0 1 40 0C20 5 5 20 0 26Z" fill="#ffbd5e" stroke="#453263" stroke-width="3.2"/>
-    <circle cy="-7" r="8" fill="#fff8ec" stroke="#543970" stroke-width="3"/>
+<g id="hk-flight" transform="translate(374 123) scale(1.06) rotate(3)">
+  <path d="M-38-4-85-27m116 23 43-25" stroke="#342949" stroke-width="13"/>
+  <path d="M-38-8-85-31m116 23 43-25" stroke="#ab9dbd" stroke-width="4"/>
+  <g transform="translate(-85 -44) scale(.83)">
+    <use href="#hk-motor"/><g transform="scale(1 .16)"><g class="hk-blade"><use href="#hk-prop"/></g></g>
   </g>
-</g>
-<g class="airborne">
-  <g transform="translate(336 100) scale(1.02) rotate(-5)">
-    <path d="M-43 28-92-4m125 32L85-2" stroke="#523e77" stroke-width="14"/>
-    <use href="#rotor" transform="translate(-95 -25) scale(.82)"/>
-    <use href="#rotor" transform="translate(86 -25) scale(.82)"/>
-    <path d="m-36 46-23 51h23M34 46l23 51h-23" stroke="#30294a" stroke-linecap="round" stroke-width="6" stroke-linejoin="round"/>
-    <path d="M-35 40h70v31h-70z" fill="#362954"/>
-    <path d="m-42 64 13-7h67v41l-12 6h-68Z" fill="#674b7b" stroke="#362954" stroke-width="2"/>
-    <path d="M-42 65h67v39h-67Z" fill="#ffb953"/>
-    <path d="m-42 65 12-6h66l-11 6Z" fill="#ffe0a0"/>
-    <path d="M-41 74h65l14-6" stroke="#985639" stroke-width="2.5"/>
-    <path d="M-35 67v36m53-36v36" stroke="#433360" stroke-width="4"/>
-    <path d="M-9 77v19M-19 86h20" stroke="#fff7df" stroke-width="6"/>
-    <path d="m-34 29-83 9m155-9 81 11" stroke="#342852" stroke-linecap="round" stroke-width="17"/>
-    <path d="m-34 26-83 9m155-9 81 11" stroke="#8373b5" stroke-linecap="round" stroke-width="5"/>
-    <use href="#rotor" transform="translate(-118 15) scale(1.03)"/>
-    <use href="#rotor" transform="translate(118 16) scale(1.03)"/>
-    <path d="M-72 26Q-65 6-46 5l63-4q28 1 53 23L55 48Q50 56 36 56l-71 2q-13-2-26-13Z" fill="url(#shell)" stroke="#43315d" stroke-width="3"/>
-    <path d="M-69 30q41 7 85-3l45-10 9 9-13 22q-5 6-20 6l-68 3q-20-1-38-27Z" fill="#64518e"/>
-    <path d="M13 30q23-9 54-10c10 0 14 6 7 17l-10 9c-23 4-50 0-51-16Z" fill="#302749"/>
-    <path d="M27 33l23-6" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-    <path d="M-57 29q33 3 58-1l-1 8q-24 4-50 1Z" fill="#19ae9c"/>
-    <circle cx="63" cy="33" r="5" fill="#39e7cb"/>
-    <path d="M-15 15h17" stroke="#b4a6cb" stroke-width="4" stroke-linecap="round"/>
-    <path d="M-101 66v10m-9-12v21m211-19v16m10-24v14" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(74 -46) scale(.83)">
+    <use href="#hk-motor"/><g transform="scale(1 .16)"><g class="hk-blade"><use href="#hk-prop"/></g></g>
   </g>
+  <path d="m-40 16-21 56h17m84-56 21 56H44" stroke="#201b3b" stroke-linejoin="round" stroke-linecap="round" stroke-width="6.5"/>
+  <path d="m-48 29-9 24m105-24 9 24" stroke="#ffe8c6" stroke-width="3"/>
+  <path d="M-31 12h62v19h-62z" fill="#272447"/>
+  <g id="hk-cargo"><use href="#hk-kit"/></g>
+  <path d="m-34 1-72 8m212-2L36-3" stroke="#302549" stroke-linecap="round" stroke-width="15"/>
+  <path d="m-34-3-72 8m212-2L36-7" stroke="#c3bcd9" stroke-linecap="round" stroke-width="4"/>
+  <g transform="translate(-107 -12)">
+    <use href="#hk-motor"/><g transform="scale(1 .16)"><g class="hk-blade"><use href="#hk-prop"/></g></g>
+  </g>
+  <g transform="translate(107 -14)">
+    <use href="#hk-motor"/><g transform="scale(1 .16)"><g class="hk-blade"><use href="#hk-prop"/></g></g>
+  </g>
+  <path d="M-69-4Q-58-27-38-27l55-2q28-2 54 22l-8 19q-8 13-27 13h-67q-24 0-38-29Z" fill="url(#hk-pearl)" stroke="#312245" stroke-width="3"/>
+  <path d="M-67-4Q-32 3 9-5l54-8 8 6-9 19q-6 11-27 11h-65q-23 0-37-27Z" fill="url(#hk-hull)"/>
+  <path d="M-57-1q31 5 57-1v7q-22 6-52 1Z" fill="#18c5b8"/>
+  <path d="M15-6q24-9 50-8c9 1 14 7 7 18l-10 9q-30 6-47-10Z" fill="#1d193c"/>
+  <path d="m19-4 32-7-11 12-16 3z" fill="#5a5483"/>
+  <path d="m26-3 16-4" stroke="#fff5e2" stroke-width="3.4" stroke-linecap="round"/>
+  <circle cx="60" cy="0" r="5" fill="#39e8cd"/>
+  <circle cx="60" cy="0" r="2.5" fill="#eefffc"/>
+  <path d="M-42-19h31M-50-14h24" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M-15-17h14" stroke="#9589b7" stroke-width="3" stroke-linecap="round"/>
+  <path d="M-21 15h15m6 0h4" stroke="#ac98c7" stroke-width="2.3"/>
 </g>
-<path d="M0 0h960v540H0z" fill="url(#vanish)"/>
 </svg>
