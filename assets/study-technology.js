@@ -2444,6 +2444,7 @@ function modelStage(T,id){
     const hide=answers.length&&v.ch.closest('.tg-predict')?answers.filter(o=>o.visible):[];
     hide.forEach(o=>{o.visible=false});
     try{renderer.render(scene,cam)}finally{hide.forEach(o=>{o.visible=true})}
+    if(api.anchors)v.coords=api.anchors(s).map(point=>point.project(cam));
     return result
   }
   function dispose(){
@@ -2759,23 +2760,15 @@ models.drone=function(K){
     fans.push({rotor:lessonProp(K,base,x,.482,z,.778),sign:i*j});
   }
   frame.finish();
-  const callouts=[
-    [pack,'Battery',.446,.174,-1.88,1.206,-.27],
-    [brain,'Computer',.453,.152,1.826,1.24,-.13],
-    [base,'Motor',.269,.31,2.388,-.208,.28,1.753,1.049],
-    [base,'Propeller',.832,.49,-2.297,-.346,.56,-1.753,1.049],
-    [base,'Antenna',.152,.966,-2.356,1.279,.032,-.941,.427],
-    [payload,'Payload',.594,.022,1.59,-.976,.608]
-  ];
-  const markers=callouts.map(([host,name,r,y,lx,ly,lz,x=0,z=0])=>{
-    const halo=ring(host,x,y,z,r,.019,warm);
-    const chip=label(base,name,lx,ly,lz,.268,C.gold);
-    const stem=rod(base,[0,0,0],[0,1,0],.012,warm);
-    return {host,halo,chip,stem,y,x,z};
-  });
-  const p=new T.Vector3(),v=new T.Vector3(),up=new T.Vector3(0,1,0);
+  const markers=[
+    [pack,.446,.174],[brain,.453,.152],
+    [base,.269,.31,1.753,1.049],[base,.832,.49,-1.753,1.049],
+    [base,.152,.966,-.941,.427],[payload,.594,.022]
+  ].map(([host,r,y,x=0,z=0])=>ring(host,x,y,z,r,.019,warm));
   let open=0,first=true;
-  return {center:[0,1.486,0],span:8.31,yaw:.229,pitch:.343,update(s,t,dt,still){
+  // The six rings follow their actual components as the casing opens.
+  const anchors=s=>s.open?markers.map(halo=>halo.getWorldPosition(new T.Vector3())):[];
+  return {center:[0,1.486,0],span:8.31,yaw:.229,pitch:.343,anchors,update(s,t,dt,still){
     open+=((s.open?1:0)-open)*(still||first?1:1-Math.exp(-dt*8.4));first=false;
     boxTop.position.set(-.258*open,.535+.882*open,-.557*open);
     payload.position.y=-.51-.315*open;
@@ -2784,13 +2777,9 @@ models.drone=function(K){
     for(const {rotor,sign} of fans)rotor.spin(t,dt,s.open?.166:.45,sign,.119*sign);
     const index=s.open?s.step:-1;
     for(let i=0;i<markers.length;i++){
-      const {host,halo,chip,stem,y,x,z}=markers[i];
-      halo.visible=chip.visible=stem.visible=index===i;
-      if(i!==index)continue;
-      halo.scale.setScalar(still?1:1+.04*Math.sin(4*t));
-      p.set(x,y,z);if(host!==base)p.add(host.position);
-      stem.position.copy(p).lerp(chip.position,.5);v.copy(chip.position).sub(p);
-      stem.scale.y=v.length();stem.quaternion.setFromUnitVectors(up,v.normalize());
+      const halo=markers[i];
+      halo.visible=index===i;
+      if(halo.visible)halo.scale.setScalar(still?1:1+.04*Math.sin(4*t));
     }
     return s.open?['1  ·  Battery pack','2  ·  Flight computer','3  ·  Electric motor','4  ·  Propeller','5  ·  Radio antenna','6  ·  Sample payload'][s.step]:'Closed shell  ·  Four motors';
   }};
@@ -2820,7 +2809,8 @@ models.lift=function(K){
     arrow(point,[0,0,0],[0,-.539,0],.015,C.cyan);
     streams.push(point);
   }
-  return {center:[0,1.71,0],span:7.34,yaw:.23,pitch:.16,update(s,t,dt,still){
+  const anchors=()=>[quad.root.localToWorld(new T.Vector3(.21,.68,0))];
+  return {center:[0,1.71,0],span:7.34,yaw:.23,pitch:.16,anchors,update(s,t,dt,still){
     const angle=s.angle*Math.PI/180,power=s.support?1/Math.cos(angle):1;
     const vertical=power*Math.cos(angle),away=power*Math.sin(angle);
     plane.rotation.z=lift.rotation.z=-angle;
@@ -3121,9 +3111,14 @@ models.wind=function(K){
     }
     const loc=[[-2.037,2.64,.45],[-2.26,.5,1.83],[-.42,1.597,.75],[1.584,1.43,.74],[.857,1.24,-1.292],[3.434,1.51,.69]];
     const pins=['Approach','Pad','Tow','Stand','Terminal','Charger'].map((word,i)=>label(g,(i+1)+' '+word,...loc[i],.30,C.gold));
+    // Pin the controls to the approach arrow, deck markings and equipment.
+    const places=[[-3.64,1.78,z],[pad,.07,z],[-.12,.06,z],[park,.06,z],[.97,.91,-1.32],[3.48,1.17,.59]];
     const legend=['Clear approach','Downwash spreads across the pad','Tug moves the aircraft','Stand occupied · pad clear','Walk to the shuttle','Charging at the stand'];
     const glide=motion(),shadow=disc(g,pad,.05,z,.746,0x153748);
     return {center:[0,1.04,0],span:11.25,yaw:.212,pitch:.566,
+      anchors(s){
+        return s.pins?places.map(p=>g.localToWorld(new T.Vector3(...p))):[]
+      },
       update(s,t,dt,still){
         const step=s.step,u=glide(step,dt,still,1.11),lift=1-unit((u-1)*2.3),stand=unit(u-2);
         const x=pad+1.858*unit((u-1.436)*1.776)+(park-pad-1.858)*stand;
@@ -3136,7 +3131,7 @@ models.wind=function(K){
         walk.visible=step===4;shuttle.position.x=-1.439-1.079*unit(u-3);
         if(walk.visible)for(let i=0;i<3;i++)people[i].position.z=-.045-.944*((i/3+.173*t)%1);
         plug.visible=u>4.96;if(plug.visible)energy(t*.55);
-        for(let i=0;i<6;i++)pins[i].visible=!!s.pins&&(i===step||i===1&&step>1||i===3&&step<3);
+        for(let i=0;i<6;i++)pins[i].visible=!s.pins&&i===step;
         return legend[step]
       }}
   };
@@ -3279,6 +3274,9 @@ models.wind=function(K){
     const slide=motion();
     let mode;
     return {center:[0,1.638,0],span:9.043,yaw:.091,pitch:.159,
+      anchors(s){
+        return s.method?[pack.localToWorld(new T.Vector3(0,.393/2,0))]:[]
+      },
       update(s,t,dt,still){
         const u=slide(s.step,dt,still||mode!==s.method,1.088);
         mode=s.method;
@@ -3556,15 +3554,19 @@ function guideNetworkTools(K) {
     const marker=group(p);
     box(marker,0,.138,0,.034,.036,.687,C.white);
     ball(marker,0,.141,.347,.055,.055,.055,C.gold);
-    return (start,visible=true,alert=false,clock=null)=>{
-      b.visible=visible;b.position.x=L+unit*(start+1.5);
+    const barX=start=>L+unit*(start+1.5);
+    function timeline(start,visible=true,alert=false,clock=null){
+      b.visible=visible;b.position.x=barX(start);
       const l=Math.max(5,start),r=Math.min(8,start+3);
       overlap.position.x=L+(l+r)*unit/2;
       overlap.visible=visible&&l<r;overlap.scale.x=Math.max(.01,r-l);
       warning.visible=alert;
       marker.visible=clock!=null;marker.position.x=L+unit*clock;
       return r-l;
-    };
+    }
+    timeline.anchors=()=>[b.position.x,barX(0),barX(12)].map(x=>
+      p.localToWorld(new T.Vector3(x,.097,.164)));
+    return timeline;
   }
   return {light,glass,packet,frame,field,diary};
 }
@@ -3636,10 +3638,16 @@ models.sensors=function(K) {
   for(let s of [-1,1])box(wipe,0,.88,1.636*s,.039,.806,.037,light(C.white));
   const warm=label(root,'Warm patch',1.49,1.86,.02,.242,C.gold);
   const vents=label(root,'Raised vents',1.68,1.52,-1,.24,C.gold);
-  return {center:[0,.61,0],span:7.9,yaw:.119,pitch:.8,update(s){
+  const scanX=reveal=>(reveal-50)*.076;
+  return {center:[0,.61,0],span:7.9,yaw:.119,pitch:.8,
+    anchors(s){
+      return [wipe.position.x,scanX(0),scanX(100)].map(x=>
+        root.localToWorld(new T.Vector3(x,1.271,0)));
+    },
+    update(s){
     const lidar=s.step===1;
     type.value=+lidar;
-    edge.value=wipe.position.x=(s.reveal-50)*.076;
+    edge.value=wipe.position.x=scanX(s.reveal);
     wipe.visible=Math.abs(edge.value)<2.95;
     warm.visible=!lidar&&s.reveal<=68;vents.visible=lidar&&s.reveal<=63;
     return s.reveal===100?'Photo only':(lidar?'Lidar':'Thermal')+' · '+(100-s.reveal)+'% of view';
@@ -3767,7 +3775,9 @@ models.traffic=function(K){
   label(harbour,'A · Clinic',-2.49,2.02,0,.25,C.teal);
   label(harbour,'B · Survey',1.53,2.02,.89,.244,purple);
   const timeline=diary(root,0,.282,1.36);
-  return {center:[0,1.09,0],span:9.21,yaw:.05,pitch:.526,update(s,t,dt,still){
+  return {center:[0,1.09,0],span:9.21,yaw:.05,pitch:.526,
+    anchors:timeline.anchors,
+    update(s,t,dt,still){
     const c=s.clock,delta=timeline(s.slot,true,false,c);
     tracks[0].visible=c>=5&&c<8;
     tracks[1].visible=c>=s.slot&&c<s.slot+3;
@@ -3957,7 +3967,13 @@ models.mapping=function(K){
   const stop=box(scale,0,0,0,.033,.045,.236,edge);
   box(scale,0,0,0,.033,.045,.236,edge);
   let delta;
-  return {center:[0,1.39,0],span:10.04,yaw:.064,pitch:.484,update(s,t,dt,still){
+  return {center:[0,1.39,0],span:10.04,yaw:.064,pitch:.484,
+    anchors(s){
+      // Follow B's outer front corner as its field slides over frame A.
+      return [cameras[1].position.x+W/2,W,W-30*unit].map(x=>
+        root.localToWorld(new T.Vector3(x,.626,1.09)));
+    },
+    update(s,t,dt,still){
     const overlap=s.overlap*unit;
     const snap=still||!dt||delta===undefined;
     delta=snap?overlap:delta+(overlap-delta)*(1-Math.exp(-dt*21));
@@ -4106,6 +4122,226 @@ function modelReadings(ch,s,box){
 }
 
 function installModels(){
+// The strip and the 3D handles share the lesson's existing state and limits.
+// Do not clone the diagram inputs. Its keyboard controls and quiz hooks stay intact.
+function fitControls(v){
+  const {ch,id,data}=v,s=data.s;
+  const specs={
+    aircraft:[['step','Aircraft']],
+    drone:[['step','Part'],['open','Look inside']],
+    lift:[['angle','Tilt'],['support','Lift mode']],
+    sensors:[['reveal','Photo'],['step','Scan']],
+    signals:[['step','Signal']],
+    traffic:[['slot','B enters at']],
+    evtol:[['step','Flight phase'],['flow','Airflow']],
+    energy:[['hover','Extra hover']],
+    vertiport:[['step','Location'],['pins','Map pins']],
+    turnaround:[['wait','Extra hover'],['power','Charger']],
+    parcel:[['step','Parcel stage'],['method','Delivery']],
+    payload:[['step','Packaging'],['fee','Trip cost']],
+    wind:[['wind','Wind speed']],
+    utm:[['step','Plan stage'],['limit','Airspace']],
+    message:[['step','Message'],['event','Assumption']],
+    mapping:[['overlap','Overlap']],
+    privacy:[['view','Camera'],['step','File']],
+    meter:[['extra','Extra hover'],['efficiency','Efficiency']],
+    taper:[['target','Target'],['rate','Charger']],
+    swap:[['bays','Spare packs'],['refill','Refill time']]
+  };
+  const dock=v.dock=make('div','mt-dock',v.panel);
+  attr(dock,'role','group');attr(dock,'aria-label','3D lesson controls');
+  const watches=[];
+  const sync=()=>watches.forEach(fn=>fn());
+  const set=(key,value)=>{
+    if(s[key]===value&&!(id==='drone'&&key==='step'&&!s.open))return;
+    data.set(key,value);
+    if(inRoom||inspecting)v.panel.dispatchEvent(new Event('input',{bubbles:true}));
+  };
+  dock.addEventListener('pointerdown',e=>e.stopPropagation());
+  dock.addEventListener('keydown',e=>{
+    if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home','End',' ','+','-','0'].includes(e.key))e.stopPropagation()
+  });
+  const pins=all(ch,'.tg-pin').map(b=>(b.title||b.getAttribute('aria-label')).replace(/^\d+[. ]+/,'')); 
+  const defs=specs[id];
+  const compact=defs.length>1;
+  const labels={};
+  const suffix=(val,unit)=>val+(['°','%'].includes(unit)?'':' ')+unit;
+  for(const [i,[key,caption]] of defs.entries()){
+    const range=one(ch,'[data-level="'+key+'"]');
+    const sw=one(ch,'[data-toggle="'+key+'"]');
+    const opts=all(ch,'[data-set="'+key+'"] [data-value]');
+    const block=make('div','mt-field',dock);
+    const name=range?one(ch,'[data-read="'+key+'"]')?.parentElement.textContent.trim().replace(/\d+\s*(°|%|m(in)?)\s*$/,'').trim():null;
+    const description=key==='step'&&id==='drone'?'Drone part':opts[0]?.closest('[data-set]')?.getAttribute('aria-label')||name||caption;
+    const label=make('span','mt-field-name',block,caption);
+    if(sw){
+      block.classList.add('mt-switch');
+      label.remove();
+      const toggle=button(block,caption,()=>set(key,!s[key]),null,caption);
+      make('span','mt-indicator',toggle);
+      watches.push(()=>attr(toggle,'aria-pressed',!!s[key]));
+    }else if(range){
+      block.classList.add('mt-track');
+      const bar=make('input','mt-rail',block);
+      bar.type='range';bar.min=range.min;bar.max=range.max;bar.step=range.step||1;
+      attr(bar,'aria-label',description||caption);
+      const val=make('span','mt-amount',block);
+      labels[key]=value=>suffix(value,range.dataset.unit);
+      bar.addEventListener('input',()=>set(key,bar.valueAsNumber));
+      watches.push(()=>{
+        if(bar.valueAsNumber!==s[key])bar.value=s[key];
+        const percent=100*(s[key]-Number(bar.min))/(Number(bar.max)-Number(bar.min));
+        bar.style.setProperty('--mt-pos',percent+'%');
+        const a=labels[key](s[key]);text(val,a);attr(bar,'aria-valuetext',a)
+      });
+    }else{
+      const numbered=id==='drone'&&key==='step';
+      const count=numbered?pins.length:opts.length;
+      const get=j=>numbered?(j+1)+' · '+pins[j]:opts[j].textContent.trim();
+      labels[key]=get;
+      const sequence=make('div','mt-stepper',block);
+      const arrow=delta=>{
+        const go=button(sequence,(delta<0?'Previous ':'Next ')+caption.toLowerCase(),()=>set(key,(s[key]+delta+count)%count));
+        go.classList.add('mt-go',delta<0?'mt-prev':'mt-next');
+        return go
+      };
+      if(!i)arrow(-1);
+      const container=make('label','mt-dropdown',sequence);
+      const choose=make('select','mt-choice',container);
+      attr(choose,'aria-label',description);
+      for(let j=0;j<count;j++)make('option','',choose,get(j)).value=String(j);
+      choose.addEventListener('change',()=>set(key,Number(choose.value)));
+      if(!i)arrow(1);
+      watches.push(()=>{
+        for(let j=0;j<count;j++)text(choose.options[j],get(j));
+        if(choose.selectedIndex!==s[key])choose.selectedIndex=s[key];
+        choose.title=get(s[key]);
+        if(numbered){
+          choose.disabled=!s.open;
+          for(const b of all(sequence,'button'))b.disabled=!s.open;
+        }
+      })
+    }
+    block.dataset.field=key
+  }
+  if(compact)dock.classList.add('mt-pair');
+  const modes={
+    lift:['angle',30,5,'Tilt the drone'],
+    sensors:['reveal',100,1,'Move the scan divider'],
+    traffic:['slot',12,1,'Move booking B'],
+    mapping:['overlap',30,5,'Move photo B'],
+    parcel:['step',3,1,'Lower the parcel or retract the hook']
+  };
+  const spec=modes[id];
+  if(!pins.length&&!spec){v.sync=sync;return}
+  const marks=make('div','mt-marks',v.box);
+  let buttons=[],hold=null;
+  if(pins.length){
+    buttons=pins.map((name,j)=>{
+      const btn=button(marks,(j+1)+' · '+name,()=>set('step',j),null,String(j+1));
+      btn.classList.add('mt-marker');
+      watches.push(()=>attr(btn,'aria-pressed',s.step===j));
+      return btn
+    })
+  }else{
+    const [key,max,step,caption]=spec,vertical=id==='parcel';
+    const grip=make('div','mt-handle'+(vertical?' mt-vertical':''),marks);
+    buttons=[grip];grip.tabIndex=0;
+    grip.title=caption+(vertical?' · Drag up or down':' · Drag left or right');
+    attr(grip,'role','slider');attr(grip,'aria-label',caption);
+    attr(grip,'aria-orientation',vertical?'vertical':'horizontal');
+    attr(grip,'aria-valuemin',0);attr(grip,'aria-valuemax',max);
+    watches.push(()=>{
+      attr(grip,'aria-valuenow',s[key]);
+      attr(grip,'aria-valuetext',labels[key](s[key]));
+    });
+    const adjust=val=>set(key,clamp(step*Math.round(val/step),0,max));
+    grip.addEventListener('keydown',e=>{
+      const next={ArrowLeft:s[key]-step,ArrowDown:s[key]-step,ArrowRight:s[key]+step,ArrowUp:s[key]+step,Home:0,End:max}[e.key];
+      if(next===undefined)return;
+      e.stopPropagation();e.preventDefault();adjust(next)
+    });
+    let span=1;
+    v.direction=(points,width,height)=>{
+      const delta=points.length===3?(points[2].x-points[1].x):0;
+      const floor=.32*width;
+      span=vertical?Math.max(55,height*.23):Math.abs(delta)>floor?delta:(Math.sign(delta)||(id==='mapping'?-1:1))*floor;
+    };
+    grip.addEventListener('pointerdown',e=>{
+      if(!e.isPrimary||e.button!==0)return;
+      e.stopPropagation();
+      const r=v.canvas.getBoundingClientRect();
+      hold={pointer:e.pointerId,x:e.clientX,y:e.clientY,initial:s[key],length:span*(vertical?r.height/v.canvas.clientHeight:r.width/v.canvas.clientWidth)};
+      grip.setPointerCapture(e.pointerId);grip.classList.add('mt-moving')
+    });
+    function drag(e,last){
+      if(!hold||hold.pointer!==e.pointerId)return;
+      const distance=vertical?e.clientY-hold.y:e.clientX-hold.x;
+      if(Math.abs(distance)>3)hold.moved=true;
+      if(hold.moved){
+        // At the release stage the parcel stays down. Pull up to rewind the cable.
+        if(vertical){
+          if(hold.initial===2&&distance<-hold.length*.27)adjust(3);
+          else if(hold.initial===3&&distance>hold.length*.2)adjust(2);
+          else if(hold.initial<2)adjust(Math.min(2,hold.initial+distance/hold.length*2))
+        }else adjust(hold.initial+distance/hold.length*max)
+      }else if(last)adjust(s[key]<max?s[key]+step:0)
+    }
+    grip.addEventListener('pointermove',e=>drag(e,false));
+    grip.addEventListener('pointerup',e=>drag(e,true));
+    for(const type of ['pointercancel','lostpointercapture'])grip.addEventListener(type,()=>{hold=null;grip.classList.remove('mt-moving')});
+  }
+  v.sync=sync;
+  // Attach the buttons to projected model positions. A short leader keeps a
+  // fingertip clear of the actual part, even with the camera close to edge-on.
+  v.overlay=(w,h)=>{
+    const points=(v.coords||[]).map(p=>({x:(p.x+1)*w*.5,y:(1-p.y)*h*.5}));
+    marks.hidden=!points.length;
+    if(!points.length)return;
+    if(spec)v.direction(points,w,h);
+    const ctx=v.ctx,radius=(buttons[0].offsetWidth||32)/2;
+    const edge=radius+5, bottom=h-edge-Math.min(42,h*.13);
+    const clampPoint=(x,y)=>({x:clamp(x,edge,w-edge),y:clamp(y,edge,bottom)});
+    const used=[],gap=radius*2+5;
+    ctx.save();ctx.scale(v.canvas.width/w,v.canvas.height/h);
+    for(const [i,b] of buttons.entries()){
+      const p=points[i];if(!p)continue;
+      const out=p.x<0||p.x>w||p.y<0||p.y>h;
+      b.hidden=out&&!hold&&!spec;
+      if(b.hidden)continue;
+      let x=p.x,y=p.y;
+      if(spec){
+        if(id==='lift')y+=radius*1.7;
+        if(id==='sensors')y-=radius*1.6;
+        if(id==='traffic')y+=radius*1.3;
+        if(id==='mapping')x+=radius*.93;
+        if(id==='parcel')x+=radius*2.25
+      }else{
+        const a=Math.atan2(y-h*.49,x-w*.5);
+        const distance=Math.max(radius*1.43,h*.103);
+        x+=distance*Math.cos(a);y+=distance*Math.sin(a);
+      }
+      let c=clampPoint(x,y);
+      const collides=q=>used.some(t=>Math.hypot(q.x-t.x,q.y-t.y)<gap);
+      if(collides(c)){
+        search:for(let j=1;j<=6;j++)for(let a=0;a<16;a++){
+          const pos=clampPoint(x+j*gap*.54*Math.cos(a*.3927),y+j*gap*.54*Math.sin(a*.3927));
+          if(!collides(pos)){c=pos;break search}
+        }
+      }
+      used.push(c);
+      b.style.transform='translate3d('+Math.round(c.x-radius)+'px,'+Math.round(c.y-radius)+'px,0)';
+      if(Math.hypot(c.x-p.x,c.y-p.y)>radius+1){
+        ctx.beginPath();ctx.moveTo(c.x,c.y);ctx.lineTo(p.x,p.y);
+        ctx.lineWidth=3;ctx.strokeStyle='#041930b8';ctx.stroke();
+        ctx.lineWidth=1.35;ctx.strokeStyle='#a8fff1';ctx.stroke();
+        ctx.beginPath();ctx.arc(p.x,p.y,2.55,0,Math.PI*2);ctx.fillStyle='#84ffee';ctx.fill()
+      }
+    }
+    ctx.restore()
+  }
+}
+
   const T=window.THREE;
   if(!T||!window.IntersectionObserver||!window.ResizeObserver)return;
   const pref=matchMedia('(prefers-reduced-motion:reduce)');
@@ -4137,13 +4373,13 @@ function installModels(){
     return b
   }
   const tasks={
-    drone:'Choose a part number or use Next part to inspect the drone.',
-    lift:'Adjust the tilt with the slider. How much of the push still points up?',
-    sensors:'Switch instruments and use the slider to compare the roof with the scan.',
-    traffic:'Move booking B with the slider. Can you remove the overlap without changing either route?',
-    vertiport:'Follow the arrival. Select a stop to see what happens there.',
-    parcel:'Choose a design and follow the box through the four stages.',
-    mapping:'Change the overlap. Watch the shared strip and the total length covered.'
+    drone:'Tap a numbered part to see what it does. Use Look inside to open or close the shell.',
+    lift:'Drag the handle on the drone to change the tilt. How much of the push still points up?',
+    sensors:'Drag the divider across the roof. Compare the thermal camera with the laser scan.',
+    traffic:'Drag booking B along the timetable. Can you remove the overlap without changing either route?',
+    vertiport:'Turn on Map pins and choose a location to see what happens there.',
+    parcel:'Choose “Use a winch”. Drag the handle down to release the box, then pull up to retract the hook.',
+    mapping:'Drag photo B over photo A. Watch the shared strip and the total length covered.'
   };
   function restore(v){
     v.panel.classList.remove('mt-show','mt-loaded');v.ch.classList.remove('mt-mode');
@@ -4152,7 +4388,7 @@ function installModels(){
   function fallback(v){
     if(v.hero&&v.swap)switchMode(v,false);
     restore(v);v.retired=true;active.delete(v);
-    for(const el of [v.bar,v.box,v.chart,v.pause,v.parts])el?.remove();
+    for(const el of [v.bar,v.box,v.chart,v.pause,v.dock])el?.remove();
     if(v.hero)root.classList.remove('mt-harbour')
   }
   function stop(){
@@ -4191,7 +4427,7 @@ function installModels(){
         const copy=v.enabled?(tasks[v.id]||v.instruction):v.instruction;
         if(v.prompt.textContent!==copy)v.prompt.textContent=copy;
       }
-      if(v.parts)for(const [i,b] of [...v.parts.children].entries())attr(b,'aria-pressed',s.open&&s.step===i);
+      v.sync?.();
       modelReadings(v.ch,s,v.chart)
     }
     mark(v)
@@ -4275,7 +4511,7 @@ function installModels(){
     pad.addEventListener('pointerup',e=>{
       if(start&&start.id===e.pointerId&&start.moved<5){
         tap(v);
-        if(inRoom)v.ch.dispatchEvent(new Event('input',{bubbles:true}))
+        if(inRoom||inspecting)v.panel.dispatchEvent(new Event('input',{bubbles:true}))
       }
     });
     pad.addEventListener('lostpointercapture',()=>{start=null;pad.classList.remove('mt-grabbed')});
@@ -4320,12 +4556,7 @@ function installModels(){
       v.hud=make('span','mt-readout',v.info);
       make('span','mt-drag',v.info,'Drag to rotate');
       v.chart=make('div','mt-chart');panel.after(v.chart);
-      if(ch.id==='drone'){
-        v.parts=make('div','mt-parts',v.box);
-        for(const [i,b] of all(ch,'.tg-pin').entries()){
-          button(v.parts,b.title,()=>v.data.set('step',i),null,String(i+1));
-        }
-      }
+      fitControls(v);
       v.prompt=one(ch,'.tg-task');
       v.instruction=v.prompt.textContent;
       orbit(v)
@@ -4347,6 +4578,7 @@ function installModels(){
     if(failed)return false;
     v.ctx.clearRect(0,0,W,H);
     v.ctx.drawImage(renderer.domElement,0,0);
+    v.overlay?.(w,h);
     if(v.hud)text(v.hud,result||'');
     v.panel.classList.add('mt-loaded');
     v.dirty=false;
@@ -4567,7 +4799,7 @@ function installModels(){
       if (pict) {
         const box=pict.viewBox.baseVal;
         const overhead=!trial&&deeper && current.id==='traffic'?Math.min(h*.29,w*.097):0;
-        const tools=trial||deeper||quiz()?0:one(current,'.mt-tools')?.offsetHeight||0;
+        const tools=trial||deeper||quiz()?0:(one(current,'.mt-tools')?.offsetHeight||0)+(one(current,'.mt-dock')?.offsetHeight||0);
         const usable=h-tools-(quiz()?Math.min(h*.28,w*.135):0)-overhead;
         screen.style.setProperty('--tg-plane-width',Math.floor(usable*.92*box.width/box.height)+'px');
       }
@@ -4853,7 +5085,7 @@ function installModels(){
       if (!inRoom||!screen.open||event.defaultPrevented) return;
       if (event.ctrlKey||event.metaKey||event.altKey||event.isComposing) return;
       const key=event.key.toLowerCase();
-      if(event.target.matches?.('.mt-canvas') && key.startsWith('arrow') && !join.open)return;
+      if(event.target.matches?.('.mt-canvas,.mt-handle') && key.startsWith('arrow') && !join.open)return;
       const selected=event.target.matches?.('select,input');
       let command;
       if (join.open) {
