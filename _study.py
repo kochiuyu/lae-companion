@@ -19,6 +19,7 @@ OUTPUT = Path(os.environ.get("QUARTO_PROJECT_OUTPUT_DIR", "_site"))
 ORIENT = ("howto", "primer", "overview", "business-overview", "regulators", "faq", "key-figures", "videos")
 REVIEW = ("formulas", "tables", "figures", "readings", "quizzes")
 REFERENCE = ("glossary", "tracker", "landscape", "news", "industry", "usecases", "dates")
+EVIDENCE = ("news", "tracker", "industry", "landscape", "usecases", "dates")
 MOVED = ("weeks", "lectures", "notes-w1", "briefings")
 WEEKS = tuple(f"week-{n:02}" for n in range(1, 13))
 MATH = "katex-0.19.3"
@@ -323,9 +324,14 @@ def prepare(name, group, pages, keys, choices, cases):
     # Reference articles have a separate publication workflow. Apply the
     # reading layout only, preserving the entire article and its own scripts.
     if group == "reference":
+        css_files = ["study.css", "study-reference.css"]
+        js_files = ["study.js", "study-reference.js"]
+        if name in EVIDENCE:
+            css_files.append("evidence.css")
+            js_files.append("evidence.js")
         html = frame(html,
-                     [f'<link rel="stylesheet" href="{version(css)}">' for css in ("study.css", "study-reference.css")],
-                     [f'<script defer src="{version(js)}"></script>' for js in ("study.js", "study-reference.js")])
+                     [f'<link rel="stylesheet" href="{version(css)}">' for css in css_files],
+                     [f'<script defer src="{version(js)}"></script>' for js in js_files])
         if html != original:
             target.write_text(html, encoding="utf-8")
         return
