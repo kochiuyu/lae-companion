@@ -1,0 +1,189 @@
+/* Page-specific components inherit type, spacing and controls from study.css.
+   Keep the original document in charge of printing and status colours. */
+@media screen {
+  #quarto-content main.column-page-left {
+    grid-column:body-content-start/body-content-end;
+  }
+  #quarto-content main.content :is(.callout-header,.callout-body) {
+    min-width:0;
+    overflow-wrap:anywhere;
+  }
+  #quarto-content .callout-title-container {min-width:0;line-height:1.4}
+  #quarto-content .callout-btn-toggle {flex-shrink:0}
+  #quarto-document-content .callout-header[data-bs-toggle]:hover {background:#eee9f8}
+  #quarto-document-content .callout .callout-body > :first-child {margin-top:0}
+  #quarto-document-content .callout .callout-body p:last-child {margin-bottom:0}
+  #quarto-document-content :is(h2,h3,li,p) a {overflow-wrap:anywhere}
+  #quarto-document-content .table-scroll table :is(td,th) {overflow-wrap:anywhere;hyphens:auto}
+  #quarto-document-content .table-scroll table .status-chip {white-space:normal;line-height:1.25;hyphens:none}
+  #quarto-document-content .table-scroll table {width:100%;min-width:0}
+  #quarto-document-content .table-scroll .study-table colgroup {display:none}
+  #quarto-document-content .table-scroll .study-table td:first-child {hyphens:manual}
+  #quarto-document-content .table-scroll .study-table :is(td,th) :is(p,ul) {margin-top:0}
+  #quarto-document-content .table-scroll .study-table th {text-align:left;vertical-align:middle}
+  #quarto-document-content .table-scroll .study-table a {word-break:normal}
+  /* The status board includes multi-paragraph findings. Retain the actual
+     table and heading associations and use the reading template's mobile
+     labels on wider screens for rows that need more space. */
+  @media(min-width:621px) {
+    #quarto-document-content table.study-table {table-layout:fixed}
+    #quarto-document-content .study-table :is(th,td) {padding-inline:.56rem}
+    #quarto-document-content .study-table th:last-child {width:12%}
+    #quarto-document-content #mainland-rules th:nth-child(2) {width:53%}
+    #quarto-document-content #who-runs-policy th:nth-child(2) {width:38%}
+    #quarto-document-content #spectrum th:nth-child(2) {width:32%}
+    #quarto-document-content #two-trial-programmes th:nth-child(2) {width:36%}
+    #quarto-document-content #two-trial-programmes th:nth-child(4) {width:11%}
+    #quarto-document-content #two-trial-programmes th:last-child {width:20%}
+    #quarto-document-content :is(#where-things-stand,#the-hk350-billion-figure) .study-table,
+    #quarto-document-content :is(#where-things-stand,#the-hk350-billion-figure) .study-table tbody {display:block}
+    #quarto-document-content :is(#where-things-stand,#the-hk350-billion-figure) .study-table thead {
+      position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap;
+    }
+    #quarto-document-content :is(#where-things-stand,#the-hk350-billion-figure) .study-table tbody tr {
+      display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.94rem 1.5rem;
+      border-bottom:1px solid var(--line);padding:1.2rem 1.4rem;
+    }
+    #quarto-document-content #where-things-stand .study-table tbody tr {
+      grid-template-columns:minmax(0,1fr) minmax(6rem,25%);
+    }
+    #quarto-document-content :is(#where-things-stand,#the-hk350-billion-figure) .study-table tbody tr:last-child {border-bottom:0}
+    #quarto-document-content :is(#where-things-stand,#the-hk350-billion-figure) .study-table td {
+      display:block;padding:0;border:0;line-height:1.6;
+    }
+    #quarto-document-content :is(#where-things-stand,#the-hk350-billion-figure) .study-table [data-column]::before {
+      content:attr(data-column);display:block;font:660 .84rem/1.4 var(--sans);color:var(--teal);margin-bottom:.27rem;
+    }
+    #quarto-document-content #where-things-stand .study-table td:first-child {
+      font:685 1.13rem/1.38 var(--sans);letter-spacing:-.017em
+    }
+    #quarto-document-content #where-things-stand .study-table td:nth-child(n+3),
+    #quarto-document-content #the-hk350-billion-figure .study-table td:last-child {grid-column:1/-1}
+    #quarto-document-content #where-things-stand .study-table td:nth-child(4) {
+      border-left:3px solid #e4a343;padding:.26rem 0 .26rem .82rem
+    }
+  }
+  #quarto-document-content > p > code {background:var(--soft);color:var(--violet)}
+  /* The local timeline styles live inside the articles, after this stylesheet. */
+  #quarto-document-content :is(.itl,.dtl) {
+    --ink:#241d38;--line:#e1dfea;--navy:var(--violet);--muted:var(--mute);
+    max-width:100%;overflow:visible;font-size:.955rem;
+  }
+  #quarto-document-content :is(.itl-grid,.dtl-grid) {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));
+    gap:.95rem;align-items:start;
+  }
+  #quarto-document-content :is(.itl-card,.dtl-card) {
+    min-width:0;overflow:visible;background:var(--paper);border:1px solid var(--line);
+    border-top:3px solid var(--teal);border-radius:.75rem;padding:.14rem 1rem .45rem;
+  }
+  #quarto-document-content :is(.itl-card,.dtl-card) > summary {
+    padding:.78rem 0 .54rem .12rem;line-height:1.38;font-weight:665;
+    color:var(--plum);font-size:1rem;list-style-position:inside;overflow-wrap:anywhere;
+  }
+  #quarto-document-content :is(.itl-card,.dtl-card) > summary::marker {color:var(--teal)}
+  #quarto-document-content :is(.itl-card,.dtl-card) > summary:hover {color:var(--teal)}
+  #quarto-document-content :is(.itl-card,.dtl-card) .n {
+    display:inline-block;font:570 .81rem/1.45 var(--sans);color:var(--mute)
+  }
+  #quarto-document-content :is(.itl,.dtl) ol {margin:0;padding:0 0 0 1.12rem}
+  #quarto-document-content :is(.itl,.dtl) li {margin:.25rem 0 .55rem;line-height:1.42}
+  #quarto-document-content :is(.itl,.dtl) li::before {background:var(--teal);top:.69rem}
+  #quarto-document-content :is(.itl,.dtl) li.st-open::before {background:white}
+  #quarto-document-content :is(.itl,.dtl) li > :is(a,.lbl) {
+    display:block;padding:.36rem .45rem;line-height:1.45;
+    border-radius:.45rem;color:var(--ink);text-decoration:none;
+  }
+  #quarto-document-content :is(.itl,.dtl) li > a:is(:hover,:focus-visible) {
+    color:var(--violet);background:var(--soft);
+  }
+  #quarto-document-content :is(.itl,.dtl) li:not(.st-open) .chip {
+    color:var(--violet);background:#f0edf8;
+  }
+  #quarto-document-content :is(.itl,.dtl) :is(.badge,.chip) {
+    max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.45;
+    font-family:var(--sans);font-weight:650;letter-spacing:.01em;
+  }
+  #quarto-document-content :is(.itl,.dtl) .badge {font-size:.7rem}
+  #quarto-document-content :is(.itl,.dtl) .chip {font-size:.8rem}
+  #quarto-document-content :is(.dates-back,.industry-back,.press-back,.uc-back,.landscape-show-on-map) {
+    display:inline-block;max-width:100%;white-space:normal;color:var(--teal);
+    letter-spacing:0;font:620 .83rem/1.45 var(--sans);text-decoration-color:currentColor;
+  }
+  #quarto-document-content #landscape-glance-map {
+    max-width:100%;border:1px solid var(--line);border-radius:.8rem;container-type:inline-size
+  }
+  #quarto-document-content #landscape-glance-legend {font:500 .88rem/1.55 var(--sans);color:var(--mute)}
+  #quarto-document-content .leaflet-container {font-family:var(--sans);overflow-wrap:normal}
+  #quarto-document-content .leaflet-container .leaflet-control-zoom a {text-decoration:none}
+  #landscape-glance-map .leaflet-popup-content {
+    max-width:calc(100cqi - 3.4rem);max-height:16rem;overflow:auto;
+    margin:1.68rem .9rem .82rem;overflow-wrap:anywhere;
+  }
+  #landscape-glance-map .leaflet-popup-content a {color:var(--violet);text-decoration:underline}
+  #landscape-glance-map .leaflet-popup-close-button {width:2rem;height:2rem;line-height:2rem;color:var(--plum)}
+  /* Keep the zoom controls clear of the popup and tile attribution. */
+  #landscape-glance-map:has(.leaflet-popup) .leaflet-top.leaflet-left {
+    top:auto;bottom:3.15rem
+  }
+  #landscape-glance-map:has(.leaflet-popup) .leaflet-control-zoom {display:flex}
+  #landscape-glance-map:has(.leaflet-popup) .leaflet-control-zoom a {
+    border-radius:0;border:0;margin:0
+  }
+  /* Preserve the glossary's own filtering, deep links and A–Z index. */
+  #quarto-document-content :is(.glossary-finder,.glossary-value-map) {
+    margin:1.25rem 0;padding:clamp(.95rem,2.2vw,1.4rem);
+    border-radius:.88rem;border:1px solid var(--line);background:var(--soft);
+  }
+  #quarto-document-content .glossary-finder input {font:450 1rem/1.5 var(--sans);border-radius:.53rem;border-color:#afa5be}
+  #quarto-document-content .glossary-finder label {color:var(--plum);font-weight:670}
+  #quarto-document-content .glossary-finder summary {color:var(--violet);padding:.4rem 0}
+  #quarto-document-content .glossary-finder .glossary-links {padding:0;gap:.52rem}
+  #quarto-document-content .glossary-finder .glossary-links li {padding:.56rem .76rem;margin:0;border:1px solid var(--line);border-radius:.5rem}
+  #quarto-document-content .glossary-finder .glossary-links a {color:var(--violet);text-decoration:none}
+  #quarto-document-content .glossary-finder .glossary-links li:hover {border-color:var(--teal)}
+  #quarto-document-content .glossary-finder .glossary-links a:hover {color:var(--teal);text-decoration:underline}
+  #quarto-document-content .glossary-letter h3 {margin:.9rem 0 .55rem;color:var(--teal)}
+  #quarto-document-content p.glossary-term {margin:1.5rem 0 .4rem;border-color:var(--line);color:var(--plum)}
+  #quarto-document-content .glossary-value-map strong {color:var(--plum)}
+  #quarto-document-content .glossary-value-map .gvm-result {background:var(--aqua);border-color:var(--teal)}
+  /* Older bookmarks remain landing pages, with the same destinations. */
+  .page-moved #quarto-content main.content {grid-column:body-content-start/body-content-end;justify-self:center}
+  .page-moved #quarto-content #quarto-document-content .callout-important {border-left-color:var(--hand)}
+  .page-moved #quarto-document-content .callout-header {color:#6b410b;background:#fff5e3;font-size:.95rem;padding:.61rem .95rem}
+  .page-moved #quarto-document-content .callout-header .callout-icon {filter:grayscale(1)}
+  .page-moved #quarto-document-content > ul {
+    display:grid;list-style:none;padding:0;gap:.65rem;grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+  .page-moved #quarto-document-content > ul > li {margin:0;display:flex}
+  .page-moved #quarto-document-content > ul > li > a {
+    display:flex;align-items:center;gap:.75rem;justify-content:space-between;width:100%;
+    padding:.95rem 1.03rem;border-radius:.68rem;border:1px solid var(--line);
+    color:var(--plum);text-decoration:none;font:610 .97rem/1.4 var(--sans)
+  }
+  .page-moved #quarto-document-content > ul > li > a::after {content:"→";color:var(--teal);margin-left:auto}
+  .page-moved #quarto-document-content > ul > li > a:hover {border-color:var(--teal);color:var(--teal);background:#effbf7}
+  .page-moved #quarto-document-content p a.start-cta {
+    color:white;background:var(--violet);text-decoration:none;border-radius:.57rem;padding:.65rem 1.18rem;
+    font:650 1rem/1.35 var(--sans)
+  }
+  .page-moved #quarto-document-content p a.start-cta:hover {background:var(--plum)}
+  @media(min-width:992px) {
+    html[data-study=reference]:has(.page-moved) #quarto-content.page-columns {
+      grid-template-columns:[screen-start] minmax(var(--gutter),1fr)
+        [screen-start-inset page-start page-start-inset body-start-outset body-start body-content-start]
+        minmax(0,48rem) [body-content-end body-end body-end-outset page-end-inset page-end screen-end-inset]
+        minmax(var(--gutter),1fr) [screen-end]
+    }
+    .page-moved #quarto-margin-sidebar {display:none}
+  }
+  @media(max-width:640px) {
+    /* Override the old fixed mobile map height in styles.css. */
+    #quarto-document-content #landscape-glance-map {height:25.5rem!important;min-height:425px}
+    .page-moved #quarto-document-content > ul {grid-template-columns:1fr}
+    #quarto-document-content :is(.itl-card,.dtl-card) {padding-inline:.7rem}
+    #quarto-document-content :is(.itl,.dtl) li > :is(a,.lbl) {padding-inline:.25rem}
+    #quarto-document-content .callout .callout-body {padding:.85rem}
+    #quarto-document-content .callout .callout-body :is(ol,ul) {padding-left:1.15rem}
+  }
+}

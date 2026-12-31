@@ -1,4 +1,4 @@
-"""Progressive enhancement for the course readings, separate from the evidence desk.
+"""Progressive enhancement for the course readings and reference pages.
 
 Runs after Quarto, including for a partial build. No network or external Python
 packages. Generate the homepage and revision data from the actual slide cues,
@@ -18,6 +18,8 @@ ROOT = Path(__file__).resolve().parent
 OUTPUT = Path(os.environ.get("QUARTO_PROJECT_OUTPUT_DIR", "_site"))
 ORIENT = ("howto", "primer", "overview", "business-overview", "regulators", "faq", "key-figures", "videos")
 REVIEW = ("formulas", "tables", "figures", "readings", "quizzes")
+REFERENCE = ("glossary", "tracker", "landscape", "news", "industry", "usecases", "dates")
+MOVED = ("weeks", "lectures", "notes-w1", "briefings")
 WEEKS = tuple(f"week-{n:02}" for n in range(1, 13))
 MATH = "katex-0.19.3"
 DIAGRAMS = json.loads((ROOT / "_diagrams.json").read_text(encoding="utf-8"))
@@ -301,6 +303,15 @@ def self_check_data(name, html, pages, keys, choices, checks):
     return {"choices": result, "examples": examples}
 
 
+def frame(html, links, code):
+    for marker, entries in (("</head>", links), ("</body>", code)):
+        if marker not in html:
+            raise RuntimeError("Missing " + marker + " in a course page")
+        html = html.replace(marker, "<!-- study:start -->\n" + "\n".join(entries) +
+                            "\n<!-- study:end -->\n" + marker, 1)
+    return html
+
+
 def prepare(name, group, pages, keys, choices, cases):
     target = OUTPUT / (name + ".html")
     if not target.is_file():
@@ -309,6 +320,15 @@ def prepare(name, group, pages, keys, choices, cases):
     html = re.sub(r"<!-- study:start -->.*?<!-- study:end -->\n?", "", original, flags=re.S)
     html = re.sub(r'(<html\b)(?: data-study="[^"]+" data-page="[^"]+")?',
                   rf'\1 data-study="{group}" data-page="{name}"', html, count=1)
+    # Reference articles have a separate publication workflow. Apply the
+    # reading layout only, preserving the entire article and its own scripts.
+    if group == "reference":
+        html = frame(html,
+                     [f'<link rel="stylesheet" href="{version(css)}">' for css in ("study.css", "study-reference.css")],
+                     [f'<script defer src="{version(js)}"></script>' for js in ("study.js", "study-reference.js")])
+        if html != original:
+            target.write_text(html, encoding="utf-8")
+        return
     html = _harbour.insert(html, name, pages)
     html = _terms.insert(html, name)
     if name == "technology":
@@ -391,11 +411,7 @@ def prepare(name, group, pages, keys, choices, cases):
     html = re.sub(r'assets/presentation\.js\?v=[\w.-]+', version('presentation.js'), html)
     html = re.sub(r'(?:https://cdn\.jsdelivr\.net/npm/katex@[^/]+/dist/|assets/katex-[0-9.]+/)'
                   r'(?=katex\.min\.(?:css|js))', "assets/" + MATH + "/", html)
-    for marker, entries in (("</head>", links), ("</body>", code)):
-        if marker not in html:
-            raise RuntimeError("Missing " + marker + " in " + str(target))
-        html = html.replace(marker, "<!-- study:start -->\n" + "\n".join(entries) +
-                            "\n<!-- study:end -->\n" + marker, 1)
+    html = frame(html, links, code)
     if html != original:
         target.write_text(html, encoding="utf-8")
 
@@ -412,6 +428,6 @@ if __name__ == "__main__":
         raise ValueError("Each weekly lesson needs a challenge")
     search_study(cases, pages)
     for group, names in (("home", ("index",)), ("orient", ORIENT), ("week", WEEKS), ("review", REVIEW),
-                         ("technology", ("technology",))):
+                         ("technology", ("technology",)), ("reference", REFERENCE + MOVED)):
         for name in names:
             prepare(name, group, pages, keys, choices, cases)
